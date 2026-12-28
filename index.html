@@ -160,6 +160,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 .lesson-columns{padding:8px 12px;color:var(--muted);font-size:.85rem}
 .lesson-date{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem}
 @media(max-width:650px){.lesson-columns,.lesson-item{grid-template-columns:minmax(0,1fr) minmax(100px,35%)}}
+.lesson-actions{display:flex;gap:6px;flex-wrap:wrap}.lesson-actions button{font-size:.8rem;padding:6px 9px}
 </style>
 </head>
 <body>
@@ -322,8 +323,21 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         const added = date && !isNaN(date.getTime()) ? date.toLocaleDateString("en-GB", {day:"2-digit",month:"short",year:"numeric"}) : "Unknown";
         return '<div class="lesson-item" data-id="' + esc(l.id) + '">' +
           '<strong>' + esc(l.title || "Untitled Lesson") + '</strong>' +
-          '<div class="lesson-date"><span>' + esc(added) + '</span><button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div></div>';
+          '<div class="lesson-date"><span>' + esc(added) + '</span><div class="lesson-actions"><button type="button" data-edit="' + esc(l.id) + '">Edit Title</button><button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div></div></div>';
       }).join("");
+      list.querySelectorAll("[data-edit]").forEach(function(b) {
+        b.onclick = function(e) {
+          e.stopPropagation();
+          const lesson = state.lessons.find(x => x.id === b.dataset.edit);
+          if (!lesson) return;
+          const title = window.prompt("Edit lesson title", lesson.title || "Untitled Lesson");
+          if (title === null || !title.trim()) return;
+          lesson.title = title.trim();
+          saveState();
+          renderLessons();
+          if (currentLessonId === lesson.id) document.getElementById("readerTitle").textContent = lesson.title;
+        };
+      });
       list.querySelectorAll("[data-del]").forEach(function(b) {
         b.onclick = function(e) {
           e.stopPropagation();
