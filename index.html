@@ -369,11 +369,13 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
 
     function pickSpanishVoice() {
       const voices = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-      const spanish = voices.filter(v => /^es([-_]|$)/i.test(v.lang || ""));
+      const allSpanish = voices.filter(v => /^es([-_]|$)/i.test(v.lang || ""));
+      const castilian = allSpanish.filter(v => /^es[-_]ES$/i.test(v.lang || ""));
+      const spanish = castilian.length ? castilian : allSpanish;
       if (!spanish.length) return null;
       const norm = (str) => (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       const preferred = [
-        "monica", "paulina", "elena", "luciana", "sofia", "camila",
+        "monica", "elena", "paloma", "google espanol", "paulina", "luciana", "sofia", "camila",
         "marisol", "ximena", "isabela", "lucia", "valentina", "carmen",
         "elvira", "dalia", "paloma", "salome", "google espanol"
       ];
