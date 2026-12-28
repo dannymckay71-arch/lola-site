@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lola — Spanish Reader</title>
+  <meta name="theme-color" content="#ff6b6b" />
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #ff6b6b;
+      --accent-dark: #e05252;
+      --new-word: #dbeafe;
+      --learning: #fef08a;
+      --known: transparent;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 120px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .auth-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: var(--accent-dark); }
+    button.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    nav {
+      display: flex; gap: 8px; padding: 12px 16px;
+      max-width: 900px; margin: 0 auto;
+    }
+    nav button.active { background: var(--text); color: #fff; border-color: var(--text); }
+    main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 1.15rem; margin-bottom: 10px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input[type="text"], input[type="url"], textarea {
+      width: 100%; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.95rem; font-family: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .lesson-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 8px; cursor: pointer; background: var(--surface);
+    }
+    .lesson-item:hover { border-color: var(--accent); }
+    .reader-text { font-size: 1.25rem; line-height: 2; white-space: pre-wrap; user-select: text; }
+    .word {
+      padding: 1px 3px; border-radius: 5px; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .word.new { background: var(--new-word); }
+    .word.learning { background: var(--learning); }
+    .word.known { background: var(--known); }
+    .popover {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 520px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12); z-index: 30;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #9ca3af; }
+    .status-dot.online { background: #10b981; }
+    .hidden { display: none !important; }
+    .flashcard {
+      text-align: center; padding: 36px 20px;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface); cursor: pointer; margin-bottom: 12px;
+    }
+    .flashcard .term { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+    .flashcard .meaning { font-size: 1.15rem; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+      .popover button[data-status="new"] { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .popover button[data-status="new"].primary { color: #fff; background: #dc2626; border-color: #dc2626; }
+    .popover button[data-status="learning"] { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+    .popover button[data-status="learning"].primary { color: #fff; background: #d97706; border-color: #d97706; }
+    .popover button[data-status="known"] { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+    .popover button[data-status="known"].primary { color: #fff; background: #16a34a; border-color: #16a34a; }
+  
+    .flash-statuses { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0 4px; }
+    .flash-statuses button[data-status="new"] { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .flash-statuses button[data-status="new"].primary { color: #fff; background: #dc2626; border-color: #dc2626; }
+    .flash-statuses button[data-status="learning"] { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+    .flash-statuses button[data-status="learning"].primary { color: #fff; background: #d97706; border-color: #d97706; }
+    .flash-statuses button[data-status="known"] { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+    .flash-statuses button[data-status="known"].primary { color: #fff; background: #16a34a; border-color: #16a34a; }
+      .flash-statuses button[data-flash-status="learning"] { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+    .flash-statuses button[data-flash-status="learning"].primary { color: #fff; background: #d97706; border-color: #d97706; }
+    .flash-statuses button[data-flash-status="known"] { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+    .flash-statuses button[data-flash-status="known"].primary { color: #fff; background: #16a34a; border-color: #16a34a; }
+      .vocab-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .vocab-table th, .vocab-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e5e7eb; }
+    .vocab-table th { font-size: 0.85rem; color: #4b5563; background: #f9fafb; }
+      .vocab-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .vocab-subtab { padding: 6px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-weight: 600; }
+    .vocab-subtab.active[data-vocab-tab="known"] { background: #15803d; border-color: #15803d; color: #fff; }
+    .vocab-subtab.active[data-vocab-tab="new"] { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .vocab-subtab.active[data-vocab-tab="learning"] { background: #b45309; border-color: #b45309; color: #fff; }
+  
+    nav { position: sticky; top: 0; z-index: 100; background: var(--bg, #ffffff); border-bottom: 1px solid #e5e7eb; padding: 10px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">L</div>
+      <span>Lola</span>
+    </div>
+    <div class="auth-bar">
+      <span id="syncStatus"><span class="status-dot" id="syncDot"></span> <span id="syncText">Local Mode</span></span>
+      <button id="signInBtn" class="primary">Sign in</button>
+      <button id="signOutBtn" class="hidden">Sign out</button>
+    </div>
+  </header>
+
+  <nav>
+    <button data-tab="library" class="active">Library</button>
+    <button data-tab="reader">Reader</button>
+    <button data-tab="vocab">Vocabulary</button>
+    <button data-tab="flashcards">Flashcards</button>
+  </nav>
+
+  <main>
+    <section id="tab-library">
+      <div class="card">
+        <h2>Add a Spanish Lesson</h2>
+        <label for="lessonTitle">Title</label>
+        <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy" />
+        <label for="lessonUrl">Optional: Paste a URL to import text</label>
+        <div class="row">
+          <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1" />
+          <button id="importUrlBtn">Import URL</button>
+        </div>
+        <label for="lessonBody">Spanish text</label>
+        <textarea id="lessonBody" placeholder="Paste your Spanish article, story, or dialogue here..."></textarea>
+        <div class="row">
+          <button id="saveLessonBtn" class="primary">Save & Open</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Your Lessons</h2>
+        <div id="lessonsList"></div>
+      </div>
+    </section>
+
+    <section id="tab-reader" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-top:0; margin-bottom:12px;">
+          <h2 id="readerTitle" style="margin:0;">Select a lesson</h2>
+          <button id="readAloudBtn">Read Aloud</button>
+        </div>
+        <div id="readerContent" class="reader-text"></div>
+      </div>
+    </section>
+
+    <section id="tab-vocab" class="hidden">
+      <div class="card">
+        <h2>Saved Words & Phrases</h2>
+        <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Known (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Still learning (0)</button></div>
+        <div id="vocabList"></div>
+      </div>
+    </section>
+
+    <section id="tab-flashcards" class="hidden">
+      <div class="card" style="text-align:center;">
+        <h2>Flashcard Practice</h2>
+        <div id="flashcardArea"></div>
+        <div id="flashcardStatusBar" class="flash-statuses">          <button type="button" data-flash-status="learning">Learning</button>
+          <button type="button" data-flash-status="known">Known</button>
+        </div>
+        <div class="row" style="justify-content:center;">
+          <button id="prevCardBtn">Previous</button>          <button id="editCardBtn">Edit & Save</button>
+          <button id="deleteCardBtn" class="danger">Delete</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="wordPopover" class="popover hidden">
+    <div class="row" style="justify-content:space-between; margin-top:0;">
+      <strong id="popTerm" style="font-size:1.15rem;"></strong>
+      <div class="row" style="margin-top:0;">
+        <button id="speakWordBtn">Speak</button>
+        <button id="closePopBtn">Close</button>
+      </div>
+    </div>
+    <label for="popMeaning">Meaning / translation</label>
+    <input id="popMeaning" type="text" placeholder="Translating..." />
+    <div class="row">
+      <button data-status="learning">Don't know it</button>
+      <button data-status="known">Know it</button>
+      <button id="saveWordBtn" class="primary" style="margin-left:auto;">Edit & Save</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const LOLA_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDeon2Ov2iBla8CBfKZSjmKRmIbcxb2Oj0",
+      authDomain: "lola-spanish.firebaseapp.com",
+      projectId: "lola-spanish",
+      storageBucket: "lola-spanish.firebasestorage.app",
+      messagingSenderId: "913283958466",
+      appId: "1:913283958466:web:78510306b40a4703185d5b",
+      measurementId: "G-BQRQ78L0PS"
+    };
+
+    const app = initializeApp(LOLA_FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let state = JSON.parse(localStorage.getItem("lola_state") || "null") || {
+      lessons: [
+        {
+          id: "welcome",
+          title: "Bienvenida a Lola",
+          text: "Hola, bienvenido a Lola. Haz clic en cualquier palabra para guardarla, escuchar su pronunciación y practicar con tarjetas."
+        }
+      ],
+      vocab: {}
+    };
+
+    let currentLessonId = state.lessons[0]?.id || null;
+    let activeWord = null;
+    let currentUser = null;
+    let unsubCloud = null;
+    let cardIndex = 0;
+    let cardFlipped = false;
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+    }
+    function renderLessons() {
+      const list = document.getElementById("lessonsList");
+      if (!list) return;
+      const lessons = Array.isArray(state.lessons) ? state.lessons : [];
+      if (!lessons.length) {
+        list.innerHTML = '<p class="muted">No lessons yet. Add one above.</p>';
+        return;
+      }
+      list.innerHTML = lessons.map(function(l) {
+        const preview = (l.text || "").slice(0, 120);
+        return '<div class="lesson-item" data-id="' + esc(l.id) + '">' +
+          '<div><strong>' + esc(l.title || "Untitled Lesson") + '</strong>' +
+          '<div class="muted">' + esc(preview) + ((l.text || "").length > 120 ? "..." : "") + '</div></div>' +
+          '<button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div>';
+      }).join("");
+      list.querySelectorAll("[data-del]").forEach(function(b) {
+        b.onclick = function(e) {
+          e.stopPropagation();
+          state.lessons = state.lessons.filter(function(x) { return x.id !== b.dataset.del; });
+          if (currentLessonId === b.dataset.del) currentLessonId = state.lessons[0]?.id || null;
+          saveState();
+          renderLessons();
+        };
+      });
+      list.querySelectorAll(".lesson-item").forEach(function(item) {
+        item.onclick = function() {
+          currentLessonId = item.dataset.id;
+          document.querySelector('nav button[data-tab="reader"]')?.click();
+        };
+      });
+    }
+    function renderReader() {
+      const t = document.getElementById("readerTitle");
+      const c = document.getElementById("readerContent");
+      if (!t || !c) return;
+      const lessons = Array.isArray(state.lessons) ? state.lessons : [];
+      const lesson = lessons.find(function(l) { return l.id === currentLessonId; }) || lessons[0];
+      if (!lesson) {
+        t.textContent = "Select a lesson";
+        c.innerHTML = '<p class="muted">No lesson available.</p>';
+        return;
+      }
+      currentLessonId = lesson.id;
+      t.textContent = lesson.title || "Untitled Lesson";
+      c.innerHTML = String(lesson.text || "").split(/(\s+)/).map(function(tok) {
+        const k = normalize(tok);
+        if (!k) return esc(tok);
+        const st = (state.vocab && state.vocab[k] && state.vocab[k].status) ? state.vocab[k].status : "new";
+        return '<span class="word ' + esc(st) + '" data-k="' + esc(k) + '" data-t="' + esc(tok) + '">' + esc(tok) + '</span>';
+      }).join("");
+      c.querySelectorAll(".word").forEach(function(el) {
+        el.onclick = function() {
+          activeWord = el.dataset.k;
+          const pop = document.getElementById("wordPopover");
+          if (!pop) return;
+          const entry = (state.vocab && state.vocab[activeWord]) || {};
+          document.getElementById("popTerm").textContent = entry.term || el.dataset.t;
+          document.getElementById("popMeaning").value = entry.meaning || "";
+          pop.classList.remove("hidden");
+        };
+      });
+    }
+
+
+    function saveState() {
+      localStorage.setItem("lola_state", JSON.stringify(state));
+      if (currentUser) {
+        setDoc(doc(db, "users", currentUser.uid), state, { merge: true }).catch(console.error);
+      }
+    }
+
+    function normalize(w) {
+      return w.toLowerCase().trim().replace(/^[^a-záéíóúüñ0-9]+|[^a-záéíóúüñ0-9]+$/gi, "");
+    }
+
+    let isReadingAloud = false;
+    const readAloudBtn = document.getElementById("readAloudBtn");
+
+    function pickSpanishVoice() {
+      const voices = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+      const spanish = voices.filter(v => /^es([-_]|$)/i.test(v.lang || ""));
+      if (!spanish.length) return null;
+      const norm = (str) => (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const preferred = [
+        "monica", "paulina", "elena", "luciana", "sofia", "camila",
+        "marisol", "ximena", "isabela", "lucia", "valentina", "carmen",
+        "elvira", "dalia", "paloma", "salome", "google espanol"
+      ];
+      for (const name of preferred) {
+        const hit = spanish.find(v => norm(v.name).includes(name));
+        if (hit) return hit;
+      }
+      const maleRx = /(jorge|diego|juan|carlos|pablo|eddy|reed|rocko|grandpa|miguel|mateo|antonio|alvaro|andres|enrique|raul|hector|male|hombre|masculin)/i;
+      const femaleHit = spanish.find(v => /female|mujer|femenin/i.test(norm(v.name)));
+      const nonMale = spanish.filter(v => !maleRx.test(norm(v.name)));
+      return femaleHit || nonMale.find(v => /^es-ES/i.test(v.lang || "")) || nonMale[0] || spanish[0];
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickSpanishVoice();
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang;
+      } else {
+        u.lang = "es-ES";
+      }
+      u.rate = 0.98;
+      speechSynthesis.speak(u);
+    }
+
+    function stopReadAloud() {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      isReadingAloud = false;
+      if (readAloudBtn) {
+        readAloudBtn.textContent = "Read Aloud";
+        readAloudBtn.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    // Tabs
+    const tabButtons = Array.from(document.querySelectorAll("nav button[data-tab]"));
+    const tabSections = {
+      library: document.getElementById("tab-library"),
+      reader: document.getElementById("tab-reader"),
+      vocab: document.getElementById("tab-vocab"),
+      flashcards: document.getElementById("tab-flashcards")
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        if (tab !== "reader") stopReadAloud();
+        tabButtons.forEach(b => b.classList.toggle("active", b === btn));
+        Object.entries(tabSections).forEach(([k, el]) => {
+          if (el) el.classList.toggle("hidden", k !== tab);
+        });
+        if (tab === "library" && typeof renderLessons === "function") renderLessons();
+        if (tab === "reader" && typeof renderReader === "function") renderReader();
+        if (tab === "vocab" && typeof renderVocab === "function") renderVocab();
+        if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
+      });
+    });
+
+
+    if (readAloudBtn) {
+      readAloudBtn.onclick = () => {
+        if (!("speechSynthesis" in window)) return;
+        if (isReadingAloud || speechSynthesis.speaking) {
+          stopReadAloud();
+          return;
+        }
+        const text = (document.getElementById("readerContent")?.innerText || "").trim();
+        if (!text) return;
+        function startUtterance(text) {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const voice = pickSpanishVoice();
+          if (voice) {
+            u.voice = voice;
+            u.lang = voice.lang;
+          } else {
+            u.lang = "es-ES";
+          }
+          u.rate = 0.98;
+          u.onend = stopReadAloud;
+          u.onerror = stopReadAloud;
+
+          isReadingAloud = true;
+          readAloudBtn.textContent = "Stop";
+          readAloudBtn.setAttribute("aria-pressed", "true");
+          speechSynthesis.speak(u);
+        }
+
+        speechSynthesis.cancel();
+        if ((speechSynthesis.getVoices() || []).length === 0 && "onvoiceschanged" in speechSynthesis) {
+          const once = () => {
+            speechSynthesis.removeEventListener("voiceschanged", once);
+            startUtterance(text);
+          };
+          speechSynthesis.addEventListener("voiceschanged", once);
+          setTimeout(() => {
+            speechSynthesis.removeEventListener("voiceschanged", once);
+            if (!isReadingAloud) startUtterance(text);
+          }, 250);
+        } else {
+          startUtterance(text);
+        }
+
+      };
+    }
+
+
+    document.getElementById("saveLessonBtn").onclick = () => {
+      const title = document.getElementById("lessonTitle").value.trim() || "Untitled Lesson";
+      const text = document.getElementById("lessonBody").value.trim();
+      if (!text) return;
+      const id = "l_" + Date.now();
+      state.lessons.unshift({ id, title, text });
+      currentLessonId = id;
+      document.getElementById("lessonTitle").value = "";
+      document.getElementById("lessonBody").value = "";
+      saveState();
+      renderLessons();
+      document.querySelector('nav button[data-tab="reader"]').click();
+    };
+
+
+    let activeVocabTab = "known";
+
+    function renderVocab() {
+      const list = document.getElementById("vocabList");
+      const subtabs = document.getElementById("vocabSubtabs");
+      if (!list) return;
+
+      const vocab = (state && state.vocab && typeof state.vocab === "object") ? state.vocab : {};
+      const entries = Object.entries(vocab);
+
+      const groups = [
+        { key: "known", title: "Known" },
+        { key: "learning", title: "Still learning" }
+      ];
+
+      if (activeVocabTab === "new") activeVocabTab = "learning";
+
+      const counts = { known: 0, learning: 0 };
+      for (const [, v] of entries) {
+        const bucket = (v && v.status === "known") ? "known" : "learning";
+        counts[bucket]++;
+      }
+
+      if (subtabs) {
+        subtabs.querySelectorAll("[data-vocab-tab]").forEach(btn => {
+          const key = btn.dataset.vocabTab;
+          const g = groups.find(x => x.key === key);
+          if (g) btn.textContent = `${g.title} (${counts[key] || 0})`;
+          btn.classList.toggle("active", key === activeVocabTab);
+          btn.onclick = () => {
+            activeVocabTab = key;
+            renderVocab();
+          };
+        });
+      }
+
+      if (!entries.length) {
+        list.innerHTML = '<p class="muted">No saved words yet. Select any word or phrase in the Reader to save it.</p>';
+        return;
+      }
+
+            const esc = (s) => String(s || "")
+        .replace(/&/g, "&" + "amp;")
+        .replace(/</g, "&" + "lt;")
+        .replace(/>/g, "&" + "gt;")
+        .replace(/"/g, "&" + "quot;");
+
+      const items = entries.filter(([, v]) => ((v && v.status) ? v.status : "new") === activeVocabTab);
+      if (!items.length) {
+        const label = (groups.find(x => x.key === activeVocabTab) || { title: "Words" }).title;
+        list.innerHTML = `<p class="muted">No ${label.toLowerCase()} words yet.</p>`;
+        return;
+      }
+
+      const rows = items.map(([k, v]) => {
+        const term = (v && v.term) ? v.term : k;
+        const meaning = (v && v.meaning) ? v.meaning : "(no translation)";
+        return `<tr><td><strong>${esc(term)}</strong></td><td>${esc(meaning)}</td></tr>`;
+      }).join("");
+
+      list.innerHTML = `<table class="vocab-table"><thead><tr><th>Spanish</th><th>English</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    
+function renderFlashcard() {
+      const area = document.getElementById("flashcardArea");
+      const statusBar = document.getElementById("flashcardStatusBar");
+      const cards = Object.entries(state.vocab).filter(([, v]) => v.status !== "known");
+      if (!cards.length) {
+        area.innerHTML = '<p class="muted" style="margin:20px 0;">No New or Learning flashcards left. Change a word in Vocabulary or read more in the Reader.</p>';
+        if (statusBar) statusBar.classList.add("hidden");
+        return;
+      }
+      if (statusBar) statusBar.classList.remove("hidden");
+      cardIndex = ((cardIndex % cards.length) + cards.length) % cards.length;
+      const [key, c] = cards[cardIndex];
+      const currentStatus = c.status || "new";
+      area.innerHTML = `
+        <div class="flashcard" id="activeCard">
+          <div class="term">${cardFlipped ? (c.meaning || "(no translation yet)") : c.term}</div>
+          <div class="meaning">${cardFlipped ? c.term : "Tap to flip"}</div>
+        </div>
+      `;
+      document.getElementById("activeCard").onclick = () => {
+        cardFlipped = !cardFlipped;
+        renderFlashcard();
+      };
+      if (statusBar) {
+        statusBar.querySelectorAll("[data-flash-status]").forEach(btn => {
+          const active = btn.dataset.flashStatus === currentStatus;
+          btn.classList.toggle("primary", active);
+          btn.onclick = () => {
+            const nextStatus = btn.dataset.flashStatus;
+            state.vocab[key] = { ...c, status: nextStatus };
+            saveState();
+            renderReader();
+            renderVocab();
+            const remaining = Object.entries(state.vocab).filter(([, v]) => v.status !== "known").length;
+            if (nextStatus === "learning" && remaining > 0) {
+              cardIndex = (cardIndex + 1) % remaining;
+            } else if (remaining > 0 && cardIndex >= remaining) {
+              cardIndex = 0;
+            }
+            cardFlipped = false;
+            renderFlashcard();
+          };
+        });
+      }
+
+      const prevBtn = document.getElementById("prevCardBtn");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          cardIndex = (cardIndex - 1 + cards.length) % cards.length;
+          cardFlipped = false;
+          renderFlashcard();
+        };
+      }
+
+      const editBtn = document.getElementById("editCardBtn");
+      if (editBtn) {
+        editBtn.onclick = () => {
+          const newTerm = prompt("Edit Spanish word/phrase:", c.term);
+          if (newTerm === null) return;
+          const newMeaning = prompt("Edit translation/meaning:", c.meaning || "");
+          if (newMeaning === null) return;
+          state.vocab[key] = {
+            ...c,
+            term: newTerm.trim() || c.term,
+            meaning: newMeaning.trim()
+          };
+          saveState();
+          renderReader();
+          renderVocab();
+          renderFlashcard();
+        };
+      }
+
+      const deleteBtn = document.getElementById("deleteCardBtn");
+      if (deleteBtn) {
+        deleteBtn.onclick = () => {
+          if (!confirm(`Delete "${c.term}" from your flashcards and vocabulary?`)) return;
+          delete state.vocab[key];
+          saveState();
+          renderReader();
+          renderVocab();
+          const remaining = Object.entries(state.vocab).filter(([, v]) => v.status !== "known").length;
+          if (remaining > 0 && cardIndex >= remaining) cardIndex = 0;
+          cardFlipped = false;
+          renderFlashcard();
+        };
+      }
+    }
+
+    const flipCardBtn = document.getElementById("flipCardBtn");
+    if (flipCardBtn) flipCardBtn.onclick = () => { cardFlipped = !cardFlipped; renderFlashcard(); };
+    const nextCardBtn = document.getElementById("nextCardBtn");
+    if (nextCardBtn) nextCardBtn.onclick = () => { cardIndex++; cardFlipped = false; renderFlashcard(); };
+
+    // Auth & Sync
+    const signInBtn = document.getElementById("signInBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
+    if (signInBtn) signInBtn.onclick = () => signInWithPopup(auth, provider).catch(e => alert(e.message));
+    if (signOutBtn) signOutBtn.onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (unsubCloud) { unsubCloud(); unsubCloud = null; }
+      if (user) {
+        signInBtn.classList.add("hidden");
+        signOutBtn.classList.remove("hidden");
+        syncDot.classList.add("online");
+        syncText.textContent = "Synced";
+        const ref = doc(db, "users", user.uid);
+        unsubCloud = onSnapshot(ref, (snap) => {
+          if (snap.exists()) {
+            state = snap.data();
+            localStorage.setItem("lola_state", JSON.stringify(state));
+            renderLessons();
+            renderReader();
+            renderVocab();
+            if (typeof renderFlashcard === "function") renderFlashcard();
+          } else {
+            saveState();
+          }
+        });
+      } else {
+        signInBtn.classList.remove("hidden");
+        signOutBtn.classList.add("hidden");
+        syncDot.classList.remove("online");
+        syncText.textContent = "Local Mode";
+      }
+    });
+
+    renderLessons();
+  
+    document.getElementById("importUrlBtn")?.addEventListener("click", async () => {
+      const urlInput = document.getElementById("lessonUrl");
+      const titleInput = document.getElementById("lessonTitle");
+      const bodyInput = document.getElementById("lessonBody");
+      const btn = document.getElementById("importUrlBtn");
+      const rawUrl = (urlInput?.value || "").trim();
+      if (!rawUrl) return alert("Paste a URL first.");
+
+      const fullUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      const oldLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Importing...";
+
+      try {
+        const res = await fetch(`https://r.jina.ai/${fullUrl}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = (await res.text()).trim();
+        if (!text) throw new Error("No readable text returned");
+
+        // Pull title if Jina returns "Title: ..." at the top
+        const titleMatch = text.match(/^Title:\s*(.+)$/m);
+        if (titleMatch && titleInput && !titleInput.value.trim()) {
+          titleInput.value = titleMatch[1].trim();
+        }
+        // Strip Jina metadata header lines if present
+        const cleaned = text.replace(/^(Title|URL Source|Markdown Content):.*\n?/gm, "").trim();
+        if (bodyInput) bodyInput.value = cleaned || text;
+      } catch (err) {
+        alert("Could not import that URL automatically (the site may block automated readers). Copy and paste the article text into the box below instead.\n\nDetails: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldLabel;
+      }
+    });
+
+    // Persist & restore active tab across refreshes
+    document.querySelectorAll("nav button[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem("lola_active_tab", btn.dataset.tab);
+      });
+    });
+
+    (() => {
+      const saved = localStorage.getItem("lola_active_tab");
+      if (!saved) return;
+      const target = document.querySelector(`nav button[data-tab="${saved}"]`);
+      if (target) target.click();
+    })();
+  </script>
+</body>
+</html>
