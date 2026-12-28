@@ -156,6 +156,10 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
 body{padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 .lola-topbar header,.lola-topbar nav{position:relative;top:auto;z-index:auto}
+.lesson-columns,.lesson-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px, 35%);gap:12px;align-items:center}
+.lesson-columns{padding:8px 12px;color:var(--muted);font-size:.85rem}
+.lesson-date{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem}
+@media(max-width:650px){.lesson-columns,.lesson-item{grid-template-columns:minmax(0,1fr) minmax(100px,35%)}}
 </style>
 </head>
 <body>
@@ -312,12 +316,13 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         list.innerHTML = '<p class="muted">No lessons yet. Add one above.</p>';
         return;
       }
-      list.innerHTML = lessons.map(function(l) {
-        const preview = (l.text || "").slice(0, 120);
+      list.innerHTML = '<div class="lesson-columns"><strong>Title</strong><strong>Date Added</strong></div>' + lessons.map(function(l) {
+        const stamp = l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : null);
+        const date = stamp ? new Date(stamp) : null;
+        const added = date && !isNaN(date.getTime()) ? date.toLocaleDateString("en-GB", {day:"2-digit",month:"short",year:"numeric"}) : "Unknown";
         return '<div class="lesson-item" data-id="' + esc(l.id) + '">' +
-          '<div><strong>' + esc(l.title || "Untitled Lesson") + '</strong>' +
-          '<div class="muted">' + esc(preview) + ((l.text || "").length > 120 ? "..." : "") + '</div></div>' +
-          '<button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div>';
+          '<strong>' + esc(l.title || "Untitled Lesson") + '</strong>' +
+          '<div class="lesson-date"><span>' + esc(added) + '</span><button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div></div>';
       }).join("");
       list.querySelectorAll("[data-del]").forEach(function(b) {
         b.onclick = function(e) {
@@ -595,7 +600,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       const text = document.getElementById("lessonBody").value.trim();
       if (!text) return;
       const id = "l_" + Date.now();
-      state.lessons.unshift({ id, title, text });
+      state.lessons.unshift({ id, title, text, createdAt: Date.now() });
       currentLessonId = id;
       document.getElementById("lessonTitle").value = "";
       document.getElementById("lessonBody").value = "";
