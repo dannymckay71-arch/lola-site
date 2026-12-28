@@ -168,14 +168,16 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
   </header>
 
   <nav>
-    <button data-tab="library" class="active">Library</button>
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="library">Library</button>
     <button data-tab="reader">Reader</button>
     <button data-tab="vocab">Vocabulary</button>
     <button data-tab="flashcards">Flashcards</button>
   </nav>
 
   <main>
-    <section id="tab-library"><div class="lola-hero"><div class="lola-intro"><h1>Read, Learn and Grow Your Spanish</h1><p>Import Spanish websites, articles or your own text. Highlight unfamiliar words and phrases, translate them, save your vocabulary and practise with flashcards.</p><button type="button" class="primary" onclick="document.getElementById('lessonTitle').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('lessonTitle').focus({preventScroll:true})">Start Reading</button></div><img src="cafe.png" alt="Traditional Buenos Aires café with a BAR window and checkerboard floor"></div><div class="lola-steps"><div><strong>Read</strong><p>Import or paste Spanish text.</p></div><div><strong>Translate</strong><p>Explore unfamiliar words and phrases.</p></div><div><strong>Save</strong><p>Build your personal vocabulary.</p></div><div><strong>Practise</strong><p>Review with flashcards.</p></div></div>
+    <section id="tab-home"><div class="lola-hero"><div class="lola-intro"><h1>Read, Learn and Grow Your Spanish</h1><p>Import Spanish websites, articles or your own text. Highlight unfamiliar words and phrases, translate them, save your vocabulary and practise with flashcards.</p><button type="button" class="primary" id="startReadingBtn">Start Reading</button></div><img src="cafe.png" alt="Traditional Buenos Aires café with a BAR window and checkerboard floor"></div><div class="lola-steps"><div><strong>Read</strong><p>Import or paste Spanish text.</p></div><div><strong>Translate</strong><p>Explore unfamiliar words and phrases.</p></div><div><strong>Save</strong><p>Build your personal vocabulary.</p></div><div><strong>Practise</strong><p>Review with flashcards.</p></div></div></section>
+    <section id="tab-library" class="hidden">
       <div class="card">
         <h2>Add a Spanish Lesson</h2>
         <label for="lessonTitle">Title</label>
@@ -411,6 +413,7 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
     // Tabs
     const tabButtons = Array.from(document.querySelectorAll("nav button[data-tab]"));
     const tabSections = {
+      home: document.getElementById("tab-home"),
       library: document.getElementById("tab-library"),
       reader: document.getElementById("tab-reader"),
       vocab: document.getElementById("tab-vocab"),
@@ -728,6 +731,7 @@ function renderFlashcard() {
       }
     });
 
+    document.getElementById("startReadingBtn")?.addEventListener("click", () => { document.querySelector('nav button[data-tab="library"]')?.click(); window.scrollTo(0,0); });
     // Persist & restore active tab across refreshes
     document.querySelectorAll("nav button[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -736,7 +740,7 @@ function renderFlashcard() {
     });
 
     (() => {
-      const saved = localStorage.getItem("lola_active_tab");
+      const saved = "home";
       if (!saved) return;
       const target = document.querySelector(`nav button[data-tab="${saved}"]`);
       if (target) target.click();
