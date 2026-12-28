@@ -361,6 +361,35 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
       document.getElementById("popTerm").textContent = entry.term || term;
       document.getElementById("popMeaning").value = entry.meaning || "";
       document.getElementById("wordPopover").classList.remove("hidden");
+      const meaning = document.getElementById("popMeaning");
+      const request = ++translationRequest;
+      meaning.placeholder = "Enter meaning / translation";
+      if (!entry.meaning) {
+        meaning.placeholder = "Translating...";
+        const key = activeWord;
+        translateTerm(term).then(value => {
+          if (request !== translationRequest || activeWord !== key || document.getElementById("wordPopover").classList.contains("hidden")) return;
+          if (!meaning.value.trim()) meaning.value = value;
+          meaning.placeholder = "Enter meaning / translation";
+        }).catch(() => {
+          if (request === translationRequest) meaning.placeholder = "Translation unavailable — enter manually";
+        });
+      }
+    }
+
+    let translationRequest = 0;
+    const translationCache = new Map();
+    async function translateTerm(term) {
+      if (translationCache.has(term)) return translationCache.get(term);
+      if (new TextEncoder().encode(term).length > 500) throw Error("Selection too long");
+      const url = "https://api.mymemory.translated.net/get?" + new URLSearchParams({q:term,langpair:"es|en"});
+      const response = await fetch(url);
+      if (!response.ok) throw Error("Translation unavailable");
+      const data = await response.json();
+      const value = data.responseData?.translatedText;
+      if (Number(data.responseStatus) !== 200 || typeof value !== "string" || !value.trim()) throw Error("Translation unavailable");
+      translationCache.set(term,value);
+      return value;
     }
 
     let selectionTimer;
