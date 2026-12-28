@@ -187,8 +187,6 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       <div class="card">
         <h2>Add a Spanish Lesson</h2>
 <p>Choose either of the two ways below to add Spanish reading material.</p>
-        <label for="lessonTitle">Title</label>
-        <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy" />
         <label for="lessonUrl"><strong>A. Import from a website</strong></label><p>Paste a Spanish article URL and click Import URL.</p>
         <div class="row">
           <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1" />
@@ -196,6 +194,8 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         </div>
         <div style="text-align:center;margin:18px 0;color:var(--text);font-weight:700">— OR —</div><label for="lessonBody"><strong>B. Paste Spanish text</strong></label><p>Copy and paste your own Spanish article, story or dialogue below. Imported text also appears here for review.</p>
         <textarea id="lessonBody" placeholder="Paste your Spanish article, story, or dialogue here..."></textarea>
+        <label for="lessonTitle"><strong>Give this a title (optional)</strong></label>
+        <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy" />
         <div class="row">
           <button id="saveLessonBtn" class="primary">Save & Open</button>
         </div>
