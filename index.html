@@ -243,7 +243,7 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
       </div>
     </div>
     <label for="popMeaning">Meaning / translation</label>
-    <input id="popMeaning" type="text" placeholder="Translating..." />
+    <input id="popMeaning" type="text" placeholder="Enter meaning / translation" />
     <div class="row">
       <button data-status="learning">Don't know it</button>
       <button data-status="known">Know it</button>
@@ -341,17 +341,58 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
       }).join("");
       c.querySelectorAll(".word").forEach(function(el) {
         el.onclick = function() {
-          activeWord = el.dataset.k;
-          const pop = document.getElementById("wordPopover");
-          if (!pop) return;
-          const entry = (state.vocab && state.vocab[activeWord]) || {};
-          document.getElementById("popTerm").textContent = entry.term || el.dataset.t;
-          document.getElementById("popMeaning").value = entry.meaning || "";
-          pop.classList.remove("hidden");
+          if (selectedReaderText()) return;
+          openWord(el.dataset.t);
         };
       });
     }
 
+    function selectedReaderText() {
+      const sel = window.getSelection();
+      const reader = document.getElementById("readerContent");
+      if (!sel || sel.isCollapsed || !reader || !reader.contains(sel.anchorNode) || !reader.contains(sel.focusNode)) return "";
+      return sel.toString().trim().replace(/\s+/g, " ");
+    }
+
+    function openWord(term) {
+      activeWord = normalize(term.replace(/\s+/g, " "));
+      if (!activeWord) return;
+      const entry = state.vocab[activeWord] || {};
+      document.getElementById("popTerm").textContent = entry.term || term;
+      document.getElementById("popMeaning").value = entry.meaning || "";
+      document.getElementById("wordPopover").classList.remove("hidden");
+    }
+
+    let selectionTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selectionTimer);
+      if (!selectedReaderText()) return;
+      selectionTimer = setTimeout(() => {
+        const term = selectedReaderText();
+        if (term) openWord(term);
+      }, 350);
+    });
+
+    function saveSelectedWord(status) {
+      if (!activeWord) return;
+      const existing = state.vocab[activeWord] || {};
+      state.vocab[activeWord] = {
+        ...existing,
+        term: document.getElementById("popTerm").textContent.trim(),
+        meaning: document.getElementById("popMeaning").value.trim(),
+        status: status || existing.status || "learning"
+      };
+      window.getSelection()?.removeAllRanges();
+      document.getElementById("wordPopover").classList.add("hidden");
+      saveState();
+      renderReader();
+      renderVocab();
+      renderFlashcard();
+    }
+    document.querySelectorAll("#wordPopover [data-status]").forEach(btn => {
+      btn.onclick = () => saveSelectedWord(btn.dataset.status);
+    });
+    document.getElementById("saveWordBtn").onclick = () => saveSelectedWord();
 
     function saveState() {
       localStorage.setItem("lola_state", JSON.stringify(state));
@@ -409,6 +450,8 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
       speak(document.getElementById("popTerm").textContent.trim());
     };
     document.getElementById("closePopBtn").onclick = () => {
+      clearTimeout(selectionTimer);
+      window.getSelection()?.removeAllRanges();
       document.getElementById("wordPopover").classList.add("hidden");
     };
 
