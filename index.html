@@ -348,6 +348,7 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
     }
 
     function selectedReaderText() {
+      if (document.getElementById("tab-reader").classList.contains("hidden")) return "";
       const sel = window.getSelection();
       const reader = document.getElementById("readerContent");
       if (!sel || sel.isCollapsed || !reader || !reader.contains(sel.anchorNode) || !reader.contains(sel.focusNode)) return "";
@@ -355,6 +356,7 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
     }
 
     function openWord(term) {
+      if (document.getElementById("tab-reader").classList.contains("hidden")) return;
       activeWord = normalize(term.replace(/\s+/g, " "));
       if (!activeWord) return;
       const entry = state.vocab[activeWord] || {};
@@ -506,7 +508,13 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
-        if (tab !== "reader") stopReadAloud();
+        if (tab !== "reader") {
+          stopReadAloud();
+          clearTimeout(selectionTimer);
+          ++translationRequest;
+          window.getSelection()?.removeAllRanges();
+          document.getElementById("wordPopover").classList.add("hidden");
+        }
         tabButtons.forEach(b => b.classList.toggle("active", b === btn));
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
