@@ -180,14 +180,15 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
     <section id="tab-library" class="hidden">
       <div class="card">
         <h2>Add a Spanish Lesson</h2>
+<p>Choose either of the two ways below to add Spanish reading material.</p>
         <label for="lessonTitle">Title</label>
         <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy" />
-        <label for="lessonUrl">Optional: Paste a URL to import text</label>
+        <label for="lessonUrl"><strong>A. Import from a website</strong></label><p>Paste a Spanish article URL and click Import URL.</p>
         <div class="row">
           <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1" />
           <button id="importUrlBtn">Import URL</button>
         </div>
-        <label for="lessonBody">Spanish text</label>
+        <div style="text-align:center;margin:18px 0;color:var(--text);font-weight:700">— OR —</div><label for="lessonBody"><strong>B. Paste Spanish text</strong></label><p>Copy and paste your own Spanish article, story or dialogue below. Imported text also appears here for review.</p>
         <textarea id="lessonBody" placeholder="Paste your Spanish article, story, or dialogue here..."></textarea>
         <div class="row">
           <button id="saveLessonBtn" class="primary">Save & Open</button>
