@@ -152,7 +152,9 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
 /* Full-width desktop café hero; stacked on small screens */
 @media(min-width:651px){.lola-hero{position:relative;display:block;min-height:clamp(420px,45vw,590px);isolation:isolate}.lola-hero img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 45%;z-index:-2}.lola-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,243,233,.99) 0%,rgba(247,243,233,.94) 25%,rgba(247,243,233,.65) 40%,transparent 65%);z-index:-1}.lola-intro{max-width:48%;min-height:inherit;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
 @media(min-width:651px){.lola-hero{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr);min-height:0;align-items:center;background:#eee5d3}.lola-hero:before{display:none}.lola-hero img{position:relative;inset:auto;width:100%;height:auto;max-height:none;min-height:0;object-fit:contain;z-index:auto;display:block}.lola-intro{max-width:none;min-height:0;padding:clamp(24px,4vw,48px)}}
-.lola-topbar{position:sticky;top:0;z-index:25;background:var(--bg)}
+.lola-topbar{position:fixed;top:0;left:0;right:0;z-index:25;background:var(--bg)}
+body{padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
+html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 .lola-topbar header,.lola-topbar nav{position:relative;top:auto;z-index:auto}
 </style>
 </head>
@@ -255,6 +257,15 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
     </div>
   </div>
 
+  <script>
+    (() => {
+      const bar = document.querySelector(".lola-topbar");
+      const resize = () => document.documentElement.style.setProperty("--topbar-height", bar.offsetHeight + "px");
+      resize();
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(bar);
+      window.addEventListener("resize", resize);
+    })();
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
