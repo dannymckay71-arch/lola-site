@@ -161,6 +161,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 .lesson-date{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem}
 @media(max-width:650px){.lesson-columns,.lesson-item{grid-template-columns:minmax(0,1fr) minmax(100px,35%)}}
 .lesson-actions{display:flex;gap:6px;flex-wrap:wrap}.lesson-actions button{font-size:.8rem;padding:6px 9px}
+.lesson-columns button{background:transparent;border:0;text-align:left;padding:4px 0;color:var(--text);font-weight:700;min-height:32px}
 </style>
 </head>
 <body>
@@ -309,6 +310,10 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
     let cardIndex = 0;
     let cardFlipped = false;
     function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    let lessonSort = {key:"date", dir:-1};
+    function lessonStamp(l) {
+      return Number(l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : 0)) || 0;
+    }
     function renderLessons() {
       const list = document.getElementById("lessonsList");
       if (!list) return;
@@ -317,7 +322,14 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         list.innerHTML = '<p class="muted">No lessons yet. Add one above.</p>';
         return;
       }
-      list.innerHTML = '<div class="lesson-columns"><strong>Title</strong><strong>Date Added</strong></div>' + lessons.map(function(l) {
+      const sorted = [...lessons].sort((a,b) => {
+        if (lessonSort.key === "title") return lessonSort.dir * (a.title || "Untitled Lesson").localeCompare(b.title || "Untitled Lesson", "es", {sensitivity:"base",numeric:true});
+        const x = lessonStamp(a), y = lessonStamp(b);
+        if (!x || !y) return x ? -1 : y ? 1 : 0;
+        return lessonSort.dir * (x-y);
+      });
+      const sortLabel = key => lessonSort.key === key ? (lessonSort.dir === 1 ? " ▲" : " ▼") : " ↕";
+      list.innerHTML = '<div class="lesson-columns"><button type="button" data-sort="title">Title' + sortLabel("title") + '</button><button type="button" data-sort="date">Date Added' + sortLabel("date") + '</button></div>' + sorted.map(function(l) {
         const stamp = l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : null);
         const date = stamp ? new Date(stamp) : null;
         const added = date && !isNaN(date.getTime()) ? date.toLocaleDateString("en-GB", {day:"2-digit",month:"short",year:"numeric"}) : "Unknown";
@@ -325,6 +337,14 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
           '<strong>' + esc(l.title || "Untitled Lesson") + '</strong>' +
           '<div class="lesson-date"><span>' + esc(added) + '</span><div class="lesson-actions"><button type="button" data-edit="' + esc(l.id) + '">Edit Title</button><button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div></div></div>';
       }).join("");
+      list.querySelectorAll("[data-sort]").forEach(b => {
+        b.onclick = () => {
+          const key = b.dataset.sort;
+          lessonSort = {key, dir: lessonSort.key === key ? -lessonSort.dir : 1};
+          renderLessons();
+          list.querySelector('[data-sort="' + key + '"]')?.focus();
+        };
+      });
       list.querySelectorAll("[data-edit]").forEach(function(b) {
         b.onclick = function(e) {
           e.stopPropagation();
