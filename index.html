@@ -402,6 +402,14 @@ main{max-width:1200px}.lola-hero{display:grid;grid-template-columns: .85fr 1.15f
       speechSynthesis.speak(u);
     }
 
+    document.getElementById("speakWordBtn").onclick = () => {
+      stopReadAloud();
+      speak(document.getElementById("popTerm").textContent.trim());
+    };
+    document.getElementById("closePopBtn").onclick = () => {
+      document.getElementById("wordPopover").classList.add("hidden");
+    };
+
     function stopReadAloud() {
       if ("speechSynthesis" in window) speechSynthesis.cancel();
       isReadingAloud = false;
