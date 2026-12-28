@@ -39,6 +39,8 @@
       z-index: 20;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-motto { font-size: 0.72rem; font-weight: 400; color: var(--muted); }
     .logo {
       width: 32px; height: 32px; border-radius: 9px;
       background: var(--accent); color: #fff;
@@ -146,7 +148,7 @@
   <header>
     <div class="brand">
       <div class="logo">L</div>
-      <span>Lola</span>
+      <div class="brand-copy"><span>Lola</span><span class="brand-motto">Listen. Observe. Learn. Apply.</span></div>
     </div>
     <div class="auth-bar">
       <span id="syncStatus"><span class="status-dot" id="syncDot"></span> <span id="syncText">Local Mode</span></span>
