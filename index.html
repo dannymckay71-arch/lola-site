@@ -1233,6 +1233,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #vocabEditSave:hover:not(:disabled){background:#3C3C40;border-color:#3C3C40;color:#fff}
 @media(max-width:480px){#vocabEditDialog{padding:22px}#vocabEditForm .dialog-actions button{flex:1 1 auto}}
 
+
+/* Explicit selection actions; row actions remain strictly single-entry. */
+#vocabBulkActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:100%;margin-left:auto}
+#vocabBulkDelete{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 12px;font-size:.86rem;font-weight:650;white-space:nowrap;color:var(--accent-dark);border-color:#E4B4BD;background:#FFF0F2}
+#vocabBulkDelete:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
+#vocabBulkDelete:disabled{opacity:.65;background:var(--neutral-soft);border-color:var(--border);color:var(--muted)}
+#vocabBulkDelete svg{width:17px;height:17px;flex:none}
+#vocabList .vocab-actions .vocab-icon-btn:disabled{opacity:.33;cursor:not-allowed;background:transparent;border-color:transparent}
+@media(max-width:650px){
+ #vocabBulkActions{gap:5px}
+ #vocabBulkDelete{font-size:.79rem;padding:6px 8px;min-height:34px}
+}
+
 </style>
 </head>
 <body>
@@ -1421,7 +1434,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Known (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Still learning (0)</button></div>
         <div id="vocabBulkBar">
           <div id="vocabBulkSummary"><span id="vocabSelectionCount" aria-live="polite">0 selected</span><span id="vocabMoveNotice" role="status"></span><button type="button" id="vocabUndoBtn" class="hidden">Undo</button></div>
+          <div id="vocabBulkActions">
           <button type="button" id="vocabBulkMove" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h14m-4-4 4 4-4 4M17 17H3m4-4-4 4 4 4"/></svg><span id="vocabBulkMoveLabel">Move to Still Learning</span></button>
+            <button type="button" id="vocabBulkDelete" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button>
+          </div>
         </div>
         <div id="vocabList" tabindex="0" role="region" aria-label="Scrollable vocabulary list"></div>
       </div>
@@ -2359,6 +2375,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       document.getElementById("vocabSelectionCount").textContent = count + " selected";
       document.getElementById("vocabBulkMoveLabel").textContent = "Move to " + vocabDestination(vocabTarget());
       document.getElementById("vocabBulkMove").disabled = busy || !count;
+      document.getElementById("vocabBulkDelete").disabled = busy || !count;
+      list.querySelectorAll("[data-vocab-edit]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Select only one word to edit":"Edit";});
+      list.querySelectorAll("[data-vocab-delete]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Use Delete selected to remove multiple words":"Delete";});
       const notice = document.getElementById("vocabMoveNotice");
       notice.textContent = vocabManagementPending ? "Saving…" : vocabNotice;
       notice.classList.toggle("error",vocabNoticeError && !vocabManagementPending);
@@ -2411,8 +2430,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if(box.checked)vocabSelected.add(box.dataset.vocabSelect);else vocabSelected.delete(box.dataset.vocabSelect);
         updateVocabControls(items);
       });
-      list.querySelectorAll("[data-vocab-edit]").forEach(btn=>btn.onclick=()=>manageVocabEntry(btn.dataset.vocabEdit,false));
-      list.querySelectorAll("[data-vocab-delete]").forEach(btn=>btn.onclick=()=>manageVocabEntry(btn.dataset.vocabDelete,true));
+      list.querySelectorAll("[data-vocab-edit]").forEach(btn=>btn.onclick=()=>manageVocabEntry(btn.dataset.vocabEdit,false,true));
+      list.querySelectorAll("[data-vocab-delete]").forEach(btn=>btn.onclick=()=>manageVocabEntry(btn.dataset.vocabDelete,true,true));
       updateVocabControls(items);
     }
     // Capture only the fields a move changes. Undo restores the original list position
@@ -2584,20 +2603,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       try{dialog.showModal();termInput.focus();}
       catch(err){dialog.onclose();console.warn("Could not open vocabulary editor",err);}
     }
-    async function manageVocabEntry(key, remove) {
-      if(vocabBusy()||vocabDialogPending || !state.vocab?.[key])return;
-      const entry={...state.vocab[key]},owner=currentUser?.uid||null;
-      if(!remove){showVocabEditor(key,entry,owner);return;}
-      if(!await showVocabDialog("Delete word or phrase?",'Delete “'+(entry.term||key)+'” from your vocabulary and flashcards?'))return;
+    async function deleteVocabEntries(keys, source=null) {
+      if(vocabBusy()||vocabDialogPending)return;
+      const unique=[...new Set(keys)],owner=currentUser?.uid||null,count=unique.length;
+      if(!count)return;
+      const records=unique.map(key=>({key,entry:state.vocab?.[key] ? {...state.vocab[key]} : null}));
+      if(records.some(({entry})=>!entry||(source&&vocabBucket(entry)!==source)))return;
+      const title=count===1?"Delete word or phrase?":"Delete selected words or phrases?";
+      const message=count===1?'Delete “'+(records[0].entry.term||records[0].key)+'” from your vocabulary and flashcards?':
+        "Delete "+count+" selected words or phrases from your vocabulary and flashcards?";
+      if(!await showVocabDialog(title,message))return;
       if(vocabBusy()||(currentUser?.uid||null)!==owner)return;
-      const latest=state.vocab?.[key];
-      if(!latest||latest.term!==entry.term||latest.meaning!==entry.meaning){
-        await showVocabDialog("Word changed","This entry has changed since you opened the confirmation. Please check it and try again.",false);return;
+      function matches(entry,latest){
+        return latest&&latest.term===entry.term&&latest.meaning===entry.meaning&&(!source||vocabBucket(latest)===source);
+      }
+      if(records.some(({key,entry})=>!matches(entry,state.vocab?.[key]))){
+        await showVocabDialog(count===1?"Word changed":"Selection changed",count===1?"This entry has changed since you opened the confirmation. Please check it and try again.":"One or more selected entries have changed. Please check your selection and try again.",false);return;
       }
       function apply(vocab){
-        if(!vocab?.[key])throw Error("This word is no longer in your vocabulary.");
-        if(vocab[key].term!==entry.term||vocab[key].meaning!==entry.meaning)throw Error("This entry has changed. Please check it and try again.");
-        const next={...vocab};delete next[key];return next;
+        if(records.some(({key,entry})=>!matches(entry,vocab?.[key])))throw Error("The vocabulary has changed. Please check your selection and try again.");
+        const next={...vocab};for(const key of unique)delete next[key];return next;
       }
       vocabManagementPending=true;renderVocab();renderFlashcard();
       try{
@@ -2608,17 +2633,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
             tx.update(ref,{vocab:apply(snap.data().vocab)});
           });
           if((currentUser?.uid||null)!==owner)return;
-          const next={...state.vocab};delete next[key];
+          const next={...state.vocab};for(const key of unique)delete next[key];
           state={...state,vocab:next};
           try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
         }else{
           const next={...state,vocab:apply(state.vocab)};
           localStorage.setItem("lola_state",JSON.stringify(next));state=next;
         }
+        for(const key of unique)vocabSelected.delete(key);
+        if(vocabUndo?.changes.some(change=>unique.includes(change.key)))vocabUndo=null;
+        vocabNotice=count===1?"Word or phrase deleted.":count+" words or phrases deleted.";
+        vocabNoticeError=false;
         renderReader();renderDashboard();
       }catch(error){
-        if((currentUser?.uid||null)===owner)await showVocabDialog("Could not delete word",error?.message||"Please try again.",false);
+        if((currentUser?.uid||null)===owner)await showVocabDialog(count===1?"Could not delete word":"Could not delete selection",error?.message||"Please try again.",false);
       }finally{vocabManagementPending=false;renderVocab();renderFlashcard();}
+    }
+    function deleteSelectedVocab(){
+      if(vocabBusy()||vocabDialogPending||!vocabSelected.size)return;
+      return deleteVocabEntries([...vocabSelected],activeVocabTab);
+    }
+    document.getElementById("vocabBulkDelete").onclick=deleteSelectedVocab;
+    async function manageVocabEntry(key, remove, fromList=false) {
+      if(vocabBusy()||vocabDialogPending||!state.vocab?.[key])return;
+      // A checkbox multi-selection belongs to the bulk toolbar, never an individual row.
+      if((fromList||!document.getElementById("tab-vocab").classList.contains("hidden"))&&vocabSelected.size>1)return;
+      const entry={...state.vocab[key]},owner=currentUser?.uid||null;
+      if(!remove){showVocabEditor(key,entry,owner);return;}
+      return deleteVocabEntries([key]);
     }
     
 function vocabBuckets() {
