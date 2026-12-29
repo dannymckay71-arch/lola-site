@@ -1954,13 +1954,70 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       finally { readerSaving = false; save.disabled = cancel.disabled = titleField.disabled = bodyField.disabled = false; save.textContent = "Save"; }
     };
 
+    // The browser reports character offsets, including offsets inside a word.
+    // Snap just the intersected words, not the word immediately before/after an exact boundary.
+    let readerSegmentCache = null;
+    function expandReaderSelection(text, start, end, locale) {
+      if (!text || !Number.isInteger(start) || !Number.isInteger(end)) return "";
+      start = Math.max(0,Math.min(text.length,start));
+      end = Math.max(0,Math.min(text.length,end));
+      if (start > end) [start,end]=[end,start];
+      if (start===end) return "";
+      let first=null,last=null;
+      if (typeof Intl.Segmenter === "function") {
+        try {
+          if (!readerSegmentCache || readerSegmentCache.text!==text || readerSegmentCache.locale!==locale) {
+            readerSegmentCache={text,locale,segments:new Intl.Segmenter(locale,{granularity:"word"}).segment(text)};
+          }
+          const segments=readerSegmentCache.segments;
+          // containing() locates the segment at a UTF-16 offset, even with accents,
+          // combining characters, non-Latin scripts and reversed selections.
+          for (let pos=start;pos<end;) {
+            const segment=segments.containing(pos);
+            if(!segment)break;
+            if(segment.isWordLike){first=segment.index;break;}
+            pos=segment.index+segment.segment.length;
+          }
+          if(first!==null) {
+            for(let pos=end-1;pos>=start;) {
+              const segment=segments.containing(pos);
+              if(!segment)break;
+              if(segment.isWordLike){last=segment.index+segment.segment.length;break;}
+              pos=segment.index-1;
+            }
+          }
+          return first!==null&&last!==null?text.slice(first,last).replace(/\s+/g," ").trim():"";
+        }catch(_){/* Fall back to Unicode word boundaries on older browser engines. */}
+      }
+      // Unicode fallback (including apostrophes/hyphens inside words).
+      first=last=null;
+      const words=/[\p{L}\p{M}\p{N}]+(?:['’\u2010\u2011-][\p{L}\p{M}\p{N}]+)*/gu;
+      for(const match of text.matchAll(words)){
+        const from=match.index,to=from+match[0].length;
+        if(from>=end)break;
+        if(to<=start)continue;
+        if(first===null)first=from;
+        last=to;
+      }
+      return first!==null&&last!==null?text.slice(first,last).replace(/\s+/g," ").trim():"";
+    }
     function selectedReaderText() {
-      if (readerDraft) return "";
-      if (document.getElementById("tab-reader").classList.contains("hidden")) return "";
-      const sel = window.getSelection();
-      const reader = document.getElementById("readerContent");
-      if (!sel || sel.isCollapsed || !reader || !reader.contains(sel.anchorNode) || !reader.contains(sel.focusNode)) return "";
-      return sel.toString().trim().replace(/\s+/g, " ");
+      if (readerDraft || document.getElementById("tab-reader").classList.contains("hidden")) return "";
+      const sel=window.getSelection(),reader=document.getElementById("readerContent");
+      if(!sel || sel.isCollapsed || !sel.rangeCount || !reader)return "";
+      const selection=sel.getRangeAt(0);
+      if(!reader.contains(selection.startContainer)||!reader.contains(selection.endContainer))return "";
+      // Convert the range across separate inline word spans and whitespace into offsets
+      // in the original reader text. A Range is ordered even when the user drags backwards.
+      try{
+        const prefix=document.createRange();
+        prefix.selectNodeContents(reader);
+        prefix.setEnd(selection.startContainer,selection.startOffset);
+        const start=prefix.toString().length;
+        prefix.setEnd(selection.endContainer,selection.endOffset);
+        const end=prefix.toString().length;
+        return expandReaderSelection(reader.textContent,start,end,languages.target);
+      }catch(_){return "";}
     }
 
     function canonicalVocabTerm(term) {
@@ -2020,15 +2077,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       return value;
     }
 
-    let selectionTimer;
-    document.addEventListener("selectionchange", () => {
+    let selectionTimer, readerPointerSelecting = false;
+    function scheduleReaderSelection() {
       clearTimeout(selectionTimer);
-      if (!selectedReaderText()) return;
+      if (readerPointerSelecting || !selectedReaderText()) return;
       selectionTimer = setTimeout(() => {
         const term = selectedReaderText();
-        if (term) openWord(term);
+        if (!readerPointerSelecting && term) openWord(term);
       }, 350);
+    }
+    document.addEventListener("selectionchange", scheduleReaderSelection);
+    // Do not open a translation while the user is still dragging with a mouse/pen.
+    // Touch selection handles and keyboard selection keep their native behaviour.
+    document.getElementById("readerContent").addEventListener("pointerdown", event => {
+      if (event.button === 0 && (event.pointerType === "mouse" || event.pointerType === "pen")) {
+        readerPointerSelecting = true; clearTimeout(selectionTimer);
+      }
     });
+    document.addEventListener("pointerup", () => {
+      if (readerPointerSelecting) { readerPointerSelecting = false; scheduleReaderSelection(); }
+    });
+    document.addEventListener("pointercancel", () => {
+      if (readerPointerSelecting) { readerPointerSelecting = false; clearTimeout(selectionTimer); }
+    });
+    window.addEventListener("blur", () => { readerPointerSelecting = false; clearTimeout(selectionTimer); });
 
     // Dates are recorded only when an entry is first saved or enters the other list.
     // Older records without dates keep their existing relative order.
