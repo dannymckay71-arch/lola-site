@@ -788,19 +788,29 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
       }, 350);
     });
 
+    // Dates are recorded only when an entry is first saved or enters the other list.
+    // Older records without dates keep their existing relative order.
+    function vocabBucket(entry) { return entry?.status === "known" ? "known" : "learning"; }
+    function vocabListTimestamp(entry) {
+      const value = Number(entry?.listAddedAt ?? entry?.createdAt ?? entry?.addedAt ?? 0);
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    }
+    function withVocabStatus(entry, status, stamp) {
+      const next = {...entry,status};
+      if (vocabBucket(entry) !== vocabBucket(next)) next.listAddedAt = stamp;
+      return next;
+    }
     function saveSelectedWord(status) {
       if (!activeWord) return;
       const term = document.getElementById("popTerm").textContent.trim();
       const duplicate = findVocabDuplicate(term) || (state.vocab[activeWord] ? activeWord : null);
       if (duplicate && !window.confirm("This word or phrase is already saved. Update the existing vocabulary entry instead?")) return;
       if (duplicate) activeWord = duplicate;
-      const existing = state.vocab[activeWord] || {};
-      state.vocab[activeWord] = {
-        ...existing,
-        term: term,
-        meaning: document.getElementById("popMeaning").value.trim(),
-        status: status || existing.status || "learning"
-      };
+      const isNew = !Object.prototype.hasOwnProperty.call(state.vocab,activeWord);
+      const existing = isNew ? {} : state.vocab[activeWord];
+      const entry = {...existing,term,meaning:document.getElementById("popMeaning").value.trim()};
+      const nextStatus = status || existing.status || "learning", stamp = Date.now();
+      state.vocab[activeWord] = isNew ? {...entry,status:nextStatus,createdAt:stamp,listAddedAt:stamp} : withVocabStatus(entry,nextStatus,stamp);
       window.getSelection()?.removeAllRanges();
       document.getElementById("wordPopover").classList.add("hidden");
       saveState();
@@ -948,7 +958,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
         });
         if (tab === "library") setLibraryView(libraryView);
         if (tab === "reader" && typeof renderReader === "function") renderReader();
-        if (tab === "vocab" && typeof renderVocab === "function") renderVocab();
+        if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
         try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
         window.scrollTo(0,0); return true;
@@ -1059,7 +1069,8 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
         });
       }
 
-      const items = entries.filter(([, v]) => (v?.status === "known" ? "known" : "learning") === activeVocabTab);
+      const items = entries.filter(([, v]) => vocabBucket(v) === activeVocabTab)
+        .sort(([,a],[,b]) => vocabListTimestamp(b) - vocabListTimestamp(a));
       const target = activeVocabTab === "known" ? "learning" : "known";
       const moveLabel = target === "learning" ? "Move to Still Learning list" : "Move to Known list";
       const busy = vocabManagementPending || flashRatingPending;
@@ -1242,20 +1253,28 @@ function vocabBuckets() {
       const latest = state.vocab?.[key];
       if (!latest) throw Error("This word is no longer in your vocabulary.");
       if (latest.status === nextStatus) return;
+      const stamp = Date.now();
       if (owner) {
-        // Update only the vocabulary field of the latest cloud document, preserving lessons and concurrent entries.
+        // Update only the vocabulary field of the latest cloud document, preserving other entries and dates.
+        let committedEntry;
         await runTransaction(db, async tx => {
           const ref = doc(db,"users",owner), snap = await tx.get(ref);
           const vocab = snap.exists() ? snap.data().vocab : null;
           if (!vocab?.[key]) throw Error("This word is no longer in your vocabulary.");
-          if (vocab[key].status !== nextStatus) tx.update(ref,{vocab:{...vocab,[key]:{...vocab[key],status:nextStatus}}});
+          committedEntry = withVocabStatus(vocab[key],nextStatus,stamp);
+          if (vocab[key].status !== nextStatus) tx.update(ref,{vocab:{...vocab,[key]:committedEntry}});
         });
         if ((currentUser?.uid || null) !== owner) return;
         const local = state.vocab?.[key];
-        if (local) state = {...state,vocab:{...state.vocab,[key]:{...local,status:nextStatus}}};
+        if (local && committedEntry) {
+          const nextEntry = {...local,status:committedEntry.status};
+          if (committedEntry.listAddedAt != null) nextEntry.listAddedAt = committedEntry.listAddedAt;
+          if (committedEntry.createdAt != null) nextEntry.createdAt = committedEntry.createdAt;
+          state = {...state,vocab:{...state.vocab,[key]:nextEntry}};
+        }
         try { localStorage.setItem("lola_state",JSON.stringify(state)); } catch (_) {}
       } else {
-        const next = {...state,vocab:{...state.vocab,[key]:{...latest,status:nextStatus}}};
+        const next = {...state,vocab:{...state.vocab,[key]:withVocabStatus(latest,nextStatus,stamp)}};
         localStorage.setItem("lola_state",JSON.stringify(next));
         state = next;
       }
