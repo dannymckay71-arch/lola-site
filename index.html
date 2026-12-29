@@ -1785,7 +1785,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       el.textContent="Reading today: "+formatMinutes(minutes)+" / "+target+" min"+(minutes>=target?" ✓":"");
       const active=readerActive();el.classList.toggle("paused",!active);if(readerVisible()&&!active&&!readerDraft)el.textContent+=" · Paused";
     }
-    function formatMinutes(minutes){return minutes<1&&minutes>0?Math.floor(minutes*60)+"s":String(Math.floor(minutes*10)/10);}
+    function formatMinutes(minutes){return String(Math.floor(minutes));}
     function lastLessonKey(){return "lola_last_lesson:"+(currentUser?.uid||"local")+":"+progressProfile;}
     function rememberLastLesson(){if(!authReady||(currentUser&&!cloudReady)||!renderedLessonId)return;try{localStorage.setItem(lastLessonKey(),renderedLessonId);}catch(_){}}
     function restoreLastLesson(){if(!restoreLessonPending)return;restoreLessonPending=false;try{const id=localStorage.getItem(lastLessonKey());if(state.lessons?.some(l=>l.id===id))currentLessonId=id;}catch(_){}}
