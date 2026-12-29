@@ -310,6 +310,46 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
 #vocabList .vocab-empty{padding:18px 12px;text-align:left}
 @media(max-width:650px){#tab-vocab:not(.hidden){height:calc(100vh - var(--topbar-height,140px) - 30px);height:calc(100dvh - var(--topbar-height,140px) - 30px)}#tab-vocab>.card{padding:12px}#vocabList .vocab-table th,#vocabList .vocab-table td{padding:8px 6px;font-size:.82rem}#vocabList .vocab-table th:nth-child(1){width:29%}#vocabList .vocab-table th:nth-child(2){width:29%}#vocabList .vocab-table th:nth-child(3){width:42%}#vocabList .vocab-actions{gap:4px}#vocabList .vocab-actions button{padding:5px 6px;font-size:.73rem;min-height:32px}#vocabList .vocab-actions .vocab-move{flex-basis:100%}}
 @media(max-height:450px){#tab-vocab>.card{padding:8px}#tab-vocab>.card>h2{margin-bottom:4px}#vocabSubtabs{margin:4px 0 8px}}
+
+/* Learning dashboard */
+#tab-home,#tab-progress{max-width:820px;margin:0 auto;padding:14px 0 24px}
+.dash-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.dash-heading h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.045em;line-height:1.2;font-weight:680}
+.dash-heading p{margin:4px 0 0;font-size:.9rem}
+.dash-link{border:0;background:transparent;color:var(--accent);font-weight:650;white-space:nowrap;padding:8px 0}
+.dash-link:hover{text-decoration:underline}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dash-stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;min-height:116px;gap:2px}
+.dash-stat span{font-size:.88rem;color:var(--muted);font-weight:600}
+.dash-stat strong{font-size:2.15rem;line-height:1.15;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
+.dash-stat small{font-size:.72rem;color:var(--muted)}
+button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
+.dash-panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.dash-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dash-panel h2{font-size:1.1rem;letter-spacing:-.02em;margin:0}
+.dash-count{background:#e8f2e9;color:#285a42;border-radius:20px;padding:3px 10px;font-size:.8rem;font-weight:650;white-space:nowrap}
+.dash-meter{height:6px;background:#edf0eb;border-radius:6px;overflow:hidden;margin-bottom:12px}
+.dash-meter>div{height:100%;background:#34845e;border-radius:6px;transition:width .2s;width:0}
+.dash-goals{display:grid;gap:0}
+.dash-goal{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf0eb}
+.dash-goal:last-child{border-bottom:0}
+.dash-check{width:22px;height:22px;border:1.5px solid #aab7ae;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;font-size:.82rem}
+.dash-check.done{background:#34845e;border-color:#34845e}
+.dash-goal-label{flex:1;font-size:.93rem;font-weight:550}
+.dash-goal-value{color:var(--muted);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dash-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;text-align:center}
+.dash-day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);min-width:0}
+.dash-day .dash-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:650}
+.dash-dot{display:inline-block;background:#e7ebe7;color:#67746a;width:11px;height:11px;border-radius:4px;vertical-align:middle}
+.dash-dot.partial{background:#b5d9c4;color:#285a42}.dash-dot.complete{background:#34845e;color:#fff}.dash-dot.future{background:transparent;border:1px dashed #c5cec7}.dash-dot.today{outline:2px solid #688b75;outline-offset:2px}
+.dash-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-top:15px}
+.dash-legend span{display:inline-flex;gap:5px;align-items:center}
+.dash-continue{width:100%;font-size:1rem;font-weight:650;min-height:48px;border-radius:11px}
+.dash-message{font-size:.83rem;margin:8px 0 0;text-align:center}
+#dashStatus{color:#9b3c27}
+.dash-history{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;grid-auto-rows:46px}
+.dash-history .dash-dot{width:100%;height:100%;display:grid;place-items:center;font-size:.8rem;border-radius:8px}
+@media(max-width:650px){#tab-home,#tab-progress{padding-top:4px}.dash-heading{margin-bottom:14px}.dash-stats{gap:7px;margin-bottom:12px}.dash-stat{padding:11px 9px;min-height:100px}.dash-stat span{font-size:.77rem}.dash-stat strong{font-size:1.8rem}.dash-stat small{font-size:.65rem;line-height:1.2}.dash-panel{padding:14px 12px;margin-bottom:12px}.dash-week{gap:4px}.dash-day .dash-dot{width:30px;height:30px}.dash-legend{gap:9px}.dash-history{gap:5px}.dash-link{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -338,16 +378,33 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
 
   <main>
     <section id="tab-home">
-      <div class="dashboard-heading">
-        <h1 id="homeHeadline">Make Spanish part of your day.</h1>
-        <button type="button" class="primary dashboard-import" id="startReadingBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Import lesson</button>
+      <div class="dash-heading">
+        <div><h1 id="homeHeadline">Welcome back</h1><p class="muted" id="dashDate"></p></div>
+        <button type="button" class="dash-link" id="openProgressBtn">My progress →</button>
       </div>
-      <div class="workspace-grid" aria-label="Learning shortcuts">
-        <button type="button" class="workspace-card" data-go="library"><span class="workspace-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 4 15-4 1z"/></svg></span><span class="workspace-copy"><strong>Library</strong><span>Import and manage lessons</span></span></button>
-        <button type="button" class="workspace-card" data-go="reader"><span class="workspace-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span><span class="workspace-copy"><strong>Reader</strong><span>Read, translate and edit</span></span></button>
-        <button type="button" class="workspace-card" data-go="vocab"><span class="workspace-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M8 3v2m-3 0c0 5 4 8 8 10M12 5c0 5-4 8-8 10m10 6 4-10 4 10m-7-3h6"/></svg></span><span class="workspace-copy"><strong>Vocabulary</strong><span>Manage saved words and phrases</span></span></button>
-        <button type="button" class="workspace-card" data-go="flashcards"><span class="workspace-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span><span class="workspace-copy"><strong>Flashcards</strong><span>Practise your vocabulary</span></span></button>
+      <div class="dash-stats" aria-label="Learning overview">
+        <div class="dash-stat"><span>Day streak</span><strong id="dashStreak">—</strong><small>Learning days in a row</small></div>
+        <button type="button" class="dash-stat" data-dash-vocab="known"><span>Known words</span><strong id="dashKnown">—</strong></button>
+        <button type="button" class="dash-stat" data-dash-vocab="learning"><span>Still learning</span><strong id="dashLearning">—</strong></button>
       </div>
+      <div class="dash-panel">
+        <div class="dash-panel-heading"><h2>Today's goals</h2><span id="dashGoalCount" class="dash-count">—</span></div>
+        <div class="dash-meter" role="progressbar" aria-label="Daily goals achieved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="dashMeterFill"></div></div>
+        <div id="dashGoals" class="dash-goals"></div>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-panel-heading"><h2>This week</h2><span class="muted" id="dashWeekCount"></span></div>
+        <div class="dash-week" id="dashWeek"></div>
+        <div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div>
+      </div>
+      <button type="button" id="continueLearningBtn" class="primary dash-continue">Continue learning →</button>
+      <p class="muted dash-message" id="dashNext"></p>
+      <p class="dash-message" id="dashStatus" role="status"></p>
+    </section>
+    <section id="tab-progress" class="hidden">
+      <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your last 30 days of learning</p></div><button type="button" data-go="home" class="dash-link">← Dashboard</button></div>
+      <div class="dash-panel"><div class="dash-panel-heading"><h2>Activity history</h2><span id="progressDayCount" class="muted"></span></div><div id="progressDays" class="dash-history"></div><div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div></div>
+      <div class="dash-panel"><h2>Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Daily counts are capped at the daily target. Activity tracking starts with this update.</p></div>
     </section>
     <section id="tab-library" class="hidden">
       <div class="library-header">
@@ -388,6 +445,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
         <div class="reader-toolbar">
           <h2 id="readerTitle">Select a lesson</h2>
           <div class="reader-toolbar-actions">
+            <button type="button" id="markReadBtn" disabled>Mark as read</button>
             <button type="button" id="editLessonBtn" disabled>Edit</button>
             <button type="button" id="readAloudBtn">Read Aloud</button>
           </div>
@@ -540,6 +598,142 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
     let flashRatingError = "";
     const FLASH_DEFAULTS = {mode:"learning", ratio:70, amount:"20", direction:"native-target"};
     function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    // Daily, language-pair-specific goals. Store bounded unique activity, not inferred reading time.
+    const dailyTargets = Object.freeze({read:1,cards:20,words:10});
+    const progressProfile = languages.target + ":" + languages.native;
+    const localProgressKey = "lola_progress:" + progressProfile;
+    let progressError = "", markingRead = false;
+    function localDay(date = new Date()) {
+      return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+    }
+    function dayOffset(date, count) { const d = new Date(date); d.setDate(d.getDate()+count); return d; }
+    function activityCounts(day) {
+      const count = (value,limit) => Math.min(limit,Math.max(0,Array.isArray(value)?value.length:Number(value)||0));
+      return {read:day?.read?1:0,cards:count(day?.cards,20),words:count(day?.words,10)};
+    }
+    function completedGoals(day) { const c=activityCounts(day); return Object.keys(dailyTargets).filter(k=>c[k]>=dailyTargets[k]).length; }
+    function hasActivity(day) { return Object.values(activityCounts(day)).some(Boolean); }
+    function getProgress() {
+      if (currentUser) return cloudReady ? (state.learningProgress?.[progressProfile] || {}) : {};
+      try { return JSON.parse(localStorage.getItem(localProgressKey)||"{}") || {}; } catch (_) {return {};}
+    }
+    function activityId(key) {
+      // Compact deterministic identifiers keep the shared account document small.
+      let hash=14695981039346656037n;
+      for(const char of String(key)) hash=BigInt.asUintN(64,(hash^BigInt(char.codePointAt(0)))*1099511628211n);
+      return hash.toString(16);
+    }
+    function addActivity(history,day,kind,key) {
+      const next={...history}, record={...(next[day]||{})};
+      if (kind==="read") record.read=true;
+      else if (kind==="cards" || kind==="words") {
+        const current=Array.isArray(record[kind])?record[kind]:[], id=activityId(key);
+        if (activityCounts(record)[kind]>=dailyTargets[kind] || current.includes(id)) return history;
+        record[kind]=[...current,id];
+      } else return history;
+      next[day]=record;
+      // Compact older daily records to counts; keep history for streaks.
+      const cutoff=localDay(dayOffset(new Date(),-31));
+      for (const date of Object.keys(next)) if (date<cutoff) next[date]=activityCounts(next[date]);
+      return next;
+    }
+    function streakLength(history, now=new Date()) {
+      let day=now, count=0;
+      if (!hasActivity(history[localDay(day)])) day=dayOffset(day,-1);
+      while(hasActivity(history[localDay(day)])){count++;day=dayOffset(day,-1);}
+      return count;
+    }
+    async function recordActivity(kind,key,owner=currentUser?.uid||null,day=localDay()) {
+      if (!authReady || (owner && !cloudReady) || (currentUser?.uid||null)!==owner) return false;
+      try {
+        if (owner) {
+          await runTransaction(db,async tx=>{
+            const ref=doc(db,"users",owner), snap=await tx.get(ref);
+            if (!snap.exists()) throw Error("Learning account not available");
+            const all=snap.data().learningProgress||{}, old=all[progressProfile]||{};
+            const next=addActivity(old,day,kind,key);
+            if (next!==old) tx.update(ref,{learningProgress:{...all,[progressProfile]:next}});
+          });
+        } else {
+          const old=getProgress(), next=addActivity(old,day,kind,key);
+          if(next!==old) localStorage.setItem(localProgressKey,JSON.stringify(next));
+        }
+        if ((currentUser?.uid||null)===owner) { progressError=""; renderDashboard(); refreshReadButton(); }
+        return true;
+      } catch(error) {
+        console.warn("Learning activity not saved",error);
+        if ((currentUser?.uid||null)===owner) { progressError="Some learning activity could not be recorded. Please check your connection.";renderDashboard(); }
+        return false;
+      }
+    }
+    function refreshReadButton() {
+      const btn=document.getElementById("markReadBtn");
+      if(!btn)return;
+      const ready=authReady&&(!currentUser||cloudReady);
+      const done=activityCounts(getProgress()[localDay()]).read;
+      btn.disabled=!ready||markingRead||!state.lessons?.some(l=>l.id===currentLessonId)||!!done;
+      btn.textContent=markingRead?"Saving…":done?"Read today ✓":"Mark as read";
+    }
+    document.getElementById("markReadBtn").onclick=async()=>{
+      if(markingRead||readerDraft||!state.lessons?.some(l=>l.id===currentLessonId))return;
+      markingRead=true;refreshReadButton();
+      const ok=await recordActivity("read",currentLessonId);
+      markingRead=false;refreshReadButton();
+      readerNotice(ok?"Reading goal completed for today.":"Could not record your reading. Please try again.");
+    };
+    function dashboardGoalRows(counts, multiplier=1) {
+      return [["read","Read a lesson"],["cards","Practise flashcards"],["words","Learn new words or phrases"]].map(([k,label])=>{
+        const target=dailyTargets[k]*multiplier, done=counts[k]>=target;
+        return '<div class="dash-goal"><span class="dash-check'+(done?' done':'')+'" aria-label="'+(done?'Complete':'Not complete')+'">'+(done?'✓':'')+'</span><span class="dash-goal-label">'+label+'</span><span class="dash-goal-value">'+counts[k]+' / '+target+'</span></div>';
+      }).join("");
+    }
+    function dashboardDayClass(day,future=false) {return future?"future":completedGoals(day)===3?"complete":hasActivity(day)?"partial":"";}
+    function dashboardNext(counts, hasLessons, hasWords) {
+      if(!counts.read)return {tab:hasLessons?"reader":"library",view:hasLessons?"lessons":"create",hint:hasLessons?"Read a lesson and mark it as read.":"Create your first lesson."};
+      if(counts.cards<dailyTargets.cards&&hasWords)return {tab:"flashcards",hint:"Practise your saved vocabulary."};
+      if(counts.words<dailyTargets.words)return {tab:hasLessons?"reader":"library",view:hasLessons?"lessons":"create",hint:"Save new words or phrases as you read."};
+      return {tab:hasWords?"flashcards":"reader",hint:"Keep practising at your own pace."};
+    }
+    function renderDashboard() {
+      const ready=authReady&&(!currentUser||cloudReady), history=ready?getProgress():{}, now=new Date(), today=localDay(now);
+      const counts=activityCounts(history[today]), completed=completedGoals(history[today]);
+      const entries=Object.values(state.vocab||{}), known=entries.filter(v=>v?.status==="known").length;
+      const name=(currentUser?.displayName||"").trim().split(/\s+/)[0];
+      document.getElementById("homeHeadline").textContent=name?"Welcome back, "+name:"Welcome back";
+      document.getElementById("dashDate").textContent=now.toLocaleDateString(languages.interface,{weekday:"long",day:"numeric",month:"long"});
+      document.getElementById("dashStreak").textContent=ready?streakLength(history,now):"—";
+      document.getElementById("dashKnown").textContent=ready?known:"—";
+      document.getElementById("dashLearning").textContent=ready?entries.length-known:"—";
+      document.getElementById("dashGoalCount").textContent=ready?completed+" of 3":"Loading…";
+      document.getElementById("dashMeterFill").style.width=(ready?completed/3*100:0)+"%";
+      document.querySelector(".dash-meter").setAttribute("aria-valuenow",ready?completed:0);
+      document.getElementById("dashGoals").innerHTML=ready?dashboardGoalRows(counts):'<p class="muted">Loading your learning activity…</p>';
+      const monday=dayOffset(now,-((now.getDay()+6)%7)), week=Array.from({length:7},(_,i)=>dayOffset(monday,i));
+      document.getElementById("dashWeek").innerHTML=week.map(d=>{
+        const k=localDay(d), future=k>today, c=dashboardDayClass(history[k],future);
+        const tip=d.toLocaleDateString(languages.interface,{weekday:"long",day:"numeric",month:"short"})+(future?": Upcoming":": "+completedGoals(history[k])+" of 3 goals");
+        return '<div class="dash-day" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><span>'+esc(d.toLocaleDateString(languages.interface,{weekday:"short"}))+'</span><span class="dash-dot '+c+(k===today?' today':'')+'">'+(c==="complete"?"✓":d.getDate())+'</span></div>';
+      }).join("");
+      document.getElementById("dashWeekCount").textContent=ready?week.filter(d=>localDay(d)<=today&&hasActivity(history[localDay(d)])).length+" active days":"";
+      const next=dashboardNext(counts,!!state.lessons?.length,!!entries.length);
+      document.getElementById("continueLearningBtn").disabled=!ready;
+      document.getElementById("continueLearningBtn").onclick=()=>navigate(next.tab,next.view);
+      document.getElementById("dashNext").textContent=ready?next.hint:"";
+      document.getElementById("dashStatus").textContent=progressError;
+      const days=Array.from({length:30},(_,i)=>dayOffset(now,i-29));
+      document.getElementById("progressDays").innerHTML=days.map(d=>{
+        const k=localDay(d), c=dashboardDayClass(history[k]), label=d.toLocaleDateString(languages.interface,{day:"numeric",month:"short"});
+        return '<span class="dash-dot '+c+(k===today?' today':'')+'" title="'+esc(label+": "+completedGoals(history[k])+" of 3 goals")+'">'+esc(label)+'</span>';
+      }).join("");
+      document.getElementById("progressDayCount").textContent=days.filter(d=>hasActivity(history[localDay(d)])).length+" active days";
+      const totals={read:0,cards:0,words:0};
+      days.slice(-7).forEach(d=>{const c=activityCounts(history[localDay(d)]);Object.keys(totals).forEach(k=>totals[k]+=c[k]);});
+      document.getElementById("progressTotals").innerHTML=dashboardGoalRows(totals,7);
+    }
+    document.getElementById("openProgressBtn").onclick=()=>navigate("progress");
+    document.querySelectorAll("[data-dash-vocab]").forEach(btn=>btn.onclick=()=>{activeVocabTab=btn.dataset.dashVocab;navigate("vocab");});
+    window.addEventListener("focus",()=>{renderDashboard();refreshReadButton();});
+    setInterval(()=>{renderDashboard();refreshReadButton();},60000);
     let lessonSort = {key:"date", dir:-1};
     function lessonStamp(l) {
       return Number(l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : 0)) || 0;
@@ -614,12 +808,14 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
       const lesson = lessons.find(function(l) { return l.id === currentLessonId; }) || lessons[0];
       document.getElementById("editLessonBtn").disabled = !lesson || !authReady || (!!currentUser && !cloudReady);
       document.getElementById("readAloudBtn").disabled = !lesson;
+      refreshReadButton();
       if (!lesson) {
         t.textContent = "Select a lesson";
         c.innerHTML = '<p class="muted">No lesson available.</p>';
         return;
       }
       currentLessonId = lesson.id;
+      refreshReadButton();
       t.textContent = lesson.title || "Untitled Lesson";
       c.innerHTML = String(lesson.text || "").split(/(\s+)/).map(function(tok) {
         const k = normalize(tok);
@@ -644,6 +840,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
     function setReaderEditing(editing) {
       document.getElementById("readerEditor").classList.toggle("hidden", !editing);
       document.getElementById("readerContent").classList.toggle("hidden", editing);
+      document.getElementById("markReadBtn").classList.toggle("hidden", editing);
       document.getElementById("editLessonBtn").classList.toggle("hidden", editing);
       document.getElementById("readAloudBtn").classList.toggle("hidden", editing);
     }
@@ -801,7 +998,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
       return next;
     }
     function saveSelectedWord(status) {
-      if (!activeWord) return;
+      if (!activeWord || !authReady || (currentUser && !cloudReady)) return;
       const term = document.getElementById("popTerm").textContent.trim();
       const duplicate = findVocabDuplicate(term) || (state.vocab[activeWord] ? activeWord : null);
       if (duplicate && !window.confirm("This word or phrase is already saved. Update the existing vocabulary entry instead?")) return;
@@ -813,7 +1010,9 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
       state.vocab[activeWord] = isNew ? {...entry,status:nextStatus,createdAt:stamp,listAddedAt:stamp} : withVocabStatus(entry,nextStatus,stamp);
       window.getSelection()?.removeAllRanges();
       document.getElementById("wordPopover").classList.add("hidden");
-      saveState();
+      const owner = currentUser?.uid || null, wordKey = activeWord;
+      const saved = saveState();
+      if (isNew) saved.then(ok => { if (ok && (currentUser?.uid || null) === owner) recordActivity("words",wordKey,owner,localDay(new Date(stamp))); });
       renderReader();
       renderVocab();
       renderFlashcard();
@@ -826,8 +1025,10 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
     function saveState() {
       localStorage.setItem("lola_state", JSON.stringify(state));
       if (currentUser) {
-        setDoc(doc(db, "users", currentUser.uid), state, { merge: true }).catch(console.error);
+        const {learningProgress, ...content} = state; // Never overwrite independent activity transactions.
+        return setDoc(doc(db, "users", currentUser.uid), content, { merge: true }).then(()=>true).catch(error=>{console.error(error);return false;});
       }
+      return Promise.resolve(true);
     }
 
     function normalize(w) {
@@ -903,6 +1104,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
     const tabButtons = Array.from(document.querySelectorAll("nav button[data-tab]"));
     const tabSections = {
       home: document.getElementById("tab-home"),
+      progress: document.getElementById("tab-progress"),
       library: document.getElementById("tab-library"),
       reader: document.getElementById("tab-reader"),
       vocab: document.getElementById("tab-vocab"),
@@ -942,7 +1144,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
     });
 
     function navigate(tab, libraryView = "lessons") {
-        const btn = tabButtons.find(b => b.dataset.tab === tab);
+        const btn = tabButtons.find(b => b.dataset.tab === (tab === "progress" ? "home" : tab));
         if (!btn || (tab !== "reader" && !mayLeaveEditor())) return false;
         if (tab !== "reader") readerNotice("");
         if (tab !== "reader") {
@@ -956,6 +1158,7 @@ body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
+        if (tab === "home" || tab === "progress") renderDashboard();
         if (tab === "library") setLibraryView(libraryView);
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
@@ -1289,6 +1492,7 @@ function vocabBuckets() {
         await saveRecallStatus(item.key, result === "correct" ? "known" : "learning", owner);
         if (flashSession !== session || (currentUser?.uid || null) !== owner) return;
         item.result = result;
+        recordActivity("cards",item.key,owner);
         if (result === "retry" && state.vocab?.[item.key]) session.cards.push({key:item.key,direction:item.direction,result:null});
         renderReader(); renderVocab(); saved = true;
       } catch (error) {
@@ -1371,8 +1575,8 @@ function vocabBuckets() {
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
       currentUser = user; authReady = true; cloudReady = !user;
-      if (accountChanged) { flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
-      renderReader(); renderFlashcard();
+      if (accountChanged) { progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
+      renderReader(); renderFlashcard(); renderDashboard();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
         signInBtn.classList.add("hidden");
@@ -1388,10 +1592,10 @@ function vocabBuckets() {
             localStorage.setItem("lola_state", JSON.stringify(state));
             renderLessons();
             renderReader();
-            renderVocab();
+            renderVocab(); renderDashboard(); refreshReadButton();
             if (typeof renderFlashcard === "function") renderFlashcard();
           } else {
-            saveState(); renderReader(); renderFlashcard();
+            saveState(); renderReader(); renderFlashcard(); renderDashboard();
           }
         });
       } else {
@@ -1403,7 +1607,7 @@ function vocabBuckets() {
     });
 
     renderLessons();
-    document.getElementById("homeHeadline").textContent = `Make ${languages.targetLabel} part of your day.`;
+    renderDashboard();
     document.getElementById("learningLanguageLabel").textContent = languages.flag + " " + languages.targetLabel;
   
     document.getElementById("importUrlBtn")?.addEventListener("click", async () => {
@@ -1441,7 +1645,6 @@ function vocabBuckets() {
       }
     });
 
-    document.getElementById("startReadingBtn")?.addEventListener("click", () => navigate("library", "create"));
     // Start on the dashboard after refresh.
 
     (() => {
