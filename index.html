@@ -1218,6 +1218,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #vocabConfirmDialog #vocabDialogDelete:hover{background:#912134;border-color:#912134}
 @media(max-width:480px){#vocabConfirmDialog{padding:22px}#vocabConfirmDialog .dialog-actions button{flex:1 1 auto}}
 
+
+#vocabEditDialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px rgba(36,36,38,.20)}
+#vocabEditDialog::backdrop{background:rgba(36,36,38,.48)}
+#vocabEditDialog h2{font-size:1.25rem;line-height:1.35;margin:0 0 22px}
+#vocabEditForm{display:grid;gap:15px;margin:0}
+#vocabEditForm label{display:block;font-size:.88rem;font-weight:650;margin-bottom:7px;color:var(--text)}
+#vocabEditForm input,#vocabEditForm textarea{width:100%;margin:0;box-sizing:border-box;border-color:var(--border);border-radius:8px;background:#fff;color:var(--text);padding:11px 12px;font-size:1rem}
+#vocabEditForm textarea{min-height:86px;resize:vertical}
+#vocabEditError{font-size:.86rem;line-height:1.45;margin:0;color:var(--accent-dark);overflow-wrap:anywhere}
+#vocabEditForm .dialog-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:4px 0 0;flex-wrap:wrap}
+#vocabEditForm .dialog-actions button{min-height:42px;padding:9px 18px;border-radius:8px;font-weight:650}
+#vocabEditSave{background:var(--text);border-color:var(--text);color:#fff}
+#vocabEditSave:hover:not(:disabled){background:#3C3C40;border-color:#3C3C40;color:#fff}
+@media(max-width:480px){#vocabEditDialog{padding:22px}#vocabEditForm .dialog-actions button{flex:1 1 auto}}
+
 </style>
 </head>
 <body>
@@ -1258,6 +1273,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     <form method="dialog" class="dialog-actions">
       <button type="submit" id="vocabDialogCancel" value="cancel" autofocus>Cancel</button>
       <button type="submit" id="vocabDialogDelete" value="delete" class="danger">Delete</button>
+    </form>
+  </dialog>
+
+  <dialog id="vocabEditDialog" aria-labelledby="vocabEditTitle">
+    <h2 id="vocabEditTitle">Edit word or phrase</h2>
+    <form id="vocabEditForm" novalidate>
+      <div><label for="vocabEditTerm" id="vocabEditTermLabel">Word or phrase</label><input id="vocabEditTerm" type="text" required autofocus autocomplete="off"></div>
+      <div><label for="vocabEditMeaning" id="vocabEditMeaningLabel">Translation / meaning</label><textarea id="vocabEditMeaning" rows="3"></textarea></div>
+      <p id="vocabEditError" class="hidden" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="vocabEditCancel">Cancel</button>
+        <button type="submit" id="vocabEditSave" class="primary">Save</button>
+      </div>
     </form>
   </dialog>
 
@@ -2492,67 +2520,105 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         catch(error){dialog.onclose=null;vocabDialogPending=false;console.warn("Could not open vocabulary dialog",error);resolve(false);}
       });
     }
+    function showVocabEditor(key,entry,owner) {
+      const dialog=document.getElementById("vocabEditDialog");
+      if(vocabDialogPending || dialog.open)return;
+      const form=document.getElementById("vocabEditForm"), termInput=document.getElementById("vocabEditTerm"), meaningInput=document.getElementById("vocabEditMeaning"), cancel=document.getElementById("vocabEditCancel"), save=document.getElementById("vocabEditSave"), errorBox=document.getElementById("vocabEditError");
+      let saving=false;
+      function error(message="") {
+        errorBox.textContent=message;
+        errorBox.classList.toggle("hidden",!message);
+      }
+      function setSaving(value) {
+        saving=value;
+        for(const el of [termInput,meaningInput,cancel,save])el.disabled=value;
+        save.textContent=value?"Saving…":"Save";
+      }
+      document.getElementById("vocabEditTermLabel").textContent=languages.targetLabel+" word or phrase";
+      document.getElementById("vocabEditMeaningLabel").textContent=languages.nativeLabel+" translation / meaning";
+      termInput.value=entry.term||key;meaningInput.value=entry.meaning||"";
+      setSaving(false);error();dialog.returnValue="cancel";vocabDialogPending=true;
+      cancel.onclick=()=>{if(!saving)dialog.close("cancel");};
+      dialog.oncancel=event=>{if(saving)event.preventDefault();};
+      dialog.onclose=()=>{
+        vocabDialogPending=false;
+        dialog.onclose=null;dialog.oncancel=null;form.onsubmit=null;cancel.onclick=null;
+      };
+      form.onsubmit=async event=>{
+        event.preventDefault();
+        if(saving || vocabBusy() || !dialog.open || (currentUser?.uid||null)!==owner)return;
+        const term=termInput.value.trim(), meaning=meaningInput.value.trim();
+        if(!term||!canonicalVocabTerm(term)){error("Enter a word or phrase.");termInput.focus();return;}
+        if(findVocabDuplicate(term,key)){error("That word or phrase is already saved. Edit the existing entry instead.");termInput.focus();return;}
+        function apply(vocab){
+          const latest=vocab?.[key];
+          if(!latest)throw Error("This word is no longer in your vocabulary.");
+          if(latest.term!==entry.term || latest.meaning!==entry.meaning)throw Error("This entry has changed. Cancel and reopen it to see the latest version.");
+          const canonical=canonicalVocabTerm(term);
+          if(Object.entries(vocab).some(([k,v])=>k!==key&&(canonicalVocabTerm(k)===canonical||canonicalVocabTerm(v?.term)===canonical)))throw Error("That word or phrase is already saved.");
+          return {...vocab,[key]:{...latest,term,meaning}};
+        }
+        error();setSaving(true);vocabManagementPending=true;renderVocab();renderFlashcard();
+        try{
+          if(owner){
+            await runTransaction(db,async tx=>{
+              const ref=doc(db,"users",owner),snap=await tx.get(ref);
+              if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
+              tx.update(ref,{vocab:apply(snap.data().vocab)});
+            });
+            if((currentUser?.uid||null)!==owner)return;
+            if(state.vocab?.[key])state={...state,vocab:{...state.vocab,[key]:{...state.vocab[key],term,meaning}}};
+            try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+          }else{
+            const next={...state,vocab:apply(state.vocab)};
+            localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+          }
+          if(dialog.open)dialog.close("save");
+          renderReader();renderDashboard();
+        }catch(err){
+          if(dialog.open&&(currentUser?.uid||null)===owner)error(err?.message||"Could not save vocabulary changes. Please try again.");
+        }finally{
+          setSaving(false);vocabManagementPending=false;renderVocab();renderFlashcard();
+        }
+      };
+      try{dialog.showModal();termInput.focus();}
+      catch(err){dialog.onclose();console.warn("Could not open vocabulary editor",err);}
+    }
     async function manageVocabEntry(key, remove) {
-      if (vocabManagementPending || flashRatingPending || !authReady || (currentUser && !cloudReady)) return;
-      if (!state.vocab?.[key]) return;
-      const entry = {...state.vocab[key]};
-      const owner = currentUser?.uid || null;
-      let term, meaning;
-      if (remove) {
-        if (!await showVocabDialog("Delete word or phrase?", 'Delete “' + (entry.term || key) + '” from your vocabulary and flashcards?')) return;
-        if (vocabBusy() || (currentUser?.uid || null) !== owner) return;
-        const latest=state.vocab?.[key];
-        if(!latest || latest.term!==entry.term || latest.meaning!==entry.meaning) {
-          await showVocabDialog("Word changed","This entry has changed since you opened the confirmation. Please check it and try again.",false);
-          return;
-        }
-      } else {
-        const entered = prompt("Edit " + languages.targetLabel + " word/phrase:",entry.term || key);
-        if (entered === null) return;
-        term = entered.trim() || entry.term || key;
-        if (findVocabDuplicate(term,key)) { alert("That word or phrase is already saved. Edit the existing entry instead."); return; }
-        const translation = prompt("Edit translation/meaning:",entry.meaning || "");
-        if (translation === null) return;
-        meaning = translation.trim();
+      if(vocabBusy()||vocabDialogPending || !state.vocab?.[key])return;
+      const entry={...state.vocab[key]},owner=currentUser?.uid||null;
+      if(!remove){showVocabEditor(key,entry,owner);return;}
+      if(!await showVocabDialog("Delete word or phrase?",'Delete “'+(entry.term||key)+'” from your vocabulary and flashcards?'))return;
+      if(vocabBusy()||(currentUser?.uid||null)!==owner)return;
+      const latest=state.vocab?.[key];
+      if(!latest||latest.term!==entry.term||latest.meaning!==entry.meaning){
+        await showVocabDialog("Word changed","This entry has changed since you opened the confirmation. Please check it and try again.",false);return;
       }
-      function apply(vocab) {
-        if (!vocab?.[key]) throw Error("This word is no longer in your vocabulary.");
-        const next = {...vocab};
-        if (remove) {
-          if(vocab[key].term!==entry.term || vocab[key].meaning!==entry.meaning)throw Error("This entry has changed. Please check it and try again.");
-          delete next[key];
-        }
-        else {
-          const canonical = canonicalVocabTerm(term);
-          if(Object.entries(vocab).some(([k,v]) => k !== key && (canonicalVocabTerm(k) === canonical || canonicalVocabTerm(v?.term) === canonical))) throw Error("That word or phrase is already saved.");
-          next[key] = {...vocab[key],term,meaning};
-        }
-        return next;
+      function apply(vocab){
+        if(!vocab?.[key])throw Error("This word is no longer in your vocabulary.");
+        if(vocab[key].term!==entry.term||vocab[key].meaning!==entry.meaning)throw Error("This entry has changed. Please check it and try again.");
+        const next={...vocab};delete next[key];return next;
       }
-      vocabManagementPending = true; renderVocab(); renderFlashcard();
-      try {
-        if (owner) {
-          await runTransaction(db, async tx => {
-            const ref = doc(db,"users",owner), snap = await tx.get(ref);
-            if (!snap.exists()) throw Error("Cloud vocabulary is unavailable.");
+      vocabManagementPending=true;renderVocab();renderFlashcard();
+      try{
+        if(owner){
+          await runTransaction(db,async tx=>{
+            const ref=doc(db,"users",owner),snap=await tx.get(ref);
+            if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
             tx.update(ref,{vocab:apply(snap.data().vocab)});
           });
-          if ((currentUser?.uid || null) !== owner) return;
-          const next = {...state.vocab};
-          if (remove) delete next[key];
-          else if (next[key]) next[key] = {...next[key],term,meaning};
-          state = {...state,vocab:next};
-          try { localStorage.setItem("lola_state",JSON.stringify(state)); } catch (_) {}
-        } else {
-          const nextState = {...state,vocab:apply(state.vocab)};
-          localStorage.setItem("lola_state",JSON.stringify(nextState)); state = nextState;
+          if((currentUser?.uid||null)!==owner)return;
+          const next={...state.vocab};delete next[key];
+          state={...state,vocab:next};
+          try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        }else{
+          const next={...state,vocab:apply(state.vocab)};
+          localStorage.setItem("lola_state",JSON.stringify(next));state=next;
         }
-        renderReader(); renderDashboard();
-      } catch (error) {
-        if(remove) await showVocabDialog("Could not delete word",error?.message || "Please try again.",false);
-        else alert(error?.message || "Could not save vocabulary changes.");
-      }
-      finally { vocabManagementPending = false; renderVocab(); renderFlashcard(); }
+        renderReader();renderDashboard();
+      }catch(error){
+        if((currentUser?.uid||null)===owner)await showVocabDialog("Could not delete word",error?.message||"Please try again.",false);
+      }finally{vocabManagementPending=false;renderVocab();renderFlashcard();}
     }
     
 function vocabBuckets() {
@@ -2775,7 +2841,7 @@ function vocabBuckets() {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; const dialog=document.getElementById("vocabConfirmDialog");if(dialog.open)dialog.close("cancel"); }
+      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; for(const id of ["vocabConfirmDialog","vocabEditDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(!user)restoreLastLesson();
       if (accountChanged) { resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
