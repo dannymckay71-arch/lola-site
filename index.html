@@ -222,6 +222,24 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
 @media(max-width:650px){#tab-home{padding-top:12px}#tab-home .dashboard-heading{align-items:flex-start;flex-direction:column;gap:15px;padding-bottom:20px;margin-bottom:20px}#tab-home .dashboard-heading h1{font-size:1.85rem}#tab-home .workspace-grid{gap:10px}#tab-home .workspace-card{flex-direction:column;align-items:flex-start;gap:11px;min-height:146px;padding:15px}#tab-home .workspace-icon{width:44px;height:44px;border-radius:11px}#tab-home .workspace-icon .ui-icon{width:22px;height:22px}#tab-home .workspace-copy strong{font-size:1.06rem}#tab-home .workspace-copy span{font-size:.82rem}}
 @media(max-width:340px){#tab-home .workspace-grid{grid-template-columns:1fr}#tab-home .workspace-card{flex-direction:row;min-height:90px;align-items:center}}
 @media(prefers-reduced-motion:reduce){#tab-home .workspace-card{transition:none}}
+/* Separate lesson browsing and creation without changing stored records. */
+.library-header{margin-bottom:20px}
+.library-header h1{font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:-.035em;line-height:1.2;font-weight:650;margin:0 0 14px}
+.library-tabs{display:flex;gap:4px;padding:4px;background:#e8eee7;border-radius:11px;max-width:360px}
+.library-tabs button{flex:1;border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 14px;font-weight:600;min-height:42px;white-space:nowrap;border-radius:8px}
+.library-tabs button.active{background:var(--surface);color:var(--accent);border-color:var(--border);box-shadow:0 1px 3px rgba(35,56,46,.06)}
+.library-tabs button:hover:not(.active){color:var(--accent);background:#dfe9df}
+.library-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.library-panel-heading h2{margin:0}
+#libraryCreatePanel{max-width:850px}
+#libraryCreatePanel h2{margin-bottom:16px}
+#libraryCreatePanel label{margin-top:16px;color:var(--text)}
+#libraryCreatePanel textarea{min-height:230px}
+.library-import-row{flex-wrap:nowrap}
+.library-import-row input{min-width:0}
+.library-form-divider{display:flex;align-items:center;gap:12px;color:var(--muted);margin:24px 0 12px;font-size:.88rem}
+.library-form-divider::before,.library-form-divider::after{content:"";height:1px;background:var(--border);flex:1}
+@media(max-width:480px){.library-tabs{max-width:none}.library-import-row{flex-wrap:wrap}.library-import-row input{flex-basis:100%!important}.library-import-row button{width:100%}#libraryCreatePanel textarea{min-height:180px}}
 </style>
 </head>
 <body>
@@ -262,26 +280,36 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
       </div>
     </section>
     <section id="tab-library" class="hidden">
-      <div class="card">
-        <h2>Add a Spanish Lesson</h2>
-<p>Choose either of the two ways below to add Spanish reading material.</p>
-        <label for="lessonUrl"><strong>A. Import from a website</strong></label><p>Paste a Spanish article URL and click Import URL.</p>
-        <div class="row">
-          <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1" />
-          <button id="importUrlBtn">Import URL</button>
-        </div>
-        <div style="text-align:center;margin:18px 0;color:var(--text);font-weight:700">— OR —</div><label for="lessonBody"><strong>B. Paste Spanish text</strong></label><p>Copy and paste your own Spanish article, story or dialogue below. Imported text also appears here for review.</p>
-        <textarea id="lessonBody" placeholder="Paste your Spanish article, story, or dialogue here..."></textarea>
-        <label for="lessonTitle"><strong>Give this a title (optional)</strong></label>
-        <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy" />
-        <div class="row">
-          <button id="saveLessonBtn" class="primary">Save & Open</button>
+      <div class="library-header">
+        <h1>Library</h1>
+        <div class="library-tabs" role="tablist" aria-label="Library views">
+          <button type="button" id="libraryLessonsTab" role="tab" aria-selected="true" aria-controls="libraryLessonsPanel" data-library-view="lessons" class="active">My Lessons</button>
+          <button type="button" id="libraryCreateTab" role="tab" aria-selected="false" aria-controls="libraryCreatePanel" data-library-view="create" tabindex="-1">Create Lesson</button>
         </div>
       </div>
-
-      <div class="card">
-        <h2>Your Lessons</h2>
+      <div id="libraryLessonsPanel" class="card" role="tabpanel" aria-labelledby="libraryLessonsTab">
+        <div class="library-panel-heading">
+          <h2>My Lessons</h2>
+          <button type="button" class="primary" id="createLessonShortcut">+ Create lesson</button>
+        </div>
         <div id="lessonsList"></div>
+      </div>
+      <div id="libraryCreatePanel" class="card hidden" role="tabpanel" aria-labelledby="libraryCreateTab">
+        <h2>Create Lesson</h2>
+        <label for="lessonUrl"><strong>Import from a website</strong></label>
+        <p class="muted">Paste a website URL to import its text for review.</p>
+        <div class="row library-import-row">
+          <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1">
+          <button type="button" id="importUrlBtn">Import URL</button>
+        </div>
+        <div class="library-form-divider"><span>Or paste your own text</span></div>
+        <label for="lessonTitle"><strong>Lesson title (optional)</strong></label>
+        <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy">
+        <label for="lessonBody"><strong>Lesson content</strong></label>
+        <textarea id="lessonBody" dir="auto" placeholder="Paste your article, story or dialogue here..."></textarea>
+        <div class="row">
+          <button type="button" id="saveLessonBtn" class="primary">Save &amp; Open</button>
+        </div>
       </div>
     </section>
 
@@ -737,7 +765,39 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
       flashcards: document.getElementById("tab-flashcards")
     };
 
-    function navigate(tab) {
+    const libraryViewButtons = Array.from(document.querySelectorAll("[data-library-view]"));
+    function setLibraryView(view) {
+      const create = view === "create";
+      document.getElementById("libraryLessonsPanel").classList.toggle("hidden", create);
+      document.getElementById("libraryCreatePanel").classList.toggle("hidden", !create);
+      libraryViewButtons.forEach(button => {
+        const active = button.dataset.libraryView === (create ? "create" : "lessons");
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+      });
+      if (!create) renderLessons();
+    }
+    libraryViewButtons.forEach((button, index) => {
+      button.addEventListener("click", () => setLibraryView(button.dataset.libraryView));
+      button.addEventListener("keydown", event => {
+        let next;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") next = 1-index;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = 1;
+        else return;
+        event.preventDefault();
+        const target = libraryViewButtons[next];
+        setLibraryView(target.dataset.libraryView);
+        target.focus();
+      });
+    });
+    document.getElementById("createLessonShortcut").addEventListener("click", () => {
+      setLibraryView("create");
+      document.getElementById("libraryCreateTab").focus();
+    });
+
+    function navigate(tab, libraryView = "lessons") {
         const btn = tabButtons.find(b => b.dataset.tab === tab);
         if (!btn || (tab !== "reader" && !mayLeaveEditor())) return false;
         if (tab !== "reader") readerNotice("");
@@ -752,7 +812,7 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
-        if (tab === "library" && typeof renderLessons === "function") renderLessons();
+        if (tab === "library") setLibraryView(libraryView);
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") renderVocab();
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
@@ -1063,7 +1123,7 @@ function renderFlashcard() {
       }
     });
 
-    document.getElementById("startReadingBtn")?.addEventListener("click", () => { document.querySelector('nav button[data-tab="library"]')?.click(); window.scrollTo(0,0); });
+    document.getElementById("startReadingBtn")?.addEventListener("click", () => navigate("library", "create"));
     // Start on the dashboard after refresh.
 
     (() => {
