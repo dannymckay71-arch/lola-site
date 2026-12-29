@@ -569,6 +569,33 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
  .journey-steps li:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-15px;transform:rotate(135deg)}
 }
 @media(max-width:360px){.lola-topbar nav button{font-size:.72rem;gap:3px}.lola-topbar nav .ui-icon{width:16px;height:16px}}
+
+/* Unified practice workspace: preserve both existing panels and their data. */
+.journey-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lola-topbar nav button[data-tab="flashcards"]{flex:1.5}
+.practice-heading{max-width:760px;margin:0 auto 18px}
+.practice-heading h1{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.035em;font-weight:650;line-height:1.2;margin:0 0 12px}
+.practice-tabs{display:flex;gap:4px;background:var(--neutral-soft);border-radius:11px;padding:4px;max-width:430px}
+.practice-tabs button{flex:1;min-height:42px;padding:8px 12px;background:transparent;border:1px solid transparent;color:var(--muted);font-weight:650;border-radius:8px}
+.practice-tabs button.active{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow);color:#204AB3}
+.practice-tabs button:not(.active):hover{background:#E2EBFF;color:#204AB3}
+#practiceWorkspace:has(#tab-vocab:not(.hidden)){height:calc(100vh - var(--topbar-height,140px) - 38px);height:calc(100dvh - var(--topbar-height,140px) - 38px);display:flex;flex-direction:column;min-height:0}
+#practiceWorkspace:has(#tab-vocab:not(.hidden)) .practice-heading{margin:0 0 14px;max-width:none;flex:none}
+#practiceWorkspace #tab-vocab:not(.hidden){height:auto;flex:1 1 0;min-height:0}
+@media(max-width:900px){
+ .lola-topbar nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .lola-topbar nav button{grid-column:span 2}
+ .lola-topbar nav button[data-tab="flashcards"],.lola-topbar nav button[data-tab="progress"]{grid-column:span 3}
+}
+@media(max-width:650px){
+ .journey-steps{grid-template-columns:1fr}
+ .practice-heading{margin-bottom:12px}
+ .practice-tabs{max-width:none}
+ .practice-tabs button{font-size:.84rem;padding:8px 5px;min-height:40px}
+ #practiceWorkspace:has(#tab-vocab:not(.hidden)){height:calc(100vh - var(--topbar-height,140px) - 30px);height:calc(100dvh - var(--topbar-height,140px) - 30px)}
+ #practiceWorkspace:has(#tab-vocab:not(.hidden)) .practice-heading{margin-bottom:10px}
+}
+@media(max-height:450px){#practiceWorkspace:has(#tab-vocab:not(.hidden)) .practice-heading h1{font-size:1.1rem;margin-bottom:4px}.practice-tabs button{min-height:32px;padding:4px}}
 </style>
 </head>
 <body>
@@ -590,8 +617,7 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
     <button type="button" data-tab="home" class="active" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button>
     <button type="button" data-tab="library"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 4 15-4 1z"/></svg><span>Lessons</span></button>
     <button type="button" data-tab="reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Reader</span></button>
-    <button type="button" data-tab="vocab"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M8 3v2m-3 0c0 5 4 8 8 10M12 5c0 5-4 8-8 10m10 6 4-10 4 10m-7-3h6"/></svg><span>Vocabulary</span></button>
-    <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Flashcards</span></button>
+    <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Vocabulary &amp; Practice</span></button>
     <button type="button" data-tab="progress"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg><span>My Progress</span></button>
   </nav>
   </div>
@@ -611,15 +637,11 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
           </button></li>
           <li><button type="button" data-journey-go="reader">
             <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span>
-            <strong>Read at your own pace</strong><span>Select and save words as Known or Still Learning.</span>
-          </button></li>
-          <li><button type="button" data-journey-go="vocab">
-            <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M8 3v2m-3 0c0 5 4 8 8 10M12 5c0 5-4 8-8 10m10 6 4-10 4 10m-7-3h6"/></svg></span>
-            <strong>Build your vocabulary</strong><span>Review and manage your saved word lists.</span>
+            <strong>Read and save words</strong><span>Read at your own pace. Select words as Known or Still Learning.</span>
           </button></li>
           <li><button type="button" data-journey-go="flashcards">
             <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span>
-            <strong>Practise flashcards</strong><span>Review saved words and test your recall.</span>
+            <strong>Practise vocabulary</strong><span>Review saved words with flashcards and manage your word lists.</span>
           </button></li>
           <li><button type="button" data-journey-go="progress">
             <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg></span>
@@ -712,7 +734,15 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
       </div>
     </section>
 
-    <section id="tab-vocab" class="hidden">
+    <div id="practiceWorkspace" class="hidden">
+      <div class="practice-heading">
+        <h1>Vocabulary &amp; Practice</h1>
+        <div class="practice-tabs" role="tablist" aria-label="Vocabulary and practice views">
+          <button type="button" id="practiceFlashTab" role="tab" aria-selected="true" aria-controls="tab-flashcards" data-practice-view="flashcards" class="active">Practise flashcards</button>
+          <button type="button" id="practiceVocabTab" role="tab" aria-selected="false" aria-controls="tab-vocab" data-practice-view="vocab" tabindex="-1">Manage vocabulary</button>
+        </div>
+      </div>
+      <section id="tab-vocab" class="hidden" role="tabpanel" aria-labelledby="practiceVocabTab">
       <div class="card">
         <h2>Saved Words & Phrases</h2>
         <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Known (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Still learning (0)</button></div>
@@ -720,10 +750,9 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
       </div>
     </section>
 
-    <section id="tab-flashcards" class="hidden">
+      <section id="tab-flashcards" class="hidden" role="tabpanel" aria-labelledby="practiceFlashTab">
       <div class="flash-workspace">
         <div id="flashSetup" class="card flash-setup">
-          <h1>Flashcard Practice</h1>
           <p id="flashSessionSummary" class="flash-summary hidden" role="status"></p>
           <fieldset>
             <legend>Vocabulary selection</legend>
@@ -770,7 +799,8 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
           <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <div id="wordPopover" class="popover hidden">
@@ -1463,7 +1493,7 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
     });
 
     function navigate(tab, libraryView = "lessons") {
-        const btn = tabButtons.find(b => b.dataset.tab === tab);
+        const btn = tabButtons.find(b => b.dataset.tab === (tab === "vocab" ? "flashcards" : tab));
         if (!btn || (tab !== "reader" && !mayLeaveEditor())) return false;
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
         if (tab !== "reader") readerNotice("");
@@ -1478,6 +1508,9 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
+        const inPractice=tab==="vocab"||tab==="flashcards";
+        document.getElementById("practiceWorkspace").classList.toggle("hidden",!inPractice);
+        if(inPractice) syncPracticeView(tab);
         if (tab === "home" || tab === "progress") renderDashboard();
         if (tab === "progress") refreshGoalFields();
         if (tab === "library") setLibraryView(libraryView);
@@ -1487,6 +1520,25 @@ button.dash-stat:nth-child(3):hover{background:#FFC54E;border-color:#E2A119}
         try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
         window.scrollTo(0,0); if(tab==="reader"){ rememberLastLesson();restoreReadingPosition();startReadingClock(); } return true;
     }
+    const practiceViewButtons=Array.from(document.querySelectorAll("[data-practice-view]"));
+    function syncPracticeView(view) {
+      practiceViewButtons.forEach(button=>{
+        const active=button.dataset.practiceView===view;
+        button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active));button.tabIndex=active?0:-1;
+      });
+    }
+    practiceViewButtons.forEach((button,index)=>{
+      button.addEventListener("click",()=>navigate(button.dataset.practiceView));
+      button.addEventListener("keydown",event=>{
+        let next;
+        if(event.key==="ArrowRight"||event.key==="ArrowLeft")next=1-index;
+        else if(event.key==="Home")next=0;
+        else if(event.key==="End")next=practiceViewButtons.length-1;
+        else return;
+        event.preventDefault();const target=practiceViewButtons[next];
+        if(navigate(target.dataset.practiceView))target.focus();
+      });
+    });
     const journeyGuide=document.getElementById("learningJourney");
     try {if(localStorage.getItem("lola_journey_collapsed")==="1")journeyGuide.open=false;}catch(_){}
     journeyGuide.addEventListener("toggle",()=>{try{localStorage.setItem("lola_journey_collapsed",journeyGuide.open?"0":"1");}catch(_){}});
