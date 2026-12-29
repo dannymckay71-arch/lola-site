@@ -1207,6 +1207,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 }
 
 
+
+#goalSettingsDialog{position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px rgba(36,36,38,.20)}
+#goalSettingsDialog::backdrop{background:rgba(36,36,38,.48)}
+#goalSettingsDialog h2{font-size:1.25rem;line-height:1.35;margin:0 0 20px}
+#goalSettingsDialog .goal-form{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
+#goalSettingsDialog label{display:block;font-size:.88rem;font-weight:650;color:var(--text)}
+#goalSettingsDialog input{display:block;margin:6px 0 0;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;background:#fff;color:var(--text);font-size:1rem}
+#goalSettingsDialog .dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#goalSettingsDialog .dialog-actions button{min-height:42px;padding:9px 18px;border-radius:8px;font-weight:650}
+#goalSettingsDialog #saveGoalsBtn{background:var(--text);border-color:var(--text);color:#fff}
+#goalSettingsDialog .goal-dialog-note{font-size:.82rem;line-height:1.45;margin:14px 0 0}
+#goalSettingsDialog .goal-dialog-status{font-size:.86rem;color:var(--accent-dark);margin:0}
+#goalSettingsDialog .goal-dialog-status:empty{display:none}
+@media(max-width:480px){#goalSettingsDialog{padding:22px}#goalSettingsDialog .dialog-actions button{flex:1 1 auto}}
+
 /* Native HTML dialog styled by Lola, rather than a browser-origin prompt. */
 #vocabConfirmDialog{position:fixed;inset:0;margin:auto;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px rgba(36,36,38,.20)}
 #vocabConfirmDialog::backdrop{background:rgba(36,36,38,.48)}
@@ -1366,9 +1381,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
           </button></li>
           <li><button type="button" data-journey-go="progress">
             <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg></span>
-            <strong>View My Progress</strong><span>Track activity and adjust your goals.</span>
+            <strong>View My Progress</strong><span>Track your activity and consistency.</span>
           </button></li>
         </ol>
+  </dialog>
+  <dialog id="goalSettingsDialog" aria-labelledby="goalDialogTitle">
+    <h2 id="goalDialogTitle">Edit daily goals</h2>
+    <form id="goalForm" class="goal-form"><label>Reading minutes<input id="goalRead" type="number" min="1" max="120" step="1" required value="10"></label><label>Distinct flashcards<input id="goalCards" type="number" min="1" max="100" step="1" required value="20"></label><label>New vocabulary entries<input id="goalWords" type="number" min="1" max="50" step="1" required value="10"></label><p id="goalSettingsStatus" class="goal-dialog-status" role="status"></p><div class="dialog-actions"><button type="button" id="cancelGoalsBtn">Cancel</button><button class="primary" id="saveGoalsBtn" type="submit">Save goals</button></div></form><p class="muted goal-dialog-note">Changes apply to today and future days. Previous daily goals are preserved.</p>
   </dialog>
   <main>
     <section id="tab-home">
@@ -1380,7 +1399,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       </div>
       <div class="dashboard-today">
       <div class="dash-panel today-goals-panel">
-        <div class="dash-panel-heading"><h2>Today's goals</h2><div class="dash-goal-actions"><button type="button" class="dash-link" id="editGoalsBtn">Edit goals</button><span id="dashGoalCount" class="dash-count">—</span></div></div>
+        <div class="dash-panel-heading"><h2>Today's goals</h2><div class="dash-goal-actions"><button type="button" class="dash-link" id="editGoalsBtn" aria-haspopup="dialog" aria-controls="goalSettingsDialog">Edit goals</button><span id="dashGoalCount" class="dash-count">—</span></div></div>
         <div class="dash-meter" role="progressbar" aria-label="Daily goals achieved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="dashMeterFill"></div></div>
         <div id="dashGoals" class="dash-goals"></div>
       </div>
@@ -1396,7 +1415,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your last 30 days of learning</p></div><button type="button" data-go="home" class="dash-link">← Dashboard</button></div>
       <div class="dash-panel"><div class="dash-panel-heading"><h2>Activity history</h2><span id="progressDayCount" class="muted"></span></div><div id="progressDays" class="dash-history"></div><div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div></div>
       <div class="dash-panel"><h2>Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Reading time is estimated from active Reader use. Earlier lesson completions remain in your activity history.</p></div>
-      <div class="dash-panel" id="goalSettings"><h2>Daily goals</h2><form id="goalForm" class="goal-form"><label>Reading minutes<input id="goalRead" type="number" min="1" max="120" step="1" required value="10"></label><label>Distinct flashcards<input id="goalCards" type="number" min="1" max="100" step="1" required value="20"></label><label>New vocabulary entries<input id="goalWords" type="number" min="1" max="50" step="1" required value="10"></label><button class="primary" id="saveGoalsBtn" type="submit">Save goals</button></form><p id="goalSettingsStatus" class="muted" role="status"></p><p class="muted dash-message">Changes apply to today and future days. Previous daily goals are preserved.</p></div>
     </section>
     <section id="tab-library" class="hidden">
       <div class="library-header">
@@ -1786,14 +1804,31 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     function refreshGoalFields(){
       const g=getGoals();for(const [k,id] of Object.entries({read:"goalRead",cards:"goalCards",words:"goalWords"}))document.getElementById(id).value=g[k];
     }
+    const goalDialog=document.getElementById("goalSettingsDialog");
+    let goalDialogOwner=null, goalDialogSession=0;
+    function setGoalSaving(value){
+      goalSaving=value;
+      for(const id of ["goalRead","goalCards","goalWords","saveGoalsBtn","cancelGoalsBtn"])document.getElementById(id).disabled=value;
+    }
     document.getElementById("goalForm").onsubmit=async event=>{
-      event.preventDefault();if(goalSaving)return;
+      event.preventDefault();if(goalSaving||!goalDialog.open||goalDialogOwner!==(currentUser?.uid||null))return;
       const goals=validGoals({read:document.getElementById("goalRead").value,cards:document.getElementById("goalCards").value,words:document.getElementById("goalWords").value});
-      const owner=currentUser?.uid||null;goalSaving=true;document.getElementById("saveGoalsBtn").disabled=true;
+      const owner=goalDialogOwner, session=goalDialogSession;setGoalSaving(true);
+      document.getElementById("goalSettingsStatus").textContent="";
       const ok=await updateProgress(owner,history=>{const next={...history,_goals:goals},today=localDay();if(next[today])next[today]={...next[today],targets:goals};return next;});
-      goalSaving=false;document.getElementById("saveGoalsBtn").disabled=false;document.getElementById("goalSettingsStatus").textContent=ok?"Goals saved.":"Could not save goals. Try again.";
+      setGoalSaving(false);
+      if(!goalDialog.open||session!==goalDialogSession)return;
+      if(ok){goalDialog.close("save");}
+      else document.getElementById("goalSettingsStatus").textContent="Could not save goals. Try again.";
     };
-    document.getElementById("editGoalsBtn").onclick=()=>{navigate("progress");refreshGoalFields();document.getElementById("goalRead").focus();};
+    document.getElementById("editGoalsBtn").onclick=()=>{
+      if(goalDialog.open||goalSaving||!authReady||(currentUser&&!cloudReady))return;
+      goalDialogOwner=currentUser?.uid||null;goalDialogSession++;
+      refreshGoalFields();document.getElementById("goalSettingsStatus").textContent="";
+      goalDialog.showModal();document.getElementById("goalRead").focus();
+    };
+    document.getElementById("cancelGoalsBtn").onclick=()=>{if(!goalSaving)goalDialog.close("cancel");};
+    goalDialog.oncancel=event=>{if(goalSaving)event.preventDefault();};
     function renderDashboard() {
       const ready=authReady&&(!currentUser||cloudReady), history=ready?getProgress():{}, now=new Date(), today=localDay(now);
       const goals=getGoals(history), counts=activityCounts(history[today]);
@@ -2467,7 +2502,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         document.getElementById("practiceWorkspace").classList.toggle("hidden",!inPractice);
         if(inPractice) syncPracticeView(tab);
         if (tab === "home" || tab === "progress") renderDashboard();
-        if (tab === "progress") refreshGoalFields();
         if (tab === "library") setLibraryView(libraryView);
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
@@ -3126,7 +3160,7 @@ function vocabBuckets() {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
+      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(!user)restoreLastLesson();
       if (accountChanged) { resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
