@@ -1377,7 +1377,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     <div class="auth-bar">
       <span id="syncStatus"><span class="status-dot" id="syncDot"></span> <span id="syncText">Demo mode · no login</span></span>
       <div class="account-actions">
-        <button id="demoTourBtn" class="primary">▶ 55-second tour</button>
+        <button id="demoTourBtn" class="primary">▶ 56-second tour</button>
         <button id="demoResetBtn" type="button">Reset demo</button>
       <button type="button" id="openLearningGuide" class="guide-help" aria-haspopup="dialog" aria-controls="learningJourney"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8.8c0 2-3 2.5-3 4M12 17h.01"/></svg><span>Help</span></button>
       </div>
@@ -3880,27 +3880,52 @@ function vocabBuckets(filter="all") {
     });
 
 
-    let demoTourTimer=null,demoTourStart=0,demoFlipTimer=null;
+    // Use the same recorded female narrator as the welcome video, not device TTS.
+    const tourAudio=new Audio("./tour-narration.mp3");
+    tourAudio.preload="auto";
+    let demoTourTimer=null,demoTourStart=0,demoTourActive=false,demoTourIndex=0,demoTourFallback=false;
     const tourCaption=document.getElementById("demoTourCaption");
+    const tourStepLabel=document.getElementById("demoTourStep");
+    const tourText=document.getElementById("demoTourText");
+    const tourStop=document.getElementById("demoStopTour");
     function stopDemoTour(){
-      clearTimeout(demoTourTimer);clearTimeout(demoFlipTimer);demoTourTimer=null;tourCaption.classList.add("hidden");document.getElementById("demoStopTour").textContent="Stop tour";
+      demoTourActive=false;clearInterval(demoTourTimer);demoTourTimer=null;
+      tourAudio.pause();tourAudio.currentTime=0;
+      tourCaption.classList.add("hidden");tourStop.textContent="Stop tour";
       if(window.speechSynthesis)window.speechSynthesis.cancel();
     }
     const tourSteps=[
-      [0,"Meet Lola. We have skipped login for this demo. All the lessons and vocabulary here are examples.",()=>navigate("home")],
-      [8,"Create a lesson by importing a Spanish article from a website, or paste your own text.",()=>navigate("library","create")],
-      [15,"Or choose one of your saved lessons. Read a little Spanish every day, at your own pace.",()=>navigate("library","lessons")],
-      [23,"Select an unfamiliar word or phrase to see the meaning, hear it, and mark it Know or Don't Know.",()=>{currentLessonId=state.lessons.find(l=>l.id==="demo-cafe")?.id||state.lessons[0]?.id;navigate("reader");openWord("camarero");}],
-      [33,"Your saved vocabulary becomes flashcards. Practise the words you don't know, known words, or a mixture.",()=>{dismissWordPopover();navigate("flashcards");}],
-      [41,"Flip a card to check the translation. Repeat unfamiliar words until they become familiar.",()=>{const key=Object.keys(state.vocab).find(k=>state.vocab[k].status==="learning")||Object.keys(state.vocab)[0];if(key){flashSession={cards:[{key,direction:"target-native",result:null}],index:0,initialCount:1};renderFlashcard();demoFlipTimer=setTimeout(()=>{if(flashSession?.cards?.length===1)document.getElementById("flipFlashBtn").click();},2700);}}],
-      [47,"Build a daily reading habit and recognise more Spanish in context. Now explore Lola yourself—try anything, without logging in.",()=>{flashSession=null;renderFlashcard();navigate("home");}],
+      [0,"Meet Lola. We have skipped login. All the data here is for demonstration.",()=>navigate("home")],
+      [8.6,"Create a lesson by importing an article or pasting your own text.",()=>navigate("library","create")],
+      [14.4,"Or open a saved lesson. Read at your own pace.",()=>navigate("library","lessons")],
+      [19.8,"Select a word or phrase to see its meaning, hear pronunciation and mark Know or Don't Know.",()=>{currentLessonId=state.lessons.find(l=>l.id==="demo-cafe")?.id||state.lessons[0]?.id;navigate("reader");openWord("camarero");}],
+      [27,"Practise saved words using flashcards, by vocabulary list or category.",()=>{dismissWordPopover();navigate("flashcards");}],
+      [33.3,"Try to recall the translation before flipping the card.",()=>{const key=Object.keys(state.vocab).find(k=>state.vocab[k].status==="learning")||Object.keys(state.vocab)[0];if(key){flashSession={cards:[{key,direction:"target-native",result:null}],index:0,initialCount:1};renderFlashcard();}}],
+      [37.5,"Repeat unfamiliar words until they become familiar.",()=>{const card=flashSession?.cards?.[0];if(card){card.flipped=true;renderFlashcard();}}],
+      [41.6,"Track reading, vocabulary and practice. Consistency helps you learn words in context.",()=>{flashSession=null;renderFlashcard();navigate("progress");}],
+      [48,"Now explore Lola yourself. Click anything and try the lessons and flashcards. No login needed.",()=>navigate("home")],
     ];
-    document.getElementById("demoStopTour").onclick=stopDemoTour;
+    function finishDemoTour(){
+      demoTourActive=false;clearInterval(demoTourTimer);demoTourTimer=null;tourStop.textContent="Explore Lola";
+    }
+    function advanceDemoTour(){
+      if(!demoTourActive)return;
+      const elapsed=demoTourFallback?(performance.now()-demoTourStart)/1000:tourAudio.currentTime;
+      while(demoTourIndex<tourSteps.length&&elapsed>=tourSteps[demoTourIndex][0]){
+        const [,caption,show]=tourSteps[demoTourIndex++];
+        tourCaption.style.top=demoTourIndex===4?"12px":"";tourCaption.style.bottom=demoTourIndex===4?"auto":"";
+        show();tourStepLabel.textContent="Lola walkthrough · "+demoTourIndex+" / "+tourSteps.length+(demoTourFallback?" · captions only":"");tourText.textContent=caption;
+      }
+      if(demoTourFallback&&elapsed>=56)finishDemoTour();
+    }
+    tourAudio.addEventListener("ended",()=>{advanceDemoTour();finishDemoTour();});
+    tourAudio.addEventListener("timeupdate",advanceDemoTour);
+    tourStop.onclick=stopDemoTour;
     document.getElementById("demoTourBtn").onclick=()=>{
-      stopDemoTour();if(!mayLeaveEditor())return;demoTourStart=performance.now();tourCaption.classList.remove("hidden");let i=0;
-      const step=()=>{if(i===tourSteps.length){demoTourTimer=null;document.getElementById("demoStopTour").textContent="Explore Lola";if(window.speechSynthesis)window.speechSynthesis.cancel();return;}const [seconds,caption,show]=tourSteps[i++];tourCaption.style.top=i===4?"12px":"";tourCaption.style.bottom=i===4?"auto":"";show();document.getElementById("demoTourStep").textContent="Lola walkthrough · "+i+" / "+tourSteps.length;document.getElementById("demoTourText").textContent=caption;
-      if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=="undefined"){window.speechSynthesis.cancel();const voice=new SpeechSynthesisUtterance(caption);voice.lang="en-GB";voice.rate=1.13;window.speechSynthesis.speak(voice);}
-      demoTourTimer=setTimeout(step,Math.max(0,(i===tourSteps.length?55:tourSteps[i][0])*1000-(performance.now()-demoTourStart)));};step();
+      stopDemoTour();if(!mayLeaveEditor())return;
+      demoTourActive=true;demoTourIndex=0;demoTourFallback=false;demoTourStart=performance.now();tourCaption.classList.remove("hidden");
+      advanceDemoTour();demoTourTimer=setInterval(advanceDemoTour,150);
+      tourAudio.play().catch(()=>{if(!demoTourActive)return;demoTourFallback=true;demoTourStart=performance.now();tourStepLabel.textContent+=" · captions only";});
     };
 
     // Start on the dashboard after refresh.
