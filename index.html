@@ -1344,6 +1344,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #swapLanguagesDialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
 #vocabBulkSwap{font-size:.86rem;min-height:38px;padding:7px 10px}
 @media(max-width:650px){#swapLanguagesDialog{padding:14px}#swapLanguagesPreview :is(th,td){padding:7px 4px;font-size:.8rem}#swapLanguagesPreview :is(th,td):first-child{width:38px}#vocabBulkSwap{font-size:.79rem;min-height:34px;padding:6px 8px}}
+/* Three compact row actions; keep word and translation columns clear. */
+#vocabList .vocab-table th:nth-child(4){width:140px}
+.flash-session .flash-management{flex-wrap:wrap}
+#categoryCurrent{margin:0 0 12px;overflow-wrap:anywhere}
+@media(max-width:650px){#vocabList .vocab-table th:nth-child(4){width:116px}#vocabList .vocab-table th:nth-child(2){width:29%}#vocabList .vocab-actions .vocab-icon-btn{width:34px;min-width:32px}}
 </style>
 </head>
 <body>
@@ -1396,7 +1401,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       <label for="categoryName">Category name</label><input id="categoryName" type="text" maxlength="80" placeholder="e.g. Bars &amp; Restaurants">
       <div class="category-actions"><button id="categoryCreateBtn" type="button" class="primary">Create category</button><button id="categoryRenameBtn" type="button">Rename</button><button id="categoryDeleteBtn" type="button" class="danger">Delete category</button></div>
     </div>
-    <div id="categoryBulkFields" class="hidden"><div class="category-picker"><label for="categoryBulkInput">Categories</label><input id="categoryBulkInput" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="categoryBulkSelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div><div class="category-actions"><button type="button" id="categoryBulkAdd" class="primary">Add to selected</button><button type="button" id="categoryBulkRemove">Remove from selected</button></div></div>
+    <div id="categoryBulkFields" class="hidden"><p id="categoryCurrent" class="hidden muted"></p><div class="category-picker"><label for="categoryBulkInput">Categories</label><input id="categoryBulkInput" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="categoryBulkSelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div><div class="category-actions"><button type="button" id="categoryBulkAdd" class="primary">Add to selected</button><button type="button" id="categoryBulkRemove">Remove from selected</button></div></div>
     <p id="categoryMessage" role="status"></p><div class="dialog-actions"><button type="button" id="categoryClose">Close</button></div>
   </dialog>
   <dialog id="swapLanguagesDialog" aria-labelledby="swapLanguagesTitle">
@@ -1614,7 +1619,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         </div>
         <div id="flashSessionPanel" class="card flash-session hidden">
           <div class="flash-session-header"><div><h1>Flashcard Practice</h1><p id="flashProgress" class="muted" aria-live="polite"></p></div><button type="button" id="endPracticeBtn">End session</button></div>
-          <div id="flashcardArea"></div><div id="flashCategoryTags" class="flash-category-tags"></div>
+          <div id="flashcardArea"></div>
           <div class="flash-face-tools"><button type="button" id="flipFlashBtn">↻ Flip</button><button type="button" id="flashSpeakBtn" aria-label="Speak displayed side">🔊 Speak</button><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button></div>
           <div class="flash-speed"><label for="flashVoiceSpeed">Voice speed</label><input id="flashVoiceSpeed" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="Normal speed"><output id="flashVoiceSpeedValue" for="flashVoiceSpeed">1×</output></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p>
@@ -1623,7 +1628,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
             <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Move to Know</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">Previous</button><button type="button" id="nextCardBtn">Skip</button></div>
-          <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
+          <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
         </div>
       </div>
       </section>
@@ -2849,6 +2854,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       document.getElementById("vocabBulkSwap").disabled=busy||!count;
       const latest=latestImportKeys(),review=document.getElementById("reviewLatestImportBtn");
       review.classList.toggle("hidden",!latest.length);review.disabled=busy;review.textContent="Review latest import ("+latest.length+")";
+      list.querySelectorAll("[data-vocab-category]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Use Assign categories for multiple words":"Add category";});
       list.querySelectorAll("[data-vocab-edit]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Select only one word to edit":"Edit";});
       list.querySelectorAll("[data-vocab-delete]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Use Delete selected to remove multiple words":"Delete";});
       const notice = document.getElementById("vocabMoveNotice");
@@ -2889,10 +2895,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       });
       const items=visibleVocabItems(), busy=vocabBusy();
       const pencil='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Z"/><path d="m13 6 5 5"/></svg>';
+      const addTag='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13l-7 7a2 2 0 0 1-3 0l-7-7V4h9l8 8"/><path d="M7 8h.01M17 2v8m-4-4h8"/></svg>';
       const trash='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>';
       const rows=items.map(([k,v])=>{
         const term=v?.term||k, meaning=v?.meaning||"(no translation)", disabled=busy?"disabled":"";
-        return `<tr><td><input type="checkbox" data-vocab-select="${esc(k)}" aria-label="Select ${esc(term)}" ${disabled}></td><td><strong>${esc(term)}</strong>${categoryList(v.categories).length?'<span class="category-tags">'+categoryList(v.categories).map(t=>'<span class="category-tag">'+esc(t)+'</span>').join("")+'</span>':""}</td><td>${esc(meaning)}</td><td><div class="vocab-actions"><button type="button" class="vocab-icon-btn" aria-label="Edit ${esc(term)}" title="Edit" data-vocab-edit="${esc(k)}" ${disabled}>${pencil}</button><button type="button" class="vocab-icon-btn danger" aria-label="Delete ${esc(term)}" title="Delete" data-vocab-delete="${esc(k)}" ${disabled}>${trash}</button></div></td></tr>`;
+        return `<tr><td><input type="checkbox" data-vocab-select="${esc(k)}" aria-label="Select ${esc(term)}" ${disabled}></td><td><strong>${esc(term)}</strong></td><td>${esc(meaning)}</td><td><div class="vocab-actions"><button type="button" class="vocab-icon-btn" aria-label="Add category to ${esc(term)}" title="Add category" data-vocab-category="${esc(k)}" ${disabled}>${addTag}</button><button type="button" class="vocab-icon-btn" aria-label="Edit ${esc(term)}" title="Edit" data-vocab-edit="${esc(k)}" ${disabled}>${pencil}</button><button type="button" class="vocab-icon-btn danger" aria-label="Delete ${esc(term)}" title="Delete" data-vocab-delete="${esc(k)}" ${disabled}>${trash}</button></div></td></tr>`;
       }).join("");
       const emptyText=entries.length?"No words in this list yet.":"No saved words yet. Select a word or phrase in the Reader to save it.";
       list.innerHTML=`<table class="vocab-table"><thead><tr><th scope="col"><input type="checkbox" data-vocab-select-all aria-label="Select all words in this list"></th><th scope="col">${esc(languages.targetLabel)}</th><th scope="col">${esc(languages.nativeLabel)}</th><th scope="col">Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="muted vocab-empty">'+esc(emptyText)+'</td></tr>'}</tbody></table>`;
@@ -2904,6 +2911,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if(box.checked)vocabSelected.add(box.dataset.vocabSelect);else vocabSelected.delete(box.dataset.vocabSelect);
         updateVocabControls(items);
       });
+      list.querySelectorAll("[data-vocab-category]").forEach(btn=>btn.onclick=()=>{if(vocabSelected.size<=1)openCategoryDialog(false,btn.dataset.vocabCategory);});
       list.querySelectorAll("[data-vocab-edit]").forEach(btn=>btn.onclick=()=>manageVocabEntry(btn.dataset.vocabEdit,false,true));
       list.querySelectorAll("[data-vocab-delete]").forEach(btn=>btn.onclick=()=>manageVocabEntry(btn.dataset.vocabDelete,true,true));
       updateVocabControls(items);
@@ -3073,22 +3081,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       }
       return {vocab:next,registry:categoryNames(next,names),changed};
     }
-    let categoriesPending=false,categoryDialogOwner=null,categoryDialogKeys=[],categoryDeleteArmed=false;
+    let categoriesPending=false,categoryDialogOwner=null,categoryDialogKeys=[],categoryDeleteArmed=false,categorySingleKey=null;
     const catEl=id=>document.getElementById(id);
-    function openCategoryDialog(bulk=false){
-      if(vocabBusy()||categoriesPending||(bulk&&!vocabSelected.size))return;
-      categoryDialogOwner=currentUser?.uid||null;categoryDialogKeys=bulk?[...vocabSelected]:[];categoryDeleteArmed=false;
-      catEl("categoryDialogTitle").textContent=bulk?"Categorise "+categoryDialogKeys.length+" selected "+(categoryDialogKeys.length===1?"word":"words"):"Manage categories";
-      catEl("categoryBulkFields").classList.toggle("hidden",!bulk);catEl("categoryManageFields").classList.toggle("hidden",bulk);
+    function openCategoryDialog(bulk=false,singleKey=null){
+      const single=singleKey!==null,entry=single&&Object.hasOwn(state.vocab||{},singleKey)?state.vocab[singleKey]:null;
+      if(vocabBusy()||categoriesPending||catEl("categoryDialog").open||(single&&!entry)||(bulk&&!single&&!vocabSelected.size))return;
+      const assignment=bulk||single;
+      categoryDialogOwner=currentUser?.uid||null;categoryDialogKeys=single?[singleKey]:bulk?[...vocabSelected]:[];categoryDeleteArmed=false;categorySingleKey=single?singleKey:null;
+      catEl("categoryDialogTitle").textContent=single?'Add category to “'+(entry.term||singleKey)+'”':bulk?"Categorise "+categoryDialogKeys.length+" selected "+(categoryDialogKeys.length===1?"word":"words"):"Manage categories";
+      catEl("categoryBulkFields").classList.toggle("hidden",!assignment);catEl("categoryManageFields").classList.toggle("hidden",assignment);
+      catEl("categoryCurrent").classList.toggle("hidden",!single);
+      const current=categoryList(entry?.categories);
+      catEl("categoryCurrent").textContent=single?"Current categories: "+(current.join("; ")||"None"):"";
+      catEl("categoryBulkRemove").classList.toggle("hidden",single);catEl("categoryBulkAdd").textContent=single?"Add category":"Add to selected";
       catEl("categoryMessage").textContent="";catEl("categoryName").value="";catEl("categoryExisting").value="";fillCategoryFilter("categoryExisting",false);
-      setCategoryInput("categoryBulkInput","categoryBulkSelect",[]);catEl("categoryDeleteBtn").textContent="Delete category";catEl("categoryDialog").showModal();
+      setCategoryInput("categoryBulkInput","categoryBulkSelect",[]);
+      if(single){catEl("categoryBulkSelect").innerHTML='<option value="">Choose an existing category</option>'+categoryNames().filter(n=>!current.some(t=>categoryKey(t)===categoryKey(n))).map(n=>'<option value="cat:'+esc(categoryKey(n))+'">'+esc(n)+'</option>').join("");catEl("categoryBulkSelect").value="";}
+      catEl("categoryDeleteBtn").textContent="Delete category";catEl("categoryDialog").showModal();
     }
     catEl("manageCategoriesBtn").onclick=()=>openCategoryDialog(false);catEl("vocabBulkCategory").onclick=()=>openCategoryDialog(true);
     catEl("categoryClose").onclick=()=>{if(!categoriesPending)catEl("categoryDialog").close();};
     catEl("categoryDialog").addEventListener("cancel",e=>{if(categoriesPending)e.preventDefault();});
     catEl("categoryExisting").onchange=()=>{categoryDeleteArmed=false;catEl("categoryDeleteBtn").textContent="Delete category";catEl("categoryMessage").textContent="";const name=categoryNames().find(n=>"cat:"+categoryKey(n)===catEl("categoryExisting").value);catEl("categoryName").value=name||"";};
     async function saveCategoryAction(action){
-      if(vocabBusy()||categoriesPending||categoryDialogOwner!==(currentUser?.uid||null))return;
+      if(vocabBusy()||categoriesPending||categoryDialogOwner!==(currentUser?.uid||null)||(categorySingleKey!==null&&action!=="bulkAdd"))return;
       const old=categoryNames().find(n=>"cat:"+categoryKey(n)===catEl("categoryExisting").value)||"";
       if(action==="delete"&&!old){catEl("categoryMessage").textContent="Choose a category first.";return;}
       if(action==="delete"&&!categoryDeleteArmed){categoryDeleteArmed=true;catEl("categoryDeleteBtn").textContent="Confirm delete";catEl("categoryMessage").textContent='Remove "'+old+'" from all words? No words or translations will be deleted.';return;}
@@ -3099,7 +3115,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         const result=await commitCategoryChange(categoryDialogOwner,(vocab,registry)=>changeCategory(vocab,registry,action,old,name,categoryDialogKeys));
         if(!result)return;
         categoryDeleteArmed=false;catEl("categoryDeleteBtn").textContent="Delete category";
-        if(action.startsWith("bulk")){vocabNotice="Categories updated for "+result.changed.length+" words.";vocabNoticeError=false;catEl("categoryDialog").close();}
+        if(action.startsWith("bulk")){
+          if(categorySingleKey!==null&&!result.changed.length){catEl("categoryMessage").textContent="That category is already assigned to this word.";return;}
+          vocabNotice=categorySingleKey!==null?"Category added.":"Categories updated for "+result.changed.length+" words.";vocabNoticeError=false;catEl("categoryDialog").close();
+        }
         else{catEl("categoryMessage").textContent=action==="create"?"Category created.":action==="rename"?"Category renamed.":"Category removed. Words preserved.";catEl("categoryName").value="";catEl("categoryExisting").value="";fillCategoryFilter("categoryExisting",false);}
       }catch(e){catEl("categoryMessage").textContent=e?.message||"Could not save categories.";}
       finally{categoriesPending=false;vocabManagementPending=false;buttons.forEach(id=>catEl(id).disabled=false);renderVocab();renderFlashcard();renderReader();}
@@ -3787,7 +3806,6 @@ function vocabBuckets(filter="all") {
       const term = entry.term || key, meaning = entry.meaning || "(No translation saved)";
       const front = nativeFirst ? meaning : term, back = nativeFirst ? term : meaning;
       const frontLang = nativeFirst ? languages.nativeLabel : languages.targetLabel, backLang = nativeFirst ? languages.targetLabel : languages.nativeLabel;
-      catEl("flashCategoryTags").innerHTML=categoryList(entry.categories).map(t=>'<span class="category-tag">'+esc(t)+'</span>').join("");
       document.getElementById("flashProgress").textContent = "Card " + (flashSession.index+1) + " of " + flashSession.cards.length;
       const area = document.getElementById("flashcardArea");
       // Optional flip reveals the other side without rating the card.
@@ -3805,6 +3823,7 @@ function vocabBuckets(filter="all") {
       document.getElementById("endPracticeBtn").disabled = busy;
       const editButton = document.getElementById("editCardBtn"), deleteButton = document.getElementById("deleteCardBtn");
       editButton.disabled = deleteButton.disabled = busy;
+      const addCategoryButton=document.getElementById("addCardCategoryBtn");addCategoryButton.disabled=busy;addCategoryButton.onclick=()=>openCategoryDialog(false,key);
       editButton.onclick = () => manageVocabEntry(key,false);
       deleteButton.onclick = () => manageVocabEntry(key,true);
       const last = flashSession.index === flashSession.cards.length-1;
