@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lola — Spanish Reader</title>
-  <meta name="theme-color" content="#ff6b6b" />
+  <title>Lola — Language Learning</title>
+  <meta name="theme-color" content="#254b3d" />
   <style>
     :root {
       --bg: #faf9f7;
@@ -162,6 +162,49 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 @media(max-width:650px){.lesson-columns,.lesson-item{grid-template-columns:minmax(0,1fr) minmax(100px,35%)}}
 .lesson-actions{display:flex;gap:6px;flex-wrap:wrap}.lesson-actions button{font-size:.8rem;padding:6px 9px}
 .lesson-columns button{background:transparent;border:0;text-align:left;padding:4px 0;color:var(--text);font-weight:700;min-height:32px}
+/* Contemporary hybrid: compact dashboard, persistent navigation, existing reader colours. */
+:root{--bg:#f8f8f4;--surface:#fff;--text:#23382e;--muted:#5f7167;--border:#dce3dc;--accent:#254b3d;--accent-dark:#18392c;--radius:14px}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+.lola-topbar{background:var(--bg);box-shadow:0 1px 0 rgba(37,75,61,.08)}
+.lola-topbar header{padding:16px 20px 12px;border:0;max-width:1120px;flex-wrap:nowrap}
+.brand-copy{align-items:flex-start;gap:5px}
+.brand-copy>span:first-child{font:italic 700 clamp(3.3rem,6vw,4.4rem)/.95 Georgia,serif;letter-spacing:-.055em;color:var(--accent)}
+.brand-copy>span:first-child:after{content:none}
+.brand-motto{font-size:.82rem;color:var(--accent);white-space:nowrap;letter-spacing:.01em}
+.brand-stripe{display:flex;width:112px;height:8px;margin-top:3px;border-radius:1px;overflow:hidden}
+.brand-stripe i{background:#aa151b;flex:1}.brand-stripe i:nth-child(2){background:#f1bf00;flex:2}
+.auth-bar{gap:12px;justify-content:flex-end;flex-wrap:wrap}.language-label{font-size:.86rem;font-weight:600}
+.lola-topbar nav{max-width:1120px;padding:7px 20px 13px;border:0;gap:5px;flex-wrap:nowrap}
+nav button{border:0;background:#e8eee7;color:#42584b;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:600;border-radius:9px}
+nav button.active{background:var(--accent);color:white}nav button:not(.active):hover{background:#dce7dc}
+.ui-icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:1120px;padding:22px 20px 0}
+.lola-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);min-height:0;background:#eef2eb;align-items:stretch;gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:22px}
+.lola-hero:before{display:none}
+.lola-intro{display:flex;align-items:flex-start;justify-content:center;padding:clamp(22px,3.5vw,42px);min-height:0;max-width:none}
+.lola-intro h1{font:650 clamp(1.85rem,3.4vw,2.75rem)/1.15 system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 12px}
+.lola-intro p{font-size:1rem;color:var(--muted);margin:0;max-width:32rem}
+.lola-hero img{position:relative;inset:auto;z-index:auto;display:block;width:100%;height:100%;min-height:0;max-height:230px;object-fit:cover;object-position:center}
+.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.workspace-card{display:flex;text-align:left;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-height:122px}
+.workspace-card:hover{border-color:var(--accent);background:#f4f7f2}
+.workspace-card .ui-icon{width:24px;height:24px;color:var(--accent);margin-bottom:5px}
+.workspace-card strong{font-size:1.1rem;color:var(--accent)}.workspace-card span{font-size:.9rem;color:var(--muted)}
+.home-lessons{padding:20px}.home-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.home-section-head h2{margin:0;font-size:1.15rem}
+.home-actions{display:flex;gap:8px;flex-wrap:wrap}.home-lesson-list{display:grid;gap:0}
+.home-lesson-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,30%);gap:12px;align-items:center;text-align:left;border:0;border-top:1px solid var(--border);border-radius:0;padding:12px 4px;width:100%;background:transparent}
+.home-lesson-row:hover{background:#f1f5ef}.home-lesson-row span:first-child{overflow-wrap:anywhere}.home-lesson-row .muted{text-align:right}
+.home-lesson-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,30%);gap:12px;padding:0 4px 8px;color:var(--muted);font-size:.86rem;font-weight:600}.home-lesson-head span:last-child{text-align:right}
+.reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.reader-toolbar h2{margin:0;flex:1;min-width:180px}.reader-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+#readerEditor textarea{min-height:260px;line-height:1.65}
+#readerEditor label{font-weight:600;color:var(--text)}
+#readerEditor .row{justify-content:flex-end}
+#readerEditError{color:#a32828;margin-top:10px;font-size:.92rem}
+#readerNotice{color:#216043;margin:8px 0;font-size:.92rem}
+button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #729987;outline-offset:2px}
+@media(max-width:650px){.lola-topbar header{padding:11px 12px 8px;gap:10px;align-items:flex-start;flex-wrap:wrap}.brand-copy>span:first-child{font-size:3rem}.brand-motto{font-size:.75rem}.auth-bar{gap:6px;font-size:.78rem}.auth-bar button{padding:5px 8px;min-height:34px}.language-label{font-size:.8rem}.lola-topbar nav{padding:5px 8px 9px;gap:4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav button{flex-direction:column;gap:3px;font-size:.72rem;padding:5px 1px;min-width:0;min-height:53px}nav .ui-icon{width:18px;height:18px}main{padding:14px 12px 0}.lola-hero{grid-template-columns:minmax(0,1fr) minmax(0,.65fr);margin-bottom:14px}.lola-intro{padding:15px}.lola-intro h1{font-size:1.38rem}.lola-intro p{font-size:.88rem}.lola-hero img{height:100%;max-height:none;object-fit:cover}.workspace-grid{gap:7px;margin-bottom:14px}.workspace-card{min-height:116px;padding:11px;gap:3px}.workspace-card strong{font-size:.95rem}.workspace-card span{font-size:.77rem;line-height:1.35}.home-lessons{padding:13px}.home-lesson-row{font-size:.9rem}}
+@media(max-width:350px){.lola-hero{grid-template-columns:1fr}.lola-hero img{height:100px}.workspace-grid{grid-template-columns:1fr}.workspace-card{min-height:0}}
 </style>
 </head>
 <body>
@@ -169,26 +212,41 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
   <header>
     <div class="brand">
       <div class="logo">L</div>
-      <div class="brand-copy"><span>Lola</span><span class="brand-motto">Listen. Observe. Learn. Apply.</span></div>
+      <div class="brand-copy"><span>Lola</span><span class="brand-motto"><b>L</b>isten · <b>O</b>bserve · <b>L</b>earn · <b>A</b>pply</span><span class="brand-stripe" aria-hidden="true"><i></i><i></i><i></i></span></div>
     </div>
     <div class="auth-bar">
+      <span class="language-label" id="learningLanguageLabel">🇪🇸 Spanish</span>
       <span id="syncStatus"><span class="status-dot" id="syncDot"></span> <span id="syncText">Local Mode</span></span>
       <button id="signInBtn" class="primary">Sign in</button>
       <button id="signOutBtn" class="hidden">Sign out</button>
     </div>
   </header>
 
-  <nav>
-    <button data-tab="home" class="active">Home</button>
-    <button data-tab="library">Library</button>
-    <button data-tab="reader">Reader</button>
-    <button data-tab="vocab">Vocabulary</button>
-    <button data-tab="flashcards">Flashcards</button>
+  <nav aria-label="Main navigation">
+    <button type="button" data-tab="home" class="active" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+    <button type="button" data-tab="library"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 4 15-4 1z"/></svg><span>Library</span></button>
+    <button type="button" data-tab="reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Reader</span></button>
+    <button type="button" data-tab="vocab"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M8 3v2m-3 0c0 5 4 8 8 10M12 5c0 5-4 8-8 10m10 6 4-10 4 10m-7-3h6"/></svg><span>Vocabulary</span></button>
+    <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Flashcards</span></button>
   </nav>
   </div>
 
   <main>
-    <section id="tab-home"><div class="lola-hero"><div class="lola-intro"><h1>Read, Learn and Grow Your Spanish</h1><p>Import Spanish websites, articles or your own text. Highlight unfamiliar words and phrases, translate them, save your vocabulary and practise with flashcards.</p><button type="button" class="primary" id="startReadingBtn">Start Reading</button></div><img src="cafe.png" alt="Traditional Buenos Aires café with a BAR window and checkerboard floor"></div><div class="lola-steps"><div><strong>Read</strong><p>Import or paste Spanish text.</p></div><div><strong>Translate</strong><p>Explore unfamiliar words and phrases.</p></div><div><strong>Save</strong><p>Build your personal vocabulary.</p></div><div><strong>Practise</strong><p>Review with flashcards.</p></div></div></section>
+    <section id="tab-home">
+      <div class="lola-hero">
+        <div class="lola-intro"><h1 id="homeHeadline">Make Spanish part of your day.</h1><p>Your language. Your content. Your pace.</p></div>
+        <img src="cafe.png" alt="Café street scene">
+      </div>
+      <div class="workspace-grid" aria-label="Learning shortcuts">
+        <button type="button" class="workspace-card" data-go="reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><strong>Read</strong><span>Your lessons</span></button>
+        <button type="button" class="workspace-card" data-go="vocab"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11M8 3v2m-3 0c0 5 4 8 8 10M12 5c0 5-4 8-8 10m10 6 4-10 4 10m-7-3h6"/></svg><strong>Learn</strong><span>Your vocabulary</span></button>
+        <button type="button" class="workspace-card" data-go="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><strong>Practise</strong><span>Your flashcards</span></button>
+      </div>
+      <div class="card home-lessons">
+        <div class="home-section-head"><h2>Your lessons</h2><div class="home-actions"><button type="button" data-go="library">View library</button><button type="button" class="primary" id="startReadingBtn">+ Import</button></div></div>
+        <div id="homeLessons" class="home-lesson-list"></div>
+      </div>
+    </section>
     <section id="tab-library" class="hidden">
       <div class="card">
         <h2>Add a Spanish Lesson</h2>
@@ -215,11 +273,26 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
 
     <section id="tab-reader" class="hidden">
       <div class="card">
-        <div class="row" style="justify-content:space-between; margin-top:0; margin-bottom:12px;">
-          <h2 id="readerTitle" style="margin:0;">Select a lesson</h2>
-          <button id="readAloudBtn">Read Aloud</button>
+        <div class="reader-toolbar">
+          <h2 id="readerTitle">Select a lesson</h2>
+          <div class="reader-toolbar-actions">
+            <button type="button" id="editLessonBtn" disabled>Edit</button>
+            <button type="button" id="readAloudBtn">Read Aloud</button>
+          </div>
         </div>
+        <p id="readerNotice" class="hidden" role="status"></p>
         <div id="readerContent" class="reader-text"></div>
+        <form id="readerEditor" class="hidden">
+          <label for="editLessonTitle">Lesson title</label>
+          <input type="text" id="editLessonTitle" required>
+          <label for="editLessonBody">Lesson content</label>
+          <textarea id="editLessonBody" dir="auto" required></textarea>
+          <p id="readerEditError" class="hidden" role="alert"></p>
+          <div class="row">
+            <button type="button" id="cancelLessonBtn">Cancel</button>
+            <button type="submit" id="saveEditedLessonBtn" class="primary">Save</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -275,7 +348,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const LOLA_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDeon2Ov2iBla8CBfKZSjmKRmIbcxb2Oj0",
@@ -303,6 +376,9 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       vocab: {}
     };
 
+    // Language defaults are centralized; existing account data and vocabulary keys remain unchanged.
+    const languages = Object.freeze({ interface: "en-GB", native: "en", target: "es", speech: "es-ES", targetLabel: "Spanish", nativeLabel: "English", flag: "🇪🇸" });
+    let readerDraft = null, readerSaving = false, authReady = false, cloudReady = false;
     let currentLessonId = state.lessons[0]?.id || null;
     let activeWord = null;
     let currentUser = null;
@@ -314,7 +390,14 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
     function lessonStamp(l) {
       return Number(l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : 0)) || 0;
     }
+    function renderHomeLessons() {
+      const list = document.getElementById("homeLessons");
+      const lessons = [...(state.lessons || [])].sort((a,b) => lessonStamp(b)-lessonStamp(a)).slice(0,5);
+      list.innerHTML = lessons.length ? '<div class="home-lesson-head"><span>Title</span><span>Date added</span></div>' + lessons.map(l => '<button type="button" class="home-lesson-row" data-lesson="' + esc(l.id) + '"><span>' + esc(l.title || "Untitled Lesson") + '</span><span class="muted">' + esc(lessonStamp(l) ? new Date(lessonStamp(l)).toLocaleDateString(languages.interface,{day:"numeric",month:"short",year:"numeric"}) : "—") + '</span></button>').join("") : '<p class="muted">No lessons yet. Import or paste your first lesson in Library.</p>';
+      list.querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => { currentLessonId = b.dataset.lesson; navigate("reader"); });
+    }
     function renderLessons() {
+      renderHomeLessons();
       const list = document.getElementById("lessonsList");
       if (!list) return;
       const lessons = Array.isArray(state.lessons) ? state.lessons : [];
@@ -323,7 +406,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         return;
       }
       const sorted = [...lessons].sort((a,b) => {
-        if (lessonSort.key === "title") return lessonSort.dir * (a.title || "Untitled Lesson").localeCompare(b.title || "Untitled Lesson", "es", {sensitivity:"base",numeric:true});
+        if (lessonSort.key === "title") return lessonSort.dir * (a.title || "Untitled Lesson").localeCompare(b.title || "Untitled Lesson", languages.target, {sensitivity:"base",numeric:true});
         const x = lessonStamp(a), y = lessonStamp(b);
         if (!x || !y) return x ? -1 : y ? 1 : 0;
         return lessonSort.dir * (x-y);
@@ -332,7 +415,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       list.innerHTML = '<div class="lesson-columns"><button type="button" data-sort="title">Title' + sortLabel("title") + '</button><button type="button" data-sort="date">Date Added' + sortLabel("date") + '</button></div>' + sorted.map(function(l) {
         const stamp = l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : null);
         const date = stamp ? new Date(stamp) : null;
-        const added = date && !isNaN(date.getTime()) ? date.toLocaleDateString("en-GB", {day:"2-digit",month:"short",year:"numeric"}) : "Unknown";
+        const added = date && !isNaN(date.getTime()) ? date.toLocaleDateString(languages.interface, {day:"2-digit",month:"short",year:"numeric"}) : "Unknown";
         return '<div class="lesson-item" data-id="' + esc(l.id) + '">' +
           '<strong>' + esc(l.title || "Untitled Lesson") + '</strong>' +
           '<div class="lesson-date"><span>' + esc(added) + '</span><div class="lesson-actions"><button type="button" data-edit="' + esc(l.id) + '">Edit Title</button><button type="button" class="danger" data-del="' + esc(l.id) + '">Delete</button></div></div></div>';
@@ -353,6 +436,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
           const title = window.prompt("Edit lesson title", lesson.title || "Untitled Lesson");
           if (title === null || !title.trim()) return;
           lesson.title = title.trim();
+          lesson.updatedAt = Date.now();
           saveState();
           renderLessons();
           if (currentLessonId === lesson.id) document.getElementById("readerTitle").textContent = lesson.title;
@@ -375,11 +459,14 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       });
     }
     function renderReader() {
+      if (readerDraft) return; // cloud snapshots must not overwrite unsaved form inputs
       const t = document.getElementById("readerTitle");
       const c = document.getElementById("readerContent");
       if (!t || !c) return;
       const lessons = Array.isArray(state.lessons) ? state.lessons : [];
       const lesson = lessons.find(function(l) { return l.id === currentLessonId; }) || lessons[0];
+      document.getElementById("editLessonBtn").disabled = !lesson || !authReady || (!!currentUser && !cloudReady);
+      document.getElementById("readAloudBtn").disabled = !lesson;
       if (!lesson) {
         t.textContent = "Select a lesson";
         c.innerHTML = '<p class="muted">No lesson available.</p>';
@@ -401,7 +488,85 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       });
     }
 
+    function readerError(message) {
+      const el = document.getElementById("readerEditError"); el.textContent = message; el.classList.toggle("hidden", !message);
+    }
+    function readerNotice(message) {
+      const el = document.getElementById("readerNotice"); el.textContent = message; el.classList.toggle("hidden", !message);
+    }
+    function setReaderEditing(editing) {
+      document.getElementById("readerEditor").classList.toggle("hidden", !editing);
+      document.getElementById("readerContent").classList.toggle("hidden", editing);
+      document.getElementById("editLessonBtn").classList.toggle("hidden", editing);
+      document.getElementById("readAloudBtn").classList.toggle("hidden", editing);
+    }
+    function draftValues() {
+      return {title: document.getElementById("editLessonTitle").value, text: document.getElementById("editLessonBody").value};
+    }
+    function draftDirty() {
+      if (!readerDraft) return false;
+      const v = draftValues(); return v.title !== readerDraft.title || v.text !== readerDraft.text;
+    }
+    function closeEditor() {
+      readerDraft = null; setReaderEditing(false); readerError(""); renderReader();
+    }
+    function mayLeaveEditor() {
+      if (readerSaving) return false;
+      if (!readerDraft) return true;
+      if (draftDirty() && !window.confirm("Discard unsaved lesson changes?")) return false;
+      closeEditor(); return true;
+    }
+    window.addEventListener("beforeunload", event => { if (draftDirty() || readerSaving) { event.preventDefault(); event.returnValue = ""; } });
+    document.getElementById("editLessonBtn").onclick = () => {
+      const lesson = state.lessons.find(l => l.id === currentLessonId);
+      if (!lesson || !authReady || (currentUser && !cloudReady)) return;
+      stopReadAloud(); clearTimeout(selectionTimer); ++translationRequest; window.getSelection()?.removeAllRanges();
+      document.getElementById("wordPopover").classList.add("hidden"); activeWord = null;
+      readerDraft = {id: lesson.id, title: lesson.title || "Untitled Lesson", text: String(lesson.text || ""), owner: currentUser?.uid || null};
+      document.getElementById("editLessonTitle").value = readerDraft.title;
+      document.getElementById("editLessonBody").value = readerDraft.text;
+      readerNotice(""); readerError(""); setReaderEditing(true); document.getElementById("editLessonTitle").focus();
+    };
+    document.getElementById("cancelLessonBtn").onclick = () => { if (!readerSaving) { closeEditor(); document.getElementById("editLessonBtn").focus(); } };
+    function editedLessons(lessons, draft, title, text, stamp) {
+      const old = lessons.find(l => l.id === draft.id);
+      if (!old) throw Error("This lesson no longer exists. Your changes have not been saved.");
+      if ((old.title || "Untitled Lesson") !== draft.title || String(old.text || "") !== draft.text) throw Error("This lesson changed elsewhere. Copy your edits before cancelling and reopening the lesson.");
+      return lessons.map(l => l.id === draft.id ? {...l, title, text, updatedAt: stamp} : l);
+    }
+    document.getElementById("readerEditor").onsubmit = async event => {
+      event.preventDefault(); if (!readerDraft || readerSaving) return;
+      const draft = readerDraft, values = draftValues(), title = values.title.trim(), text = values.text.trim();
+      if (!title || !text) { readerError("Enter a title and lesson content."); return; }
+      if (!authReady || draft.owner !== (currentUser?.uid || null) || (currentUser && !cloudReady)) { readerError("Your sign-in or sync state changed. Copy your edits before reopening the lesson."); return; }
+      const save = document.getElementById("saveEditedLessonBtn"), cancel = document.getElementById("cancelLessonBtn"), titleField = document.getElementById("editLessonTitle"), bodyField = document.getElementById("editLessonBody");
+      readerSaving = true; save.disabled = cancel.disabled = titleField.disabled = bodyField.disabled = true; save.textContent = "Saving…"; readerError("");
+      try {
+        const stamp = Date.now();
+        if (draft.owner) {
+          // Read the latest cloud document and update only its lessons field. Vocabulary and other fields are untouched.
+          await runTransaction(db, async tx => {
+            const ref = doc(db, "users", draft.owner), snap = await tx.get(ref);
+            if (!snap.exists()) throw Error("Cloud data is not available. Please try again.");
+            const lessons = editedLessons(snap.data().lessons || [], draft, title, text, stamp);
+            tx.update(ref, {lessons});
+          });
+          if ((currentUser?.uid || null) !== draft.owner) throw Error("Your sign-in changed. Reopen the lesson to verify the saved version.");
+          // The snapshot listener remains authoritative; only replace this local record if still unchanged.
+          const latest = state.lessons.find(l => l.id === draft.id);
+          if (latest && (latest.title || "Untitled Lesson") === draft.title && String(latest.text || "") === draft.text) state = {...state, lessons: editedLessons(state.lessons, draft, title, text, stamp)};
+          try { localStorage.setItem("lola_state", JSON.stringify(state)); } catch (error) { console.warn("Cloud save completed; local cache unavailable", error); }
+        } else {
+          const nextState = {...state, lessons: editedLessons(state.lessons || [], draft, title, text, stamp)};
+          localStorage.setItem("lola_state", JSON.stringify(nextState)); state = nextState;
+        }
+        closeEditor(); renderLessons(); readerNotice("Lesson saved."); document.getElementById("editLessonBtn").focus();
+      } catch (error) { readerError(error?.message || "Could not save. Your edits are still here."); }
+      finally { readerSaving = false; save.disabled = cancel.disabled = titleField.disabled = bodyField.disabled = false; save.textContent = "Save"; }
+    };
+
     function selectedReaderText() {
+      if (readerDraft) return "";
       if (document.getElementById("tab-reader").classList.contains("hidden")) return "";
       const sel = window.getSelection();
       const reader = document.getElementById("readerContent");
@@ -410,7 +575,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
     }
 
     function openWord(term) {
-      if (document.getElementById("tab-reader").classList.contains("hidden")) return;
+      if (readerDraft || document.getElementById("tab-reader").classList.contains("hidden")) return;
       activeWord = normalize(term.replace(/\s+/g, " "));
       if (!activeWord) return;
       const entry = state.vocab[activeWord] || {};
@@ -438,7 +603,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
     async function translateTerm(term) {
       if (translationCache.has(term)) return translationCache.get(term);
       if (new TextEncoder().encode(term).length > 500) throw Error("Selection too long");
-      const url = "https://api.mymemory.translated.net/get?" + new URLSearchParams({q:term,langpair:"es|en"});
+      const url = "https://api.mymemory.translated.net/get?" + new URLSearchParams({q:term,langpair:languages.target + "|" + languages.native});
       const response = await fetch(url);
       if (!response.ok) throw Error("Translation unavailable");
       const data = await response.json();
@@ -487,6 +652,8 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
     }
 
     function normalize(w) {
+      // Preserve legacy Spanish vocabulary keys; use Unicode letters for future languages.
+      if (languages.target !== "es") return w.toLocaleLowerCase(languages.target).trim().replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "");
       return w.toLowerCase().trim().replace(/^[^a-záéíóúüñ0-9]+|[^a-záéíóúüñ0-9]+$/gi, "");
     }
 
@@ -494,6 +661,10 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
     const readAloudBtn = document.getElementById("readAloudBtn");
 
     function pickSpanishVoice() {
+      if (languages.target !== "es") {
+        const voices = window.speechSynthesis?.getVoices() || [];
+        return voices.find(v => v.lang === languages.speech) || voices.find(v => v.lang?.split(/[-_]/)[0] === languages.target) || null;
+      }
       const voices = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
       const allSpanish = voices.filter(v => /^es([-_]|$)/i.test(v.lang || ""));
       const castilian = allSpanish.filter(v => /^es[-_]ES$/i.test(v.lang || ""));
@@ -524,7 +695,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         u.voice = voice;
         u.lang = voice.lang;
       } else {
-        u.lang = "es-ES";
+        u.lang = languages.speech;
       }
       u.rate = 0.98;
       speechSynthesis.speak(u);
@@ -559,9 +730,10 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
       flashcards: document.getElementById("tab-flashcards")
     };
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
+    function navigate(tab) {
+        const btn = tabButtons.find(b => b.dataset.tab === tab);
+        if (!btn || (tab !== "reader" && !mayLeaveEditor())) return false;
+        if (tab !== "reader") readerNotice("");
         if (tab !== "reader") {
           stopReadAloud();
           clearTimeout(selectionTimer);
@@ -569,16 +741,20 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
           window.getSelection()?.removeAllRanges();
           document.getElementById("wordPopover").classList.add("hidden");
         }
-        tabButtons.forEach(b => b.classList.toggle("active", b === btn));
+        tabButtons.forEach(b => { b.classList.toggle("active", b === btn); if (b === btn) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
+        if (tab === "home") renderHomeLessons();
         if (tab === "library" && typeof renderLessons === "function") renderLessons();
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") renderVocab();
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
-      });
-    });
+        try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
+        window.scrollTo(0,0); return true;
+    }
+    tabButtons.forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.tab)));
+    document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.go)));
 
 
     if (readAloudBtn) {
@@ -598,7 +774,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
             u.voice = voice;
             u.lang = voice.lang;
           } else {
-            u.lang = "es-ES";
+            u.lang = languages.speech;
           }
           u.rate = 0.98;
           u.onend = stopReadAloud;
@@ -704,7 +880,7 @@ html{scroll-padding-top:var(--topbar-height,140px);overscroll-behavior-y:none}
         return `<tr><td><strong>${esc(term)}</strong></td><td>${esc(meaning)}</td></tr>`;
       }).join("");
 
-      list.innerHTML = `<table class="vocab-table"><thead><tr><th>Spanish</th><th>English</th></tr></thead><tbody>${rows}</tbody></table>`;
+      list.innerHTML = `<table class="vocab-table"><thead><tr><th>${esc(languages.targetLabel)}</th><th>${esc(languages.nativeLabel)}</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
     
@@ -723,8 +899,8 @@ function renderFlashcard() {
       const currentStatus = c.status || "new";
       area.innerHTML = `
         <div class="flashcard" id="activeCard">
-          <div class="term">${cardFlipped ? (c.meaning || "(no translation yet)") : c.term}</div>
-          <div class="meaning">${cardFlipped ? c.term : "Tap to flip"}</div>
+          <div class="term">${esc(cardFlipped ? (c.meaning || "(no translation yet)") : c.term)}</div>
+          <div class="meaning">${esc(cardFlipped ? c.term : "Tap to flip")}</div>
         </div>
       `;
       document.getElementById("activeCard").onclick = () => {
@@ -765,7 +941,7 @@ function renderFlashcard() {
       const editBtn = document.getElementById("editCardBtn");
       if (editBtn) {
         editBtn.onclick = () => {
-          const newTerm = prompt("Edit Spanish word/phrase:", c.term);
+          const newTerm = prompt(`Edit ${languages.targetLabel} word/phrase:`, c.term);
           if (newTerm === null) return;
           const newMeaning = prompt("Edit translation/meaning:", c.meaning || "");
           if (newMeaning === null) return;
@@ -807,11 +983,12 @@ function renderFlashcard() {
     const signOutBtn = document.getElementById("signOutBtn");
     const syncDot = document.getElementById("syncDot");
     const syncText = document.getElementById("syncText");
-    if (signInBtn) signInBtn.onclick = () => signInWithPopup(auth, provider).catch(e => alert(e.message));
-    if (signOutBtn) signOutBtn.onclick = () => signOut(auth);
+    if (signInBtn) signInBtn.onclick = () => { if (mayLeaveEditor()) signInWithPopup(auth, provider).catch(e => alert(e.message)); };
+    if (signOutBtn) signOutBtn.onclick = () => { if (mayLeaveEditor()) signOut(auth); };
 
     onAuthStateChanged(auth, (user) => {
-      currentUser = user;
+      currentUser = user; authReady = true; cloudReady = !user;
+      renderReader();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
         signInBtn.classList.add("hidden");
@@ -820,6 +997,8 @@ function renderFlashcard() {
         syncText.textContent = "Synced";
         const ref = doc(db, "users", user.uid);
         unsubCloud = onSnapshot(ref, (snap) => {
+          if (currentUser?.uid !== user.uid) return;
+          cloudReady = true;
           if (snap.exists()) {
             state = snap.data();
             localStorage.setItem("lola_state", JSON.stringify(state));
@@ -828,7 +1007,7 @@ function renderFlashcard() {
             renderVocab();
             if (typeof renderFlashcard === "function") renderFlashcard();
           } else {
-            saveState();
+            saveState(); renderReader();
           }
         });
       } else {
@@ -840,6 +1019,8 @@ function renderFlashcard() {
     });
 
     renderLessons();
+    document.getElementById("homeHeadline").textContent = `Make ${languages.targetLabel} part of your day.`;
+    document.getElementById("learningLanguageLabel").textContent = languages.flag + " " + languages.targetLabel;
   
     document.getElementById("importUrlBtn")?.addEventListener("click", async () => {
       const urlInput = document.getElementById("lessonUrl");
@@ -877,12 +1058,7 @@ function renderFlashcard() {
     });
 
     document.getElementById("startReadingBtn")?.addEventListener("click", () => { document.querySelector('nav button[data-tab="library"]')?.click(); window.scrollTo(0,0); });
-    // Persist & restore active tab across refreshes
-    document.querySelectorAll("nav button[data-tab]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        localStorage.setItem("lola_active_tab", btn.dataset.tab);
-      });
-    });
+    // Start on the dashboard after refresh.
 
     (() => {
       const saved = "home";
