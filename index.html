@@ -799,7 +799,7 @@ main{max-width:var(--layout-width);padding-left:var(--layout-inset);padding-righ
 .library-tabs button.active{background:#343D42;border-color:#343D42;color:#fff;box-shadow:none}
 .library-tabs button:hover:not(.active){background:#E2DDD3;color:#343D42}
 .lesson-source-options{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:12px;margin:16px 0 20px}
-.lesson-source-or{align-self:center;justify-self:center;font-size:.78rem;font-weight:700;color:var(--muted)}
+.lesson-source-or{align-self:center;justify-self:center;font-size:1.12rem;font-weight:800;color:var(--muted)}
 @media(max-width:480px){.lesson-source-options{grid-template-columns:minmax(0,1fr)}.lesson-source-or{line-height:1.3}}
 .lesson-source-options button{display:flex;align-items:center;gap:12px;background:#FAF8F3;border:1px solid #DAD4C9;text-align:left;padding:14px;color:#303940;min-height:72px;border-radius:9px}
 .lesson-source-options button.active{background:#F1EDE5;border-color:#766A55;box-shadow:inset 0 0 0 1px #766A55}
@@ -1308,6 +1308,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #popQuickLearning:hover:not(:disabled){background:#FFE9B5;border-color:#D6A02E}
 #popQuickKnown:hover:not(:disabled){background:#D8EDE0;border-color:#86B69A}
 
+#tab-reader.hidden #readingTimer{display:none!important}
+.import-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.import-heading h2{margin:0}.flash-setup .import-heading{justify-content:flex-end}
+.flash-face-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#importWordsDialog{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:24px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px #0003}
+#importWordsDialog::backdrop{background:#2228}#importWordsDialog h2{margin:0 0 12px}#importWordsDialog label{display:block;margin:12px 0 5px}
+#importWordsDialog input[type=file],#importWordsDialog select,#importWordsDialog textarea{width:100%;box-sizing:border-box}
+#importWordsDialog textarea{min-height:70px}#importWordsDialog .import-preview{max-height:240px;overflow:auto;margin:12px 0;border:1px solid var(--border);border-radius:8px}
+#importWordsDialog table{width:100%;border-collapse:collapse;font-size:.9rem}#importWordsDialog th,#importWordsDialog td{text-align:left;padding:8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+#importWordsDialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
 </style>
 </head>
 <body>
@@ -1342,6 +1352,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
   </header>
   </div>
 
+  <dialog id="importWordsDialog" aria-labelledby="importWordsTitle">
+    <h2 id="importWordsTitle">Import words &amp; phrases</h2>
+    <p class="muted" id="importWordsHelp"></p>
+    <label for="importWordsFile">Choose a file</label><input type="file" id="importWordsFile" accept=".csv,.tsv,.xlsx,.docx,.pdf">
+    <label for="importWordsPaste">Or paste two columns</label><textarea id="importWordsPaste" placeholder="hola,hello&#10;gracias,thank you"></textarea>
+    <button type="button" id="previewWordsBtn">Preview import</button>
+    <label for="importWordsList">Add new words to</label><select id="importWordsList"><option value="learning">Don't Know</option><option value="known">Know</option></select>
+    <label><input type="checkbox" id="importWordsUpdate"> Update translations for existing words instead of skipping them</label>
+    <p id="importWordsStatus" role="status"></p><div id="importWordsPreview" class="import-preview hidden"></div>
+    <div class="dialog-actions"><button type="button" id="cancelImportWordsBtn">Cancel</button><button type="button" class="primary" id="saveImportWordsBtn" disabled>Import words</button></div>
+  </dialog>
   <dialog id="vocabConfirmDialog" aria-labelledby="vocabDialogTitle" aria-describedby="vocabDialogMessage">
     <h2 id="vocabDialogTitle">Delete word?</h2>
     <p id="vocabDialogMessage"></p>
@@ -1376,7 +1397,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
           </button></li>
           <li><button type="button" data-journey-go="reader">
             <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span>
-            <strong>Read and save words</strong><span>Read and mark words Known or Still Learning.</span>
+            <strong>Read and save words</strong><span>Read and mark words Know or Don't Know.</span>
           </button></li>
           <li><button type="button" data-journey-go="flashcards">
             <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span>
@@ -1397,8 +1418,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       <div class="overview-heading"><h2>Your learning</h2></div>
       <div class="dash-stats" aria-label="Learning overview">
         <div class="dash-stat"><span>Daily Streak</span><strong id="dashStreak">—</strong><small>days in a row</small></div>
-        <button type="button" class="dash-stat" data-dash-vocab="known"><span>Known Words</span><strong id="dashKnown">—</strong></button>
-        <button type="button" class="dash-stat" data-dash-vocab="learning"><span>Still Learning</span><strong id="dashLearning">—</strong></button>
+        <button type="button" class="dash-stat" data-dash-vocab="known"><span>Know</span><strong id="dashKnown">—</strong></button>
+        <button type="button" class="dash-stat" data-dash-vocab="learning"><span>Don't Know</span><strong id="dashLearning">—</strong></button>
       </div>
       <div class="dashboard-today">
       <div class="dash-panel today-goals-panel">
@@ -1423,18 +1444,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       <div class="library-header">
         <h1>Lessons</h1>
         <div class="library-tabs" role="tablist" aria-label="Lesson views">
-          <button type="button" id="libraryLessonsTab" role="tab" aria-selected="true" aria-controls="libraryLessonsPanel" data-library-view="lessons" class="active">My Lessons</button>
-          <button type="button" id="libraryCreateTab" role="tab" aria-selected="false" aria-controls="libraryCreatePanel" data-library-view="create" tabindex="-1">Create Lesson</button>
+          <button type="button" id="libraryCreateTab" role="tab" aria-selected="true" aria-controls="libraryCreatePanel" data-library-view="create" class="active">Create Lesson</button>
+          <button type="button" id="libraryLessonsTab" role="tab" aria-selected="false" aria-controls="libraryLessonsPanel" data-library-view="lessons" tabindex="-1">My Lessons</button>
         </div>
       </div>
-      <div id="libraryLessonsPanel" class="card" role="tabpanel" aria-labelledby="libraryLessonsTab">
+      <div id="libraryLessonsPanel" class="card hidden" role="tabpanel" aria-labelledby="libraryLessonsTab">
         <div class="library-panel-heading">
           <h2>My Lessons</h2>
           <button type="button" class="primary" id="createLessonShortcut">+ Create lesson</button>
         </div>
         <div id="lessonsList"></div>
       </div>
-      <div id="libraryCreatePanel" class="card hidden" role="tabpanel" aria-labelledby="libraryCreateTab">
+      <div id="libraryCreatePanel" class="card" role="tabpanel" aria-labelledby="libraryCreateTab">
         <h2>Create Lesson</h2>
         <div class="lesson-source-options" role="group" aria-label="How would you like to create a lesson?">
           <button type="button" id="lessonSourceUrl" class="active" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span><strong>Import from a website</strong><small>Use a website URL</small></span></button>
@@ -1496,12 +1517,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       </div>
       <section id="tab-vocab" class="hidden" role="tabpanel" aria-labelledby="practiceVocabTab">
       <div class="card">
-        <h2>Saved Words & Phrases</h2>
-        <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Known (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Still learning (0)</button></div>
+        <div class="import-heading"><h2>Saved Words & Phrases</h2><button type="button" id="importVocabBtn">Import words</button></div>
+        <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Know (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Don't Know (0)</button></div>
         <div id="vocabBulkBar">
           <div id="vocabBulkSummary"><span id="vocabSelectionCount" aria-live="polite">0 selected</span><span id="vocabMoveNotice" role="status"></span><button type="button" id="vocabUndoBtn" class="hidden">Undo</button></div>
           <div id="vocabBulkActions">
-          <button type="button" id="vocabBulkMove" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h14m-4-4 4 4-4 4M17 17H3m4-4-4 4 4 4"/></svg><span id="vocabBulkMoveLabel">Move to Still Learning</span></button>
+          <button type="button" id="vocabBulkMove" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h14m-4-4 4 4-4 4M17 17H3m4-4-4 4 4 4"/></svg><span id="vocabBulkMoveLabel">Move to Don't Know</span></button>
             <button type="button" id="vocabBulkDelete" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button>
           </div>
         </div>
@@ -1512,12 +1533,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       <section id="tab-flashcards" class="hidden" role="tabpanel" aria-labelledby="practiceFlashTab">
       <div class="flash-workspace">
         <div id="flashSetup" class="card flash-setup">
+          <div class="import-heading"><button type="button" id="importFlashBtn">Import words</button></div>
           <p id="flashSessionSummary" class="flash-summary hidden" role="status"></p>
           <fieldset>
             <legend>Vocabulary selection</legend>
             <div class="flash-options">
-              <label class="flash-choice"><input name="flashMode" type="radio" value="learning" checked><span><strong>Still learning</strong><small>Focus on unfamiliar words and phrases.</small></span><span id="flashLearningCount" class="flash-count"></span></label>
-              <label class="flash-choice"><input name="flashMode" type="radio" value="known"><span><strong>Known</strong><small>Revise previously learned vocabulary.</small></span><span id="flashKnownCount" class="flash-count"></span></label>
+              <label class="flash-choice"><input name="flashMode" type="radio" value="learning" checked><span><strong>Don't Know</strong><small>Focus on unfamiliar words and phrases.</small></span><span id="flashLearningCount" class="flash-count"></span></label>
+              <label class="flash-choice"><input name="flashMode" type="radio" value="known"><span><strong>Know</strong><small>Revise previously learned vocabulary.</small></span><span id="flashKnownCount" class="flash-count"></span></label>
               <label class="flash-choice"><input name="flashMode" type="radio" value="mixed"><span><strong>Mixed</strong><small>Combine both vocabulary lists.</small></span></label>
             </div>
             <div id="flashMixPanel" class="flash-mix hidden">
@@ -1549,10 +1571,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         <div id="flashSessionPanel" class="card flash-session hidden">
           <div class="flash-session-header"><div><h1>Flashcard Practice</h1><p id="flashProgress" class="muted" aria-live="polite"></p></div><button type="button" id="endPracticeBtn">End session</button></div>
           <div id="flashcardArea"></div>
+          <div class="flash-face-tools"><button type="button" id="flipFlashBtn">↻ Flip</button><button type="button" id="flashSpeakBtn" aria-label="Speak displayed side">🔊 Speak</button><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p>
           <div class="flash-rating hidden" id="flashRating">
-            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>I don't know it</strong><span>Repeat Later</span></button>
-            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>I know it</strong><span>Move to Known</span></button>
+            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>Don't Know</strong><span>Repeat Later</span></button>
+            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Move to Know</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">Previous</button><button type="button" id="nextCardBtn">Skip</button></div>
           <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
@@ -1574,13 +1597,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       <div><div class="pop-translation-heading"><label for="popMeaning">Translation</label><button type="button" id="popEditBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5"/></svg>Edit</button></div><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off" readonly><p id="popTranslationSource" class="hidden" role="status"></p><p id="popAlternatives" class="hidden" aria-live="polite"></p></div>
       <fieldset id="popQuickStatus">
         <legend>Vocabulary status</legend>
-        <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Still Learning">Still Learning</button><button type="button" id="popQuickKnown" title="Save to Known">Known</button></div>
+        <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Don't Know">Don't Know</button><button type="button" id="popQuickKnown" title="Save to Know">Know</button></div>
       </fieldset>
       <fieldset id="popEditStatus" class="hidden">
         <legend>Vocabulary status</legend>
         <div class="pop-status-options">
-          <label class="pop-status-choice"><input id="popStatusLearning" type="radio" name="popStatus" value="learning" checked>Still Learning</label>
-          <label class="pop-status-choice"><input id="popStatusKnown" type="radio" name="popStatus" value="known">Known</label>
+          <label class="pop-status-choice"><input id="popStatusLearning" type="radio" name="popStatus" value="learning" checked>Don't Know</label>
+          <label class="pop-status-choice"><input id="popStatusKnown" type="radio" name="popStatus" value="known">Know</label>
         </div>
       </fieldset>
       <p id="popError" class="hidden" role="alert"></p>
@@ -1757,6 +1780,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     function stopReadingClock(){if(readingLast)readingTick();readingLast=0;bufferReading();readingFraction=0;flushReadingQueue();refreshReadingTimer();}
     function refreshReadingTimer(){
       const el=document.getElementById("readingTimer");if(!el)return;
+      if(!readerVisible()){el.textContent="";return;}
       const minutes=readingToday(), target=getGoals().read;
       el.textContent="Reading today: "+formatMinutes(minutes)+" / "+target+" min"+(minutes>=target?" ✓":"");
       const active=readerActive();el.classList.toggle("paused",!active);if(readerVisible()&&!active&&!readerDraft)el.textContent+=" · Paused";
@@ -2598,7 +2622,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     document.addEventListener("click",event=>{
       if(sidebarMenu.classList.contains("menu-open")&&!event.target.closest(".app-sidebar"))setMobileMenu(false);
     });
-    function navigate(tab, libraryView = "lessons") {
+    function navigate(tab, libraryView = "create") {
         const btn = tabButtons.find(b => b.dataset.tab === (tab === "vocab" ? "flashcards" : tab));
         if (!btn || vocabManagementPending || (tab !== "reader" && !mayLeaveEditor())) return false;
         setMobileMenu(false);
@@ -2762,7 +2786,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     function visibleVocabItems() {
       return Object.entries(state?.vocab || {}).filter(([,v])=>vocabBucket(v)===activeVocabTab).sort(([,a],[,b])=>vocabListTimestamp(b)-vocabListTimestamp(a));
     }
-    function vocabDestination(target) { return target === "known" ? "Known" : "Still Learning"; }
+    function vocabDestination(target) { return target === "known" ? "Know" : "Don't Know"; }
     function vocabTarget() { return activeVocabTab === "known" ? "learning" : "known"; }
     function updateVocabControls(items=visibleVocabItems()) {
       const list = document.getElementById("vocabList"), keys = new Set(items.map(([k])=>k)), busy = vocabBusy();
@@ -2799,7 +2823,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       for(const [,v] of entries) counts[vocabBucket(v)]++;
       if(subtabs) subtabs.querySelectorAll("[data-vocab-tab]").forEach(btn=>{
         const key=btn.dataset.vocabTab;
-        btn.textContent=(key==="known"?"Known":"Still learning")+" ("+counts[key]+")";
+        btn.textContent=(key==="known"?"Know":"Don't Know")+" ("+counts[key]+")";
         btn.classList.toggle("active",key===activeVocabTab);
         btn.setAttribute("aria-pressed",String(key===activeVocabTab));
         btn.disabled=vocabManagementPending;
@@ -2816,7 +2840,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         const term=v?.term||k, meaning=v?.meaning||"(no translation)", disabled=busy?"disabled":"";
         return `<tr><td><input type="checkbox" data-vocab-select="${esc(k)}" aria-label="Select ${esc(term)}" ${disabled}></td><td><strong>${esc(term)}</strong></td><td>${esc(meaning)}</td><td><div class="vocab-actions"><button type="button" class="vocab-icon-btn" aria-label="Edit ${esc(term)}" title="Edit" data-vocab-edit="${esc(k)}" ${disabled}>${pencil}</button><button type="button" class="vocab-icon-btn danger" aria-label="Delete ${esc(term)}" title="Delete" data-vocab-delete="${esc(k)}" ${disabled}>${trash}</button></div></td></tr>`;
       }).join("");
-      const emptyText=entries.length?"No "+vocabDestination(activeVocabTab).toLowerCase()+" words yet.":"No saved words yet. Select a word or phrase in the Reader to save it.";
+      const emptyText=entries.length?"No words in this list yet.":"No saved words yet. Select a word or phrase in the Reader to save it.";
       list.innerHTML=`<table class="vocab-table"><thead><tr><th scope="col"><input type="checkbox" data-vocab-select-all aria-label="Select all words in this list"></th><th scope="col">${esc(languages.targetLabel)}</th><th scope="col">${esc(languages.nativeLabel)}</th><th scope="col">Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="muted vocab-empty">'+esc(emptyText)+'</td></tr>'}</tbody></table>`;
       list.scrollTop=previousScroll;
       const all=list.querySelector("[data-vocab-select-all]");
@@ -2914,6 +2938,191 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     }
     document.getElementById("vocabBulkMove").onclick=moveSelectedVocab;
     document.getElementById("vocabUndoBtn").onclick=undoVocabMove;
+
+    const importEl=id=>document.getElementById(id);
+    let importRows=[],importVersion=0,importOwner=null,importSaving=false;
+    function parseDelimitedWords(text){
+      text=String(text).replace(/^\uFEFF/,"");
+      const first=text.split(/\r?\n/).find(l=>l.trim())||"";
+      const delimiter=first.includes("\t")?"\t":first.includes(";")&&!first.includes(",")?";":",";
+      const rows=[];let row=[],field="",quoted=false;
+      for(let i=0;i<text.length;i++){
+        const c=text[i];
+        if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else if(quoted||!field)quoted=!quoted;else field+=c;}
+        else if(!quoted&&c===delimiter){row.push(field);field="";}
+        else if(!quoted&&(c==="\n"||c==="\r")){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field);rows.push(row);row=[];field="";}
+        else field+=c;
+      }
+      if(quoted)throw Error("A quoted field is not closed. Check the file and try again.");
+      row.push(field);rows.push(row);return rows;
+    }
+    function prepareImportRows(raw){
+      const rows=[],seen=new Set();let invalid=0,duplicate=0;
+      const a=[languages.targetLabel.toLowerCase(),languages.target,"word","phrase","term","target language","spanish","español"];
+      const b=[languages.nativeLabel.toLowerCase(),languages.native,"translation","meaning","native language","english","inglés"];
+      let first=true;
+      for(const r of raw){
+        const term=String(r[0]??"").trim().normalize("NFC"),meaning=String(r[1]??"").trim();
+        if(!term&&!meaning)continue;
+        if(first&&a.includes(term.toLowerCase())&&b.includes(meaning.toLowerCase())){first=false;continue;}first=false;
+        const key=normalize(term)||canonicalVocabTerm(term);
+        if(!key||!meaning||term.length>500||meaning.length>1000||r.slice(2).some(v=>String(v??"").trim())){invalid++;continue;}
+        const canonical=canonicalVocabTerm(cleanReaderTerm(term));
+        if(!canonical){invalid++;continue;}
+        if(seen.has(canonical)){duplicate++;continue;}seen.add(canonical);
+        rows.push({term,meaning});if(rows.length>500)throw Error("Please import no more than 500 word pairs at a time.");
+      }
+      return {rows,invalid,duplicate};
+    }
+    async function openImportZip(bytes){
+      if(bytes.length<22)throw Error("This Office file is not valid.");
+      const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+      let end=bytes.length-22;while(end>=Math.max(0,bytes.length-65557)&&v.getUint32(end,true)!==0x06054b50)end--;
+      if(end<Math.max(0,bytes.length-65557))throw Error("This Office file is not a valid ZIP document.");
+      const count=v.getUint16(end+10,true);let offset=v.getUint32(end+16,true);
+      if(count>5000)throw Error("The document is too large.");
+      const index=new Map(),decoder=new TextDecoder();
+      for(let i=0;i<count;i++){
+        if(v.getUint32(offset,true)!==0x02014b50)throw Error("Invalid Office document.");
+        const n=v.getUint16(offset+28,true),e=v.getUint16(offset+30,true),c=v.getUint16(offset+32,true);
+        const name=decoder.decode(bytes.subarray(offset+46,offset+46+n));
+        index.set(name,{method:v.getUint16(offset+10,true),flags:v.getUint16(offset+8,true),size:v.getUint32(offset+24,true),compressed:v.getUint32(offset+20,true),start:v.getUint32(offset+42,true)});offset+=46+n+e+c;
+      }
+      return async name=>{
+        const f=index.get(name);if(!f)return null;
+        if(f.flags&1||f.size>20e6||f.start+30>bytes.length)throw Error("Encrypted or oversized Office files are not supported.");
+        const start=f.start+30+v.getUint16(f.start+26,true)+v.getUint16(f.start+28,true),data=bytes.slice(start,start+f.compressed);
+        if(f.method===0)return decoder.decode(data);
+        if(f.method!==8||typeof DecompressionStream==="undefined")throw Error("This browser cannot open this Office file. Save it as CSV and try again.");
+        const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+        let length=0;const parts=[];try{while(true){const {done,value}=await stream.read();if(done)break;length+=value.length;if(length>20e6||length>f.size)throw Error("The document is too large.");parts.push(value);}}finally{await stream.cancel().catch(()=>{});}
+        return decoder.decode(await new Blob(parts).arrayBuffer());
+      };
+    }
+    function importXml(text){if(!text)return null;const doc=new DOMParser().parseFromString(text,"application/xml");if(doc.getElementsByTagName("parsererror").length)throw Error("Invalid Office document XML.");return doc;}
+    const xmlChildren=(node,name)=>node?[...node.getElementsByTagNameNS("*",name)]:[];
+    async function readOfficeWords(bytes,ext){
+      const get=await openImportZip(bytes);
+      if(ext==="docx"){
+        const doc=importXml(await get("word/document.xml"));if(!doc)throw Error("No document text found.");
+        const tables=xmlChildren(doc,"tbl");
+        if(tables.length)return tables.flatMap(t=>[...t.children].filter(x=>x.localName==="tr").map(tr=>[...tr.children].filter(x=>x.localName==="tc").map(tc=>xmlChildren(tc,"p").map(p=>xmlChildren(p,"t").map(t=>t.textContent).join("")).join(" "))));
+        return parseDelimitedWords(xmlChildren(doc,"p").map(p=>[...p.getElementsByTagNameNS("*","r")].map(r=>[...r.children].map(t=>t.localName==="tab"?"\t":t.localName==="t"?t.textContent:"").join("")).join("")).join("\n"));
+      }
+      const workbook=importXml(await get("xl/workbook.xml")),rels=importXml(await get("xl/_rels/workbook.xml.rels"));
+      const sheet=xmlChildren(workbook,"sheet")[0];if(!sheet)throw Error("No worksheet found.");
+      const id=sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")||sheet.getAttribute("r:id");
+      const path=xmlChildren(rels,"Relationship").find(e=>e.getAttribute("Id")===id)?.getAttribute("Target")||"worksheets/sheet1.xml";
+      const full=path.startsWith("/")?path.slice(1):"xl/"+path;
+      const doc=importXml(await get(full));if(!doc)throw Error("Could not read the first worksheet.");
+      const shared=xmlChildren(importXml(await get("xl/sharedStrings.xml")),"si").map(si=>xmlChildren(si,"t").map(t=>t.textContent).join(""));
+      return xmlChildren(doc,"row").map(row=>{
+        const cells=[];for(const c of xmlChildren(row,"c")){
+          const ref=c.getAttribute("r")||"A",letters=ref.match(/^[A-Z]+/)?.[0]||"A";
+          const col=[...letters].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0)-1;
+          if(col>1000)continue;
+          const value=xmlChildren(c,"v")[0]?.textContent||"",type=c.getAttribute("t");
+          cells[col]=type==="s"?shared[Number(value)]||"":type==="inlineStr"?xmlChildren(c,"t").map(t=>t.textContent).join(""):value;
+        }return cells;
+      });
+    }
+    async function readPdfWords(bytes){
+      const base="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/6.5.438/";
+      const pdfjs=await import(base+"pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs";
+      const pdf=await pdfjs.getDocument({data:bytes,isEvalSupported:false,enableXfa:false}).promise;
+      try{
+        if(pdf.numPages>50)throw Error("Please split PDFs into 50 pages or fewer.");
+        const rows=[];
+        for(let p=1;p<=pdf.numPages;p++){
+          const page=await pdf.getPage(p),content=await page.getTextContent(),lines=[];
+          for(const item of content.items){if(!item.str?.trim())continue;const y=item.transform[5];let line=lines.find(l=>Math.abs(l.y-y)<2);if(!line){line={y,items:[]};lines.push(line);}line.items.push(item);}
+          lines.sort((a,b)=>b.y-a.y);
+          for(const {items} of lines){
+            items.sort((a,b)=>a.transform[4]-b.transform[4]);let gap=0,split=-1;
+            for(let i=1;i<items.length;i++){const g=items[i].transform[4]-items[i-1].transform[4]-items[i-1].width;if(g>gap){gap=g;split=i;}}
+            if(split>0&&gap>=12)rows.push([items.slice(0,split).map(i=>i.str.trim()).join(" "),items.slice(split).map(i=>i.str.trim()).join(" ")]);
+            else {const line=items.map(i=>i.str.trim()).join(" ");const pair=line.split(/\s{2,}|\t|\s+[–—]\s+|\s*\|\s*/);if(pair.length===2)rows.push(pair);else rows.push([line]);}
+          }
+        }
+        if(!rows.some(r=>r.length===2))throw Error("No two-column text found. Scanned PDFs require OCR first, or use CSV.");
+        return rows;
+      }finally{await pdf.destroy();}
+    }
+    function applyImportedVocab(vocab,rows,status,update,stamp=Date.now()){
+      const next={...vocab},added=[],updated=[],skipped=[];
+      for(const row of rows){
+        const existing=readerVocabKey(next,row.term);
+        if(existing!==null){if(update&&next[existing].meaning!==row.meaning){next[existing]={...next[existing],meaning:row.meaning};updated.push(existing);}else skipped.push(existing);continue;}
+        const key=normalize(row.term)||canonicalVocabTerm(row.term);
+        if(!key||Object.hasOwn(next,key)){skipped.push(key);continue;}
+        Object.defineProperty(next,key,{value:{term:row.term,meaning:row.meaning,status,createdAt:stamp,listAddedAt:stamp},enumerable:true,writable:true,configurable:true});added.push(key);
+      }
+      return {vocab:next,added,updated,skipped};
+    }
+    function showImportPreview(){
+      const box=importEl("importWordsPreview"),update=importEl("importWordsUpdate").checked;
+      let count=0,duplicates=0;
+      const rows=importRows.map(row=>{const old=readerVocabKey(state.vocab,row.term),dupe=old!==null;if(dupe)duplicates++;const actionable=!dupe||(update&&state.vocab[old].meaning!==row.meaning);if(actionable)count++;return '<tr><td>'+esc(row.term)+'</td><td>'+esc(row.meaning)+'</td><td>'+(!dupe?"New":actionable?"Update":"Skip duplicate")+'</td></tr>';});
+      box.innerHTML='<table><thead><tr><th>'+esc(languages.targetLabel)+'</th><th>'+esc(languages.nativeLabel)+'</th><th>Status</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>';
+      box.classList.toggle("hidden",!rows.length);
+      importEl("saveImportWordsBtn").disabled=importSaving||!count;
+      importEl("saveImportWordsBtn").textContent="Import "+count+" "+(count===1?"word":"words");
+      return duplicates;
+    }
+    function openWordsImport(){
+      if(vocabBusy())return;
+      importVersion++;importOwner=currentUser?.uid||null;importRows=[];importEl("importWordsFile").value="";importEl("importWordsPaste").value="";importEl("importWordsList").value="learning";importEl("importWordsUpdate").checked=false;
+      importEl("importWordsHelp").textContent="Use two columns: "+languages.targetLabel+" first, "+languages.nativeLabel+" second. CSV, Excel (.xlsx), Word (.docx) tables and text-based PDFs. Review the preview before saving.";
+      importEl("importWordsStatus").textContent="";importEl("cancelImportWordsBtn").textContent="Cancel";showImportPreview();importEl("importWordsDialog").showModal();
+    }
+    async function previewWordsImport(){
+      const version=++importVersion,dialog=importEl("importWordsDialog"),status=importEl("importWordsStatus"),paste=importEl("importWordsPaste").value.trim(),file=importEl("importWordsFile").files?.[0];
+      importRows=[];showImportPreview();status.textContent="Reading…";
+      try{
+        let raw;
+        if(paste)raw=parseDelimitedWords(paste);
+        else if(file){
+          if(file.size>10e6)throw Error("Choose a file smaller than 10 MB.");
+          const ext=file.name.split(".").pop().toLowerCase();
+          if(["csv","tsv"].includes(ext))raw=parseDelimitedWords(await file.text());
+          else if(["xlsx","docx"].includes(ext))raw=await readOfficeWords(new Uint8Array(await file.arrayBuffer()),ext);
+          else if(ext==="pdf")raw=await readPdfWords(new Uint8Array(await file.arrayBuffer()));
+          else throw Error("Choose a CSV, TSV, XLSX, DOCX or PDF file.");
+        }else throw Error("Choose a file or paste two columns first.");
+        if(version!==importVersion||!dialog.open||importOwner!==(currentUser?.uid||null))return;
+        const result=prepareImportRows(raw);importRows=result.rows;const duplicates=showImportPreview();
+        status.textContent=importRows.length+" valid pairs · "+duplicates+" already saved · "+result.duplicate+" repeated in file · "+result.invalid+" invalid rows. "+(!importRows.length?"Check that your data has two columns.":"Review the translations before importing.");
+      }catch(e){if(version===importVersion&&dialog.open)status.textContent=e?.message||"Could not read this file.";}
+    }
+    async function saveImportedWords(){
+      if(importSaving||vocabBusy()||!importRows.length||importOwner!==(currentUser?.uid||null))return;
+      const owner=importOwner,rows=[...importRows],target=importEl("importWordsList").value==="known"?"known":"learning",update=importEl("importWordsUpdate").checked,stamp=Date.now();
+      importSaving=true;vocabManagementPending=true;
+      const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn"];ids.forEach(id=>importEl(id).disabled=true);
+      try{
+        let result;
+        if(owner){
+          await runTransaction(db,async tx=>{const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud vocabulary unavailable.");result=applyImportedVocab(snap.data().vocab||{},rows,target,update,stamp);tx.update(ref,{vocab:result.vocab});});
+          if((currentUser?.uid||null)!==owner)return;
+          const next={...state.vocab};for(const k of [...result.added,...result.updated])Object.defineProperty(next,k,{value:result.vocab[k],writable:true,enumerable:true,configurable:true});
+          state={...state,vocab:next};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        }else{
+          result=applyImportedVocab(state.vocab||{},rows,target,update,stamp);const next={...state,vocab:result.vocab};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        }
+        const message=result.added.length+" added · "+result.updated.length+" updated · "+result.skipped.length+" skipped.";
+        importRows=[];importEl("cancelImportWordsBtn").textContent="Close";importEl("importWordsStatus").textContent=message;vocabNotice=message;vocabNoticeError=false;flashSummary=message;
+        if(result.added.length)await updateProgress(owner,h=>result.added.reduce((history,k)=>addActivity(history,localDay(),"words",k),h));
+        renderReader();renderDashboard();
+      }catch(e){if((currentUser?.uid||null)===owner)importEl("importWordsStatus").textContent=e?.message||"Import failed. Please try again.";}
+      finally{importSaving=false;vocabManagementPending=false;ids.forEach(id=>importEl(id).disabled=false);showImportPreview();renderVocab();renderFlashcard();}
+    }
+    importEl("importVocabBtn").onclick=openWordsImport;importEl("importFlashBtn").onclick=openWordsImport;
+    importEl("previewWordsBtn").onclick=previewWordsImport;importEl("saveImportWordsBtn").onclick=saveImportedWords;
+    importEl("importWordsUpdate").onchange=showImportPreview;
+    for(const id of ["importWordsPaste","importWordsFile"])importEl(id).onchange=()=>{importVersion++;importRows=[];showImportPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
+    importEl("cancelImportWordsBtn").onclick=()=>{if(!importSaving){importVersion++;importEl("importWordsDialog").close();}};
+    importEl("importWordsDialog").addEventListener("cancel",e=>{if(importSaving)e.preventDefault();else importVersion++;});
 
     let vocabDialogPending = false;
     function showVocabDialog(title,message,destructive=true) {
@@ -3128,13 +3337,13 @@ function vocabBuckets() {
       document.getElementById("flashLearningCount").textContent = counts.learning;
       document.getElementById("flashKnownCount").textContent = counts.known;
       document.getElementById("flashMixPanel").classList.toggle("hidden",p.mode !== "mixed" || p.amount === "all");
-      document.getElementById("flashMixLearning").textContent = p.ratio + "% still learning";
-      document.getElementById("flashMixKnown").textContent = (100-p.ratio) + "% known";
+      document.getElementById("flashMixLearning").textContent = p.ratio + "% Don't Know";
+      document.getElementById("flashMixKnown").textContent = (100-p.ratio) + "% Know";
       document.getElementById("flashNativeTarget").textContent = languages.nativeLabel + " → " + languages.targetLabel;
       document.getElementById("flashTargetNative").textContent = languages.targetLabel + " → " + languages.nativeLabel;
       const ready = authReady && (!currentUser || cloudReady);
       const preview = plan.total
-        ? plan.total + (plan.total===1?" flashcard":" flashcards") + (p.mode === "mixed" ? " · " + plan.learning + " still learning · " + plan.known + " known" : "")
+        ? plan.total + (plan.total===1?" flashcard":" flashcards") + (p.mode === "mixed" ? " · " + plan.learning + " Don't Know · " + plan.known + " Know" : "")
         : "No words in this selection. Choose another list or save vocabulary in the Reader.";
       document.getElementById("flashAvailability").textContent = ready ? preview : "Loading your vocabulary…";
       document.getElementById("startPracticeBtn").disabled = !ready || !plan.total || flashRatingPending || vocabManagementPending;
@@ -3142,6 +3351,29 @@ function vocabBuckets() {
       summary.textContent = flashSummary;
       summary.classList.toggle("hidden",!flashSummary);
     }
+    let flashMuted=false;
+    try{flashMuted=localStorage.getItem("lola_flash_muted")==="1";}catch(_){}
+    function cancelFlashSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();}
+    function refreshFlashAudio(){
+      const supported="speechSynthesis" in window;
+      const mute=document.getElementById("flashMuteBtn"),speakBtn=document.getElementById("flashSpeakBtn");
+      mute.textContent=flashMuted?"Unmute":"Mute";mute.setAttribute("aria-pressed",String(flashMuted));mute.disabled=!supported;
+      speakBtn.disabled=!supported||flashMuted;
+    }
+    function speakFlashFace(){
+      if(flashMuted||!("speechSynthesis" in window)||!flashSession||document.getElementById("tab-flashcards").classList.contains("hidden"))return;
+      const item=flashSession.cards[flashSession.index],entry=state.vocab?.[item?.key];if(!entry)return;
+      const back=!!(item.flipped||item.result), target=(item.direction==="target-native")!==back;
+      const text=target?(entry.term||item.key):entry.meaning;if(!text)return;
+      cancelFlashSpeech();
+      const u=new SpeechSynthesisUtterance(text);
+      const lang=target?languages.speech:(languages.interface.split("-")[0]===languages.native?languages.interface:languages.native);
+      const voice=target&&languages.target==="es"?pickSpanishVoice():window.speechSynthesis.getVoices().find(v=>v.lang===lang)||window.speechSynthesis.getVoices().find(v=>v.lang.split("-")[0]===lang.split("-")[0]);
+      u.lang=voice?.lang||lang;if(voice)u.voice=voice;u.rate=.95;window.speechSynthesis.speak(u);
+    }
+    document.getElementById("flipFlashBtn").onclick=()=>{if(!flashSession||flashRatingPending||vocabManagementPending)return;const item=flashSession.cards[flashSession.index];if(!item||item.result)return;item.flipped=!item.flipped;renderFlashcard();speakFlashFace();};
+    document.getElementById("flashSpeakBtn").onclick=speakFlashFace;
+    document.getElementById("flashMuteBtn").onclick=()=>{flashMuted=!flashMuted;try{localStorage.setItem("lola_flash_muted",flashMuted?"1":"0");}catch(_){}if(flashMuted)cancelFlashSpeech();refreshFlashAudio();};
     function finishFlashSession() {
       if (flashRatingPending) return;
       if (flashSession) {
@@ -3149,13 +3381,13 @@ function vocabBuckets() {
         const retries = flashSession.cards.filter(c=>c.result==="retry").length;
         flashSummary = "Session complete · " + correct + " correct · " + retries + " marked for retry";
       }
-      flashSession = null; flashRatingError = ""; renderFlashcard();
+      cancelFlashSpeech(); flashSession = null; flashRatingError = ""; renderFlashcard();
     }
     function moveFlashCard(delta) {
       if (!flashSession || flashRatingPending || vocabManagementPending) return;
       const i = flashSession.index + delta;
       if (i >= flashSession.cards.length) { finishFlashSession(); return; }
-      flashSession.index = Math.max(0,i); flashRatingError = ""; renderFlashcard();
+      flashSession.index = Math.max(0,i); flashSession.cards[flashSession.index].flipped=false; flashRatingError = ""; renderFlashcard(); speakFlashFace();
     }
     async function saveRecallStatus(key, nextStatus, owner) {
       const latest = state.vocab?.[key];
@@ -3207,7 +3439,7 @@ function vocabBuckets() {
         flashRatingPending = false;
         if (saved && flashSession === session) {
           if (result === "correct") moveFlashCard(1);
-          else renderFlashcard(); // Show the correct answer after a missed recall, before the next card.
+          else {renderFlashcard(); speakFlashFace();} // Reveal the answer after a missed recall.
           document.getElementById("activeCard")?.focus();
         } else renderFlashcard();
       }
@@ -3235,11 +3467,14 @@ function vocabBuckets() {
       const frontLang = nativeFirst ? languages.nativeLabel : languages.targetLabel, backLang = nativeFirst ? languages.targetLabel : languages.nativeLabel;
       document.getElementById("flashProgress").textContent = "Card " + (flashSession.index+1) + " of " + flashSession.cards.length;
       const area = document.getElementById("flashcardArea");
-      // Present the question without flipping. Only reveal the translation as feedback after a response.
-      area.innerHTML = '<div class="flashcard" id="activeCard" tabindex="-1" role="group" aria-label="Flashcard"><span class="flash-language">' + esc(frontLang) + '</span><span class="term">' + esc(front) + '</span>' + (item.result ? '<div class="flash-answer"><span class="flash-language">'+esc(backLang)+'</span><span class="term">'+esc(back)+'</span></div>' : '') + '</div>';
-      document.getElementById("flashFeedback").textContent = flashRatingError || (vocabManagementPending ? "Saving vocabulary changes…" : flashRatingPending ? "Saving your answer…" : item.result ? (item.result === "correct" ? "Marked as known." : "Added to Still Learning. This card will come back later.") : "Do you know the translation?");
+      // Optional flip reveals the other side without rating the card.
+      area.innerHTML = '<div class="flashcard" id="activeCard" tabindex="-1" role="group" aria-label="Flashcard"><span class="flash-language">' + esc(item.flipped&&!item.result?backLang:frontLang) + '</span><span class="term">' + esc(item.flipped&&!item.result?back:front) + '</span>' + (item.result ? '<div class="flash-answer"><span class="flash-language">'+esc(backLang)+'</span><span class="term">'+esc(back)+'</span></div>' : '') + '</div>';
+      document.getElementById("flashFeedback").textContent = flashRatingError || (vocabManagementPending ? "Saving vocabulary changes…" : flashRatingPending ? "Saving your answer…" : item.result ? (item.result === "correct" ? "Marked as Know." : "Added to Don't Know. This card will come back later.") : "Do you know the translation?");
       document.getElementById("flashRating").classList.toggle("hidden",!!item.result);
       const busy = flashRatingPending || vocabManagementPending;
+      document.getElementById("flipFlashBtn").disabled = busy || !!item.result;
+      document.getElementById("flipFlashBtn").textContent = item.flipped ? "↻ Flip back" : "↻ Flip";
+      refreshFlashAudio();
       document.getElementById("retryFlashBtn").disabled = busy || !!item.result;
       document.getElementById("correctFlashBtn").disabled = busy || !!item.result;
       document.getElementById("prevCardBtn").disabled = busy || flashSession.index === 0;
@@ -3261,7 +3496,7 @@ function vocabBuckets() {
       const p = readFlashSettings();
       const next = makeFlashSession(p,vocabBuckets());
       if (!next.cards.length) { refreshFlashSetup(); return; }
-      persistFlashSettings(); flashSummary = ""; flashRatingError = ""; flashSession = next; renderFlashcard();
+      persistFlashSettings(); flashSummary = ""; flashRatingError = ""; flashSession = next; renderFlashcard(); speakFlashFace();
     };
     document.getElementById("endPracticeBtn").onclick = finishFlashSession;
     document.getElementById("prevCardBtn").onclick = () => moveFlashCard(-1);
@@ -3279,7 +3514,7 @@ function vocabBuckets() {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
+      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(!user)restoreLastLesson();
       if (accountChanged) { resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
