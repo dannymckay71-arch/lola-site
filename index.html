@@ -269,7 +269,6 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
 .flash-status-line .flash-statuses{margin:0}
 .flash-management button{font-size:.84rem;min-height:36px}
 #flashFeedback{text-align:center;min-height:1.4em}
-#popDuplicateNote{font-size:.85rem;color:var(--accent);background:#edf3ed;border-radius:7px;padding:8px;margin-top:8px}
 @media(max-width:480px){.flash-session-header h1{font-size:1.3rem}.flash-session .flashcard{min-height:190px}.flash-choice{gap:9px;padding:11px}.flash-mix-labels{font-size:.8rem}.flash-session-header button{font-size:.8rem;white-space:nowrap}}
 /* Recall grading is also the vocabulary-status action. */
 .flash-rating{gap:12px;margin-top:14px}
@@ -414,7 +413,6 @@ input::placeholder,textarea::placeholder{color:#81776F}
 .reader-text .word.new{background:var(--new-word)}
 .reader-text .word.learning{background:var(--learning)}
 .reader-text .word.known{background:var(--known)}
-#popDuplicateNote{background:var(--warm-soft);color:#873824}
 .vocab-subtab{border-color:var(--border);background:#fff;color:var(--text)}
 .vocab-subtab.active[data-vocab-tab="known"]{background:var(--success);border-color:var(--success);color:white}
 .vocab-subtab.active[data-vocab-tab="learning"]{background:#996411;border-color:#996411;color:#fff}
@@ -510,7 +508,7 @@ button.dash-stat:nth-child(3):hover{background:#FFD564;border-color:#EFA900}
 .lesson-item:hover{background:#F0F5FF;border-color:#91AFE9}
 .lesson-columns button:hover{color:#204AB3}
 input::placeholder,textarea::placeholder{color:#69768C}
-.reading-timer,#popDuplicateNote{background:#E2EBFF;color:#173EAB}
+.reading-timer{background:#E2EBFF;color:#173EAB}
 .reading-timer.paused{background:var(--neutral-soft);color:var(--muted)}
 #vocabList .vocab-table th{background:#E9EFFD;color:var(--text)}
 #vocabList .vocab-table tbody tr:hover td{background:#F3F6FF}
@@ -1116,7 +1114,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .lesson-source-options button.active .ui-icon{color:var(--accent-dark)}
 .lesson-source-options button:hover{border-color:var(--accent)}
 .lesson-item:hover{background:var(--warm-hover);border-color:#E2A0AA}
-.reading-timer,#popDuplicateNote{background:var(--success-soft);color:#176648}
+.reading-timer{background:var(--success-soft);color:#176648}
 .reading-timer.paused{background:var(--neutral-soft);color:var(--muted)}
 #vocabList .vocab-table th{background:#F1F1EF;color:#242426;box-shadow:0 1px 0 #E5E4E1}
 #vocabList .vocab-table tbody tr:hover td{background:#F8F8F6}
@@ -1273,7 +1271,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #wordPopover .reader-pop-icons button{display:grid;place-items:center;width:38px;height:38px;min-height:38px;padding:0;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--muted)}
 #wordPopover .reader-pop-icons button:hover:not(:disabled){color:var(--text);background:var(--neutral-soft)}
 #wordPopover .reader-pop-icons .ui-icon{width:19px;height:19px}
-#wordPopover #popDuplicateNote{font-size:.8rem;padding:0;margin:0 0 13px;color:var(--muted);background:transparent}
 #readerWordForm{display:grid;gap:14px;margin:0}
 #readerWordForm label,#readerWordForm legend{font-size:.88rem;color:var(--muted);font-weight:600}
 #readerWordForm #popMeaning{margin:6px 0 0;width:100%;padding:11px 12px;border-radius:8px;font-size:1rem}
@@ -1569,7 +1566,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         <button type="button" id="closePopBtn" aria-label="Close" title="Close"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
-    <p id="popDuplicateNote" class="hidden" role="status">Already saved</p>
     <form id="readerWordForm" novalidate>
       <div><div class="pop-translation-heading"><label for="popMeaning">Translation</label><button type="button" id="popEditBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5"/></svg>Edit</button></div><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off" readonly><p id="popTranslationSource" class="hidden" role="status"></p><p id="popAlternatives" class="hidden" aria-live="polite"></p></div>
       <fieldset id="popQuickStatus">
@@ -2233,9 +2229,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       function showSource(message){sourceNote.textContent=message;sourceNote.classList.toggle("hidden",!message);}
       showSource("");
       readerPopupError();setReaderPopupSaving(false);
-      const note=document.getElementById("popDuplicateNote");
-      note.textContent=entry?"Already saved — changes update this entry.":"";
-      note.classList.toggle("hidden",!entry);
       document.getElementById("popTerm").textContent=displayed;
       const meaning=document.getElementById("popMeaning");
       meaning.value=draft.previewMeaning;
