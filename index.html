@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lola — Language Learning</title>
-  <meta name="theme-color" content="#254b3d" />
+  <meta name="theme-color" content="#262A2E" />
   <style>
     :root {
       --bg: #faf9f7;
@@ -351,6 +351,97 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
 .dash-history .dash-dot{width:100%;height:100%;display:grid;place-items:center;font-size:.8rem;border-radius:8px}
 @media(max-width:650px){#tab-home,#tab-progress{padding-top:4px}.dash-heading{margin-bottom:14px}.dash-stats{gap:7px;margin-bottom:12px}.dash-stat{padding:11px 9px;min-height:100px}.dash-stat span{font-size:.77rem}.dash-stat strong{font-size:1.8rem}.dash-stat small{font-size:.65rem;line-height:1.2}.dash-panel{padding:14px 12px;margin-bottom:12px}.dash-week{gap:4px}.dash-day .dash-dot{width:30px;height:30px}.dash-legend{gap:9px}.dash-history{gap:5px}.dash-link{font-size:.8rem}}
 .dash-goal-actions{display:flex;gap:10px;align-items:center}.dash-goal-actions .dash-link{font-size:.78rem;padding:3px 0}.dash-goal{flex-wrap:wrap;gap:7px 10px}.goal-bar{width:100%;height:5px;background:#edf0eb;border-radius:6px;overflow:hidden;margin-left:32px}.goal-bar i{height:100%;background:#34845e;display:block;border-radius:6px}.goal-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.goal-form label{font-size:.83rem;font-weight:600;color:var(--muted)}.goal-form input{margin-top:4px;width:100%;padding:8px}.goal-form button{grid-column:1/-1;justify-self:start}.reading-timer{font-size:.8rem;font-weight:600;color:var(--accent);white-space:nowrap;background:#eaf1e9;padding:5px 9px;border-radius:20px}.reading-timer.paused{color:var(--muted);background:#f0f2ef}@media(max-width:500px){.goal-form{grid-template-columns:1fr}.reading-timer{white-space:normal;font-size:.75rem}.dash-goal-actions{gap:5px}}
+
+/* Contemporary Spanish — warm ivory, charcoal, terracotta and Spanish gold.
+   Semantic states remain distinct from the brand palette. */
+:root{
+  --bg:#F8F6F1;--surface:#FFFFFF;--text:#262A2E;--muted:#655E58;--border:#E1D9D0;
+  --accent:#B94C35;--accent-dark:#963A28;--warm-soft:#F3E4D9;--warm-hover:#F7ECE4;
+  --nav-bg:#262A2E;--nav-inactive:#373C40;--nav-text:#F5F2ED;--gold:#E7B638;
+  --success:#26744D;--success-soft:#DCEFE3;--partial:#F4DFA8;--partial-text:#624815;
+  --neutral-soft:#EEEAE4;--focus:#AD4C35;--shadow:0 2px 8px rgba(58,39,25,.055);
+}
+body{background:var(--bg);color:var(--text)}
+.lola-topbar{background:var(--nav-bg);box-shadow:0 3px 12px rgba(38,42,46,.12)}
+.lola-topbar header{background:transparent;color:var(--nav-text)}
+.brand-copy>span:first-child{color:#FFF9F0}
+.brand-motto{color:#E9E0D6}
+.brand-motto b{color:#FFF9F0}
+.brand-stripe{height:7px}
+.auth-bar,.auth-bar .language-label,#syncStatus{color:var(--nav-text)}
+.status-dot{background:#A9ADB0}.status-dot.online{background:#68C990}
+.lola-topbar .auth-bar button:not(.primary){background:var(--nav-inactive);border-color:#62676B;color:#FFF9F0}
+.lola-topbar .auth-bar button:not(.primary):hover{background:#484D51}
+.lola-topbar nav{background:var(--nav-bg)}
+.lola-topbar nav button{background:var(--nav-inactive);border:1px solid transparent;color:var(--nav-text)}
+.lola-topbar nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.lola-topbar nav button:not(.active):hover{background:#494E52;color:#fff}
+.lola-topbar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{transition:background-color .15s,border-color .15s}
+button:not(.primary):not(.danger):not(:disabled):hover{border-color:#C7A99A}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark)}
+button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
+.card,.dash-panel,.dash-stat{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow)}
+h1,h2,.dash-heading h1{color:var(--text)}
+.dash-stat strong{color:var(--accent)}
+button.dash-stat:hover{background:var(--warm-hover);border-color:#C98C78}
+.dash-count{background:var(--warm-soft);color:#873824}
+.dash-meter,.goal-bar{background:var(--neutral-soft)}
+.dash-meter>div,.goal-bar i{background:var(--accent)}
+.dash-meter[aria-valuenow="3"]>div,.dash-goal:has(.dash-check.done) .goal-bar i{background:var(--success)}
+.dash-goal{border-color:var(--neutral-soft)}
+.dash-check{border-color:#B5ABA0}
+.dash-check.done,.dash-dot.complete{background:var(--success);border-color:var(--success);color:#fff}
+.dash-dot{background:var(--neutral-soft);color:#635D56}
+.dash-dot.partial{background:var(--partial);color:var(--partial-text)}
+.dash-dot.future{background:transparent;border-color:#CFC5B9}
+.dash-dot.today{outline-color:var(--accent)}
+.dash-link{color:var(--accent-dark)}
+.dash-continue{box-shadow:0 2px 5px rgba(150,58,40,.15)}
+#dashStatus{color:#983D29}
+.library-tabs{background:var(--neutral-soft)}
+.library-tabs button.active{color:var(--accent-dark);background:var(--surface);border-color:var(--border);box-shadow:var(--shadow)}
+.library-tabs button:hover:not(.active){color:var(--accent-dark);background:var(--warm-soft)}
+.lesson-item:hover{background:var(--warm-hover);border-color:#C98C78}
+.lesson-columns button:hover{color:var(--accent-dark)}
+input[type="text"],input[type="url"],input[type="number"],textarea{background:#fff;color:var(--text);border:1px solid var(--border)}
+input::placeholder,textarea::placeholder{color:#81776F}
+.reading-timer{background:var(--warm-soft);color:#873824}
+.reading-timer.paused{background:var(--neutral-soft);color:var(--muted)}
+#readerNotice{color:var(--success)}
+.reader-text .word.new{background:var(--new-word)}
+.reader-text .word.learning{background:var(--learning)}
+.reader-text .word.known{background:var(--known)}
+#popDuplicateNote{background:var(--warm-soft);color:#873824}
+.vocab-subtab{border-color:var(--border);background:#fff;color:var(--text)}
+.vocab-subtab.active[data-vocab-tab="known"]{background:var(--success);border-color:var(--success);color:white}
+.vocab-subtab.active[data-vocab-tab="learning"]{background:#996411;border-color:#996411;color:#fff}
+#vocabList:focus-visible{outline-color:var(--focus)}
+#vocabList .vocab-table th{background:#F2EAE1;color:var(--text)}
+#vocabList .vocab-table td{border-color:var(--neutral-soft)}
+#vocabList .vocab-table tbody tr:hover td{background:#FCF9F5}
+#vocabList .vocab-actions .vocab-move{background:#FBF1E9;color:#873824;border-color:#DAB6A6}
+#vocabList .vocab-actions .vocab-move:hover:not(:disabled){background:var(--warm-soft)}
+.flash-choice:has(input:checked){border-color:var(--accent);background:var(--warm-hover)}
+.flash-count-options input:focus-visible+span{outline-color:var(--focus)}
+.flash-summary{background:var(--success-soft);color:#245D40}
+.flash-session .flashcard{background:#FCF8F2;border-color:#E6D7C8;box-shadow:0 2px 8px rgba(58,39,25,.04)}
+.flash-session .flashcard .meaning{background:var(--warm-soft);color:#873824}
+.flash-answer .term{color:var(--accent-dark)}
+.flash-recall-known{background:var(--success);color:#fff;border-color:var(--success)}
+.flash-recall-known:hover:not(:disabled){background:#1D5B3C;border-color:#1D5B3C}
+.flash-recall-missed{background:#FFF4ED;color:#8D3928;border-color:#D9A894}
+.flash-recall-missed:hover:not(:disabled){background:#F9E2D4}
+.popover button[data-status="known"].primary,.flash-statuses button[data-status="known"].primary,.flash-statuses button[data-flash-status="known"].primary{background:var(--success);border-color:var(--success)}
+@media(max-width:650px){
+  .lola-topbar header{padding:10px 12px 7px}
+  .lola-topbar nav{padding:5px 8px 9px}
+  .lola-topbar nav button{gap:3px}
+  .card,.dash-panel,.dash-stat{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){button,.dash-meter>div{transition:none}}
 </style>
 </head>
 <body>
