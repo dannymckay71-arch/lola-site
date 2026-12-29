@@ -1,0 +1,9 @@
+name = "lola-translator"
+main = "worker.mjs"
+compatibility_date = "2026-12-29"
+workers_dev = true
+
+[[ratelimits]]
+name = "TRANSLATION_LIMIT"
+namespace_id = "91763001"
+simple = { limit = 30, period = 60 }
