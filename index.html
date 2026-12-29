@@ -1275,6 +1275,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #popError{margin:0;color:var(--accent-dark);font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
 @media(max-width:480px){#wordPopover{padding:16px;bottom:12px}#readerWordForm .pop-footer button{flex:1 1 auto}}
 
+
+/* Read mode uses one-click vocabulary actions; editing is explicit. */
+#readerWordForm .pop-translation-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#readerWordForm #popEditBtn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text);font-size:.83rem;font-weight:650}
+#readerWordForm #popEditBtn .ui-icon{width:15px;height:15px}
+#readerWordForm #popMeaning[readonly]{background:#F8F8F6;border-color:var(--border);cursor:default}
+#readerWordForm .pop-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#readerWordForm .pop-quick-actions button{min-height:43px;padding:10px 8px;border-radius:8px;font-weight:650}
+#popQuickLearning{color:#80530C;background:#FFF1CF;border-color:#F1E1B8}
+#popQuickKnown{color:#176648;background:#E5F3EA;border-color:#D4E6D9}
+#popQuickLearning[aria-pressed="true"]{border-color:#D6A02E;box-shadow:inset 0 0 0 1px #D6A02E}
+#popQuickKnown[aria-pressed="true"]{border-color:#86B69A;box-shadow:inset 0 0 0 1px #86B69A}
+#popQuickLearning:hover:not(:disabled){background:#FFE9B5;border-color:#D6A02E}
+#popQuickKnown:hover:not(:disabled){background:#D8EDE0;border-color:#86B69A}
+
 </style>
 </head>
 <body>
@@ -1535,8 +1550,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     </div>
     <p id="popDuplicateNote" class="hidden" role="status">Already saved</p>
     <form id="readerWordForm" novalidate>
-      <div><label for="popMeaning">Translation</label><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off"></div>
-      <fieldset>
+      <div><div class="pop-translation-heading"><label for="popMeaning">Translation</label><button type="button" id="popEditBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5"/></svg>Edit</button></div><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off" readonly></div>
+      <fieldset id="popQuickStatus">
+        <legend>Vocabulary status</legend>
+        <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Still Learning">Still Learning</button><button type="button" id="popQuickKnown" title="Save to Known">Known</button></div>
+      </fieldset>
+      <fieldset id="popEditStatus" class="hidden">
         <legend>Vocabulary status</legend>
         <div class="pop-status-options">
           <label class="pop-status-choice"><input id="popStatusLearning" type="radio" name="popStatus" value="learning" checked>Still Learning</label>
@@ -1544,7 +1563,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         </div>
       </fieldset>
       <p id="popError" class="hidden" role="alert"></p>
-      <div class="pop-footer"><button type="button" id="popCancelBtn">Cancel</button><button type="submit" id="saveWordBtn" class="primary">Save</button></div>
+      <div class="pop-footer hidden" id="popEditFooter"><button type="button" id="popCancelBtn">Cancel</button><button type="submit" id="saveWordBtn" class="primary">Save</button></div>
     </form>
   </div>
 
@@ -2063,7 +2082,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       return Object.entries(state.vocab || {}).find(([key, value]) => key !== excludeKey &&
         (canonicalVocabTerm(key) === canonical || canonicalVocabTerm(value?.term) === canonical))?.[0] || null;
     }
-    let readerWordDraft=null, readerWordSaving=false;
+    let readerWordDraft=null, readerWordSaving=false, readerWordEditing=false;
     // Remove surrounding and intervening punctuation/formatting, preserving accents and
     // meaningful apostrophes or hyphens inside words for languages such as English/French.
     function cleanReaderTerm(term) {
@@ -2082,13 +2101,40 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     }
     function setReaderPopupSaving(saving){
       readerWordSaving=saving;
-      for(const id of ["popMeaning","popStatusLearning","popStatusKnown","speakWordBtn","closePopBtn","popCancelBtn","saveWordBtn"])document.getElementById(id).disabled=saving;
+      for(const id of ["popMeaning","popStatusLearning","popStatusKnown","popQuickLearning","popQuickKnown","popEditBtn","speakWordBtn","closePopBtn","popCancelBtn","saveWordBtn"])document.getElementById(id).disabled=saving;
       document.getElementById("saveWordBtn").textContent=saving?"Saving…":"Save";
     }
+    function setReaderWordEditing(editing,selectedStatus=null){
+      readerWordEditing=editing;
+      const draft=readerWordDraft,meaning=document.getElementById("popMeaning");
+      document.getElementById("popEditBtn").classList.toggle("hidden",editing);
+      document.getElementById("popQuickStatus").classList.toggle("hidden",editing);
+      document.getElementById("popEditStatus").classList.toggle("hidden",!editing);
+      document.getElementById("popEditFooter").classList.toggle("hidden",!editing);
+      meaning.readOnly=!editing;
+      if(!draft)return;
+      const savedStatus=draft.entry?vocabBucket(draft.entry):null;
+      const status=selectedStatus||savedStatus||"learning";
+      document.getElementById("popStatusKnown").checked=status==="known";
+      document.getElementById("popStatusLearning").checked=status==="learning";
+      document.getElementById("popQuickKnown").setAttribute("aria-pressed",String(savedStatus==="known"));
+      document.getElementById("popQuickLearning").setAttribute("aria-pressed",String(savedStatus==="learning"));
+      meaning.value=draft.previewMeaning;
+      meaning.placeholder=editing&&draft.previewPlaceholder.startsWith("Translation unavailable")?"Enter translation manually":draft.previewPlaceholder;
+      draft.editTouched=false;
+      readerPopupError();
+      if(editing)meaning.focus();
+    }
+    function cancelReaderWordEdit(){
+      if(!readerWordEditing||readerWordSaving)return;
+      setReaderWordEditing(false);
+      document.getElementById("popEditBtn").focus();
+    }
+
     function dismissWordPopover(clearSelection=true,force=false){
       if(readerWordSaving&&!force)return;
       clearTimeout(selectionTimer);++translationRequest;
-      readerWordDraft=null;activeWord=null;
+      readerWordDraft=null;activeWord=null;setReaderWordEditing(false);
       document.getElementById("wordPopover").classList.add("hidden");
       readerPopupError();
       if(clearSelection){
@@ -2107,7 +2153,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       const entry=Object.hasOwn(vocab,key)?{...vocab[key]}:null;
       activeWord=key;
       const displayed=cleanReaderTerm(entry?.term||term)||term;
-      const draft={key,canonical,term:displayed,entry,owner:currentUser?.uid||null};
+      const draft={key,canonical,term:displayed,entry,owner:currentUser?.uid||null,previewMeaning:entry?.meaning||"",previewPlaceholder:"Enter translation",editTouched:false};
       readerWordDraft=draft;
       readerPopupError();setReaderPopupSaving(false);
       const note=document.getElementById("popDuplicateNote");
@@ -2115,22 +2161,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       note.classList.toggle("hidden",!entry);
       document.getElementById("popTerm").textContent=displayed;
       const meaning=document.getElementById("popMeaning");
-      meaning.value=entry?.meaning||"";
-      document.getElementById("popStatusKnown").checked=entry?.status==="known";
-      document.getElementById("popStatusLearning").checked=entry?.status!=="known";
+      meaning.value=draft.previewMeaning;
+      meaning.placeholder=draft.previewPlaceholder;
+      setReaderWordEditing(false);
       pop.classList.remove("hidden");
       const request=++translationRequest;
-      meaning.placeholder="Enter translation";
-      let edited=false;
-      meaning.oninput=()=>{edited=true;readerPopupError();};
+      meaning.oninput=()=>{if(readerWordEditing){draft.editTouched=true;readerPopupError();}};
       if(!meaning.value.trim()){
-        meaning.placeholder="Translating…";
+        draft.previewPlaceholder="Translating…";meaning.placeholder=draft.previewPlaceholder;
         translateTerm(displayed).then(value=>{
           if(request!==translationRequest||readerWordDraft!==draft||pop.classList.contains("hidden")||readerWordSaving)return;
-          if(!edited&&!meaning.value.trim())meaning.value=value;
-          meaning.placeholder="Enter translation";
+          draft.previewMeaning=value;draft.previewPlaceholder="Enter translation";
+          if(!readerWordEditing||!draft.editTouched)meaning.value=value;
+          meaning.placeholder=draft.previewPlaceholder;
         }).catch(()=>{
-          if(request===translationRequest&&readerWordDraft===draft&&!pop.classList.contains("hidden"))meaning.placeholder="Translation unavailable — enter manually";
+          if(request===translationRequest&&readerWordDraft===draft&&!pop.classList.contains("hidden")){
+            draft.previewPlaceholder="Translation unavailable — click Edit";
+            meaning.placeholder=readerWordEditing?"Enter translation manually":draft.previewPlaceholder;
+          }
         });
       }
     }
@@ -2187,14 +2235,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       if (vocabBucket(entry) !== vocabBucket(next)) next.listAddedAt = stamp;
       return next;
     }
-    async function saveSelectedWord() {
+    async function saveSelectedWord(quickStatus=null) {
       const draft=readerWordDraft;
       if(!draft||readerWordSaving||vocabBusy()||draft.owner!==(currentUser?.uid||null))return;
-      const meaning=document.getElementById("popMeaning").value.trim();
+      const isQuick=quickStatus==="learning"||quickStatus==="known";
+      if(isQuick===readerWordEditing)return; // Quick actions only in view; form Save only in edit.
+      const meaning=(isQuick?draft.previewMeaning:document.getElementById("popMeaning").value).trim();
+      const status=isQuick?quickStatus:(document.getElementById("popStatusKnown").checked?"known":"learning");
       if(!meaning){
+        if(isQuick)setReaderWordEditing(true,status);
         readerPopupError("Enter a translation before saving.");document.getElementById("popMeaning").focus();return;
       }
-      const status=document.getElementById("popStatusKnown").checked?"known":"learning",stamp=Date.now(),owner=draft.owner,key=draft.key;
+      const stamp=Date.now(),owner=draft.owner,key=draft.key;
       function apply(vocab){
         const actualKey=readerVocabKey(vocab,draft.term);
         const existing=Object.hasOwn(vocab,key)?vocab[key]:null;
@@ -2307,7 +2359,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       speak(document.getElementById("popTerm").textContent.trim());
     };
     document.getElementById("closePopBtn").onclick = () => dismissWordPopover();
-    document.getElementById("popCancelBtn").onclick = () => dismissWordPopover();
+    document.getElementById("popCancelBtn").onclick = () => cancelReaderWordEdit();
+    document.getElementById("popEditBtn").onclick = () => setReaderWordEditing(true);
+    document.getElementById("popQuickLearning").onclick = () => saveSelectedWord("learning");
+    document.getElementById("popQuickKnown").onclick = () => saveSelectedWord("known");
     // Dismiss before a fresh click/drag, but keep the native text selection gesture intact.
     document.addEventListener("pointerdown",event=>{
       const pop=document.getElementById("wordPopover"),reader=document.getElementById("readerContent");
