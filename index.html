@@ -1050,6 +1050,107 @@ body:has(#tab-home:not(.hidden)),body:has(#tab-library:not(.hidden)),body:has(#t
  #practiceWorkspace:has(#tab-vocab:not(.hidden)){min-height:230px}
 }
 
+
+/* Spanish-inspired contemporary palette: charcoal navigation, terracotta actions, saffron and emerald learning states. */
+:root{
+ --bg:#F5F2EB;--surface:#FFFFFF;--text:#253432;--muted:#596661;--border:#DEDAD0;
+ --accent:#B54735;--accent-dark:#8F3729;--warm-soft:#F8E6DE;--warm-hover:#FFF3E9;
+ --success:#16754F;--success-soft:#E2F0E7;--partial:#F2B632;--partial-text:#48330C;
+ --gold:#F2B632;--nav-bg:#293634;--nav-inactive:#293634;--nav-text:#FCF9F3;
+ --neutral-soft:#EAE6DD;--focus:#B54735;--shadow:0 4px 18px rgba(41,54,52,.055);
+ --new-word:#F5E5DC;--learning:#FFE39A;--known:transparent;
+}
+body{background:var(--bg);color:var(--text)}
+.app-sidebar{background:#293634;border-right:1px solid #293634}
+.app-sidebar .brand-home .brand-copy>span:first-child{color:#F2B632}
+.app-sidebar .brand-home:hover .brand-copy>span:first-child{color:#FFD166}
+.app-sidebar .brand-home .brand-motto,.app-sidebar .brand-home .brand-motto b{color:#F4EFE3}
+.sidebar-portrait{box-shadow:0 4px 22px #101A1970}
+.lola-topbar .app-sidebar nav button,.lola-topbar .app-sidebar nav button[data-tab="flashcards"],.lola-topbar .app-sidebar nav button[data-tab="progress"]{color:#F3F0E7;background:transparent;border-color:transparent}
+.lola-topbar .app-sidebar nav button:not(.active):hover{background:#3A4946;color:#fff;border-color:#3A4946}
+.lola-topbar .app-sidebar nav button.active{background:#40504B;border-color:#54645D;color:#FFFFFF;box-shadow:inset 4px 0 0 var(--gold)}
+.lola-topbar .app-sidebar nav button.active .ui-icon{color:var(--gold)}
+.lola-topbar .app-sidebar button:focus-visible{outline-color:var(--gold)}
+.lola-topbar header{background:var(--bg);border-bottom:1px solid #DEDAD0}
+.lola-topbar .auth-bar #syncStatus,.lola-topbar .auth-bar #syncText{color:#4D5955}
+.lola-topbar .auth-bar button.primary,.lola-topbar .auth-bar #signOutBtn{background:#293634;color:#fff;border-color:#293634}
+.lola-topbar .auth-bar button.primary:hover,.lola-topbar .auth-bar #signOutBtn:hover{background:#42514D;border-color:#42514D;color:#fff}
+.lola-topbar .auth-bar .account-actions #openLearningGuide{background:transparent;border-color:#CFC7B9;color:#34433F}
+.lola-topbar .auth-bar .account-actions #openLearningGuide:hover{background:#EAE6DD;border-color:#AFA89C;color:#253432}
+.status-dot.online{background:var(--success)}
+.header-greeting h1,.overview-heading h2,h1,h2{color:var(--text)}
+#tab-home .dash-stat:nth-child(1){background:#EAE6DD;border-color:#D9D3C7;color:#2D3A37}
+#tab-home .dash-stat:nth-child(1) :is(span,strong,small){color:#2D3A37}
+#tab-home .dash-stat:nth-child(2){background:#16754F;border-color:#16754F;color:#FFFFFF}
+#tab-home .dash-stat:nth-child(2) :is(span,strong,small){color:#FFFFFF}
+#tab-home .dash-stat:nth-child(3){background:#F2B632;border-color:#E5A51D;color:#3B2A0A}
+#tab-home .dash-stat:nth-child(3) :is(span,strong,small){color:#3B2A0A}
+#tab-home .dash-stat:nth-child(2):hover{background:#125F40;border-color:#125F40}
+#tab-home .dash-stat:nth-child(3):hover{background:#FFD062;border-color:#E5A51D}
+#tab-home .dash-stat:nth-child(2):focus-visible{outline-color:#fff}
+#tab-home .dash-stat:nth-child(3):focus-visible{outline-color:#293634}
+#tab-home .dash-stat:nth-child(1){box-shadow:none}
+#tab-home .dashboard-today .dash-panel{background:#fff;border-color:var(--border);box-shadow:var(--shadow)}
+.dash-count,#tab-home .dash-count{background:var(--warm-soft);color:var(--accent-dark)}
+.dash-link,#tab-home .dash-link,.lesson-columns button:hover{color:var(--accent-dark)}
+.dash-link:hover{color:#67291F}
+.dash-meter>div,.goal-bar i{background:var(--accent)}
+.dash-goal:has(.dash-check.done) .goal-bar i,.dash-meter[aria-valuenow="3"]>div{background:var(--success)}
+.dash-check.done,.dash-dot.complete{background:var(--success);border-color:var(--success);color:#fff}
+.dash-dot{background:var(--neutral-soft);color:#4F5D57}
+.dash-dot.partial{background:var(--partial);color:var(--partial-text)}
+.dash-dot.future{background:transparent;border-color:#CEC7B8}
+.dash-dot.today{outline-color:var(--accent)}
+.goal-bar,#tab-home .dashboard-today .goal-bar{background:#EAE6DD}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:var(--focus)}
+.library-tabs,.practice-tabs{background:#EAE6DD}
+.library-tabs button,.practice-tabs button{background:transparent;border:1px solid transparent;color:#48534F}
+.library-tabs button.active,.practice-tabs button.active{background:#293634;border-color:#293634;color:#FFFFFF;box-shadow:none}
+.library-tabs button:hover:not(.active),.practice-tabs button:not(.active):hover{color:#293634;background:#DDD8CC;border-color:transparent}
+.lesson-source-options button{background:#FCF9F3;color:var(--text);border-color:var(--border)}
+.lesson-source-options button.active{background:#FFF0E5;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.lesson-source-options button.active .ui-icon{color:var(--accent-dark)}
+.lesson-source-options button:hover{border-color:var(--accent)}
+.lesson-item:hover{background:var(--warm-hover);border-color:#CE9B8A}
+.reading-timer,#popDuplicateNote{background:var(--success-soft);color:#175C40}
+.reading-timer.paused{background:var(--neutral-soft);color:var(--muted)}
+#vocabList .vocab-table th{background:#EEE7D8;color:#293634;box-shadow:0 1px 0 #D9D2C4}
+#vocabList .vocab-table tbody tr:hover td{background:#FCF9F3}
+#vocabList .vocab-actions .vocab-move{color:var(--accent-dark);border-color:#D5A597;background:#FFF1E8}
+#vocabList .vocab-actions .vocab-move:hover:not(:disabled){background:var(--warm-soft)}
+.vocab-subtab.active[data-vocab-tab="known"]{background:var(--success);border-color:var(--success);color:#fff}
+.vocab-subtab.active[data-vocab-tab="learning"]{background:var(--gold);border-color:#D99C1C;color:#3B2A0A}
+.flash-choice{background:#fff;border-color:var(--border);color:var(--text)}
+.flash-choice:has(input:checked){border-color:var(--accent);background:#FFF0E5}
+.flash-choice:has(input[name="flashMode"][value="known"]:checked){border-color:var(--success);background:var(--success-soft)}
+.flash-choice:has(input[name="flashMode"][value="learning"]:checked){border-color:#D29B29;background:#FFF1CB}
+.flash-choice input,.flash-count-options input,#flashMix{accent-color:var(--accent)}
+.flash-choice input[name="flashMode"][value="known"]{accent-color:var(--success)}
+.flash-choice input[name="flashMode"][value="learning"]{accent-color:#A86A0A}
+.flash-count-options input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.flash-session .flashcard{background:#FCF9F3;border-color:#E2D9C8}
+.flash-session .flashcard .meaning{background:var(--warm-soft);color:var(--accent-dark)}
+.flash-answer .term{color:var(--accent-dark)}
+#correctFlashBtn{background:var(--success);color:#fff;border-color:var(--success)}
+#correctFlashBtn:hover:not(:disabled){background:#125F40;border-color:#125F40}
+#retryFlashBtn{background:var(--gold);color:#3B2A0A;border-color:#D99C1C}
+#retryFlashBtn:hover:not(:disabled){background:#FFD062;border-color:#D99C1C}
+.popover button[data-status="known"]{background:var(--success-soft);color:#175C40;border-color:#B3D5BE}
+.popover button[data-status="known"].primary{background:var(--success);border-color:var(--success);color:#fff}
+.popover button[data-status="learning"]{background:#FFF1CB;color:#76500B;border-color:#EAD295}
+.popover button[data-status="learning"].primary{background:var(--gold);border-color:#D99C1C;color:#3B2A0A}
+.learning-guide-dialog .journey-steps li:nth-child(1) .journey-icon{color:var(--accent-dark);background:var(--warm-soft)}
+.learning-guide-dialog .journey-steps li:nth-child(2) .journey-icon{color:#185B41;background:var(--success-soft)}
+.learning-guide-dialog .journey-steps li:nth-child(3) .journey-icon{color:#76500B;background:#FFF1CB}
+.learning-guide-dialog .journey-steps li:nth-child(4) .journey-icon{color:#293634;background:#EAE6DD}
+@media(max-width:850px){
+ .app-sidebar,.sidebar-menu{background:#293634;border-color:#40504B}
+ .mobile-menu-toggle{background:#40504B;color:#F7F1E3;border-color:#586761}
+ .mobile-menu-toggle:hover{background:#4D5C56}
+}
+
 </style>
 </head>
 <body>
