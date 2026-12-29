@@ -290,6 +290,26 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
 .flash-answer .term{color:var(--accent)}
 .flash-session .flash-management{padding-top:12px;margin-top:16px;border-top:1px solid var(--border);justify-content:flex-end}
 .flash-session .flash-management button{min-width:72px}
+/* Keep the vocabulary title, list switcher and sticky column headings in view. */
+body:has(#tab-vocab:not(.hidden)){padding-bottom:0;overflow-y:hidden}
+#tab-vocab:not(.hidden){height:calc(100vh - var(--topbar-height,140px) - 38px);height:calc(100dvh - var(--topbar-height,140px) - 38px);min-height:0}
+#tab-vocab>.card{height:100%;display:flex;flex-direction:column;min-height:0;margin-bottom:0;overflow:hidden}
+#tab-vocab>.card>h2,#vocabSubtabs{flex:none}
+#vocabList{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid var(--border);border-radius:8px}
+#vocabList:focus-visible{outline:2px solid #729987;outline-offset:2px}
+#vocabList .vocab-table{width:100%;margin:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
+#vocabList .vocab-table th{position:sticky;top:0;z-index:2;background:#eef2ee;color:var(--text);box-shadow:0 1px 0 var(--border);padding:11px 12px}
+#vocabList .vocab-table th:nth-child(1){width:28%}
+#vocabList .vocab-table th:nth-child(2){width:34%}
+#vocabList .vocab-table th:nth-child(3){width:38%}
+#vocabList .vocab-table td{vertical-align:middle;overflow-wrap:anywhere}
+#vocabList .vocab-table tbody tr:last-child td{border-bottom:0}
+#vocabList .vocab-actions{align-items:center}
+#vocabList .vocab-actions .vocab-move{color:var(--accent);border-color:#a9c1b0;background:#f2f7f1;white-space:normal;line-height:1.3}
+#vocabList .vocab-actions .vocab-move:hover:not(:disabled){background:#e2eee2}
+#vocabList .vocab-empty{padding:18px 12px;text-align:left}
+@media(max-width:650px){#tab-vocab:not(.hidden){height:calc(100vh - var(--topbar-height,140px) - 30px);height:calc(100dvh - var(--topbar-height,140px) - 30px)}#tab-vocab>.card{padding:12px}#vocabList .vocab-table th,#vocabList .vocab-table td{padding:8px 6px;font-size:.82rem}#vocabList .vocab-table th:nth-child(1){width:29%}#vocabList .vocab-table th:nth-child(2){width:29%}#vocabList .vocab-table th:nth-child(3){width:42%}#vocabList .vocab-actions{gap:4px}#vocabList .vocab-actions button{padding:5px 6px;font-size:.73rem;min-height:32px}#vocabList .vocab-actions .vocab-move{flex-basis:100%}}
+@media(max-height:450px){#tab-vocab>.card{padding:8px}#tab-vocab>.card>h2{margin-bottom:4px}#vocabSubtabs{margin:4px 0 8px}}
 </style>
 </head>
 <body>
@@ -392,7 +412,7 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
       <div class="card">
         <h2>Saved Words & Phrases</h2>
         <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Known (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Still learning (0)</button></div>
-        <div id="vocabList"></div>
+        <div id="vocabList" tabindex="0" role="region" aria-label="Scrollable vocabulary list"></div>
       </div>
     </section>
 
@@ -1008,6 +1028,7 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
       const subtabs = document.getElementById("vocabSubtabs");
       if (!list) return;
 
+      const previousScroll = list.scrollTop;
       const vocab = (state && state.vocab && typeof state.vocab === "object") ? state.vocab : {};
       const entries = Object.entries(vocab);
 
@@ -1031,41 +1052,43 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
           if (g) btn.textContent = `${g.title} (${counts[key] || 0})`;
           btn.classList.toggle("active", key === activeVocabTab);
           btn.onclick = () => {
+            if (activeVocabTab !== key) list.scrollTop = 0;
             activeVocabTab = key;
             renderVocab();
           };
         });
       }
 
-      if (!entries.length) {
-        list.innerHTML = '<p class="muted">No saved words yet. Select any word or phrase in the Reader to save it.</p>';
-        return;
-      }
-
-            const esc = (s) => String(s || "")
-        .replace(/&/g, "&" + "amp;")
-        .replace(/</g, "&" + "lt;")
-        .replace(/>/g, "&" + "gt;")
-        .replace(/"/g, "&" + "quot;");
-
       const items = entries.filter(([, v]) => (v?.status === "known" ? "known" : "learning") === activeVocabTab);
-      if (!items.length) {
-        const label = (groups.find(x => x.key === activeVocabTab) || { title: "Words" }).title;
-        list.innerHTML = `<p class="muted">No ${label.toLowerCase()} words yet.</p>`;
-        return;
-      }
-
+      const target = activeVocabTab === "known" ? "learning" : "known";
+      const moveLabel = target === "learning" ? "Move to Still Learning list" : "Move to Known list";
+      const busy = vocabManagementPending || flashRatingPending;
       const rows = items.map(([k, v]) => {
         const term = (v && v.term) ? v.term : k;
         const meaning = (v && v.meaning) ? v.meaning : "(no translation)";
-        return `<tr><td><strong>${esc(term)}</strong></td><td>${esc(meaning)}</td><td><div class="vocab-actions"><button type="button" data-vocab-edit="${esc(k)}" ${vocabManagementPending?"disabled":""}>Edit</button><button type="button" class="danger" data-vocab-delete="${esc(k)}" ${vocabManagementPending?"disabled":""}>Delete</button></div></td></tr>`;
+        return `<tr><td><strong>${esc(term)}</strong></td><td>${esc(meaning)}</td><td><div class="vocab-actions"><button type="button" data-vocab-move="${esc(k)}" data-vocab-target="${target}" class="vocab-move" ${busy?"disabled":""}>${moveLabel}</button><button type="button" data-vocab-edit="${esc(k)}" ${busy?"disabled":""}>Edit</button><button type="button" class="danger" data-vocab-delete="${esc(k)}" ${busy?"disabled":""}>Delete</button></div></td></tr>`;
       }).join("");
-
-      list.innerHTML = `<table class="vocab-table"><thead><tr><th>${esc(languages.targetLabel)}</th><th>${esc(languages.nativeLabel)}</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table>`;
+      const emptyTitle = groups.find(x => x.key === activeVocabTab)?.title || "Words";
+      const emptyText = entries.length ? "No " + emptyTitle.toLowerCase() + " words yet." : "No saved words yet. Select a word or phrase in the Reader to save it.";
+      list.innerHTML = `<table class="vocab-table"><thead><tr><th scope="col">${esc(languages.targetLabel)}</th><th scope="col">${esc(languages.nativeLabel)}</th><th scope="col">Actions</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="muted vocab-empty">'+esc(emptyText)+'</td></tr>'}</tbody></table>`;
+      list.scrollTop = previousScroll;
+      list.querySelectorAll("[data-vocab-move]").forEach(btn => btn.onclick = () => moveVocabEntry(btn.dataset.vocabMove,btn.dataset.vocabTarget));
       list.querySelectorAll("[data-vocab-edit]").forEach(btn => btn.onclick = () => manageVocabEntry(btn.dataset.vocabEdit,false));
       list.querySelectorAll("[data-vocab-delete]").forEach(btn => btn.onclick = () => manageVocabEntry(btn.dataset.vocabDelete,true));
     }
 
+    async function moveVocabEntry(key, target) {
+      if (!["known","learning"].includes(target) || vocabManagementPending || flashRatingPending || !authReady || (currentUser && !cloudReady)) return;
+      const entry = state.vocab?.[key];
+      if (!entry || (entry.status === "known" ? "known" : "learning") === target) return;
+      const owner = currentUser?.uid || null;
+      vocabManagementPending = true; renderVocab(); renderFlashcard();
+      try {
+        await saveRecallStatus(key,target,owner);
+        if ((currentUser?.uid || null) === owner) renderReader();
+      } catch (error) { alert(error?.message || "Could not move this vocabulary entry. Please try again."); }
+      finally { vocabManagementPending = false; renderVocab(); renderFlashcard(); }
+    }
     async function manageVocabEntry(key, remove) {
       if (vocabManagementPending || flashRatingPending || !authReady || (currentUser && !cloudReady)) return;
       const entry = state.vocab?.[key];
