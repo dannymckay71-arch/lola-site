@@ -3880,10 +3880,10 @@ function vocabBuckets(filter="all") {
     });
 
 
-    let demoTourTimer=null,demoTourStart=0;
+    let demoTourTimer=null,demoTourStart=0,demoFlipTimer=null;
     const tourCaption=document.getElementById("demoTourCaption");
     function stopDemoTour(){
-      clearTimeout(demoTourTimer);demoTourTimer=null;tourCaption.classList.add("hidden");
+      clearTimeout(demoTourTimer);clearTimeout(demoFlipTimer);demoTourTimer=null;tourCaption.classList.add("hidden");document.getElementById("demoStopTour").textContent="Stop tour";
       if(window.speechSynthesis)window.speechSynthesis.cancel();
     }
     const tourSteps=[
@@ -3892,13 +3892,13 @@ function vocabBuckets(filter="all") {
       [15,"Or choose one of your saved lessons. Read a little Spanish every day, at your own pace.",()=>navigate("library","lessons")],
       [23,"Select an unfamiliar word or phrase to see the meaning, hear it, and mark it Know or Don't Know.",()=>{currentLessonId=state.lessons.find(l=>l.id==="demo-cafe")?.id||state.lessons[0]?.id;navigate("reader");openWord("camarero");}],
       [33,"Your saved vocabulary becomes flashcards. Practise the words you don't know, known words, or a mixture.",()=>{dismissWordPopover();navigate("flashcards");}],
-      [41,"Flip a card to check the translation. Repeat unfamiliar words until they become familiar.",()=>{const key=Object.keys(state.vocab).find(k=>state.vocab[k].status==="learning")||Object.keys(state.vocab)[0];if(key){flashSession={cards:[{key,direction:"target-native",result:null}],index:0,initialCount:1};renderFlashcard();}}],
-      [48,"Track your daily progress. Consistent reading helps you recognise and learn Spanish words in context.",()=>{flashSession=null;renderFlashcard();navigate("home");}],
+      [41,"Flip a card to check the translation. Repeat unfamiliar words until they become familiar.",()=>{const key=Object.keys(state.vocab).find(k=>state.vocab[k].status==="learning")||Object.keys(state.vocab)[0];if(key){flashSession={cards:[{key,direction:"target-native",result:null}],index:0,initialCount:1};renderFlashcard();demoFlipTimer=setTimeout(()=>{if(flashSession?.cards?.length===1)document.getElementById("flipFlashBtn").click();},2700);}}],
+      [47,"Build a daily reading habit and recognise more Spanish in context. Now explore Lola yourself—try anything, without logging in.",()=>{flashSession=null;renderFlashcard();navigate("home");}],
     ];
     document.getElementById("demoStopTour").onclick=stopDemoTour;
     document.getElementById("demoTourBtn").onclick=()=>{
       stopDemoTour();if(!mayLeaveEditor())return;demoTourStart=performance.now();tourCaption.classList.remove("hidden");let i=0;
-      const step=()=>{if(i===tourSteps.length){stopDemoTour();return;}const [seconds,caption,show]=tourSteps[i++];show();document.getElementById("demoTourStep").textContent="Lola walkthrough · "+i+" / "+tourSteps.length;document.getElementById("demoTourText").textContent=caption;
+      const step=()=>{if(i===tourSteps.length){demoTourTimer=null;document.getElementById("demoStopTour").textContent="Explore Lola";if(window.speechSynthesis)window.speechSynthesis.cancel();return;}const [seconds,caption,show]=tourSteps[i++];tourCaption.style.top=i===4?"12px":"";tourCaption.style.bottom=i===4?"auto":"";show();document.getElementById("demoTourStep").textContent="Lola walkthrough · "+i+" / "+tourSteps.length;document.getElementById("demoTourText").textContent=caption;
       if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=="undefined"){window.speechSynthesis.cancel();const voice=new SpeechSynthesisUtterance(caption);voice.lang="en-GB";voice.rate=1.13;window.speechSynthesis.speak(voice);}
       demoTourTimer=setTimeout(step,Math.max(0,(i===tourSteps.length?55:tourSteps[i][0])*1000-(performance.now()-demoTourStart)));};step();
     };
