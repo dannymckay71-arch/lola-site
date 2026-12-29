@@ -1246,6 +1246,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
  #vocabBulkDelete{font-size:.79rem;padding:6px 8px;min-height:34px}
 }
 
+
+/* Reader vocabulary editor: one explicit Save, with a visible status choice. */
+#wordPopover{padding:20px;max-height:calc(100dvh - 32px);overflow:auto;max-width:490px}
+#wordPopover .reader-pop-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+#popTerm{font-size:1.2rem;line-height:1.35;overflow-wrap:anywhere;min-width:0;flex:1}
+#wordPopover .reader-pop-icons{display:flex;align-items:center;gap:5px;flex:none}
+#wordPopover .reader-pop-icons button{display:grid;place-items:center;width:38px;height:38px;min-height:38px;padding:0;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--muted)}
+#wordPopover .reader-pop-icons button:hover:not(:disabled){color:var(--text);background:var(--neutral-soft)}
+#wordPopover .reader-pop-icons .ui-icon{width:19px;height:19px}
+#wordPopover #popDuplicateNote{font-size:.8rem;padding:0;margin:0 0 13px;color:var(--muted);background:transparent}
+#readerWordForm{display:grid;gap:14px;margin:0}
+#readerWordForm label,#readerWordForm legend{font-size:.88rem;color:var(--muted);font-weight:600}
+#readerWordForm #popMeaning{margin:6px 0 0;width:100%;padding:11px 12px;border-radius:8px;font-size:1rem}
+#readerWordForm fieldset{margin:0;padding:0;border:0;min-width:0}
+#readerWordForm legend{margin-bottom:8px}
+#readerWordForm .pop-status-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#readerWordForm .pop-status-choice{display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:9px 7px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);cursor:pointer;line-height:1.2}
+#readerWordForm .pop-status-choice input{margin:0;width:17px;height:17px;flex:none}
+#readerWordForm .pop-status-choice:has(#popStatusLearning:checked){background:#FFF1CF;color:#80530C;border-color:#D6A02E}
+#readerWordForm .pop-status-choice:has(#popStatusKnown:checked){background:#E5F3EA;color:#176648;border-color:#86B69A}
+#popStatusLearning{accent-color:#996411}#popStatusKnown{accent-color:var(--success)}
+#readerWordForm .pop-status-choice:has(input:disabled){opacity:.65;cursor:default}
+#readerWordForm .pop-footer{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:2px}
+#readerWordForm .pop-footer button{min-height:42px;padding:9px 17px;font-weight:650;border-radius:8px}
+#readerWordForm #saveWordBtn{background:var(--text);border-color:var(--text);color:#fff}
+#readerWordForm #saveWordBtn:hover:not(:disabled){background:#3C3C40;border-color:#3C3C40}
+#popError{margin:0;color:var(--accent-dark);font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:480px){#wordPopover{padding:16px;bottom:12px}#readerWordForm .pop-footer button{flex:1 1 auto}}
+
 </style>
 </head>
 <body>
@@ -1496,22 +1525,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     </div>
   </main>
 
-  <div id="wordPopover" class="popover hidden">
-    <div class="row" style="justify-content:space-between; margin-top:0;">
-      <strong id="popTerm" style="font-size:1.15rem;"></strong>
-      <div class="row" style="margin-top:0;">
-        <button id="speakWordBtn">Speak</button>
-        <button id="closePopBtn">Close</button>
+  <div id="wordPopover" class="popover hidden" role="dialog" aria-labelledby="popTerm">
+    <div class="reader-pop-heading">
+      <strong id="popTerm"></strong>
+      <div class="reader-pop-icons">
+        <button type="button" id="speakWordBtn" aria-label="Speak" title="Speak"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+        <button type="button" id="closePopBtn" aria-label="Close" title="Close"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
     </div>
-    <p id="popDuplicateNote" class="hidden" role="status"></p>
-    <label for="popMeaning">Meaning / translation</label>
-    <input id="popMeaning" type="text" placeholder="Enter meaning / translation" />
-    <div class="row">
-      <button data-status="learning">Don't know it</button>
-      <button data-status="known">Know it</button>
-      <button id="saveWordBtn" class="primary" style="margin-left:auto;">Edit & Save</button>
-    </div>
+    <p id="popDuplicateNote" class="hidden" role="status">Already saved</p>
+    <form id="readerWordForm" novalidate>
+      <div><label for="popMeaning">Translation</label><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off"></div>
+      <fieldset>
+        <legend>Vocabulary status</legend>
+        <div class="pop-status-options">
+          <label class="pop-status-choice"><input id="popStatusLearning" type="radio" name="popStatus" value="learning" checked>Still Learning</label>
+          <label class="pop-status-choice"><input id="popStatusKnown" type="radio" name="popStatus" value="known">Known</label>
+        </div>
+      </fieldset>
+      <p id="popError" class="hidden" role="alert"></p>
+      <div class="pop-footer"><button type="button" id="popCancelBtn">Cancel</button><button type="submit" id="saveWordBtn" class="primary">Save</button></div>
+    </form>
   </div>
 
   <script>
@@ -1908,9 +1942,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     window.addEventListener("beforeunload", event => { if (draftDirty() || readerSaving) { event.preventDefault(); event.returnValue = ""; } });
     document.getElementById("editLessonBtn").onclick = () => {
       const lesson = state.lessons.find(l => l.id === currentLessonId);
-      if (!lesson || !authReady || (currentUser && !cloudReady)) return;
-      stopReadAloud(); clearTimeout(selectionTimer); ++translationRequest; window.getSelection()?.removeAllRanges();
-      document.getElementById("wordPopover").classList.add("hidden"); activeWord = null;
+      if (!lesson || !authReady || (currentUser && !cloudReady) || readerWordSaving) return;
+      stopReadAloud(); dismissWordPopover();
       readerDraft = {id: lesson.id, title: lesson.title || "Untitled Lesson", text: String(lesson.text || ""), owner: currentUser?.uid || null};
       document.getElementById("editLessonTitle").value = readerDraft.title;
       document.getElementById("editLessonBody").value = readerDraft.text;
@@ -2030,34 +2063,74 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       return Object.entries(state.vocab || {}).find(([key, value]) => key !== excludeKey &&
         (canonicalVocabTerm(key) === canonical || canonicalVocabTerm(value?.term) === canonical))?.[0] || null;
     }
-    function showDuplicateNote(entry) {
-      const note = document.getElementById("popDuplicateNote");
-      if (note) {
-        note.textContent = entry ? "Already in your vocabulary. Saving will update this entry, not create a duplicate." : "";
-        note.classList.toggle("hidden", !entry);
+    let readerWordDraft=null, readerWordSaving=false;
+    // Remove surrounding and intervening punctuation/formatting, preserving accents and
+    // meaningful apostrophes or hyphens inside words for languages such as English/French.
+    function cleanReaderTerm(term) {
+      return (String(term||"").normalize("NFC").match(/[\p{L}\p{M}\p{N}]+(?:['’\u2010\u2011-][\p{L}\p{M}\p{N}]+)*/gu)||[]).join(" ");
+    }
+    function readerVocabKey(vocab,term) {
+      const clean=canonicalVocabTerm(cleanReaderTerm(term));
+      if(!clean)return null;
+      const direct=normalize(cleanReaderTerm(term));
+      if(Object.hasOwn(vocab||{},direct))return direct;
+      return Object.entries(vocab||{}).find(([k,v])=>canonicalVocabTerm(cleanReaderTerm(k))===clean||canonicalVocabTerm(cleanReaderTerm(v?.term))===clean)?.[0]??null;
+    }
+    function readerPopupError(message=""){
+      const error=document.getElementById("popError");
+      error.textContent=message;error.classList.toggle("hidden",!message);
+    }
+    function setReaderPopupSaving(saving){
+      readerWordSaving=saving;
+      for(const id of ["popMeaning","popStatusLearning","popStatusKnown","speakWordBtn","closePopBtn","popCancelBtn","saveWordBtn"])document.getElementById(id).disabled=saving;
+      document.getElementById("saveWordBtn").textContent=saving?"Saving…":"Save";
+    }
+    function dismissWordPopover(clearSelection=true,force=false){
+      if(readerWordSaving&&!force)return;
+      clearTimeout(selectionTimer);++translationRequest;
+      readerWordDraft=null;activeWord=null;
+      document.getElementById("wordPopover").classList.add("hidden");
+      readerPopupError();
+      if(clearSelection){
+        const sel=window.getSelection(),reader=document.getElementById("readerContent");
+        if(sel&&!sel.isCollapsed&&reader?.contains(sel.anchorNode)&&reader.contains(sel.focusNode))sel.removeAllRanges();
       }
     }
-    function openWord(term) {
-      if (readerDraft || document.getElementById("tab-reader").classList.contains("hidden")) return;
-      activeWord = findVocabDuplicate(term) || normalize(term.replace(/\s+/g, " "));
-      if (!activeWord) return;
-      const entry = state.vocab[activeWord] || {};
-      showDuplicateNote(state.vocab[activeWord]);
-      document.getElementById("popTerm").textContent = entry.term || term;
-      document.getElementById("popMeaning").value = entry.meaning || "";
-      document.getElementById("wordPopover").classList.remove("hidden");
-      const meaning = document.getElementById("popMeaning");
-      const request = ++translationRequest;
-      meaning.placeholder = "Enter meaning / translation";
-      if (!entry.meaning) {
-        meaning.placeholder = "Translating...";
-        const key = activeWord;
-        translateTerm(term).then(value => {
-          if (request !== translationRequest || activeWord !== key || document.getElementById("wordPopover").classList.contains("hidden")) return;
-          if (!meaning.value.trim()) meaning.value = value;
-          meaning.placeholder = "Enter meaning / translation";
-        }).catch(() => {
-          if (request === translationRequest) meaning.placeholder = "Translation unavailable — enter manually";
+    function openWord(rawTerm) {
+      if(readerDraft || document.getElementById("tab-reader").classList.contains("hidden") || vocabBusy() || readerWordSaving)return;
+      const term=cleanReaderTerm(rawTerm),canonical=canonicalVocabTerm(term);
+      if(!canonical)return;
+      const pop=document.getElementById("wordPopover");
+      if(readerWordDraft?.canonical===canonical&&!pop.classList.contains("hidden"))return;
+      const vocab=state.vocab||{},duplicate=readerVocabKey(vocab,term),key=duplicate??normalize(term);
+      if(!key)return;
+      const entry=Object.hasOwn(vocab,key)?{...vocab[key]}:null;
+      activeWord=key;
+      const displayed=cleanReaderTerm(entry?.term||term)||term;
+      const draft={key,canonical,term:displayed,entry,owner:currentUser?.uid||null};
+      readerWordDraft=draft;
+      readerPopupError();setReaderPopupSaving(false);
+      const note=document.getElementById("popDuplicateNote");
+      note.textContent=entry?"Already saved — changes update this entry.":"";
+      note.classList.toggle("hidden",!entry);
+      document.getElementById("popTerm").textContent=displayed;
+      const meaning=document.getElementById("popMeaning");
+      meaning.value=entry?.meaning||"";
+      document.getElementById("popStatusKnown").checked=entry?.status==="known";
+      document.getElementById("popStatusLearning").checked=entry?.status!=="known";
+      pop.classList.remove("hidden");
+      const request=++translationRequest;
+      meaning.placeholder="Enter translation";
+      let edited=false;
+      meaning.oninput=()=>{edited=true;readerPopupError();};
+      if(!meaning.value.trim()){
+        meaning.placeholder="Translating…";
+        translateTerm(displayed).then(value=>{
+          if(request!==translationRequest||readerWordDraft!==draft||pop.classList.contains("hidden")||readerWordSaving)return;
+          if(!edited&&!meaning.value.trim())meaning.value=value;
+          meaning.placeholder="Enter translation";
+        }).catch(()=>{
+          if(request===translationRequest&&readerWordDraft===draft&&!pop.classList.contains("hidden"))meaning.placeholder="Translation unavailable — enter manually";
         });
       }
     }
@@ -2114,30 +2187,61 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       if (vocabBucket(entry) !== vocabBucket(next)) next.listAddedAt = stamp;
       return next;
     }
-    function saveSelectedWord(status) {
-      if (!activeWord || !authReady || (currentUser && !cloudReady)) return;
-      const term = document.getElementById("popTerm").textContent.trim();
-      const duplicate = findVocabDuplicate(term) || (state.vocab[activeWord] ? activeWord : null);
-      if (duplicate && !window.confirm("This word or phrase is already saved. Update the existing vocabulary entry instead?")) return;
-      if (duplicate) activeWord = duplicate;
-      const isNew = !Object.prototype.hasOwnProperty.call(state.vocab,activeWord);
-      const existing = isNew ? {} : state.vocab[activeWord];
-      const entry = {...existing,term,meaning:document.getElementById("popMeaning").value.trim()};
-      const nextStatus = status || existing.status || "learning", stamp = Date.now();
-      state.vocab[activeWord] = isNew ? {...entry,status:nextStatus,createdAt:stamp,listAddedAt:stamp} : withVocabStatus(entry,nextStatus,stamp);
-      window.getSelection()?.removeAllRanges();
-      document.getElementById("wordPopover").classList.add("hidden");
-      const owner = currentUser?.uid || null, wordKey = activeWord;
-      const saved = saveState();
-      if (isNew) saved.then(ok => { if (ok && (currentUser?.uid || null) === owner) recordActivity("words",wordKey,owner,localDay(new Date(stamp))); });
-      renderReader();
-      renderVocab();
-      renderFlashcard();
+    async function saveSelectedWord() {
+      const draft=readerWordDraft;
+      if(!draft||readerWordSaving||vocabBusy()||draft.owner!==(currentUser?.uid||null))return;
+      const meaning=document.getElementById("popMeaning").value.trim();
+      if(!meaning){
+        readerPopupError("Enter a translation before saving.");document.getElementById("popMeaning").focus();return;
+      }
+      const status=document.getElementById("popStatusKnown").checked?"known":"learning",stamp=Date.now(),owner=draft.owner,key=draft.key;
+      function apply(vocab){
+        const actualKey=readerVocabKey(vocab,draft.term);
+        const existing=Object.hasOwn(vocab,key)?vocab[key]:null;
+        if(draft.entry){
+          if(!existing||existing.term!==draft.entry.term||existing.meaning!==draft.entry.meaning||existing.status!==draft.entry.status)throw Error("This saved word changed elsewhere. Close and reopen it to review the latest version.");
+          if(actualKey!==null&&actualKey!==key)throw Error("This word is already saved under another entry. Reopen the word before saving.");
+        }else if(existing||actualKey!==null){
+          throw Error("This word is now in your vocabulary. Close and reopen it to review the saved entry.");
+        }
+        const next=existing?withVocabStatus({...existing,term:draft.term,meaning},status,stamp):{term:draft.term,meaning,status,createdAt:stamp,listAddedAt:stamp};
+        return {vocab:{...vocab,[key]:next},entry:next,isNew:!existing};
+      }
+      readerPopupError();setReaderPopupSaving(true);vocabManagementPending=true;
+      // Invalidate any translation response already in flight; never overwrite user's draft.
+      ++translationRequest;
+      try {
+        let result;
+        if(owner){
+          await runTransaction(db,async tx=>{
+            const ref=doc(db,"users",owner),snap=await tx.get(ref);
+            if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
+            result=apply(snap.data().vocab||{});
+            tx.update(ref,{vocab:result.vocab});
+          });
+          if((currentUser?.uid||null)!==owner)return;
+          const current=state.vocab||{};
+          const cachedEntry=Object.hasOwn(current,key)?current[key]:null;
+          // Merge only this entry into the local snapshot; never replace unrelated words.
+          if(!cachedEntry||!draft.entry||cachedEntry.term===draft.entry.term&&cachedEntry.meaning===draft.entry.meaning&&cachedEntry.status===draft.entry.status){
+            state={...state,vocab:{...current,[key]:result.entry}};
+          }
+          try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        }else{
+          result=apply(state.vocab||{});
+          const next={...state,vocab:result.vocab};
+          localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        }
+        if(readerWordDraft===draft)dismissWordPopover(true,true);
+        if(result.isNew)recordActivity("words",key,owner,localDay(new Date(stamp)));
+        renderReader();renderVocab();renderDashboard();renderFlashcard();
+      }catch(error){
+        if(readerWordDraft===draft&&(currentUser?.uid||null)===owner)readerPopupError(error?.message||"Could not save. Your changes are still here.");
+      }finally{
+        setReaderPopupSaving(false);vocabManagementPending=false;renderVocab();renderFlashcard();
+      }
     }
-    document.querySelectorAll("#wordPopover [data-status]").forEach(btn => {
-      btn.onclick = () => saveSelectedWord(btn.dataset.status);
-    });
-    document.getElementById("saveWordBtn").onclick = () => saveSelectedWord();
+    document.getElementById("readerWordForm").onsubmit=event=>{event.preventDefault();return saveSelectedWord();};
 
     function saveState() {
       localStorage.setItem("lola_state", JSON.stringify(state));
@@ -2202,11 +2306,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       stopReadAloud();
       speak(document.getElementById("popTerm").textContent.trim());
     };
-    document.getElementById("closePopBtn").onclick = () => {
-      clearTimeout(selectionTimer);
-      window.getSelection()?.removeAllRanges();
-      document.getElementById("wordPopover").classList.add("hidden");
-    };
+    document.getElementById("closePopBtn").onclick = () => dismissWordPopover();
+    document.getElementById("popCancelBtn").onclick = () => dismissWordPopover();
+    // Dismiss before a fresh click/drag, but keep the native text selection gesture intact.
+    document.addEventListener("pointerdown",event=>{
+      const pop=document.getElementById("wordPopover"),reader=document.getElementById("readerContent");
+      if(pop.contains(event.target)||readerWordSaving)return;
+      dismissWordPopover(!reader.contains(event.target));
+    },true);
+    // Keyboard-generated clicks and non-pointer interaction need the same behaviour.
+    document.addEventListener("click",event=>{
+      const pop=document.getElementById("wordPopover"),reader=document.getElementById("readerContent");
+      if(pop.contains(event.target)||readerWordSaving)return;
+      if(reader.contains(event.target)&&(event.target.closest?.(".word")||selectedReaderText()))return;
+      dismissWordPopover();
+    },true);
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&!document.getElementById("wordPopover").classList.contains("hidden")&&!readerWordSaving){
+        event.preventDefault();dismissWordPopover();
+      }
+    });
 
     function stopReadAloud() {
       if ("speechSynthesis" in window) speechSynthesis.cancel();
@@ -2282,10 +2401,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if (tab !== "reader") readerNotice("");
         if (tab !== "reader") {
           stopReadAloud();
-          clearTimeout(selectionTimer);
-          ++translationRequest;
-          window.getSelection()?.removeAllRanges();
-          document.getElementById("wordPopover").classList.add("hidden");
+          dismissWordPopover();
         }
         tabButtons.forEach(b => { b.classList.toggle("active", b === btn); if (b === btn) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
         document.getElementById("headerGreeting").classList.toggle("hidden", tab !== "home");
@@ -2955,7 +3071,7 @@ function vocabBuckets() {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; for(const id of ["vocabConfirmDialog","vocabEditDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
+      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(!user)restoreLastLesson();
       if (accountChanged) { resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
