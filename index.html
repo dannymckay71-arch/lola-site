@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lola — Language Learning</title>
-  <meta name="theme-color" content="#262A2E" />
+  <meta name="theme-color" content="#1C3984" />
   <style>
     :root {
       --bg: #faf9f7;
@@ -467,6 +467,63 @@ input::placeholder,textarea::placeholder{color:#81776F}
  .journey-steps strong,.journey-steps button>span:last-child{grid-column:2}
  .journey-steps li:not(:last-child)::after{right:auto;left:27px;top:auto;bottom:-11px;transform:rotate(135deg)}
 }
+
+/* Vibrant Spanish palette — primary red, sunny gold and rich blue */
+:root{
+ --bg:#F5F7FC;--surface:#FFFFFF;--text:#172B56;--muted:#526078;--border:#DCE4F2;
+ --accent:#C92540;--accent-dark:#A61530;--warm-soft:#FFE5E8;--warm-hover:#FFF1F2;
+ --nav-bg:#1C3984;--nav-inactive:#294A98;--nav-text:#FFFFFF;--gold:#FFC83D;
+ --success:#16794D;--success-soft:#DCF5E8;--partial:#FFDC76;--partial-text:#624000;
+ --neutral-soft:#E9EEF7;--focus:#2352C4;--shadow:0 3px 12px rgba(28,57,132,.07);
+}
+.lola-topbar{box-shadow:0 4px 14px rgba(28,57,132,.18)}
+.brand-copy>span:first-child,.brand-motto b{color:#FFFFFF}
+.brand-motto{color:#E5EDFF}
+.brand-stripe i{background:#E52B40}.brand-stripe i:nth-child(2){background:var(--gold)}
+.lola-topbar nav button:not(.active):hover,.lola-topbar .auth-bar button:not(.primary):hover{background:#385CA9;color:#fff}
+.lola-topbar .auth-bar button:not(.primary){border-color:#6380C8;color:#fff}
+button:not(.primary):not(.danger):not(:disabled):hover{border-color:#8BA8E5}
+.dash-heading h1,h1,h2{color:var(--text)}
+.dash-stat:nth-child(1){background:#C92540;border-color:#C92540;color:#fff}
+.dash-stat:nth-child(2){background:#2251C4;border-color:#2251C4;color:#fff}
+.dash-stat:nth-child(3){background:#FFC83D;border-color:#FFC83D;color:#172B56}
+.dash-stat:nth-child(1) :is(span,strong,small),.dash-stat:nth-child(2) :is(span,strong,small){color:#FFFFFF}
+.dash-stat:nth-child(3) :is(span,strong,small){color:#172B56}
+button.dash-stat:nth-child(2):hover{background:#1942AE;border-color:#1942AE}
+button.dash-stat:nth-child(3):hover{background:#FFD564;border-color:#EFA900}
+.dash-count{color:#A61530;background:#FFE5E8}
+.dash-link{color:#204AB3}
+.dash-check{border-color:#A6B6D2}
+.dash-dot{color:#526078}.dash-dot.partial{color:var(--partial-text)}.dash-dot.complete{color:#fff}
+.dash-dot.future{border-color:#B9C7E1}
+.journey-guide{margin:0 0 16px}
+.journey-guide>summary{color:var(--text)}
+.journey-toggle{border-color:#2251C4}
+.journey-steps li:not(:last-child)::after{border-color:#2251C4}
+.journey-steps button:hover{background:#F2F6FF;border-color:#7799E4}
+.journey-steps li:nth-child(1) .journey-icon{color:#A61530;background:#FFE0E6}
+.journey-steps li:nth-child(2) .journey-icon{color:#173EAB;background:#E2EBFF}
+.journey-steps li:nth-child(3) .journey-icon{color:#725000;background:#FFE8A3}
+.journey-steps li:nth-child(4) .journey-icon{color:#173EAB;background:#E2EBFF}
+.library-tabs button.active,.library-tabs button:hover:not(.active){color:#204AB3}
+.library-tabs button:hover:not(.active){background:#E2EBFF}
+.lesson-item:hover{background:#F0F5FF;border-color:#91AFE9}
+.lesson-columns button:hover{color:#204AB3}
+input::placeholder,textarea::placeholder{color:#69768C}
+.reading-timer,#popDuplicateNote{background:#E2EBFF;color:#173EAB}
+.reading-timer.paused{background:var(--neutral-soft);color:var(--muted)}
+#vocabList .vocab-table th{background:#E9EFFD;color:var(--text)}
+#vocabList .vocab-table tbody tr:hover td{background:#F3F6FF}
+#vocabList .vocab-actions .vocab-move{background:#EAF0FF;color:#173EAB;border-color:#A8BCE9}
+#vocabList .vocab-actions .vocab-move:hover:not(:disabled){background:#DBE7FF}
+.vocab-subtab.active[data-vocab-tab="learning"]{background:#926007;border-color:#926007;color:#fff}
+.flash-choice:has(input:checked){border-color:#2251C4;background:#EFF4FF}
+.flash-session .flashcard{background:#F1F5FF;border-color:#D1DDF6}
+.flash-session .flashcard .meaning{background:#E2EBFF;color:#173EAB}
+.flash-answer .term{color:#173EAB}
+.flash-recall-missed{background:#FFF1F2;color:#A61530;border-color:#F1B6C0}
+.flash-recall-missed:hover:not(:disabled){background:#FFE0E6}
+@media(max-width:650px){.journey-guide{margin:0 0 12px}}
 </style>
 </head>
 <body>
@@ -499,24 +556,6 @@ input::placeholder,textarea::placeholder{color:#81776F}
         <div><h1 id="homeHeadline">Welcome back</h1><p class="muted" id="dashDate"></p></div>
         <button type="button" class="dash-link" id="openProgressBtn">My progress →</button>
       </div>
-      <div class="dash-stats" aria-label="Learning overview">
-        <div class="dash-stat"><span>Day streak</span><strong id="dashStreak">—</strong><small>Learning days in a row</small></div>
-        <button type="button" class="dash-stat" data-dash-vocab="known"><span>Known words</span><strong id="dashKnown">—</strong></button>
-        <button type="button" class="dash-stat" data-dash-vocab="learning"><span>Still learning</span><strong id="dashLearning">—</strong></button>
-      </div>
-      <div class="dash-panel">
-        <div class="dash-panel-heading"><h2>Today's goals</h2><div class="dash-goal-actions"><button type="button" class="dash-link" id="editGoalsBtn">Edit goals</button><span id="dashGoalCount" class="dash-count">—</span></div></div>
-        <div class="dash-meter" role="progressbar" aria-label="Daily goals achieved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="dashMeterFill"></div></div>
-        <div id="dashGoals" class="dash-goals"></div>
-      </div>
-      <div class="dash-panel">
-        <div class="dash-panel-heading"><h2>This week</h2><span class="muted" id="dashWeekCount"></span></div>
-        <div class="dash-week" id="dashWeek"></div>
-        <div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div>
-      </div>
-      <button type="button" id="continueLearningBtn" class="primary dash-continue">Continue learning →</button>
-      <p class="muted dash-message" id="dashNext"></p>
-      <p class="dash-message" id="dashStatus" role="status"></p>
       <details class="dash-panel journey-guide" id="learningJourney" open>
         <summary><span>How to learn with Lola</span><span class="journey-toggle" aria-hidden="true"></span></summary>
         <ol class="journey-steps" aria-label="Learning steps">
@@ -538,6 +577,24 @@ input::placeholder,textarea::placeholder{color:#81776F}
           </button></li>
         </ol>
       </details>
+      <div class="dash-stats" aria-label="Learning overview">
+        <div class="dash-stat"><span>Day streak</span><strong id="dashStreak">—</strong><small>Learning days in a row</small></div>
+        <button type="button" class="dash-stat" data-dash-vocab="known"><span>Known words</span><strong id="dashKnown">—</strong></button>
+        <button type="button" class="dash-stat" data-dash-vocab="learning"><span>Still learning</span><strong id="dashLearning">—</strong></button>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-panel-heading"><h2>Today's goals</h2><div class="dash-goal-actions"><button type="button" class="dash-link" id="editGoalsBtn">Edit goals</button><span id="dashGoalCount" class="dash-count">—</span></div></div>
+        <div class="dash-meter" role="progressbar" aria-label="Daily goals achieved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="dashMeterFill"></div></div>
+        <div id="dashGoals" class="dash-goals"></div>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-panel-heading"><h2>This week</h2><span class="muted" id="dashWeekCount"></span></div>
+        <div class="dash-week" id="dashWeek"></div>
+        <div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div>
+      </div>
+      <button type="button" id="continueLearningBtn" class="primary dash-continue">Continue learning →</button>
+      <p class="muted dash-message" id="dashNext"></p>
+      <p class="dash-message" id="dashStatus" role="status"></p>
     </section>
     <section id="tab-progress" class="hidden">
       <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your last 30 days of learning</p></div><button type="button" data-go="home" class="dash-link">← Dashboard</button></div>
