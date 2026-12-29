@@ -1251,6 +1251,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 @media(max-width:480px){#vocabEditDialog{padding:22px}#vocabEditForm .dialog-actions button{flex:1 1 auto}}
 
 
+#popAlternatives{font-size:.86rem;color:var(--muted);line-height:1.5;margin:7px 0 0;overflow-wrap:anywhere}
 /* Explicit selection actions; row actions remain strictly single-entry. */
 #vocabBulkActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:100%;margin-left:auto}
 #vocabBulkDelete{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 12px;font-size:.86rem;font-weight:650;white-space:nowrap;color:var(--accent-dark);border-color:#E4B4BD;background:#FFF0F2}
@@ -1570,7 +1571,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     </div>
     <p id="popDuplicateNote" class="hidden" role="status">Already saved</p>
     <form id="readerWordForm" novalidate>
-      <div><div class="pop-translation-heading"><label for="popMeaning">Translation</label><button type="button" id="popEditBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5"/></svg>Edit</button></div><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off" readonly></div>
+      <div><div class="pop-translation-heading"><label for="popMeaning">Translation</label><button type="button" id="popEditBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5"/></svg>Edit</button></div><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off" readonly><p id="popAlternatives" class="hidden" aria-live="polite"></p></div>
       <fieldset id="popQuickStatus">
         <legend>Vocabulary status</legend>
         <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Still Learning">Still Learning</button><button type="button" id="popQuickKnown" title="Save to Known">Known</button></div>
@@ -1960,7 +1961,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       c.querySelectorAll(".word").forEach(function(el) {
         el.onclick = function() {
           if (selectedReaderText()) return;
-          openWord(el.dataset.t);
+          openWord(el.dataset.t,readerWordContext(c,el));
         };
       });
     }
@@ -2090,7 +2091,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       }
       return first!==null&&last!==null?text.slice(first,last).replace(/\s+/g," ").trim():"";
     }
+    let selectedContext=null;
     function selectedReaderText() {
+      selectedContext=null;
       if (readerDraft || document.getElementById("tab-reader").classList.contains("hidden")) return "";
       const sel=window.getSelection(),reader=document.getElementById("readerContent");
       if(!sel || sel.isCollapsed || !sel.rangeCount || !reader)return "";
@@ -2105,10 +2108,43 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         const start=prefix.toString().length;
         prefix.setEnd(selection.endContainer,selection.endOffset);
         const end=prefix.toString().length;
-        return expandReaderSelection(reader.textContent,start,end,languages.target);
+        const term=expandReaderSelection(reader.textContent,start,end,languages.target);
+        if(term)selectedContext=readerContextAt(reader.textContent,start,end,term);
+        return term;
       }catch(_){return "";}
     }
 
+    // Send only the nearby sentence, not the whole lesson. If offsets cannot be
+    // verified, use a direct translation rather than guessing at context.
+    function readerContextAt(text,start,end,term){
+      if(typeof text!=="string"||!term||start<0||end>text.length||end<=start)return null;
+      let a=0,b=text.length;
+      try{
+        const segments=new Intl.Segmenter(languages.target,{granularity:"sentence"}).segment(text);
+        const first=segments.containing(start),last=segments.containing(end-1);
+        if(first&&last){a=first.index;b=last.index+last.segment.length;}
+      }catch(_){
+        const left=text.slice(0,start).match(/[.!?。！？\n][^.!?。！？\n]*$/u);
+        if(left)a=start-left[0].length+1;
+        const right=text.slice(end).search(/[.!?。！？\n]/u);
+        if(right>=0)b=end+right+1;
+      }
+      a=Math.max(a,start-100);b=Math.min(b,end+100);
+      if(b-a>240)return null;
+      const sentence=text.slice(a,b), clean=cleanReaderTerm(term);
+      // Find the exact occurrence intersecting the selected span (including partial drags).
+      let match=null;
+      for(const m of sentence.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’\u2010\u2011-][\p{L}\p{M}\p{N}]+)*/gu)){
+        if(m.index>=end-a)break;
+        if(m.index+m[0].length<=start-a)continue;
+        if(!match)match=[m.index,m.index+m[0].length];else match[1]=m.index+m[0].length;
+      }
+      if(!match||cleanReaderTerm(sentence.slice(...match))!==clean)return null;
+      return {text:sentence,start:match[0],end:match[1]};
+    }
+    function readerWordContext(reader,node){
+      try{const range=document.createRange();range.selectNodeContents(reader);range.setEndBefore(node);const start=range.toString().length;return readerContextAt(reader.textContent,start,start+node.textContent.length,node.textContent);}catch(_){return null;}
+    }
     function canonicalVocabTerm(term) {
       return String(term || "").normalize("NFC").toLocaleLowerCase(languages.target).trim()
         .replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, "").replace(/\s+/g," ");
@@ -2179,7 +2215,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if(sel&&!sel.isCollapsed&&reader?.contains(sel.anchorNode)&&reader.contains(sel.focusNode))sel.removeAllRanges();
       }
     }
-    function openWord(rawTerm) {
+    function openWord(rawTerm,context=null) {
       if(readerDraft || document.getElementById("tab-reader").classList.contains("hidden") || vocabBusy() || readerWordSaving)return;
       const term=cleanReaderTerm(rawTerm),canonical=canonicalVocabTerm(term);
       if(!canonical)return;
@@ -2192,6 +2228,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       const displayed=cleanReaderTerm(entry?.term||term)||term;
       const draft={key,canonical,term:displayed,entry,owner:currentUser?.uid||null,previewMeaning:entry?.meaning||"",previewPlaceholder:"Enter translation",editTouched:false};
       readerWordDraft=draft;
+      const alternatives=document.getElementById("popAlternatives");alternatives.textContent="";alternatives.classList.add("hidden");
       readerPopupError();setReaderPopupSaving(false);
       const note=document.getElementById("popDuplicateNote");
       note.textContent=entry?"Already saved — changes update this entry.":"";
@@ -2206,9 +2243,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       meaning.oninput=()=>{if(readerWordEditing){draft.editTouched=true;readerPopupError();}};
       if(!meaning.value.trim()){
         draft.previewPlaceholder="Translating…";meaning.placeholder=draft.previewPlaceholder;
-        translateTerm(displayed).then(value=>{
+        translateTerm(displayed,context).then(result=>{
+          const value=result.meaning;
           if(request!==translationRequest||readerWordDraft!==draft||pop.classList.contains("hidden")||readerWordSaving)return;
           draft.previewMeaning=value;draft.previewPlaceholder="Enter translation";
+          const other=result.alternatives||[];alternatives.textContent=other.length?"Other meanings: "+other.join(" · "):"";alternatives.classList.toggle("hidden",!other.length);
           if(!readerWordEditing||!draft.editTouched)meaning.value=value;
           meaning.placeholder=draft.previewPlaceholder;
         }).catch(()=>{
@@ -2221,18 +2260,40 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     }
 
     let translationRequest = 0;
+    // A public, rate-limited Worker URL will be configured after its Azure F0
+    // credentials are installed and verified server-side. No secret goes here.
+    const TRANSLATION_ENDPOINT = "";
     const translationCache = new Map();
-    async function translateTerm(term) {
-      if (translationCache.has(term)) return translationCache.get(term);
+    function validAutomaticTranslation(value,term,to=languages.native){
+      if(typeof value!=="string"||!value.trim()||/^\s*(?:MYMEMORY WARNING|QUERY LENGTH LIMIT|TRANSLATION UNAVAILABLE)/i.test(value))return false;
+      // An isolated random Latin letter for an English translation of a longer
+      // word is suspicious; retain legitimate English one-letter words a/I.
+      if(to.split("-")[0]==="en"&&/[\p{L}\p{N}]{2,}/u.test(term)&&/^[A-Za-z]$/.test(value.trim())&&!/^[aAiI]$/.test(value.trim()))return false;
+      return true;
+    }
+    async function translateTerm(term,context=null) {
+      const key=JSON.stringify([languages.target,languages.native,term,TRANSLATION_ENDPOINT?context:null]);
+      if (translationCache.has(key)) return translationCache.get(key);
       if (new TextEncoder().encode(term).length > 500) throw Error("Selection too long");
-      const url = "https://api.mymemory.translated.net/get?" + new URLSearchParams({q:term,langpair:languages.target + "|" + languages.native});
-      const response = await fetch(url);
-      if (!response.ok) throw Error("Translation unavailable");
-      const data = await response.json();
-      const value = data.responseData?.translatedText;
-      if (Number(data.responseStatus) !== 200 || typeof value !== "string" || !value.trim()) throw Error("Translation unavailable");
-      translationCache.set(term,value);
-      return value;
+      let result;
+      if(TRANSLATION_ENDPOINT){
+        const response=await fetch(TRANSLATION_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({term,from:languages.target,to:languages.native,context})});
+        if(!response.ok)throw Error("Translation unavailable");
+        const data=await response.json();
+        if(!validAutomaticTranslation(data.meaning,term))throw Error("Translation unavailable");
+        result={meaning:data.meaning.trim(),alternatives:Array.isArray(data.alternatives)?Array.from(new Set(data.alternatives.filter(x=>validAutomaticTranslation(x,term)).map(x=>x.trim()))).filter(x=>x!==data.meaning.trim()).slice(0,4):[]};
+      }else{
+        // Interim provider only; never silently fall back to it once Azure is activated.
+        const url = "https://api.mymemory.translated.net/get?" + new URLSearchParams({q:term,langpair:languages.target + "|" + languages.native});
+        const response = await fetch(url);
+        if (!response.ok) throw Error("Translation unavailable");
+        const data = await response.json(),value=data.responseData?.translatedText;
+        if (Number(data.responseStatus)!==200||!validAutomaticTranslation(value,term))throw Error("Translation unavailable");
+        result={meaning:value.trim(),alternatives:[]};
+      }
+      if(translationCache.size>=500)translationCache.delete(translationCache.keys().next().value);
+      translationCache.set(key,result);
+      return result;
     }
 
     let selectionTimer, readerPointerSelecting = false;
@@ -2241,7 +2302,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       if (readerPointerSelecting || !selectedReaderText()) return;
       selectionTimer = setTimeout(() => {
         const term = selectedReaderText();
-        if (!readerPointerSelecting && term) openWord(term);
+        if (!readerPointerSelecting && term) openWord(term,selectedContext);
       }, 350);
     }
     document.addEventListener("selectionchange", scheduleReaderSelection);
