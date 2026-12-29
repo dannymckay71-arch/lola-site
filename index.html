@@ -350,6 +350,7 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
 .dash-history{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;grid-auto-rows:46px}
 .dash-history .dash-dot{width:100%;height:100%;display:grid;place-items:center;font-size:.8rem;border-radius:8px}
 @media(max-width:650px){#tab-home,#tab-progress{padding-top:4px}.dash-heading{margin-bottom:14px}.dash-stats{gap:7px;margin-bottom:12px}.dash-stat{padding:11px 9px;min-height:100px}.dash-stat span{font-size:.77rem}.dash-stat strong{font-size:1.8rem}.dash-stat small{font-size:.65rem;line-height:1.2}.dash-panel{padding:14px 12px;margin-bottom:12px}.dash-week{gap:4px}.dash-day .dash-dot{width:30px;height:30px}.dash-legend{gap:9px}.dash-history{gap:5px}.dash-link{font-size:.8rem}}
+.dash-goal-actions{display:flex;gap:10px;align-items:center}.dash-goal-actions .dash-link{font-size:.78rem;padding:3px 0}.dash-goal{flex-wrap:wrap;gap:7px 10px}.goal-bar{width:100%;height:5px;background:#edf0eb;border-radius:6px;overflow:hidden;margin-left:32px}.goal-bar i{height:100%;background:#34845e;display:block;border-radius:6px}.goal-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.goal-form label{font-size:.83rem;font-weight:600;color:var(--muted)}.goal-form input{margin-top:4px;width:100%;padding:8px}.goal-form button{grid-column:1/-1;justify-self:start}.reading-timer{font-size:.8rem;font-weight:600;color:var(--accent);white-space:nowrap;background:#eaf1e9;padding:5px 9px;border-radius:20px}.reading-timer.paused{color:var(--muted);background:#f0f2ef}@media(max-width:500px){.goal-form{grid-template-columns:1fr}.reading-timer{white-space:normal;font-size:.75rem}.dash-goal-actions{gap:5px}}
 </style>
 </head>
 <body>
@@ -388,7 +389,7 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
         <button type="button" class="dash-stat" data-dash-vocab="learning"><span>Still learning</span><strong id="dashLearning">—</strong></button>
       </div>
       <div class="dash-panel">
-        <div class="dash-panel-heading"><h2>Today's goals</h2><span id="dashGoalCount" class="dash-count">—</span></div>
+        <div class="dash-panel-heading"><h2>Today's goals</h2><div class="dash-goal-actions"><button type="button" class="dash-link" id="editGoalsBtn">Edit goals</button><span id="dashGoalCount" class="dash-count">—</span></div></div>
         <div class="dash-meter" role="progressbar" aria-label="Daily goals achieved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><div id="dashMeterFill"></div></div>
         <div id="dashGoals" class="dash-goals"></div>
       </div>
@@ -404,7 +405,8 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
     <section id="tab-progress" class="hidden">
       <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your last 30 days of learning</p></div><button type="button" data-go="home" class="dash-link">← Dashboard</button></div>
       <div class="dash-panel"><div class="dash-panel-heading"><h2>Activity history</h2><span id="progressDayCount" class="muted"></span></div><div id="progressDays" class="dash-history"></div><div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div></div>
-      <div class="dash-panel"><h2>Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Daily counts are capped at the daily target. Activity tracking starts with this update.</p></div>
+      <div class="dash-panel"><h2>Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Reading time is estimated from active Reader use. Earlier lesson completions remain in your activity history.</p></div>
+      <div class="dash-panel" id="goalSettings"><h2>Daily goals</h2><form id="goalForm" class="goal-form"><label>Reading minutes<input id="goalRead" type="number" min="1" max="120" step="1" required value="10"></label><label>Distinct flashcards<input id="goalCards" type="number" min="1" max="100" step="1" required value="20"></label><label>New vocabulary entries<input id="goalWords" type="number" min="1" max="50" step="1" required value="10"></label><button class="primary" id="saveGoalsBtn" type="submit">Save goals</button></form><p id="goalSettingsStatus" class="muted" role="status"></p><p class="muted dash-message">Changes apply to today and future days. Previous daily goals are preserved.</p></div>
     </section>
     <section id="tab-library" class="hidden">
       <div class="library-header">
@@ -445,7 +447,7 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
         <div class="reader-toolbar">
           <h2 id="readerTitle">Select a lesson</h2>
           <div class="reader-toolbar-actions">
-            <button type="button" id="markReadBtn" disabled>Mark as read</button>
+            <span id="readingTimer" class="reading-timer" title="Counts time in the active Reader and pauses after two minutes without interaction.">Reading today: 0 / 10 min</span>
             <button type="button" id="editLessonBtn" disabled>Edit</button>
             <button type="button" id="readAloudBtn">Read Aloud</button>
           </div>
@@ -598,142 +600,213 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
     let flashRatingError = "";
     const FLASH_DEFAULTS = {mode:"learning", ratio:70, amount:"20", direction:"native-target"};
     function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-    // Daily, language-pair-specific goals. Store bounded unique activity, not inferred reading time.
-    const dailyTargets = Object.freeze({read:1,cards:20,words:10});
-    const progressProfile = languages.target + ":" + languages.native;
-    const localProgressKey = "lola_progress:" + progressProfile;
-    let progressError = "", markingRead = false;
-    function localDay(date = new Date()) {
-      return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+    // Daily activity and preferences are scoped to the account and language pair.
+    const defaultGoals=Object.freeze({read:10,cards:20,words:10}), maxGoals={read:120,cards:100,words:50};
+    const progressProfile=languages.target+":"+languages.native;
+    const localProgressKey="lola_progress:"+progressProfile;
+    let progressError="", renderedLessonId=null, restoreLessonPending=true, readingLast=0, readingInteraction=0, readingFraction=0, readingDay="", readingOwner=null, readingBuffer=0, queueBusy=false, goalSaving=false;
+    function localDay(date=new Date()){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
+    function dayOffset(date,count){const d=new Date(date);d.setDate(d.getDate()+count);return d;}
+    function validGoals(value){return Object.fromEntries(Object.keys(defaultGoals).map(k=>{const n=Number(value?.[k]);return [k,Number.isInteger(n)&&n>=1&&n<=maxGoals[k]?n:defaultGoals[k]];}));}
+    function activityCounts(day){
+      const count=(v,limit)=>Math.min(limit,Math.max(0,Array.isArray(v)?v.length:Number(v)||0));
+      return {read:count(day?.readSeconds,86400)/60,cards:count(day?.cards,100),words:count(day?.words,50)};
     }
-    function dayOffset(date, count) { const d = new Date(date); d.setDate(d.getDate()+count); return d; }
-    function activityCounts(day) {
-      const count = (value,limit) => Math.min(limit,Math.max(0,Array.isArray(value)?value.length:Number(value)||0));
-      return {read:day?.read?1:0,cards:count(day?.cards,20),words:count(day?.words,10)};
+    function getProgress(){
+      if(currentUser)return cloudReady?(state.learningProgress?.[progressProfile]||{}):{};
+      try{return JSON.parse(localStorage.getItem(localProgressKey)||"{}")||{};}catch(_){return {};}
     }
-    function completedGoals(day) { const c=activityCounts(day); return Object.keys(dailyTargets).filter(k=>c[k]>=dailyTargets[k]).length; }
-    function hasActivity(day) { return Object.values(activityCounts(day)).some(Boolean); }
-    function getProgress() {
-      if (currentUser) return cloudReady ? (state.learningProgress?.[progressProfile] || {}) : {};
-      try { return JSON.parse(localStorage.getItem(localProgressKey)||"{}") || {}; } catch (_) {return {};}
+    function getGoals(history=getProgress()){return validGoals(history._goals);}
+    function dayGoals(day){return day?.targets?validGoals(day.targets):defaultGoals;}
+    function completedGoals(day,goals=dayGoals(day),legacy=true){
+      const c=activityCounts(day);
+      return Number(c.read>=goals.read||(legacy&&!!day?.read&&!day?.targets))+Number(c.cards>=goals.cards)+Number(c.words>=goals.words);
     }
-    function activityId(key) {
-      // Compact deterministic identifiers keep the shared account document small.
-      let hash=14695981039346656037n;
-      for(const char of String(key)) hash=BigInt.asUintN(64,(hash^BigInt(char.codePointAt(0)))*1099511628211n);
-      return hash.toString(16);
-    }
-    function addActivity(history,day,kind,key) {
-      const next={...history}, record={...(next[day]||{})};
-      if (kind==="read") record.read=true;
-      else if (kind==="cards" || kind==="words") {
+    function hasActivity(day){return !!day?.read||Object.values(activityCounts(day)).some(Boolean);}
+    function activityId(key){let hash=14695981039346656037n;for(const char of String(key))hash=BigInt.asUintN(64,(hash^BigInt(char.codePointAt(0)))*1099511628211n);return hash.toString(16);}
+    function addActivity(history,day,kind,key){
+      const next={...history}, record={...(next[day]||{})}, today=localDay();
+      if(kind==="readSeconds"){
+        if(!key?.id||!Number.isFinite(key.seconds)||key.seconds<=0)return history;
+        const chunks=record.readChunks||[];if(chunks.includes(key.id))return history;
+        record.readSeconds=Math.min(86400,(Number(record.readSeconds)||0)+key.seconds);record.readChunks=[...chunks,key.id];
+      }else if(kind==="cards"||kind==="words"){
         const current=Array.isArray(record[kind])?record[kind]:[], id=activityId(key);
-        if (activityCounts(record)[kind]>=dailyTargets[kind] || current.includes(id)) return history;
+        if(activityCounts(record)[kind]>=maxGoals[kind]||current.includes(id))return history;
+        // Older records were capped at the old goals; preserve those counts when resuming today.
+        if(typeof record[kind]==="number")return history;
         record[kind]=[...current,id];
-      } else return history;
+      }else return history;
+      record.targets=record.targets||getGoals(history);
+      if(day===today)record.targets=getGoals(history);
       next[day]=record;
-      // Compact older daily records to counts; keep history for streaks.
       const cutoff=localDay(dayOffset(new Date(),-31));
-      for (const date of Object.keys(next)) if (date<cutoff) next[date]=activityCounts(next[date]);
+      for(const date of Object.keys(next))if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<cutoff){
+        const old=next[date], c=activityCounts(old);next[date]={read:!!old.read,readSeconds:Math.round(c.read*60),cards:c.cards,words:c.words,...(old.targets?{targets:old.targets}:{})};
+      }
       return next;
     }
-    function streakLength(history, now=new Date()) {
-      let day=now, count=0;
-      if (!hasActivity(history[localDay(day)])) day=dayOffset(day,-1);
-      while(hasActivity(history[localDay(day)])){count++;day=dayOffset(day,-1);}
-      return count;
+    function streakLength(history,now=new Date()){
+      let day=now,count=0;if(!hasActivity(history[localDay(day)]))day=dayOffset(day,-1);
+      while(hasActivity(history[localDay(day)])){count++;day=dayOffset(day,-1);}return count;
     }
-    async function recordActivity(kind,key,owner=currentUser?.uid||null,day=localDay()) {
-      if (!authReady || (owner && !cloudReady) || (currentUser?.uid||null)!==owner) return false;
-      try {
-        if (owner) {
+    async function updateProgress(owner,transform){
+      if(!authReady||(owner&&!cloudReady)||(currentUser?.uid||null)!==owner)return false;
+      try{
+        if(owner){
           await runTransaction(db,async tx=>{
-            const ref=doc(db,"users",owner), snap=await tx.get(ref);
-            if (!snap.exists()) throw Error("Learning account not available");
-            const all=snap.data().learningProgress||{}, old=all[progressProfile]||{};
-            const next=addActivity(old,day,kind,key);
-            if (next!==old) tx.update(ref,{learningProgress:{...all,[progressProfile]:next}});
+            const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Learning account not available");
+            const all=snap.data().learningProgress||{},old=all[progressProfile]||{},next=transform(old);
+            if(next!==old)tx.update(ref,{learningProgress:{...all,[progressProfile]:next}});
           });
-        } else {
-          const old=getProgress(), next=addActivity(old,day,kind,key);
-          if(next!==old) localStorage.setItem(localProgressKey,JSON.stringify(next));
+        }else{
+          const old=getProgress(),next=transform(old);if(next!==old)localStorage.setItem(localProgressKey,JSON.stringify(next));
         }
-        if ((currentUser?.uid||null)===owner) { progressError=""; renderDashboard(); refreshReadButton(); }
-        return true;
-      } catch(error) {
-        console.warn("Learning activity not saved",error);
-        if ((currentUser?.uid||null)===owner) { progressError="Some learning activity could not be recorded. Please check your connection.";renderDashboard(); }
-        return false;
-      }
+        if((currentUser?.uid||null)===owner){progressError="";renderDashboard();refreshReadingTimer();}return true;
+      }catch(error){console.warn("Learning activity not saved",error);if((currentUser?.uid||null)===owner){progressError="Learning activity could not sync. Please check your connection.";renderDashboard();}return false;}
     }
-    function refreshReadButton() {
-      const btn=document.getElementById("markReadBtn");
-      if(!btn)return;
-      const ready=authReady&&(!currentUser||cloudReady);
-      const done=activityCounts(getProgress()[localDay()]).read;
-      btn.disabled=!ready||markingRead||!state.lessons?.some(l=>l.id===currentLessonId)||!!done;
-      btn.textContent=markingRead?"Saving…":done?"Read today ✓":"Mark as read";
+    function recordActivity(kind,key,owner=currentUser?.uid||null,day=localDay()){return updateProgress(owner,history=>addActivity(history,day,kind,key));}
+    function readingQueueKey(owner){return "lola_read_queue:"+(owner||"local")+":"+progressProfile;}
+    function getReadingQueue(owner){try{return JSON.parse(localStorage.getItem(readingQueueKey(owner))||"[]")||[];}catch(_){return [];}}
+    function writeReadingQueue(owner,queue){localStorage.setItem(readingQueueKey(owner),JSON.stringify(queue));}
+    function bufferReading(){
+      if(!readingBuffer||!readingDay)return;
+      const owner=readingOwner,queue=getReadingQueue(owner),id=globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random();
+      try{queue.push({day:readingDay,id,seconds:readingBuffer});writeReadingQueue(owner,queue);readingBuffer=0;}catch(_){progressError="Reading progress could not be saved on this device.";}
     }
-    document.getElementById("markReadBtn").onclick=async()=>{
-      if(markingRead||readerDraft||!state.lessons?.some(l=>l.id===currentLessonId))return;
-      markingRead=true;refreshReadButton();
-      const ok=await recordActivity("read",currentLessonId);
-      markingRead=false;refreshReadButton();
-      readerNotice(ok?"Reading goal completed for today.":"Could not record your reading. Please try again.");
-    };
-    function dashboardGoalRows(counts, multiplier=1) {
-      return [["read","Read a lesson"],["cards","Practise flashcards"],["words","Learn new words or phrases"]].map(([k,label])=>{
-        const target=dailyTargets[k]*multiplier, done=counts[k]>=target;
-        return '<div class="dash-goal"><span class="dash-check'+(done?' done':'')+'" aria-label="'+(done?'Complete':'Not complete')+'">'+(done?'✓':'')+'</span><span class="dash-goal-label">'+label+'</span><span class="dash-goal-value">'+counts[k]+' / '+target+'</span></div>';
+    async function flushReadingQueue(){
+      const owner=currentUser?.uid||null;if(queueBusy||!authReady||(owner&&!cloudReady))return;
+      const queue=getReadingQueue(owner);if(!queue.length)return;
+      queueBusy=true;
+      try{
+        const ok=await updateProgress(owner,history=>queue.reduce((h,e)=>addActivity(h,e.day,"readSeconds",e),history));
+        if(ok){const ids=new Set(queue.map(e=>e.id));writeReadingQueue(owner,getReadingQueue(owner).filter(e=>!ids.has(e.id)));if((currentUser?.uid||null)===owner){renderDashboard();refreshReadingTimer();}}
+      }catch(e){console.warn("Reading queue retry needed",e);}finally{queueBusy=false;}
+    }
+    function readingToday(history=getProgress(),date=localDay()){
+      const owner=currentUser?.uid||null, day=history[date], saved=new Set(day?.readChunks||[]);
+      const pending=getReadingQueue(owner).filter(e=>e.day===date&&!saved.has(e.id)).reduce((sum,e)=>sum+e.seconds,0);
+      return activityCounts(day).read+(pending+(readingDay===date&&readingOwner===owner?readingBuffer:0))/60;
+    }
+    function readerVisible(){return !document.getElementById("tab-reader").classList.contains("hidden");}
+    function readerActive(now=Date.now()){
+      return authReady&&(!currentUser||cloudReady)&&readerVisible()&&!readerDraft&&!!renderedLessonId&&document.visibilityState!=="hidden"&&document.hasFocus()&&now-readingInteraction<=120000;
+    }
+    function readingTick(now=Date.now()){
+      if(!readingLast)return;
+      const previous=readingLast;readingLast=now;
+      const owner=currentUser?.uid||null,day=localDay(new Date(now));
+      if(readingOwner!==owner||readingDay!==day){bufferReading();readingBuffer=0;readingFraction=0;readingOwner=owner;readingDay=day;flushReadingQueue();return;}
+      if(!readerActive(now)){readingFraction=0;refreshReadingTimer();return;}
+      const delta=now-previous;if(delta<=0||delta>7500)return; // never count background/suspended browser gaps
+      readingFraction+=delta/1000;const seconds=Math.floor(readingFraction);readingFraction-=seconds;readingBuffer+=seconds;
+      if(readingBuffer>=15){bufferReading();if(!owner||getReadingQueue(owner).reduce((sum,e)=>sum+e.seconds,0)>=60)flushReadingQueue();}
+      refreshReadingTimer();
+    }
+    function startReadingClock(){if(!readerVisible()||readerDraft)return;readingInteraction=Date.now();readingLast=Date.now();readingOwner=currentUser?.uid||null;readingDay=localDay();refreshReadingTimer();flushReadingQueue();}
+    function stopReadingClock(){if(readingLast)readingTick();readingLast=0;bufferReading();readingFraction=0;flushReadingQueue();refreshReadingTimer();}
+    function refreshReadingTimer(){
+      const el=document.getElementById("readingTimer");if(!el)return;
+      const minutes=readingToday(), target=getGoals().read;
+      el.textContent="Reading today: "+formatMinutes(minutes)+" / "+target+" min"+(minutes>=target?" ✓":"");
+      const active=readerActive();el.classList.toggle("paused",!active);if(readerVisible()&&!active&&!readerDraft)el.textContent+=" · Paused";
+    }
+    function formatMinutes(minutes){return minutes<1&&minutes>0?Math.floor(minutes*60)+"s":String(Math.floor(minutes*10)/10);}
+    function lastLessonKey(){return "lola_last_lesson:"+(currentUser?.uid||"local")+":"+progressProfile;}
+    function rememberLastLesson(){if(!authReady||(currentUser&&!cloudReady)||!renderedLessonId)return;try{localStorage.setItem(lastLessonKey(),renderedLessonId);}catch(_){}}
+    function restoreLastLesson(){if(!restoreLessonPending)return;restoreLessonPending=false;try{const id=localStorage.getItem(lastLessonKey());if(state.lessons?.some(l=>l.id===id))currentLessonId=id;}catch(_){}}
+    function positionKey(id){return "lola_read_position:"+(currentUser?.uid||"local")+":"+progressProfile+":"+id;}
+    function captureReadingPosition(){
+      if(!readerVisible()||readerDraft||!renderedLessonId)return;
+      const c=document.getElementById("readerContent"), rect=c.getBoundingClientRect(), offset=Math.max(0,-rect.top+(document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0));
+      try{localStorage.setItem(positionKey(renderedLessonId),JSON.stringify({offset:Math.min(offset,Math.max(0,rect.height-30)),height:rect.height}));}catch(_){}
+    }
+    let positionRestoreId=0;
+    function restoreReadingPosition(){
+      const token=++positionRestoreId, id=renderedLessonId;if(!id)return;
+      requestAnimationFrame(()=>{if(token!==positionRestoreId||!readerVisible()||id!==renderedLessonId)return;
+        try{const saved=JSON.parse(localStorage.getItem(positionKey(id))||"null");if(!saved||saved.offset<20)return;
+          const rect=document.getElementById("readerContent").getBoundingClientRect(), top=document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0;
+          const offset=saved.height>0?saved.offset*rect.height/saved.height:saved.offset;
+          window.scrollTo(0,Math.max(0,window.scrollY+rect.top+offset-top));
+        }catch(_){}
+      });
+    }
+    let scrollSaveTimer;
+    for(const type of ["pointerdown","pointermove","keydown","touchstart","scroll"]){window.addEventListener(type,()=>{if(readerVisible()){const now=Date.now();if(!readingLast||now-readingInteraction>120000)startReadingClock();else readingInteraction=now;}},{passive:true});}
+    window.addEventListener("scroll",()=>{if(readerVisible()){clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(captureReadingPosition,250);}},{passive:true});
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){captureReadingPosition();stopReadingClock();}else{startReadingClock();flushReadingQueue();}});
+    window.addEventListener("blur",()=>{captureReadingPosition();stopReadingClock();});
+    window.addEventListener("focus",()=>{startReadingClock();flushReadingQueue();renderDashboard();});
+    window.addEventListener("pagehide",()=>{captureReadingPosition();stopReadingClock();});
+    setInterval(()=>{readingTick();},5000);
+    setInterval(()=>{flushReadingQueue();renderDashboard();refreshReadingTimer();},60000);
+    function dashboardGoalRows(counts,goals,bars=true){
+      return [["read","Daily reading"],["cards","Practise flashcards"],["words","Save new vocabulary"]].map(([k,label])=>{
+        const target=goals[k],value=counts[k],done=value>=target, shown=k==="read"?formatMinutes(value):value;
+        const suffix=k==="read"?" min":"";
+        return '<div class="dash-goal"><span class="dash-check'+(done?' done':'')+'" aria-label="'+(done?'Complete':'Not complete')+'">'+(done?'✓':'')+'</span><span class="dash-goal-label">'+label+'</span><span class="dash-goal-value">'+shown+' / '+target+suffix+'</span>'+(bars?'<span class="goal-bar" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+Math.min(value,target)+'"><i style="width:'+Math.min(100,value/target*100)+'%"></i></span>':'')+'</div>';
       }).join("");
     }
-    function dashboardDayClass(day,future=false) {return future?"future":completedGoals(day)===3?"complete":hasActivity(day)?"partial":"";}
-    function dashboardNext(counts, hasLessons, hasWords) {
-      if(!counts.read)return {tab:hasLessons?"reader":"library",view:hasLessons?"lessons":"create",hint:hasLessons?"Read a lesson and mark it as read.":"Create your first lesson."};
-      if(counts.cards<dailyTargets.cards&&hasWords)return {tab:"flashcards",hint:"Practise your saved vocabulary."};
-      if(counts.words<dailyTargets.words)return {tab:hasLessons?"reader":"library",view:hasLessons?"lessons":"create",hint:"Save new words or phrases as you read."};
+    function dashboardDayClass(day,future=false,goals,legacy=true){return future?"future":completedGoals(day,goals,legacy)===3?"complete":hasActivity(day)?"partial":"";}
+    function dashboardNext(counts,hasLessons,hasWords,goals){
+      if(counts.read<goals.read)return {tab:hasLessons?"reader":"library",view:hasLessons?"lessons":"create",hint:hasLessons?"Spend some time reading in the Reader.":"Create your first lesson."};
+      if(counts.cards<goals.cards&&hasWords)return {tab:"flashcards",hint:"Practise your saved vocabulary."};
+      if(counts.words<goals.words)return {tab:hasLessons?"reader":"library",view:hasLessons?"lessons":"create",hint:"Save new words or phrases as you read."};
       return {tab:hasWords?"flashcards":"reader",hint:"Keep practising at your own pace."};
     }
+    function refreshGoalFields(){
+      const g=getGoals();for(const [k,id] of Object.entries({read:"goalRead",cards:"goalCards",words:"goalWords"}))document.getElementById(id).value=g[k];
+    }
+    document.getElementById("goalForm").onsubmit=async event=>{
+      event.preventDefault();if(goalSaving)return;
+      const goals=validGoals({read:document.getElementById("goalRead").value,cards:document.getElementById("goalCards").value,words:document.getElementById("goalWords").value});
+      const owner=currentUser?.uid||null;goalSaving=true;document.getElementById("saveGoalsBtn").disabled=true;
+      const ok=await updateProgress(owner,history=>{const next={...history,_goals:goals},today=localDay();if(next[today])next[today]={...next[today],targets:goals};return next;});
+      goalSaving=false;document.getElementById("saveGoalsBtn").disabled=false;document.getElementById("goalSettingsStatus").textContent=ok?"Goals saved.":"Could not save goals. Try again.";
+    };
+    document.getElementById("editGoalsBtn").onclick=()=>{navigate("progress");refreshGoalFields();document.getElementById("goalRead").focus();};
     function renderDashboard() {
       const ready=authReady&&(!currentUser||cloudReady), history=ready?getProgress():{}, now=new Date(), today=localDay(now);
-      const counts=activityCounts(history[today]), completed=completedGoals(history[today]);
+      const goals=getGoals(history), counts=activityCounts(history[today]);
+      counts.read=ready?readingToday(history,today):0;
+      const todayRecord={...(history[today]||{}),readSeconds:Math.round(counts.read*60),targets:goals};
+      const completed=completedGoals(todayRecord,goals,false);
       const entries=Object.values(state.vocab||{}), known=entries.filter(v=>v?.status==="known").length;
       const name=(currentUser?.displayName||"").trim().split(/\s+/)[0];
       document.getElementById("homeHeadline").textContent=name?"Welcome back, "+name:"Welcome back";
       document.getElementById("dashDate").textContent=now.toLocaleDateString(languages.interface,{weekday:"long",day:"numeric",month:"long"});
-      document.getElementById("dashStreak").textContent=ready?streakLength(history,now):"—";
+      document.getElementById("dashStreak").textContent=ready?streakLength({...history,[today]:todayRecord},now):"—";
       document.getElementById("dashKnown").textContent=ready?known:"—";
       document.getElementById("dashLearning").textContent=ready?entries.length-known:"—";
       document.getElementById("dashGoalCount").textContent=ready?completed+" of 3":"Loading…";
       document.getElementById("dashMeterFill").style.width=(ready?completed/3*100:0)+"%";
       document.querySelector(".dash-meter").setAttribute("aria-valuenow",ready?completed:0);
-      document.getElementById("dashGoals").innerHTML=ready?dashboardGoalRows(counts):'<p class="muted">Loading your learning activity…</p>';
+      document.getElementById("dashGoals").innerHTML=ready?dashboardGoalRows(counts,goals):'<p class="muted">Loading your learning activity…</p>';
       const monday=dayOffset(now,-((now.getDay()+6)%7)), week=Array.from({length:7},(_,i)=>dayOffset(monday,i));
       document.getElementById("dashWeek").innerHTML=week.map(d=>{
-        const k=localDay(d), future=k>today, c=dashboardDayClass(history[k],future);
-        const tip=d.toLocaleDateString(languages.interface,{weekday:"long",day:"numeric",month:"short"})+(future?": Upcoming":": "+completedGoals(history[k])+" of 3 goals");
+        const k=localDay(d), future=k>today, record=k===today?todayRecord:history[k], c=dashboardDayClass(record,future);
+        const tip=d.toLocaleDateString(languages.interface,{weekday:"long",day:"numeric",month:"short"})+(future?": Upcoming":": "+completedGoals(record)+" of 3 goals");
         return '<div class="dash-day" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><span>'+esc(d.toLocaleDateString(languages.interface,{weekday:"short"}))+'</span><span class="dash-dot '+c+(k===today?' today':'')+'">'+(c==="complete"?"✓":d.getDate())+'</span></div>';
       }).join("");
-      document.getElementById("dashWeekCount").textContent=ready?week.filter(d=>localDay(d)<=today&&hasActivity(history[localDay(d)])).length+" active days":"";
-      const next=dashboardNext(counts,!!state.lessons?.length,!!entries.length);
+      document.getElementById("dashWeekCount").textContent=ready?week.filter(d=>localDay(d)<=today&&hasActivity(localDay(d)===today?todayRecord:history[localDay(d)])).length+" active days":"";
+      const next=dashboardNext(counts,!!state.lessons?.length,!!entries.length,goals);
       document.getElementById("continueLearningBtn").disabled=!ready;
       document.getElementById("continueLearningBtn").onclick=()=>navigate(next.tab,next.view);
       document.getElementById("dashNext").textContent=ready?next.hint:"";
       document.getElementById("dashStatus").textContent=progressError;
       const days=Array.from({length:30},(_,i)=>dayOffset(now,i-29));
       document.getElementById("progressDays").innerHTML=days.map(d=>{
-        const k=localDay(d), c=dashboardDayClass(history[k]), label=d.toLocaleDateString(languages.interface,{day:"numeric",month:"short"});
-        return '<span class="dash-dot '+c+(k===today?' today':'')+'" title="'+esc(label+": "+completedGoals(history[k])+" of 3 goals")+'">'+esc(label)+'</span>';
+        const k=localDay(d), record=k===today?todayRecord:history[k], c=dashboardDayClass(record), label=d.toLocaleDateString(languages.interface,{day:"numeric",month:"short"});
+        return '<span class="dash-dot '+c+(k===today?' today':'')+'" title="'+esc(label+": "+completedGoals(record)+" of 3 goals")+'">'+esc(label)+'</span>';
       }).join("");
-      document.getElementById("progressDayCount").textContent=days.filter(d=>hasActivity(history[localDay(d)])).length+" active days";
-      const totals={read:0,cards:0,words:0};
-      days.slice(-7).forEach(d=>{const c=activityCounts(history[localDay(d)]);Object.keys(totals).forEach(k=>totals[k]+=c[k]);});
-      document.getElementById("progressTotals").innerHTML=dashboardGoalRows(totals,7);
+      document.getElementById("progressDayCount").textContent=days.filter(d=>hasActivity(localDay(d)===today?todayRecord:history[localDay(d)])).length+" active days";
+      const totals={read:0,cards:0,words:0}, targets={read:0,cards:0,words:0};
+      days.slice(-7).forEach(d=>{const k=localDay(d), rec=k===today?todayRecord:history[k], c=activityCounts(rec), g=k===today?goals:dayGoals(rec);Object.keys(totals).forEach(key=>{totals[key]+=c[key];targets[key]+=g[key];});});
+      document.getElementById("progressTotals").innerHTML=dashboardGoalRows(totals,targets,false);
     }
-    document.getElementById("openProgressBtn").onclick=()=>navigate("progress");
+    document.getElementById("openProgressBtn").onclick=()=>{navigate("progress");refreshGoalFields();};
     document.querySelectorAll("[data-dash-vocab]").forEach(btn=>btn.onclick=()=>{activeVocabTab=btn.dataset.dashVocab;navigate("vocab");});
-    window.addEventListener("focus",()=>{renderDashboard();refreshReadButton();});
-    setInterval(()=>{renderDashboard();refreshReadButton();},60000);
     let lessonSort = {key:"date", dir:-1};
     function lessonStamp(l) {
       return Number(l.createdAt || (/^l_\d{13}$/.test(l.id) ? Number(l.id.slice(2)) : 0)) || 0;
@@ -808,14 +881,16 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
       const lesson = lessons.find(function(l) { return l.id === currentLessonId; }) || lessons[0];
       document.getElementById("editLessonBtn").disabled = !lesson || !authReady || (!!currentUser && !cloudReady);
       document.getElementById("readAloudBtn").disabled = !lesson;
-      refreshReadButton();
+      refreshReadingTimer();
       if (!lesson) {
+        renderedLessonId=null;
         t.textContent = "Select a lesson";
         c.innerHTML = '<p class="muted">No lesson available.</p>';
         return;
       }
       currentLessonId = lesson.id;
-      refreshReadButton();
+      renderedLessonId=lesson.id;
+      refreshReadingTimer();
       t.textContent = lesson.title || "Untitled Lesson";
       c.innerHTML = String(lesson.text || "").split(/(\s+)/).map(function(tok) {
         const k = normalize(tok);
@@ -840,7 +915,8 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
     function setReaderEditing(editing) {
       document.getElementById("readerEditor").classList.toggle("hidden", !editing);
       document.getElementById("readerContent").classList.toggle("hidden", editing);
-      document.getElementById("markReadBtn").classList.toggle("hidden", editing);
+      document.getElementById("readingTimer").classList.toggle("hidden", editing);
+      if(editing){ captureReadingPosition(); stopReadingClock(); } else startReadingClock();
       document.getElementById("editLessonBtn").classList.toggle("hidden", editing);
       document.getElementById("readAloudBtn").classList.toggle("hidden", editing);
     }
@@ -1146,6 +1222,7 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
     function navigate(tab, libraryView = "lessons") {
         const btn = tabButtons.find(b => b.dataset.tab === (tab === "progress" ? "home" : tab));
         if (!btn || (tab !== "reader" && !mayLeaveEditor())) return false;
+        if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
         if (tab !== "reader") readerNotice("");
         if (tab !== "reader") {
           stopReadAloud();
@@ -1164,7 +1241,7 @@ button.dash-stat:hover{background:#f1f6f0;border-color:#9ab4a4}
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
         try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
-        window.scrollTo(0,0); return true;
+        window.scrollTo(0,0); if(tab==="reader"){ rememberLastLesson();restoreReadingPosition();startReadingClock(); } return true;
     }
     tabButtons.forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.tab)));
     document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.go)));
@@ -1574,9 +1651,11 @@ function vocabBuckets() {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
+      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; }
       currentUser = user; authReady = true; cloudReady = !user;
+      if(!user)restoreLastLesson();
       if (accountChanged) { progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
-      renderReader(); renderFlashcard(); renderDashboard();
+      renderReader(); renderFlashcard(); renderDashboard();startReadingClock();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
         signInBtn.classList.add("hidden");
@@ -1589,13 +1668,15 @@ function vocabBuckets() {
           cloudReady = true;
           if (snap.exists()) {
             state = snap.data();
+            restoreLastLesson();
             localStorage.setItem("lola_state", JSON.stringify(state));
             renderLessons();
             renderReader();
-            renderVocab(); renderDashboard(); refreshReadButton();
+            renderVocab(); renderDashboard(); refreshReadingTimer(); flushReadingQueue();
             if (typeof renderFlashcard === "function") renderFlashcard();
           } else {
-            saveState(); renderReader(); renderFlashcard(); renderDashboard();
+            restoreLastLesson();
+            saveState().then(()=>flushReadingQueue()); renderReader(); renderFlashcard(); renderDashboard();
           }
         });
       } else {
