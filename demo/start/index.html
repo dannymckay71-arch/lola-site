@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Lola | Spanish learning demo</title>
+<meta name="description" content="Meet Lola, watch a short introduction, then try the interactive Spanish-learning demo. No sign-in needed.">
+<style>
+:root{color-scheme:light;--ink:#242426;--muted:#615d59;--cream:#f6f5f2;--red:#ad293a;--gold:#e3b645;--line:#dedbd5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+body::before{display:block;content:"";height:6px;background:linear-gradient(90deg,var(--red) 0 25%,var(--gold) 25% 75%,var(--red) 75% 100%)}
+main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:27px 0 36px}.brand{display:flex;align-items:center;gap:19px;margin:0 0 21px}.logo{font:italic 600 49px/1 Georgia,serif;letter-spacing:-2px}.brand-note{font-size:.8rem;font-weight:600;letter-spacing:.065em;color:var(--muted)}h1{font-size:clamp(1.65rem,4.5vw,2.25rem);letter-spacing:-.04em;margin:0 0 8px;line-height:1.1}p{margin:0;color:var(--muted);line-height:1.55}.intro{font-size:1rem;margin-bottom:20px}.video-shell{background:#242426;overflow:hidden;border-radius:13px;box-shadow:0 9px 30px #29231b12;outline:1px solid #2424261c}video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#242426}
+.actions{display:flex;align-items:center;gap:20px;padding:21px 0 0}.explore{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:15px 24px;border-radius:9px;min-height:52px;background:var(--red);color:#fff;font-weight:750;font-size:1.05rem;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px #ad293a23}.explore:hover{background:#902130}.explore:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.hint{font-size:.91rem;line-height:1.45}.hint strong{color:var(--ink)}.footer{font-size:.8rem;margin-top:23px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:570px){main{width:calc(100% - 28px);padding-top:21px}.brand{gap:14px;margin-bottom:18px}.logo{font-size:40px}.brand-note{font-size:.66rem}.intro{font-size:.94rem;margin-bottom:15px}.actions{flex-direction:column;align-items:stretch;gap:10px;padding-top:16px}.explore{width:100%}.hint{text-align:center}.footer{margin-top:19px;font-size:.75rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><span class="logo">Lola</span><span class="brand-note">LISTEN · OBSERVE · LEARN · APPLY</span></header>
+<h1>Hey Cosmaaas!</h1>
+<p class="intro">Meet Lola, and see how a little Spanish reading every day can help you recognise and learn more words and phrases.</p>
+<div class="video-shell">
+<video controls playsinline preload="metadata" poster="./poster.jpg" aria-label="Introduction to Lola">
+<source src="./intro.mp4" type="video/mp4">
+Your browser cannot play the introduction. <a href="./intro.mp4">Download the video</a>.
+</video>
+</div>
+<div class="actions">
+<a class="explore" href="../">Explore Lola <span aria-hidden="true">→</span></a>
+<p class="hint"><strong>No login required.</strong> Try the real controls with sample lessons, vocabulary and flashcards.</p>
+</div>
+<p class="footer">This is a separate demo with example data. Feel free to experiment — refreshing the demo resets your changes.</p>
+</main>
+</body>
+</html>
