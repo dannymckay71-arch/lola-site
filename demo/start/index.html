@@ -9,7 +9,7 @@
 :root{color-scheme:light;--ink:#242426;--muted:#615d59;--cream:#f6f5f2;--red:#ad293a;--gold:#e3b645;--line:#dedbd5}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 body::before{display:block;content:"";height:6px;background:linear-gradient(90deg,var(--red) 0 25%,var(--gold) 25% 75%,var(--red) 75% 100%)}
-main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:27px 0 36px}.brand{display:flex;align-items:center;gap:19px;margin:0 0 21px}.logo{font:italic 600 49px/1 Georgia,serif;letter-spacing:-2px}.brand-note{font-size:.8rem;font-weight:600;letter-spacing:.065em;color:var(--muted)}h1{font-size:clamp(1.65rem,4.5vw,2.25rem);letter-spacing:-.04em;margin:0 0 8px;line-height:1.1}p{margin:0;color:var(--muted);line-height:1.55}.intro{font-size:1rem;margin-bottom:20px}.video-shell{background:#242426;overflow:hidden;border-radius:13px;box-shadow:0 9px 30px #29231b12;outline:1px solid #2424261c}video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#242426}
+main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:27px 0 36px}.brand{display:flex;align-items:center;gap:19px;margin:0 0 21px}.logo{font:italic 600 49px/1 Georgia,serif;letter-spacing:-2px}.brand-note{font-size:.8rem;font-weight:600;letter-spacing:.065em;color:var(--muted)}h1{font-size:clamp(1.65rem,4.5vw,2.25rem);letter-spacing:-.04em;margin:0 0 8px;line-height:1.1}p{margin:0;color:var(--muted);line-height:1.55}.intro{font-size:1rem;margin-bottom:20px}.video-shell{background:#242426;overflow:hidden;border-radius:13px;box-shadow:0 9px 30px #29231b12;outline:1px solid #2424261c}video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#242426}.video-shell{position:relative}.sound-toggle{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:2;border:1px solid #fff8;background:#242426ed;color:#fff;border-radius:8px;padding:11px 15px;font:650 .88rem system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0004}.sound-toggle[hidden]{display:none}.sound-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .actions{display:flex;align-items:center;gap:20px;padding:21px 0 0}.explore{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:15px 24px;border-radius:9px;min-height:52px;background:var(--red);color:#fff;font-weight:750;font-size:1.05rem;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px #ad293a23}.explore:hover{background:#902130}.explore:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.hint{font-size:.91rem;line-height:1.45}.hint strong{color:var(--ink)}.footer{font-size:.8rem;margin-top:23px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted)}
 @media(max-width:570px){main{width:calc(100% - 28px);padding-top:21px}.brand{gap:14px;margin-bottom:18px}.logo{font-size:40px}.brand-note{font-size:.66rem}.intro{font-size:.94rem;margin-bottom:15px}.actions{flex-direction:column;align-items:stretch;gap:10px;padding-top:16px}.explore{width:100%}.hint{text-align:center}.footer{margin-top:19px;font-size:.75rem}}
 </style>
@@ -20,16 +20,49 @@ main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:27px 0 36px}.brand
 <h1>Hey Cosmaaas!</h1>
 <p class="intro">Meet Lola, and see how a little Spanish reading every day can help you recognise and learn more words and phrases.</p>
 <div class="video-shell">
-<video controls playsinline preload="metadata" poster="./poster.jpg" aria-label="Introduction to Lola">
-<source src="./intro.mp4" type="video/mp4">
-Your browser cannot play the introduction. <a href="./intro.mp4">Download the video</a>.
+<video id="lola-intro" controls autoplay playsinline preload="auto" poster="./poster.jpg" aria-label="Introduction to Lola">
+<source src="./intro-v2.mp4" type="video/mp4">
+Your browser cannot play the introduction. <a href="./intro-v2.mp4">Download the video</a>.
 </video>
+<button id="sound-toggle" class="sound-toggle" type="button" hidden>🔊 Turn sound on</button>
 </div>
 <div class="actions">
 <a class="explore" href="../">Explore Lola <span aria-hidden="true">→</span></a>
-<p class="hint"><strong>No login required.</strong> Try the real controls with sample lessons, vocabulary and flashcards.</p>
+<p class="hint"><strong>No login required.</strong> After the video, click the Explore Lola button to try the lessons and flashcards.</p>
 </div>
 <p class="footer">This is a separate demo with example data. Feel free to experiment — refreshing the demo resets your changes.</p>
 </main>
+<script>
+(() => {
+ const video = document.getElementById('lola-intro');
+ const sound = document.getElementById('sound-toggle');
+ let silentFallback = false;
+ const update = () => {
+   sound.hidden = !video.muted && !silentFallback;
+   sound.textContent = video.paused && !video.muted ? '▶ Play video' : '🔊 Turn sound on';
+ };
+ // Browsers may permit audible autoplay; otherwise start muted rather than
+ // requiring a click to begin playback.
+ async function autoplay() {
+   try { await video.play(); }
+   catch {
+     silentFallback = true;
+     video.muted = true;
+     try { await video.play(); }
+     catch { video.muted = false; }
+   }
+   update();
+ }
+ sound.addEventListener('click', async () => {
+   if (video.muted) { video.currentTime = 0; video.muted = false; }
+   silentFallback = false;
+   try { await video.play(); } catch { silentFallback = true; }
+   update();
+ });
+ video.addEventListener('volumechange', () => { if(!video.muted && !video.paused) silentFallback=false; update(); });
+ video.addEventListener('play', update);
+ autoplay();
+})();
+</script>
 </body>
 </html>
