@@ -1333,6 +1333,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .category-tags{display:block}.flash-category-tags{text-align:center;margin:7px 0}
 #vocabBulkCategory{font-size:.86rem;min-height:38px;padding:7px 10px}
 @media(max-width:650px){#vocabBulkCategory{font-size:.79rem;min-height:34px;padding:6px 8px}.category-filter select{min-width:0;flex:1}}
+#swapLanguagesDialog{position:fixed;inset:0;margin:auto;width:min(850px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:#fff;color:var(--text);padding:24px;border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px #0003}
+#swapLanguagesDialog::backdrop{background:#2228}#swapLanguagesDialog h2{margin:0 0 10px}
+#swapLanguagesPreview{max-height:55dvh;overflow:auto;border:1px solid var(--border);border-radius:8px}
+#swapLanguagesPreview table{width:100%;border-collapse:separate;border-spacing:0;font-size:.9rem;table-layout:fixed}
+#swapLanguagesPreview :is(th,td){text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+#swapLanguagesPreview th{position:sticky;top:0;background:var(--neutral-soft);z-index:1}
+#swapLanguagesPreview :is(th,td):first-child{width:52px;text-align:center}#swapLanguagesPreview :is(th,td):last-child{width:24%}
+#swapLanguagesPreview input[type=checkbox]{width:18px;height:18px;accent-color:var(--success)}
+#swapLanguagesDialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+#vocabBulkSwap{font-size:.86rem;min-height:38px;padding:7px 10px}
+@media(max-width:650px){#swapLanguagesDialog{padding:14px}#swapLanguagesPreview :is(th,td){padding:7px 4px;font-size:.8rem}#swapLanguagesPreview :is(th,td):first-child{width:38px}#vocabBulkSwap{font-size:.79rem;min-height:34px;padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -1373,7 +1384,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     <label for="importWordsFile">Choose a file</label><input type="file" id="importWordsFile" accept=".csv,.tsv,.xlsx,.docx,.pdf">
     <label for="importWordsPaste">Or paste two or three columns</label><textarea id="importWordsPaste" placeholder="hola,hello&#10;gracias,thank you"></textarea>
     <button type="button" id="previewWordsBtn">Preview import</button>
-    <label for="importWordsList">Add new words to</label><select id="importWordsList"><option value="learning">Don't Know</option><option value="known">Know</option></select>
+    <label for="importReverseColumns"><input type="checkbox" id="importReverseColumns"> <span id="importReverseLabel">My file has English first</span></label><label for="importWordsList">Add new words to</label><select id="importWordsList"><option value="learning">Don't Know</option><option value="known">Know</option></select>
     <div class="category-picker"><label for="importCategory">Categories for all imported words (optional)</label><input id="importCategory" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="importCategorySelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div><label><input type="checkbox" id="importWordsUpdate"> Update translations and add categories for existing words instead of skipping them</label>
     <p id="importWordsStatus" role="status"></p><div id="importWordsPreview" class="import-preview hidden"></div>
     <div class="dialog-actions"><button type="button" id="cancelImportWordsBtn">Cancel</button><button type="button" class="primary" id="saveImportWordsBtn" disabled>Import words</button></div>
@@ -1387,6 +1398,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     </div>
     <div id="categoryBulkFields" class="hidden"><div class="category-picker"><label for="categoryBulkInput">Categories</label><input id="categoryBulkInput" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="categoryBulkSelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div><div class="category-actions"><button type="button" id="categoryBulkAdd" class="primary">Add to selected</button><button type="button" id="categoryBulkRemove">Remove from selected</button></div></div>
     <p id="categoryMessage" role="status"></p><div class="dialog-actions"><button type="button" id="categoryClose">Close</button></div>
+  </dialog>
+  <dialog id="swapLanguagesDialog" aria-labelledby="swapLanguagesTitle">
+    <h2 id="swapLanguagesTitle">Review latest import</h2>
+    <p class="muted" id="swapLanguagesHelp"></p>
+    <p id="swapLanguagesStatus" role="status"></p>
+    <div id="swapLanguagesPreview" tabindex="0" role="region" aria-label="Vocabulary correction preview"></div>
+    <div class="dialog-actions"><button type="button" id="cancelLanguageSwap">Cancel</button><button type="button" class="primary" id="saveLanguageSwap" disabled>Swap 0 entries</button></div>
   </dialog>
   <dialog id="vocabConfirmDialog" aria-labelledby="vocabDialogTitle" aria-describedby="vocabDialogMessage">
     <h2 id="vocabDialogTitle">Delete word?</h2>
@@ -1542,11 +1560,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       </div>
       <section id="tab-vocab" class="hidden" role="tabpanel" aria-labelledby="practiceVocabTab">
       <div class="card">
-        <div class="import-heading"><h2>Saved Words & Phrases</h2><div class="category-actions"><button type="button" id="manageCategoriesBtn">Categories</button><button type="button" id="importVocabBtn">Import words</button></div></div>
+        <div class="import-heading"><h2>Saved Words & Phrases</h2><div class="category-actions"><button type="button" id="manageCategoriesBtn">Categories</button><button type="button" id="importVocabBtn">Import words</button><button type="button" id="reviewLatestImportBtn" class="hidden">Review latest import</button></div></div>
         <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Know (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Don't Know (0)</button></div>
         <div class="category-filter"><label for="vocabCategoryFilter">Category</label><select id="vocabCategoryFilter"><option value="all">All categories</option><option value="none">Uncategorised</option></select></div><div id="vocabBulkBar">
           <div id="vocabBulkSummary"><span id="vocabSelectionCount" aria-live="polite">0 selected</span><span id="vocabMoveNotice" role="status"></span><button type="button" id="vocabUndoBtn" class="hidden">Undo</button></div>
-          <div id="vocabBulkActions"><button type="button" id="vocabBulkCategory" disabled>Assign categories</button>
+          <div id="vocabBulkActions"><button type="button" id="vocabBulkCategory" disabled>Assign categories</button><button type="button" id="vocabBulkSwap" disabled>Swap languages</button>
           <button type="button" id="vocabBulkMove" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h14m-4-4 4 4-4 4M17 17H3m4-4-4 4 4 4"/></svg><span id="vocabBulkMoveLabel">Move to Don't Know</span></button>
             <button type="button" id="vocabBulkDelete" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Delete selected</button>
           </div>
@@ -2828,6 +2846,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       document.getElementById("vocabBulkMove").disabled = busy || !count;
       document.getElementById("vocabBulkDelete").disabled = busy || !count;
       document.getElementById("vocabBulkCategory").disabled = busy || !count;document.getElementById("manageCategoriesBtn").disabled=busy;
+      document.getElementById("vocabBulkSwap").disabled=busy||!count;
+      const latest=latestImportKeys(),review=document.getElementById("reviewLatestImportBtn");
+      review.classList.toggle("hidden",!latest.length);review.disabled=busy;review.textContent="Review latest import ("+latest.length+")";
       list.querySelectorAll("[data-vocab-edit]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Select only one word to edit":"Edit";});
       list.querySelectorAll("[data-vocab-delete]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Use Delete selected to remove multiple words":"Delete";});
       const notice = document.getElementById("vocabMoveNotice");
@@ -3207,7 +3228,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if(existing!==null){const categories=mergeCategories(next[existing].categories,row.categories);if(update&&(next[existing].meaning!==row.meaning||!categoryEqual(next[existing].categories,categories))){next[existing]={...next[existing],meaning:row.meaning,categories};updated.push(existing);}else skipped.push(existing);continue;}
         const key=normalize(row.term)||canonicalVocabTerm(row.term);
         if(!key||Object.hasOwn(next,key)){skipped.push(key);continue;}
-        Object.defineProperty(next,key,{value:{term:row.term,meaning:row.meaning,status,createdAt:stamp,listAddedAt:stamp,categories:categoryList(row.categories)},enumerable:true,writable:true,configurable:true});added.push(key);
+        Object.defineProperty(next,key,{value:{term:row.term,meaning:row.meaning,status,createdAt:stamp,listAddedAt:stamp,importedAt:stamp,categories:categoryList(row.categories)},enumerable:true,writable:true,configurable:true});added.push(key);
       }
       return {vocab:next,added,updated,skipped};
     }
@@ -3223,7 +3244,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     }
     function openWordsImport(){
       if(vocabBusy())return;
-      importVersion++;importOwner=currentUser?.uid||null;importRows=[];importEl("importWordsFile").value="";importEl("importWordsPaste").value="";importEl("importWordsList").value="learning";importEl("importWordsUpdate").checked=false;setCategoryInput("importCategory","importCategorySelect",[]);
+      importVersion++;importOwner=currentUser?.uid||null;importRows=[];importEl("importWordsFile").value="";importEl("importWordsPaste").value="";importEl("importWordsList").value="learning";importEl("importWordsUpdate").checked=false;importEl("importReverseColumns").checked=false;importEl("importReverseLabel").textContent="My file has "+languages.nativeLabel+" first";setCategoryInput("importCategory","importCategorySelect",[]);
       importEl("importWordsHelp").textContent="Use two or three columns: "+languages.targetLabel+" first, "+languages.nativeLabel+" second, optional categories third (separate with semicolons). CSV, Excel (.xlsx), Word (.docx) tables and text-based PDFs. Review the preview before saving.";
       importEl("importWordsStatus").textContent="";importEl("cancelImportWordsBtn").textContent="Cancel";showImportPreview();importEl("importWordsDialog").showModal();
     }
@@ -3242,7 +3263,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
           else throw Error("Choose a CSV, TSV, XLSX, DOCX or PDF file.");
         }else throw Error("Choose a file or paste two columns first.");
         if(version!==importVersion||!dialog.open||importOwner!==(currentUser?.uid||null))return;
-        const result=prepareImportRows(raw);importRows=result.rows;const duplicates=showImportPreview();
+        const result=prepareImportRows(importEl("importReverseColumns").checked?raw.map(r=>[r[1],r[0],...r.slice(2)]):raw);importRows=result.rows;const duplicates=showImportPreview();
         status.textContent=importRows.length+" valid pairs · "+duplicates+" already saved · "+result.duplicate+" repeated in file · "+result.invalid+" invalid rows. "+(!importRows.length?"Check that your data has two or three columns.":"Review the translations before importing.");
       }catch(e){if(version===importVersion&&dialog.open)status.textContent=e?.message||"Could not read this file.";}
     }
@@ -3250,7 +3271,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       if(importSaving||vocabBusy()||!importRows.length||importOwner!==(currentUser?.uid||null))return;
       const owner=importOwner,rows=importRows.map(row=>({...row,categories:mergeCategories(row.categories,catEl("importCategory").value)})),target=importEl("importWordsList").value==="known"?"known":"learning",update=importEl("importWordsUpdate").checked,stamp=Date.now();
       importSaving=true;vocabManagementPending=true;
-      const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","importCategory","importCategorySelect","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn"];ids.forEach(id=>importEl(id).disabled=true);
+      const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","importReverseColumns","importCategory","importCategorySelect","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn"];ids.forEach(id=>importEl(id).disabled=true);
       try{
         let result;
         if(owner){
@@ -3271,9 +3292,141 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     importEl("importVocabBtn").onclick=openWordsImport;importEl("importFlashBtn").onclick=openWordsImport;
     importEl("previewWordsBtn").onclick=previewWordsImport;importEl("saveImportWordsBtn").onclick=saveImportedWords;
     importEl("importWordsUpdate").onchange=showImportPreview;catEl("importCategory").oninput=showImportPreview;const addImportCategory=catEl("importCategorySelect").onchange;catEl("importCategorySelect").onchange=()=>{addImportCategory();showImportPreview();};
-    for(const id of ["importWordsPaste","importWordsFile"])importEl(id).onchange=()=>{importVersion++;importRows=[];showImportPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
+    for(const id of ["importWordsPaste","importWordsFile","importReverseColumns"])importEl(id).onchange=()=>{importVersion++;importRows=[];showImportPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
     importEl("cancelImportWordsBtn").onclick=()=>{if(!importSaving){importVersion++;importEl("importWordsDialog").close();}};
     importEl("importWordsDialog").addEventListener("cancel",e=>{if(importSaving)e.preventDefault();else importVersion++;});
+
+    // Old imports share their creation timestamp; future imports also carry an explicit batch timestamp.
+    function latestImportKeys(vocab=state.vocab){
+      const groups=new Map();
+      for(const [key,entry] of Object.entries(vocab||{})){
+        const stamp=Number(entry?.importedAt||entry?.createdAt);
+        if(!Number.isFinite(stamp)||stamp<=0)continue;
+        const g=groups.get(stamp)||{keys:[],explicit:false};
+        g.keys.push(key);g.explicit=g.explicit||Number(entry.importedAt)===stamp;groups.set(stamp,g);
+      }
+      return [...groups.entries()].filter(([,g])=>g.explicit||g.keys.length>1).sort(([a],[b])=>b-a)[0]?.[1].keys||[];
+    }
+    function planLanguageSwap(vocab,keys){
+      const rows=[...new Set(keys)].filter(k=>Object.hasOwn(vocab||{},k)).map(oldKey=>{
+        const entry=vocab[oldKey],term=String(entry.term||oldKey),meaning=String(entry.meaning||"").trim(),clean=cleanReaderTerm(meaning);
+        const newKey=normalize(clean)||canonicalVocabTerm(clean);
+        const canonical=canonicalVocabTerm(clean);
+        const issue=!meaning||!canonical||!newKey?"Missing valid translation":term===meaning?"Already identical":"";
+        return {oldKey,newKey,canonical,term,meaning,issue};
+      });
+      // Never overwrite a correct existing entry, or collapse two distinct entries with the same new term.
+      for(const row of rows){
+        if(row.issue)continue;
+        if(rows.some(other=>other!==row&&!other.issue&&(other.newKey===row.newKey||other.canonical===row.canonical)))row.duplicate=true;
+      }
+      // Flag all rows sharing a destination, not just the first.
+      for(const row of rows)if(row.duplicate)row.issue="Duplicate corrected word or phrase";
+      let changed=true;
+      while(changed){
+        changed=false;
+        const moving=new Set(rows.filter(r=>!r.issue).map(r=>r.oldKey));
+        for(const row of rows){
+          if(row.issue)continue;
+          const conflict=Object.entries(vocab).some(([key,entry])=>!moving.has(key)&&(
+            key===row.newKey||canonicalVocabTerm(cleanReaderTerm(key))===row.canonical||
+            canonicalVocabTerm(cleanReaderTerm(entry?.term))===row.canonical));
+          if(conflict){row.issue="Corrected word already exists";changed=true;}
+        }
+      }
+      return rows;
+    }
+    function applyLanguageSwap(vocab,expected){
+      for(const row of expected){
+        const entry=Object.hasOwn(vocab,row.oldKey)?vocab[row.oldKey]:null;
+        if(!entry||String(entry.term||row.oldKey)!==row.term||String(entry.meaning||"").trim()!==row.meaning)throw Error("One or more selected entries changed. Cancel and reopen the review.");
+      }
+      const plan=planLanguageSwap(vocab,expected.map(r=>r.oldKey));
+      if(plan.length!==expected.length||plan.some(r=>r.issue))throw Error("The vocabulary changed or now contains a duplicate. Cancel and reopen the review.");
+      const next={...vocab};
+      for(const row of plan)delete next[row.oldKey];
+      for(const row of plan){
+        const entry=vocab[row.oldKey];
+        // Keep all metadata, including original timestamps, status, categories and practice identity.
+        Object.defineProperty(next,row.newKey,{value:{...entry,term:row.meaning,meaning:row.term,activityKey:entry.activityKey||row.oldKey},enumerable:true,writable:true,configurable:true});
+      }
+      return {vocab:next,plan};
+    }
+    let swapDraft=null,swapPending=false;
+    const swapEl=id=>document.getElementById(id);
+    function swapMessage(message=""){swapEl("swapLanguagesStatus").textContent=message;}
+    function renderSwapPreview(){
+      if(!swapDraft)return;
+      const {records,chosen}=swapDraft;
+      const plan=planLanguageSwap(state.vocab,[...chosen]),byKey=new Map(plan.map(r=>[r.oldKey,r]));
+      const eligible=plan.filter(r=>!r.issue);
+      swapDraft.eligible=eligible;
+      const table=swapEl("swapLanguagesPreview");
+      const body=records.map(({key,term,meaning})=>{
+        const selected=chosen.has(key),row=byKey.get(key),swap=selected&&row&&!row.issue;
+        const label=!selected?"Unchanged":row?.issue||"Will swap";
+        return '<tr><td><input type="checkbox" data-swap-key="'+esc(key)+'" aria-label="Swap '+esc(term)+' and '+esc(meaning)+'" '+(selected?'checked':'')+(swapPending?' disabled':'')+'></td><td>'+esc(swap?meaning:term)+'</td><td>'+esc(swap?term:meaning)+'</td><td>'+esc(label)+'</td></tr>';
+      }).join("");
+      // Retain keyboard focus and scroll position when re-rendering a checkbox.
+      const previousScroll=table.scrollTop,focusKey=document.activeElement?.dataset?.swapKey;
+      table.innerHTML='<table><thead><tr><th>Swap</th><th>'+esc(languages.targetLabel)+'</th><th>'+esc(languages.nativeLabel)+'</th><th>Preview</th></tr></thead><tbody>'+body+'</tbody></table>';
+      table.scrollTop=previousScroll;
+      table.querySelectorAll("[data-swap-key]").forEach(box=>{
+        box.onchange=()=>{if(swapPending||!swapDraft)return;box.checked?chosen.add(box.dataset.swapKey):chosen.delete(box.dataset.swapKey);renderSwapPreview();};
+        if(focusKey&&box.dataset.swapKey===focusKey)box.focus({preventScroll:true});
+      });
+      swapEl("saveLanguageSwap").disabled=swapPending||!eligible.length;
+      swapEl("saveLanguageSwap").textContent="Swap "+eligible.length+" "+(eligible.length===1?"entry":"entries");
+      swapMessage(chosen.size+" selected · "+eligible.length+" ready to swap"+(chosen.size>eligible.length?" · "+(chosen.size-eligible.length)+" will be skipped to avoid duplicates or invalid pairs.":"."));
+    }
+    function openSwapLanguages(reviewLatest=false){
+      if(vocabBusy()||vocabDialogPending||swapPending)return;
+      const keys=reviewLatest?latestImportKeys():[...vocabSelected];
+      if(!keys.length)return;
+      const records=keys.filter(k=>Object.hasOwn(state.vocab,k)).map(key=>({key,term:String(state.vocab[key].term||key),meaning:String(state.vocab[key].meaning||"").trim()}));
+      swapDraft={owner:currentUser?.uid||null,records,chosen:new Set(reviewLatest?[]:records.map(r=>r.key)),eligible:[]};
+      swapEl("swapLanguagesTitle").textContent=reviewLatest?"Review latest import":"Swap languages";
+      swapEl("swapLanguagesHelp").textContent=reviewLatest?"Tick only the rows where the languages were reversed. The checked rows show the corrected values; unchecked rows stay unchanged.":"Review each selected entry. Untick any that should stay unchanged. Checked rows show the corrected values.";
+      renderSwapPreview();swapEl("swapLanguagesDialog").showModal();
+    }
+    async function saveLanguageSwap(){
+      const draft=swapDraft;
+      if(!draft||swapPending||vocabBusy()||!draft.eligible.length||draft.owner!==(currentUser?.uid||null))return;
+      const owner=draft.owner,expected=draft.eligible.map(r=>({...r}));
+      // Reject even a change to a selected row made since opening the dialog.
+      if(expected.some(r=>{const original=draft.records.find(x=>x.key===r.oldKey);return !original||original.term!==r.term||original.meaning!==r.meaning;})){
+        swapMessage("A selected entry changed. Cancel and reopen the review.");return;
+      }
+      swapPending=true;vocabManagementPending=true;swapEl("cancelLanguageSwap").disabled=true;renderSwapPreview();
+      try{
+        let result;
+        if(owner){
+          await runTransaction(db,async tx=>{
+            const ref=doc(db,"users",owner),snap=await tx.get(ref);
+            if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
+            result=applyLanguageSwap(snap.data().vocab||{},expected);tx.update(ref,{vocab:result.vocab});
+          });
+          if((currentUser?.uid||null)!==owner)return;
+          const next={...state.vocab};
+          for(const row of result.plan)delete next[row.oldKey];
+          for(const row of result.plan)Object.defineProperty(next,row.newKey,{value:result.vocab[row.newKey],enumerable:true,writable:true,configurable:true});
+          state={...state,vocab:next};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        }else{
+          result=applyLanguageSwap(state.vocab||{},expected);const next={...state,vocab:result.vocab};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        }
+        const affected=new Set(result.plan.map(r=>r.oldKey));
+        if(flashSession?.cards.some(c=>affected.has(c.key))){cancelFlashSpeech();flashSession=null;flashSummary="Vocabulary corrected. Start a new practice session.";}
+        if(vocabUndo?.changes.some(c=>affected.has(c.key)))vocabUndo=null;
+        vocabSelected.clear();vocabNotice=result.plan.length+" "+(result.plan.length===1?"entry corrected.":"entries corrected.")+(draft.chosen.size>result.plan.length?" Other entries were left unchanged.":"");vocabNoticeError=false;
+        swapEl("swapLanguagesDialog").close("save");swapDraft=null;renderReader();renderDashboard();
+      }catch(e){if(swapDraft===draft)swapMessage(e?.message||"Could not correct the selected entries.");}
+      finally{swapPending=false;vocabManagementPending=false;swapEl("cancelLanguageSwap").disabled=false;if(swapDraft===draft){const status=swapEl("swapLanguagesStatus").textContent;renderSwapPreview();swapMessage(status);}renderVocab();renderFlashcard();}
+    }
+    swapEl("reviewLatestImportBtn").onclick=()=>openSwapLanguages(true);
+    swapEl("vocabBulkSwap").onclick=()=>openSwapLanguages(false);
+    swapEl("saveLanguageSwap").onclick=saveLanguageSwap;
+    swapEl("cancelLanguageSwap").onclick=()=>{if(!swapPending){swapDraft=null;swapEl("swapLanguagesDialog").close("cancel");}};
+    swapEl("swapLanguagesDialog").addEventListener("cancel",e=>{if(swapPending)e.preventDefault();else swapDraft=null;});
 
     let vocabDialogPending = false;
     function showVocabDialog(title,message,destructive=true) {
@@ -3598,7 +3751,7 @@ function vocabBuckets(filter="all") {
         await saveRecallStatus(item.key, result === "correct" ? "known" : "learning", owner);
         if (flashSession !== session || (currentUser?.uid || null) !== owner) return;
         item.result = result;
-        recordActivity("cards",item.key,owner);
+        recordActivity("cards",state.vocab[item.key]?.activityKey||item.key,owner);
         if (result === "retry" && state.vocab?.[item.key]) session.cards.push({key:item.key,direction:item.direction,result:null});
         renderReader(); renderVocab(); saved = true;
       } catch (error) {
@@ -3684,10 +3837,10 @@ function vocabBuckets(filter="all") {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog","categoryDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
+      if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog","categoryDialog","swapLanguagesDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(!user)restoreLastLesson();
-      if (accountChanged) { catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
+      if (accountChanged) { swapDraft=null;catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
       renderReader(); renderVocab(); renderFlashcard(); renderDashboard();startReadingClock();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
