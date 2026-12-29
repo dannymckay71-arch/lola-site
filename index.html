@@ -2245,7 +2245,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
           const value=result.meaning;
           if(request!==translationRequest||readerWordDraft!==draft||pop.classList.contains("hidden")||readerWordSaving)return;
           draft.previewMeaning=value;draft.previewPlaceholder="Enter translation";
-          showSource(result.provider||"");
+          showSource(result.provider==="On-device translation"?"":result.provider||"");
           const other=result.alternatives||[];alternatives.textContent=other.length?"Other meanings: "+other.join(" · "):"";alternatives.classList.toggle("hidden",!other.length);
           if(!readerWordEditing||!draft.editTouched)meaning.value=value;
           meaning.placeholder=draft.previewPlaceholder;
