@@ -798,7 +798,9 @@ main{max-width:var(--layout-width);padding-left:var(--layout-inset);padding-righ
 .library-tabs button{border:1px solid #D6D1C7;color:#343D42;background:#F6F3ED;min-height:44px}
 .library-tabs button.active{background:#343D42;border-color:#343D42;color:#fff;box-shadow:none}
 .library-tabs button:hover:not(.active){background:#E2DDD3;color:#343D42}
-.lesson-source-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
+.lesson-source-options{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:12px;margin:16px 0 20px}
+.lesson-source-or{align-self:center;justify-self:center;font-size:.78rem;font-weight:700;color:var(--muted)}
+@media(max-width:480px){.lesson-source-options{grid-template-columns:minmax(0,1fr)}.lesson-source-or{line-height:1.3}}
 .lesson-source-options button{display:flex;align-items:center;gap:12px;background:#FAF8F3;border:1px solid #DAD4C9;text-align:left;padding:14px;color:#303940;min-height:72px;border-radius:9px}
 .lesson-source-options button.active{background:#F1EDE5;border-color:#766A55;box-shadow:inset 0 0 0 1px #766A55}
 .lesson-source-options button:hover{border-color:#766A55}
@@ -806,6 +808,7 @@ main{max-width:var(--layout-width);padding-left:var(--layout-inset);padding-righ
 .lesson-source-options button span{display:flex;flex-direction:column;gap:3px}
 .lesson-source-options small{font-weight:400;color:#635D55;font-size:.82rem}
 .lesson-import-help{font-size:.82rem;margin:6px 0 17px}
+#lessonBody:placeholder-shown+#lessonContentHelp{display:none}
 .clear-lesson-btn{background:transparent;color:#41464C;border-color:#CCC6BC}
 @media(max-width:900px){.lola-topbar header{gap:20px}.header-greeting .dash-message{display:none}}
 @media(max-width:650px){
@@ -1435,6 +1438,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         <h2>Create Lesson</h2>
         <div class="lesson-source-options" role="group" aria-label="How would you like to create a lesson?">
           <button type="button" id="lessonSourceUrl" class="active" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span><strong>Import from a website</strong><small>Use a website URL</small></span></button>
+          <span class="lesson-source-or">OR</span>
           <button type="button" id="lessonSourceText" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><strong>Paste or type text</strong><small>Use your own content</small></span></button>
         </div>
         <div id="lessonUrlPanel">
@@ -1443,12 +1447,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
             <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1">
             <button type="button" id="importUrlBtn">Import URL</button>
           </div>
-          <p class="muted lesson-import-help">Review and edit the imported text below before saving.</p>
         </div>
         <label for="lessonTitle"><strong>Lesson title (optional)</strong></label>
         <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy">
         <label for="lessonBody"><strong>Lesson content</strong></label>
-        <textarea id="lessonBody" dir="auto" placeholder="Paste your article, story or dialogue here..."></textarea>
+        <textarea id="lessonBody" dir="auto" placeholder="Edit the imported text to remove anything you don’t want in your lesson." aria-describedby="lessonContentHelp"></textarea>
+        <p id="lessonContentHelp" class="muted lesson-import-help">Edit the imported text to remove anything you don’t want in your lesson.</p>
         <div class="row">
           <button type="button" id="saveLessonBtn" class="primary">Save &amp; Open</button>
           <button type="button" id="clearLessonBtn" class="clear-lesson-btn">Clear form</button>
@@ -2715,6 +2719,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     function setLessonSource(source) {
       const isUrl = source === "url";
       document.getElementById("lessonUrlPanel").classList.toggle("hidden", !isUrl);
+      document.getElementById("lessonBody").placeholder=isUrl?"Edit the imported text to remove anything you don’t want in your lesson.":"Paste your article, story or dialogue here...";
+      document.getElementById("lessonContentHelp").classList.toggle("hidden",!isUrl);
+      if(isUrl)document.getElementById("lessonBody").setAttribute("aria-describedby","lessonContentHelp");
+      else document.getElementById("lessonBody").removeAttribute("aria-describedby");
       [["lessonSourceUrl",isUrl],["lessonSourceText",!isUrl]].forEach(([id,active]) => {
         const button = document.getElementById(id);
         button.classList.toggle("active",active);
