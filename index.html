@@ -997,6 +997,59 @@ main{max-width:var(--layout-width);padding:22px 36px 0;width:100%}
 }
 @media(max-width:420px){.app-sidebar{padding:9px 12px}.lola-topbar header,.lola-topbar:not(:has(.header-greeting:not(.hidden))) header{padding:7px 12px;gap:7px}.lola-topbar .auth-bar #syncStatus{font-size:.65rem}.account-actions{min-width:64px}main{padding-left:12px;padding-right:12px}#tab-home .dash-stat{min-height:100px;padding:10px 8px}#tab-home .dash-stat strong{font-size:1.65rem}#tab-home .dash-stat span{font-size:.7rem}}
 
+
+/* Pinned section titles and view switches; reading and content continue scrolling underneath. */
+main{padding-top:0}
+#tab-home,#tab-progress{padding-top:0}
+#tab-home>.overview-heading,
+#tab-progress>.dash-heading,
+#tab-library>.library-header,
+#practiceWorkspace>.practice-heading{
+ position:sticky;top:var(--topbar-height,110px);z-index:12;
+ background:var(--bg);
+ padding-top:22px;padding-bottom:15px;margin-top:0;margin-bottom:0;
+ box-shadow:0 1px 0 var(--bg)
+}
+#tab-home>.overview-heading{padding-top:31px;padding-bottom:19px}
+#tab-progress>.dash-heading{padding-bottom:18px}
+#tab-library>.library-header{padding-bottom:18px}
+#practiceWorkspace>.practice-heading{padding-bottom:16px}
+#practiceWorkspace:has(#tab-vocab:not(.hidden))>.practice-heading{flex:none;position:sticky;margin:0;max-width:none}
+#tab-vocab>.card>h2,#tab-vocab #vocabSubtabs{flex:0 0 auto;position:relative;z-index:4;background:var(--surface)}
+#practiceWorkspace:has(#tab-vocab:not(.hidden)){height:calc(100vh - var(--topbar-height,110px) - 12px);height:calc(100dvh - var(--topbar-height,110px) - 12px);min-height:0;overflow:hidden}
+#practiceWorkspace #tab-vocab:not(.hidden){display:flex;flex-direction:column;flex:1 1 0;min-height:0;height:auto}
+#tab-vocab>.card{flex:1 1 0;height:auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#vocabList{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#vocabList .vocab-table th{position:sticky;top:0;z-index:3}
+#tab-reader>.card,#libraryLessonsPanel,#libraryCreatePanel,#flashSessionPanel{padding-top:0}
+#tab-reader .reader-toolbar{position:sticky;top:var(--topbar-height,110px);z-index:12;background:var(--surface);padding:16px 0 13px;margin-bottom:8px;box-shadow:0 1px 0 var(--border);border-radius:0 0 5px 5px}
+#libraryLessonsPanel>.library-panel-heading,#libraryCreatePanel>h2{
+ position:sticky;top:calc(var(--topbar-height,110px) + var(--library-heading-height,0px));z-index:8;background:var(--surface);padding-top:15px;padding-bottom:12px;margin-bottom:8px;box-shadow:0 1px 0 var(--border)
+}
+#flashSessionPanel>.flash-session-header{
+ position:sticky;top:calc(var(--topbar-height,110px) + var(--practice-heading-height,0px));z-index:8;background:var(--surface);padding-top:15px;padding-bottom:12px;margin-bottom:10px;box-shadow:0 1px 0 var(--border)
+}
+body:has(#tab-home:not(.hidden)),body:has(#tab-library:not(.hidden)),body:has(#tab-progress:not(.hidden)),body:has(#tab-flashcards:not(.hidden)){padding-bottom:20px}
+@media(max-width:850px){
+ main{padding-top:0}
+ #tab-home>.overview-heading,#tab-progress>.dash-heading,#tab-library>.library-header,#practiceWorkspace>.practice-heading{padding-top:13px;padding-bottom:13px}
+ #tab-reader .reader-toolbar{padding-top:10px;padding-bottom:10px;gap:7px}
+ #libraryLessonsPanel>.library-panel-heading,#libraryCreatePanel>h2,#flashSessionPanel>.flash-session-header{padding-top:10px;padding-bottom:10px}
+}
+@media(max-height:500px){
+ #practiceWorkspace:has(#tab-vocab:not(.hidden)){height:calc(100dvh - var(--topbar-height,110px) - 4px);min-height:100px}
+ #practiceWorkspace>.practice-heading{padding-top:5px;padding-bottom:6px}
+ #practiceWorkspace>.practice-heading h1{margin-bottom:4px}
+ #practiceWorkspace .practice-tabs button{min-height:30px;padding:4px}
+ #tab-vocab>.card{padding:6px}
+ #tab-vocab>.card>h2{font-size:.95rem;margin-bottom:4px}
+ #vocabSubtabs{margin:3px 0 5px}
+ #vocabSubtabs button{min-height:28px}
+ /* A very short window must remain usable even when all controls exceed viewport height. */
+ body:has(#tab-vocab:not(.hidden)){overflow-y:auto}
+ #practiceWorkspace:has(#tab-vocab:not(.hidden)){min-height:230px}
+}
+
 </style>
 </head>
 <body>
@@ -1125,7 +1178,7 @@ main{max-width:var(--layout-width);padding:22px 36px 0;width:100%}
 
     <section id="tab-reader" class="hidden">
       <div class="card">
-        <div class="reader-toolbar">
+        <div class="reader-toolbar" id="readerToolbar">
           <h2 id="readerTitle">Select a lesson</h2>
           <div class="reader-toolbar-actions">
             <span id="readingTimer" class="reading-timer" title="Counts time in the active Reader and pauses after two minutes without interaction.">Reading today: 0 / 10 min</span>
@@ -1239,9 +1292,18 @@ main{max-width:var(--layout-width);padding:22px 36px 0;width:100%}
   <script>
     (() => {
       const bar = document.querySelector(".lola-topbar");
-      const resize = () => document.documentElement.style.setProperty("--topbar-height", bar.offsetHeight + "px");
+      const practiceHeading = document.querySelector(".practice-heading");
+      const libraryHeading = document.querySelector(".library-header");
+      const resize = () => {
+        document.documentElement.style.setProperty("--topbar-height", bar.offsetHeight + "px");
+        document.documentElement.style.setProperty("--practice-heading-height", (practiceHeading?.offsetHeight||0) + "px");
+        document.documentElement.style.setProperty("--library-heading-height", (libraryHeading?.offsetHeight||0) + "px");
+      };
       resize();
-      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(bar);
+      if ("ResizeObserver" in window) {
+        const observer=new ResizeObserver(resize);
+        [bar,practiceHeading,libraryHeading].filter(Boolean).forEach(el=>observer.observe(el));
+      }
       window.addEventListener("resize", resize);
     })();
   </script>
@@ -1405,9 +1467,14 @@ main{max-width:var(--layout-width);padding:22px 36px 0;width:100%}
     function rememberLastLesson(){if(!authReady||(currentUser&&!cloudReady)||!renderedLessonId)return;try{localStorage.setItem(lastLessonKey(),renderedLessonId);}catch(_){}}
     function restoreLastLesson(){if(!restoreLessonPending)return;restoreLessonPending=false;try{const id=localStorage.getItem(lastLessonKey());if(state.lessons?.some(l=>l.id===id))currentLessonId=id;}catch(_){}}
     function positionKey(id){return "lola_read_position:"+(currentUser?.uid||"local")+":"+progressProfile+":"+id;}
+    function readerViewportTop(){
+      const top=document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0;
+      const toolbar=document.getElementById("readerToolbar");
+      return top+(toolbar?.getBoundingClientRect().height||0)+8;
+    }
     function captureReadingPosition(){
       if(!readerVisible()||readerDraft||!renderedLessonId)return;
-      const c=document.getElementById("readerContent"), rect=c.getBoundingClientRect(), offset=Math.max(0,-rect.top+(document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0));
+      const c=document.getElementById("readerContent"), rect=c.getBoundingClientRect(), offset=Math.max(0,readerViewportTop()-rect.top);
       try{localStorage.setItem(positionKey(renderedLessonId),JSON.stringify({offset:Math.min(offset,Math.max(0,rect.height-30)),height:rect.height}));}catch(_){}
     }
     let positionRestoreId=0;
@@ -1415,7 +1482,7 @@ main{max-width:var(--layout-width);padding:22px 36px 0;width:100%}
       const token=++positionRestoreId, id=renderedLessonId;if(!id)return;
       requestAnimationFrame(()=>{if(token!==positionRestoreId||!readerVisible()||id!==renderedLessonId)return;
         try{const saved=JSON.parse(localStorage.getItem(positionKey(id))||"null");if(!saved||saved.offset<20)return;
-          const rect=document.getElementById("readerContent").getBoundingClientRect(), top=document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0;
+          const rect=document.getElementById("readerContent").getBoundingClientRect(), top=readerViewportTop();
           const offset=saved.height>0?saved.offset*rect.height/saved.height:saved.offset;
           window.scrollTo(0,Math.max(0,window.scrollY+rect.top+offset-top));
         }catch(_){}
