@@ -283,6 +283,11 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
 .vocab-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .vocab-actions button{font-size:.8rem;min-height:34px;padding:5px 9px}
 .vocab-table th:last-child{text-align:right}
+/* Direct recall assessment: no flip gesture or prerequisite. */
+.flash-session .flashcard{cursor:default}
+.flash-session .flashcard:focus{outline:0}
+.flash-answer{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding-top:16px;border-top:1px solid var(--border);margin-top:8px}
+.flash-answer .term{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -432,8 +437,8 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
           <div id="flashcardArea"></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p>
           <div class="flash-rating hidden" id="flashRating">
-            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>I didn't know it</strong><span>Still learning · repeat later</span></button>
-            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>I knew it</strong><span>Move to Known</span></button>
+            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>I don't know it</strong><span>Still learning · repeat later</span></button>
+            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>I know it</strong><span>Move to Known</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">Previous</button><button type="button" id="nextCardBtn">Skip</button></div>
         </div>
@@ -510,7 +515,6 @@ button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-
     let flashSummary = "";
     let flashRatingPending = false;
     let flashRatingError = "";
-    let cardFlipped = false;
     const FLASH_DEFAULTS = {mode:"learning", ratio:70, amount:"20", direction:"native-target"};
     function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
     let lessonSort = {key:"date", dir:-1};
@@ -1200,13 +1204,13 @@ function vocabBuckets() {
         const retries = flashSession.cards.filter(c=>c.result==="retry").length;
         flashSummary = "Session complete · " + correct + " correct · " + retries + " marked for retry";
       }
-      flashSession = null; cardFlipped = false; flashRatingError = ""; renderFlashcard();
+      flashSession = null; flashRatingError = ""; renderFlashcard();
     }
     function moveFlashCard(delta) {
       if (!flashSession || flashRatingPending) return;
       const i = flashSession.index + delta;
       if (i >= flashSession.cards.length) { finishFlashSession(); return; }
-      flashSession.index = Math.max(0,i); cardFlipped = false; flashRatingError = ""; renderFlashcard();
+      flashSession.index = Math.max(0,i); flashRatingError = ""; renderFlashcard();
     }
     async function saveRecallStatus(key, nextStatus, owner) {
       const latest = state.vocab?.[key];
@@ -1231,7 +1235,7 @@ function vocabBuckets() {
       }
     }
     async function rateFlashCard(result) {
-      if (!flashSession || !cardFlipped || flashRatingPending || !["retry","correct"].includes(result)) return;
+      if (!flashSession || flashRatingPending || !["retry","correct"].includes(result)) return;
       const session = flashSession, item = session.cards[session.index], owner = currentUser?.uid || null;
       if (!item || item.result || !state.vocab?.[item.key]) return;
       flashRatingPending = true; flashRatingError = ""; renderFlashcard();
@@ -1248,7 +1252,8 @@ function vocabBuckets() {
       } finally {
         flashRatingPending = false;
         if (saved && flashSession === session) {
-          moveFlashCard(1);
+          if (result === "correct") moveFlashCard(1);
+          else renderFlashcard(); // Show the correct answer after a missed recall, before the next card.
           document.getElementById("activeCard")?.focus();
         } else renderFlashcard();
       }
@@ -1264,7 +1269,6 @@ function vocabBuckets() {
         flashSession.cards = flashSession.cards.filter(item=>state.vocab?.[item.key]);
         const newIndex = flashSession.cards.indexOf(current);
         flashSession.index = newIndex >= 0 ? newIndex : Math.min(before,flashSession.cards.length-1);
-        if (newIndex < 0) cardFlipped = false;
         if (!flashSession.cards.length) { if (flashRatingPending) return; finishFlashSession(); return; }
       }
       setup.classList.toggle("hidden", !!flashSession);
@@ -1277,17 +1281,17 @@ function vocabBuckets() {
       const frontLang = nativeFirst ? languages.nativeLabel : languages.targetLabel, backLang = nativeFirst ? languages.targetLabel : languages.nativeLabel;
       document.getElementById("flashProgress").textContent = "Card " + (flashSession.index+1) + " of " + flashSession.cards.length;
       const area = document.getElementById("flashcardArea");
-      area.innerHTML = '<button type="button" class="flashcard" id="activeCard" aria-label="' +(cardFlipped?"Hide answer":"Reveal answer")+ '"><span class="flash-language">' + esc(frontLang) + '</span><span class="term">' + esc(front) + '</span>' + (cardFlipped ? '<span class="flash-language">'+esc(backLang)+'</span><span class="term">'+esc(back)+'</span>' : '<span class="meaning">Tap to reveal answer</span>') + '</button>';
-      document.getElementById("activeCard").onclick = () => { if (flashRatingPending) return; cardFlipped = !cardFlipped; flashRatingError = ""; renderFlashcard(); document.getElementById("activeCard")?.focus(); };
-      document.getElementById("flashFeedback").textContent = flashRatingError || (flashRatingPending ? "Saving your answer…" : item.result ? (item.result === "correct" ? "Marked as known" : "Marked as still learning") : (cardFlipped ? "Did you recall the answer before revealing it?" : "Think of the translation, then reveal the answer."));
-      document.getElementById("flashRating").classList.toggle("hidden",!cardFlipped && !item.result);
-      document.getElementById("retryFlashBtn").disabled = flashRatingPending || !cardFlipped || !!item.result;
-      document.getElementById("correctFlashBtn").disabled = flashRatingPending || !cardFlipped || !!item.result;
+      // Present the question without flipping. Only reveal the translation as feedback after a response.
+      area.innerHTML = '<div class="flashcard" id="activeCard" tabindex="-1" role="group" aria-label="Flashcard"><span class="flash-language">' + esc(frontLang) + '</span><span class="term">' + esc(front) + '</span>' + (item.result ? '<div class="flash-answer"><span class="flash-language">'+esc(backLang)+'</span><span class="term">'+esc(back)+'</span></div>' : '') + '</div>';
+      document.getElementById("flashFeedback").textContent = flashRatingError || (flashRatingPending ? "Saving your answer…" : item.result ? (item.result === "correct" ? "Marked as known." : "Added to Still Learning. This card will come back later.") : "Do you know the translation?");
+      document.getElementById("flashRating").classList.toggle("hidden",!!item.result);
+      document.getElementById("retryFlashBtn").disabled = flashRatingPending || !!item.result;
+      document.getElementById("correctFlashBtn").disabled = flashRatingPending || !!item.result;
       document.getElementById("prevCardBtn").disabled = flashRatingPending || flashSession.index === 0;
       document.getElementById("nextCardBtn").disabled = flashRatingPending;
       document.getElementById("endPracticeBtn").disabled = flashRatingPending;
       const last = flashSession.index === flashSession.cards.length-1;
-      document.getElementById("nextCardBtn").textContent = last ? (item.result ? "Finish" : "Skip & finish") : (item.result ? "Next" : "Skip");
+      document.getElementById("nextCardBtn").textContent = last ? (item.result ? "Finish" : "Skip & finish") : (item.result === "retry" ? "Continue" : item.result ? "Next" : "Skip");
     }
     document.querySelectorAll('#flashSetup input').forEach(input => {
       input.addEventListener("change", () => { persistFlashSettings(); refreshFlashSetup(); });
@@ -1298,7 +1302,7 @@ function vocabBuckets() {
       const p = readFlashSettings();
       const next = makeFlashSession(p,vocabBuckets());
       if (!next.cards.length) { refreshFlashSetup(); return; }
-      persistFlashSettings(); flashSummary = ""; flashRatingError = ""; flashSession = next; cardFlipped = false; renderFlashcard();
+      persistFlashSettings(); flashSummary = ""; flashRatingError = ""; flashSession = next; renderFlashcard();
     };
     document.getElementById("endPracticeBtn").onclick = finishFlashSession;
     document.getElementById("prevCardBtn").onclick = () => moveFlashCard(-1);
@@ -1317,7 +1321,7 @@ function vocabBuckets() {
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
       currentUser = user; authReady = true; cloudReady = !user;
-      if (accountChanged) { flashSession = null; cardFlipped = false; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
+      if (accountChanged) { flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
       renderReader(); renderFlashcard();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
