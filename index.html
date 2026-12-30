@@ -1349,13 +1349,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .flash-session .flash-management{flex-wrap:wrap}
 #categoryCurrent{margin:0 0 12px;overflow-wrap:anywhere}
 @media(max-width:650px){#vocabList .vocab-table th:nth-child(4){width:116px}#vocabList .vocab-table th:nth-child(2){width:29%}#vocabList .vocab-actions .vocab-icon-btn{width:34px;min-width:32px}}
-/* Persistent app navigation controls. */
-.lola-history-controls{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.lola-history-controls button{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:10px;background:var(--surface,#fff);color:var(--text);border:1px solid var(--border)}
-.lola-history-controls button:disabled{opacity:.38;cursor:default}
-.lola-history-controls button:not(:disabled):hover{background:var(--neutral-soft,#eee)}
-.lola-history-controls svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:650px){.lola-history-controls{gap:4px}.lola-history-controls button{width:34px;height:36px}.lola-history-controls svg{width:17px;height:17px}}
 /* Refined flashcard workspace — original Lola design. */
 .flash-workspace{max-width:820px}
 .flash-new h2{font-size:1.28rem;letter-spacing:-.025em;margin:0 0 4px}
@@ -1675,16 +1668,13 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     <button type="button" data-tab="reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Reader</span></button>
     <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Vocabulary &amp; Practice</span></button>
     <button type="button" data-tab="progress"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg><span>My Progress</span></button>
+    <button type="button" id="openLearningGuide" class="guide-help" aria-haspopup="dialog" aria-controls="learningJourney"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8.8c0 2-3 2.5-3 4M12 17h.01"/></svg><span>Help</span></button>
     <div class="diego-nav-divider" aria-hidden="true"></div>
     <button type="button" data-tab="diego"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3zM7 13h10m-10 3h7"/></svg><span>Diego’s Classes</span></button>
   </nav>
       </div>
     </aside>
   <header>
-    <div class="lola-history-controls" role="group" aria-label="Page navigation">
-      <button type="button" id="appBackBtn" title="Back" aria-label="Go back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
-      <button type="button" id="appForwardBtn" title="Forward" aria-label="Go forward" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
-    </div>
     <div class="header-greeting" id="headerGreeting">
       <h1 id="homeHeadline">Welcome back</h1>
     </div>
@@ -1693,7 +1683,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       <div class="account-actions">
         <button id="signInBtn" class="primary">Sign in</button>
         <button id="signOutBtn" class="hidden">Sign out</button>
-      <button type="button" id="openLearningGuide" class="guide-help" aria-haspopup="dialog" aria-controls="learningJourney"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8.8c0 2-3 2.5-3 4M12 17h.01"/></svg><span>Help</span></button>
+
       </div>
     </div>
   </header>
@@ -2061,6 +2051,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     const languages = Object.freeze({ interface: "en-GB", native: "en", target: "es", speech: "es-ES", targetLabel: "Spanish", nativeLabel: "English", flag: "🇪🇸" });
     let readerDraft = null, readerSaving = false, authReady = false, cloudReady = false;
     let currentLessonId = state.lessons[0]?.id || null;
+    let pendingHistoryReader=null;
     // A successful creation is authoritative even if the Firestore listener is still catching up.
     // Keep only the confirmed new lesson(s), never replace the rest of a newer cloud snapshot.
     const pendingCreatedLessons=new Map();
@@ -2205,7 +2196,13 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     function formatMinutes(minutes){return String(Math.floor(minutes));}
     function lastLessonKey(){return "lola_last_lesson:"+(currentUser?.uid||"local")+":"+progressProfile;}
     function rememberLastLesson(){if(!authReady||(currentUser&&!cloudReady)||!renderedLessonId)return;try{localStorage.setItem(lastLessonKey(),renderedLessonId);}catch(_){}}
-    function restoreLastLesson(){if(!restoreLessonPending)return;restoreLessonPending=false;try{const id=localStorage.getItem(lastLessonKey());if(state.lessons?.some(l=>l.id===id))currentLessonId=id;}catch(_){}}
+    function restoreLastLesson(){
+      if(pendingHistoryReader){
+        const id=pendingHistoryReader;pendingHistoryReader=null;
+        if(state.lessons?.some(l=>l.id===id)){currentLessonId=id;restoreLessonPending=false;return;}
+      }
+      if(!restoreLessonPending)return;restoreLessonPending=false;try{const id=localStorage.getItem(lastLessonKey());if(state.lessons?.some(l=>l.id===id))currentLessonId=id;}catch(_){}
+    }
     function positionKey(id){return "lola_read_position:"+(currentUser?.uid||"local")+":"+progressProfile+":"+id;}
     function readerViewportTop(){
       const top=document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0;
@@ -3087,43 +3084,53 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     document.addEventListener("click",event=>{
       if(sidebarMenu.classList.contains("menu-open")&&!event.target.closest(".app-sidebar"))setMobileMenu(false);
     });
-    // Page history is tracked separately from the flashcard queue. Native browser
-    // history and the in-app arrows use the same entries, including Lessons subviews.
-    const pageHistoryToken=Date.now().toString(36)+Math.random().toString(36).slice(2);
-    let pageHistoryIndex=-1,pageHistoryMax=-1,pageHistoryRoute=null,pageHistoryRestoring=false;
-    const pageBack=document.getElementById("appBackBtn"),pageForward=document.getElementById("appForwardBtn");
-    function refreshPageHistoryButtons(){
-      pageBack.disabled=pageHistoryRestoring||pageHistoryIndex<=0;
-      pageForward.disabled=pageHistoryRestoring||pageHistoryIndex>=pageHistoryMax;
+    // Standard browser history: each logical page has a hash URL and a state
+    // entry. No custom navigation arrows. Lesson IDs stay in history.state,
+    // not the URL; back/forward can still restore the exact Reader lesson.
+    const pageTabs=new Set(["home","library","reader","flashcards","vocab","progress","diego"]);
+    function cleanPageRoute(route){
+      if(!route||!pageTabs.has(route.tab))return null;
+      return {tab:route.tab,libraryView:route.tab==="library"?(route.libraryView==="lessons"?"lessons":"create"):null,lessonId:route.tab==="reader"&&typeof route.lessonId==="string"?route.lessonId:null};
     }
-    function rememberPageHistory(tab,libraryView){
-      const route={tab,libraryView:tab==="library"?(libraryView==="lessons"?"lessons":"create"):null,lessonId:tab==="reader"?currentLessonId:null};
-      if(pageHistoryRoute&&JSON.stringify(route)===JSON.stringify(pageHistoryRoute))return;
-      const first=pageHistoryIndex<0,next=pageHistoryIndex+1;
+    function readPageEntry(entry){
+      const route=cleanPageRoute(entry?.route);
+      return route&&typeof entry.lolaNavigation==="string"&&Number.isSafeInteger(entry.index)&&entry.index>=0?{lolaNavigation:entry.lolaNavigation,index:entry.index,route}:null;
+    }
+    function pageHash(route){
+      return {home:"#home",library:route.libraryView==="lessons"?"#lessons/my":"#lessons/create",reader:"#reader",flashcards:"#practice",vocab:"#vocabulary",progress:"#progress",diego:"#diego"}[route.tab];
+    }
+    function routeFromHash(hash=window.location?.hash){
+      const tab={"#home":"home","#lessons/create":"library","#lessons/my":"library","#reader":"reader","#practice":"flashcards","#vocabulary":"vocab","#progress":"progress","#diego":"diego"}[hash];
+      return tab?cleanPageRoute({tab,libraryView:hash==="#lessons/my"?"lessons":"create"}):null;
+    }
+    // Adopt the active entry after refresh so earlier entries still work.
+    const initialHistoryEntry=readPageEntry(window.history.state);
+    let pageHistoryToken=initialHistoryEntry?.lolaNavigation||(Date.now().toString(36)+Math.random().toString(36).slice(2));
+    let pageHistoryIndex=initialHistoryEntry?.index??-1,pageHistoryRoute=null,pageHistoryRestoring=false;
+    function rememberPageHistory(tab,libraryView,replace=false){
+      const route=cleanPageRoute({tab,libraryView,lessonId:tab==="reader"?(pendingHistoryReader||currentLessonId):null});
+      if(!route||(!replace&&pageHistoryRoute&&JSON.stringify(route)===JSON.stringify(pageHistoryRoute)))return;
+      const first=pageHistoryIndex<0,next=first?0:replace?pageHistoryIndex:pageHistoryIndex+1;
       try{
         const entry={lolaNavigation:pageHistoryToken,index:next,route};
-        if(first)window.history.replaceState(entry,"");else window.history.pushState(entry,"");
-        pageHistoryIndex=pageHistoryMax=next;pageHistoryRoute=route;
-      }catch(_){/* Browser restricts history; don't advertise unusable controls. */}
-      refreshPageHistoryButtons();
+        if(first||replace)window.history.replaceState(entry,"",pageHash(route));else window.history.pushState(entry,"",pageHash(route));
+        pageHistoryIndex=next;pageHistoryRoute=route;
+      }catch(_){/* Navigation still works if a browser restricts its history API. */}
     }
-    function goPageHistory(delta){
-      if(pageHistoryRestoring||vocabManagementPending||readerSaving)return;
-      if(pageHistoryIndex+delta<0||pageHistoryIndex+delta>pageHistoryMax)return;
-      // Popstate performs the same unsaved-editor check as sidebar navigation.
-      window.history.go(delta);
-    }
-    pageBack.onclick=()=>goPageHistory(-1);pageForward.onclick=()=>goPageHistory(1);
     window.addEventListener("popstate",event=>{
-      const entry=event.state;
-      if(!entry||entry.lolaNavigation!==pageHistoryToken||!entry.route)return;
-      if(pageHistoryRestoring){pageHistoryRestoring=false;refreshPageHistoryButtons();return;}
-      const {tab,libraryView,lessonId}=entry.route;
+      if(pageHistoryRestoring){pageHistoryRestoring=false;return;}
+      const entry=readPageEntry(event.state),route=entry?.route||routeFromHash();
+      if(!route)return; // An unrelated page belongs to the browser, not Lola.
+      const sameChain=entry?.lolaNavigation===pageHistoryToken;
+      const {tab,libraryView,lessonId}=route;
       if(navigate(tab,libraryView||"create",{fromHistory:true,lessonId})){
-        pageHistoryIndex=entry.index;pageHistoryRoute=entry.route;refreshPageHistoryButtons();
+        if(entry){pageHistoryIndex=entry.index;pageHistoryToken=entry.lolaNavigation;pageHistoryRoute=route;}
+        else{pageHistoryIndex++;rememberPageHistory(tab,libraryView,true);}
       }else{
-        const delta=pageHistoryIndex-entry.index;
-        if(delta){pageHistoryRestoring=true;refreshPageHistoryButtons();window.history.go(delta);}
+        // Preserve unsaved Reader edits if the user cancels a Back/Forward action.
+        const delta=sameChain?pageHistoryIndex-entry.index:0;
+        if(delta){pageHistoryRestoring=true;window.history.go(delta);}
+        else if(pageHistoryRoute){try{window.history.replaceState({lolaNavigation:pageHistoryToken,index:Math.max(0,pageHistoryIndex),route:pageHistoryRoute},"",pageHash(pageHistoryRoute));}catch(_){}}
       }
     });
     let driveController=null,driveLoading=null,driveDraft=false;
@@ -3158,7 +3165,12 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
         setMobileMenu(false);
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
-        if(tab==="reader"&&options.lessonId&&state.lessons.some(l=>l.id===options.lessonId)){currentLessonId=options.lessonId;restoreLessonPending=false;}
+        if(tab!=="reader")pendingHistoryReader=null;
+        if(tab==="reader"&&options.lessonId){
+          if(!authReady||(currentUser&&!cloudReady))pendingHistoryReader=options.lessonId;
+          else pendingHistoryReader=null;
+          if(state.lessons.some(l=>l.id===options.lessonId)){currentLessonId=options.lessonId;restoreLessonPending=false;}
+        }
         if (tab !== "reader") readerNotice("");
         if(tab!=="flashcards"){cancelFlashSpeech();closeFlashAudioMenu();closeFlashManageMenu();}
         if (tab !== "reader") {
@@ -3205,7 +3217,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     });
     const journeyGuide=document.getElementById("learningJourney");
     const guideHelp=document.getElementById("openLearningGuide");
-    guideHelp.addEventListener("click",()=>{if(!journeyGuide.open)journeyGuide.showModal();});
+    guideHelp.addEventListener("click",()=>{setMobileMenu(false);if(!journeyGuide.open)journeyGuide.showModal();});
     document.getElementById("closeLearningGuide").addEventListener("click",()=>journeyGuide.close());
     journeyGuide.addEventListener("click",event=>{if(event.target===journeyGuide)journeyGuide.close();});
     document.querySelectorAll("[data-journey-go]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -4715,7 +4727,7 @@ function vocabBuckets(filter="all") {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
+      if(accountChanged){if(authReady)pendingHistoryReader=null;pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
       if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user; if(accountChanged)loadReaderPrefs();
       if(!user)restoreLastLesson();
@@ -4795,13 +4807,12 @@ function vocabBuckets(filter="all") {
       }
     });
 
-    // Start on the dashboard after refresh.
-
+    // Restore the current browser entry after reload; a fresh visit starts at Home.
     (() => {
-      const saved = "home";
-      if (!saved) return;
-      const target = document.querySelector(`.lola-topbar button[data-tab="${saved}"]`);
-      if (target) target.click();
+      const route=routeFromHash()||initialHistoryEntry?.route||{tab:"home",libraryView:null,lessonId:null};
+      const remembered=initialHistoryEntry?.route;
+      const lessonId=route.tab==="reader"&&remembered?.tab==="reader"?remembered.lessonId:route.lessonId;
+      if(navigate(route.tab,route.libraryView||"create",{fromHistory:true,lessonId}))rememberPageHistory(route.tab,route.libraryView,true);
     })();
   </script>
 </body>
