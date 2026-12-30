@@ -1450,9 +1450,17 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 .reader-heading{display:grid;gap:5px;min-width:0}.reader-heading h2{margin:0}.reader-secondary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.reader-secondary button{font-size:.8rem;background:transparent;border:1px solid #dce3ed;color:var(--text);padding:6px 9px;min-height:32px}
 #readerContent.reader-text{font-family:Georgia,"Times New Roman",serif;font-size:var(--reader-font,22px);line-height:var(--reader-line,1.85);max-width:var(--reader-width,760px);margin:18px auto 0;white-space:pre-wrap;color:#28304B;overflow-wrap:anywhere}
 #readerContent .word{padding:0 1px;border-radius:3px;cursor:pointer}
+#tab-reader{--reader-amber:#FFCD85;--reader-green:#E0EFE3}
 #readerContent .word.new{background:transparent}
-#readerContent .word.learning{background:#FFE4A0}
-#readerContent .word.known{background:#E0EFE3}
+#readerContent .word.learning{background:var(--reader-amber)}
+#readerContent .word.known{background:var(--reader-green)}
+.reader-legend{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:.75rem;color:#475569;line-height:1.4}
+.reader-legend>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.reader-legend-swatch{width:12px;height:12px;border:1px solid #cbd5e1;border-radius:3px;display:inline-block;flex:none}
+.reader-legend-known .reader-legend-swatch{background:var(--reader-green);border-color:#b8d4bf}
+.reader-legend-learning .reader-legend-swatch{background:var(--reader-amber);border-color:#dba35d}
+.reader-legend-new .reader-legend-swatch{background:transparent}
+.reader-legend .highlight-off .reader-legend-swatch{background:transparent;border-style:dashed}
 #readerContent.hide-known .word.known,#readerContent.hide-learning .word.learning{background:transparent}
 #readerContent .word:hover,#readerContent .word:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
 #readerPrefsDialog label{display:block;margin-top:12px}#readerPrefsDialog input[type=range]{width:100%;accent-color:var(--accent)}#readerPrefsDialog select{display:block;width:100%}#readerPrefsDialog .reader-checkbox{display:flex;gap:8px;align-items:center}#readerPrefsDialog .reader-checkbox input{width:auto}
@@ -1855,7 +1863,13 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     <section id="tab-reader" class="hidden">
       <div class="card">
         <div class="reader-toolbar" id="readerToolbar">
-          <div class="reader-heading"><h2 id="readerTitle">Select a lesson</h2><small id="readerLessonInfo" class="muted"></small></div>
+          <div class="reader-heading"><h2 id="readerTitle">Select a lesson</h2><small id="readerLessonInfo" class="muted"></small>
+            <div id="readerLegend" class="reader-legend" role="group" aria-label="Vocabulary highlight key">
+              <span id="readerLegendKnown" class="reader-legend-known"><i class="reader-legend-swatch" aria-hidden="true"></i><span id="readerLegendKnownLabel">Know</span></span>
+              <span id="readerLegendLearning" class="reader-legend-learning"><i class="reader-legend-swatch" aria-hidden="true"></i><span id="readerLegendLearningLabel">Don't Know</span></span>
+              <span class="reader-legend-new"><i class="reader-legend-swatch" aria-hidden="true"></i>Not classified</span>
+            </div>
+          </div>
           <div class="reader-toolbar-actions">
             <span id="readingTimer" class="reading-timer" title="Counts time in the active Reader and pauses after two minutes without interaction.">Reading today: 0 / 10 min</span>
             <button type="button" id="editLessonBtn" disabled>Edit</button>
@@ -2448,6 +2462,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       document.getElementById("editLessonBtn").classList.toggle("hidden", editing);
       document.getElementById("readAloudBtn").classList.toggle("hidden", editing);
       document.getElementById("readerSecondary").classList.toggle("hidden",editing);
+      document.getElementById("readerLegend").classList.toggle("hidden",editing);
       document.getElementById("readerSettingsBtn").classList.toggle("hidden",editing);
     }
     function draftValues() {
@@ -3248,7 +3263,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     let readerPrefs=readerDefaults,readerSpeechToken=0;
     function readerPrefsKey(){return "lola_reader_prefs:"+(currentUser?.uid||"local")+":"+progressProfile;}
     function loadReaderPrefs(){try{readerPrefs=validReaderPrefs(JSON.parse(localStorage.getItem(readerPrefsKey())||"{}"));}catch(_){readerPrefs=readerDefaults;}applyReaderPrefs();}
-    function applyReaderPrefs(){const c=document.getElementById("readerContent");c.style.setProperty?.("--reader-font",readerPrefs.font+"px");c.style.setProperty?.("--reader-line",readerPrefs.line);c.style.setProperty?.("--reader-width",readerPrefs.width+"px");c.classList.toggle("hide-known",!readerPrefs.known);c.classList.toggle("hide-learning",!readerPrefs.learning);document.getElementById("readerFontValue").textContent=readerPrefs.font+"px";document.getElementById("readerVoiceRateValue").textContent=readerPrefs.rate.toFixed(1)+"×";}
+    function applyReaderPrefs(){const c=document.getElementById("readerContent");c.style.setProperty?.("--reader-font",readerPrefs.font+"px");c.style.setProperty?.("--reader-line",readerPrefs.line);c.style.setProperty?.("--reader-width",readerPrefs.width+"px");c.classList.toggle("hide-known",!readerPrefs.known);c.classList.toggle("hide-learning",!readerPrefs.learning);document.getElementById("readerLegendKnown").classList.toggle("highlight-off",!readerPrefs.known);document.getElementById("readerLegendLearning").classList.toggle("highlight-off",!readerPrefs.learning);document.getElementById("readerLegendKnownLabel").textContent=readerPrefs.known?"Know":"Know (hidden)";document.getElementById("readerLegendLearningLabel").textContent=readerPrefs.learning?"Don't Know":"Don't Know (hidden)";document.getElementById("readerFontValue").textContent=readerPrefs.font+"px";document.getElementById("readerVoiceRateValue").textContent=readerPrefs.rate.toFixed(1)+"×";}
     function changeReaderPrefs(){readerPrefs=validReaderPrefs({font:document.getElementById("readerFontSize").value,line:document.getElementById("readerLineHeight").value,width:document.getElementById("readerWidth").value,rate:document.getElementById("readerVoiceRate").value,known:document.getElementById("readerShowKnown").checked,learning:document.getElementById("readerShowLearning").checked,voice:document.getElementById("readerVoiceChoice").value});applyReaderPrefs();try{localStorage.setItem(readerPrefsKey(),JSON.stringify(readerPrefs));}catch(_){}}
     document.getElementById("readerSettingsBtn").onclick=()=>{const p=readerPrefs,choice=document.getElementById("readerVoiceChoice");choice.innerHTML='<option value="">Automatic (Spanish)</option>'+((window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.split(/[-_]/)[0]===languages.target).map(v=>'<option value="'+esc(v.voiceURI||v.name)+'">'+esc(v.name+" · "+v.lang)+'</option>').join(""));choice.value=p.voice;document.getElementById("readerFontSize").value=p.font;document.getElementById("readerLineHeight").value=p.line;document.getElementById("readerWidth").value=p.width;document.getElementById("readerVoiceRate").value=p.rate;document.getElementById("readerShowKnown").checked=p.known;document.getElementById("readerShowLearning").checked=p.learning;document.getElementById("readerPrefsDialog").showModal();};
     for(const id of ["readerFontSize","readerLineHeight","readerWidth","readerVoiceRate","readerShowKnown","readerShowLearning","readerVoiceChoice"]){document.getElementById(id).oninput=changeReaderPrefs;document.getElementById(id).onchange=changeReaderPrefs;}
