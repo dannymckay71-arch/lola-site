@@ -1470,6 +1470,21 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 #vocabBulkBar{min-height:34px}.vocab-filters{margin:5px 0}.vocab-filters input{min-height:40px}
 @media(max-width:850px){.app-sidebar .brand-home{margin-bottom:0;padding:0}.app-sidebar .brand-home .brand-copy>span:first-child{font-size:2.8rem}.brand-accent{width:40px;height:2px;margin-top:4px}.lola-topbar header,.lola-topbar:not(:has(.header-greeting:not(.hidden))) header{min-height:60px}.sidebar-menu{padding:12px}.reading-hero{padding:17px 15px;gap:13px}.hero-streak{min-width:85px;padding-left:13px}.reading-hero p strong{font-size:2.3rem}#tab-home{padding-top:13px}#tab-home .dash-stat{padding:11px;min-height:76px}#tab-home .dash-stat strong{font-size:1.8rem}#tab-reader>.card{padding:0 12px 17px}.reader-secondary{font-size:.74rem}#readerContent.reader-text{font-size:clamp(17px,var(--reader-font,22px),30px)}.lola-lesson .lesson-actions{justify-content:start}.lesson-item.lola-lesson{align-items:start;flex-direction:column}.reading-chart{gap:3px}.progress-metrics{gap:5px}.progress-metrics>div{padding:9px}.progress-metrics strong{font-size:1.15rem}.vocab-filters select{max-width:120px}}
 
+
+/* Finishing details for new controls. */
+#readerPrefsDialog,#lessonActionDialog{position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:#fff;color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px #192C3933}
+#readerPrefsDialog::backdrop,#lessonActionDialog::backdrop{background:#192C3977}
+#readerPrefsDialog h2,#lessonActionDialog h2{margin:0 0 16px;font-size:1.3rem}
+#readerPrefsDialog label,#lessonActionDialog label{font-weight:600;color:var(--text)}
+#readerPrefsDialog .reader-checkbox{font-weight:400}
+#readerPrefsDialog input[type=checkbox]{accent-color:var(--accent)}
+#readerPrefsDialog .dialog-actions,#lessonActionDialog .dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#readerPrefsDialog .dialog-actions button,#lessonActionDialog .dialog-actions button{min-width:88px;padding:10px 16px;font-weight:600}
+#lessonRenameInput{width:100%;margin-top:6px}#lessonActionStatus:empty,#lessonActionMessage:empty{display:none}
+.lesson-filters input[type=search],.vocab-filters input[type=search]{height:44px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:#fff;color:var(--text);font:inherit;min-width:145px;box-sizing:border-box}
+.library-tabs button:hover:not(.active),.practice-tabs button:not(.active):hover{background:#D5E0E6;color:#192C39}
+.read-chart-col b{font-size:.7rem;color:var(--muted);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -2075,11 +2090,11 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
       days.slice(-7).forEach(d=>{const k=localDay(d), rec=k===today?todayRecord:history[k], c=activityCounts(rec), g=k===today?goals:dayGoals(rec);Object.keys(totals).forEach(key=>{totals[key]+=c[key];targets[key]+=g[key];});});
       document.getElementById("progressTotals").innerHTML=dashboardGoalRows(totals,targets,false);
       const period=Number(document.getElementById("progressPeriod").value)===30?30:7, series=days.slice(-period).map(d=>{const k=localDay(d);return {day:d,counts:activityCounts(k===today?todayRecord:history[k])};});
-      const max=Math.max(1,...series.map(x=>x.counts.read));
+      const max=Math.max(1,...series.map(x=>Number(formatMinutes(x.counts.read))));
       document.getElementById("progressReadTotal").textContent=formatMinutes(series.reduce((a,x)=>a+x.counts.read,0))+" min";
       document.getElementById("progressCardTotal").textContent=series.reduce((a,x)=>a+x.counts.cards,0);
       document.getElementById("progressWordTotal").textContent=series.reduce((a,x)=>a+x.counts.words,0);
-      document.getElementById("progressReadChart").innerHTML=series.map(x=>{const name=x.day.toLocaleDateString(languages.interface,{day:"numeric",month:"short"}), mins=formatMinutes(x.counts.read);return '<div class="read-chart-col" title="'+esc(name+": "+mins+" min")+'" aria-label="'+esc(name+": "+mins+" min")+'"><div class="read-chart-track"><span style="height:'+Math.max(2,x.counts.read/max*100)+'%"></span></div><small>'+esc(period===7?name:x.day.getDate())+'</small></div>';}).join("");
+      document.getElementById("progressReadChart").innerHTML=series.map(x=>{const name=x.day.toLocaleDateString(languages.interface,{day:"numeric",month:"short"}), mins=formatMinutes(x.counts.read);return '<div class="read-chart-col" title="'+esc(name+": "+mins+" min")+'" aria-label="'+esc(name+": "+mins+" min")+'">'+(period===7?'<b>'+mins+' min</b>':'')+'<div class="read-chart-track"><span style="height:'+Math.max(0,Number(mins)/max*100)+'%"></span></div><small>'+esc(period===7?name:x.day.getDate())+'</small></div>';}).join("");
     }
     document.getElementById("progressPeriod").onchange=renderDashboard;
     document.querySelectorAll("[data-dash-vocab]").forEach(btn=>btn.onclick=()=>{if(vocabManagementPending)return;activeVocabTab=btn.dataset.dashVocab;navigate("vocab");});
