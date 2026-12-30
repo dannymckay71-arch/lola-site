@@ -1835,7 +1835,7 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
           <div class="flash-progress-track" role="progressbar" aria-label="Initial round progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="flashProgressTrack"><div id="flashProgressFill"></div></div>
           <div class="flash-card-top"><span id="flashCardCategory" class="muted"></span><div class="flash-card-tools">
             <button type="button" id="flashSpeakBtn" aria-label="Speak displayed side" title="Speak"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
-            <details class="flash-menu" id="flashAudioMenu"><summary aria-label="Audio settings" title="Audio settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg></summary><div class="flash-menu-body"><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button><div class="flash-speed"><label for="flashVoiceSpeed">Voice speed</label><input id="flashVoiceSpeed" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="Normal speed"><output id="flashVoiceSpeedValue" for="flashVoiceSpeed">1×</output></div><div id="flashEnglishVoicePanel" class="flash-english-voice hidden"><label for="flashEnglishVoice">English voice</label><select id="flashEnglishVoice"><option value="">Automatic (female preferred)</option></select></div><button type="button" id="flashAudioDone" class="primary">Done</button></div></details>
+            <details class="flash-menu" id="flashAudioMenu"><summary aria-label="Audio settings" title="Audio settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg></summary><div class="flash-menu-body"><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button><div class="flash-speed"><label for="flashVoiceSpeed">Voice speed</label><input id="flashVoiceSpeed" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="Normal speed"><output id="flashVoiceSpeedValue" for="flashVoiceSpeed">1×</output></div><div id="flashEnglishVoicePanel" class="flash-english-voice hidden"><label for="flashEnglishVoice">English voice</label><select id="flashEnglishVoice"><option value="">Automatic (natural voice preferred)</option></select><button type="button" id="flashPreviewEnglish">Preview voice</button></div><button type="button" id="flashAudioDone" class="primary">Done</button></div></details>
             <details class="flash-menu" id="flashManageMenu"><summary aria-label="Manage current flashcard" title="Manage card"><span aria-hidden="true">•••</span></summary><div class="flash-menu-body flash-management"><button type="button" id="editCardBtn">Edit</button><button type="button" id="swapCardBtn" title="Correct reversed languages" aria-label="Swap languages on this flashcard">⇄ Swap languages</button><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div></details>
           </div></div>
           <div id="flashcardArea"><button type="button" id="activeCard" class="flash-turn-card" aria-label="Flip flashcard" aria-pressed="false"><span id="flashCardInner" class="flash-turn-inner">
@@ -4198,8 +4198,20 @@ function vocabBuckets(filter="all") {
       const explicit=selection&&english.find(v=>englishVoiceId(v)===selection);
       if(explicit)return explicit;
       const sameLocale=v=>(v.lang||"").replace(/_/g,"-").toLowerCase()===preferredLang.toLowerCase();
-      const female=english.filter(v=>englishFemaleNames.test(englishVoiceName(v))&&!englishMaleNames.test(englishVoiceName(v)));
-      return female.find(sameLocale)||female[0]||english.find(v=>sameLocale(v)&&!englishMaleNames.test(englishVoiceName(v)))||english.find(v=>!englishMaleNames.test(englishVoiceName(v)))||english.find(sameLocale)||english[0]||null;
+      // Prefer higher-quality voices when the browser advertises them rather than
+      // choosing the first British female voice in the device's list.
+      const quality=v=>/neural|natural|premium|enhanced|online\s*\(natural\)/i.test(englishVoiceName(v));
+      const female=v=>englishFemaleNames.test(englishVoiceName(v))&&!englishMaleNames.test(englishVoiceName(v));
+      const score=v=>{
+        const name=englishVoiceName(v), knownFemale=female(v), knownMale=englishMaleNames.test(name);
+        let n=(knownFemale?60:knownMale?-100:0)+(quality(v)?100:0)+(sameLocale(v)?12:0);
+        if(/\b(serena|kate|moira|fiona|samantha|ava|allison|sonia|libby|emma|jenny|aria|olivia)\b/i.test(name))n+=20;
+        if(/google us english/i.test(name))n+=72;
+        if(/google uk english female/i.test(name))n-=10;
+        if(/compact|espeak|festival|robot/i.test(name))n-=60;
+        return n;
+      };
+      return [...english].sort((a,b)=>score(b)-score(a))[0]||null;
     }
     let flashEnglishVoiceChoice="";
     try{flashEnglishVoiceChoice=localStorage.getItem("lola_flash_english_voice")||"";}catch(_){}
@@ -4207,7 +4219,7 @@ function vocabBuckets(filter="all") {
       const panel=document.getElementById("flashEnglishVoicePanel"),select=document.getElementById("flashEnglishVoice");
       const voices=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en(?:[-_]|$)/i.test(v.lang||""));
       panel.classList.toggle("hidden",languages.native!=="en"||!voices.length);
-      const choices='<option value="">Automatic (female preferred)</option>'+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang)+'</option>').join("");
+      const choices='<option value="">Automatic (natural voice preferred)</option>'+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang)+'</option>').join("");
       if(select.innerHTML!==choices)select.innerHTML=choices;
       select.value=voices.some(v=>englishVoiceId(v)===flashEnglishVoiceChoice)?flashEnglishVoiceChoice:"";
     }
@@ -4217,13 +4229,21 @@ function vocabBuckets(filter="all") {
       const card=flashSession?.cards[flashSession.index];
       if(card&&(card.direction==="target-native")===!!card.flipped)speakFlashFace();
     };
+    document.getElementById("flashPreviewEnglish").onclick=()=>{
+      if(flashMuted||!("speechSynthesis" in window))return;
+      const voice=pickEnglishVoice(window.speechSynthesis.getVoices(),"en-GB",flashEnglishVoiceChoice);
+      cancelFlashSpeech();
+      const sample=new SpeechSynthesisUtterance("A coffee, please. I would like to practise a little Spanish every day.");
+      sample.lang=voice?.lang||"en-GB";if(voice)sample.voice=voice;
+      sample.rate=flashVoiceSpeed;window.speechSynthesis.speak(sample);
+    };
     window.speechSynthesis?.addEventListener?.("voiceschanged",refreshEnglishVoiceOptions);
     function cancelFlashSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();}
     function refreshFlashAudio(){
       const supported="speechSynthesis" in window;
       const mute=document.getElementById("flashMuteBtn"),speakBtn=document.getElementById("flashSpeakBtn");
       mute.textContent=flashMuted?"Unmute":"Mute";mute.setAttribute("aria-pressed",String(flashMuted));mute.disabled=!supported;
-      speakBtn.disabled=!supported||flashMuted;updateFlashVoiceSpeed();refreshEnglishVoiceOptions();
+      speakBtn.disabled=!supported||flashMuted;document.getElementById("flashPreviewEnglish").disabled=!supported||flashMuted;updateFlashVoiceSpeed();refreshEnglishVoiceOptions();
     }
     function speakFlashFace(){
       if(flashMuted||!("speechSynthesis" in window)||!flashSession||flashPaused||document.getElementById("tab-flashcards").classList.contains("hidden"))return;
