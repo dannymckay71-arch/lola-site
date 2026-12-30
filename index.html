@@ -1587,6 +1587,7 @@ button:not(.primary):not(.danger):not(:disabled):hover{border-color:#B5B5DB}
 #vocabList .vocab-actions .vocab-icon-btn.danger:hover{background:#FFF2F0;border-color:#E9B8B5}
 button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 @media(max-width:850px){.mobile-menu-toggle{background:#474F83;color:#fff;border-color:#62689B}.mobile-menu-toggle:hover{background:#555E94}}
+.natural-voice-offer{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:10px;border:1px solid #D9D8F0;background:#F3F2FC;margin-bottom:10px}.natural-voice-offer>div{flex:1;min-width:0;display:grid;gap:4px}.natural-voice-offer strong{font-size:.87rem}.natural-voice-offer small{font-size:.75rem;line-height:1.4;color:var(--muted)}.natural-voice-offer button{font-size:.8rem;white-space:nowrap}.natural-voice-status{font-size:.8rem;margin:0 0 8px}.natural-voice-status:empty{display:none}@media(max-width:550px){.natural-voice-offer{flex-wrap:wrap}.natural-voice-offer>div{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -1859,6 +1860,8 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
             <details class="flash-menu" id="flashAudioMenu"><summary aria-label="Audio settings" title="Audio settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg></summary><div class="flash-menu-body"><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button><div class="flash-speed"><label for="flashVoiceSpeed">Voice speed</label><input id="flashVoiceSpeed" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="Normal speed"><output id="flashVoiceSpeedValue" for="flashVoiceSpeed">1×</output></div><div id="flashEnglishVoicePanel" class="flash-english-voice hidden"><label for="flashEnglishVoice">English voice</label><select id="flashEnglishVoice"><option value="">Automatic (British English)</option></select><button type="button" id="flashPreviewEnglish">Preview voice</button><small id="flashEnglishVoiceHint" class="muted" aria-live="polite"></small></div><button type="button" id="flashAudioDone" class="primary">Done</button></div></details>
             <details class="flash-menu" id="flashManageMenu"><summary aria-label="Manage current flashcard" title="Manage card"><span aria-hidden="true">•••</span></summary><div class="flash-menu-body flash-management"><button type="button" id="editCardBtn">Edit</button><button type="button" id="swapCardBtn" title="Correct reversed languages" aria-label="Swap languages on this flashcard">⇄ Swap languages</button><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div></details>
           </div></div>
+          <div id="naturalVoiceOffer" class="natural-voice-offer hidden"><div><strong>Try a natural British voice</strong><small>Free, on-device audio. One-time download of around 100–150 MB; Wi-Fi recommended.</small></div><button type="button" id="enableNaturalVoice" class="primary">Enable</button><button type="button" id="dismissNaturalVoice">Not now</button></div>
+          <p id="naturalVoiceStatus" class="natural-voice-status muted" role="status" aria-live="polite"></p>
           <div id="flashcardArea"><button type="button" id="activeCard" class="flash-turn-card" aria-label="Flip flashcard" aria-pressed="false"><span id="flashCardInner" class="flash-turn-inner">
             <span class="flash-card-face flash-card-front" id="flashFrontFace"><span class="flash-language" id="flashFrontLang"></span><span class="term" id="flashFrontText"></span><span class="flash-tap-hint">Tap to flip</span></span>
             <span class="flash-card-face flash-card-back" id="flashBackFace" aria-hidden="true"><span class="flash-language" id="flashBackLang"></span><span class="term" id="flashBackText"></span><span class="flash-tap-hint">Tap to flip back</span></span>
@@ -4188,7 +4191,7 @@ function vocabBuckets(filter="all") {
     function updateFlashVoiceSpeed(){
       const slider=document.getElementById("flashVoiceSpeed"),output=document.getElementById("flashVoiceSpeedValue");
       slider.value=String(flashVoiceSpeed);output.textContent=String(flashVoiceSpeed)+"×";slider.setAttribute("aria-valuetext",flashVoiceSpeed===1?"Normal speed":String(flashVoiceSpeed)+" times normal speed");
-      slider.disabled=!("speechSynthesis" in window);
+      slider.disabled=!("speechSynthesis" in window)&&!naturalSupported();
     }
     function changeFlashVoiceSpeed(){
       flashVoiceSpeed=validFlashVoiceSpeed(document.getElementById("flashVoiceSpeed").value);
@@ -4230,49 +4233,105 @@ function vocabBuckets(filter="all") {
       };
       return [...english].sort((a,b)=>score(b)-score(a))[0]||null;
     }
-    let flashEnglishVoiceChoice="";
-    try{flashEnglishVoiceChoice=localStorage.getItem("lola_flash_english_voice")||"";}catch(_){}
+    let flashEnglishVoiceChoice="",naturalVoiceOptIn=false,naturalVoiceDismissed=false;
+    try{flashEnglishVoiceChoice=localStorage.getItem("lola_flash_english_voice")||"";naturalVoiceOptIn=localStorage.getItem("lola_natural_voice_opt_in")==="1";naturalVoiceDismissed=localStorage.getItem("lola_natural_voice_dismissed")==="1";}catch(_){}
+    const naturalVoiceNames={"natural:bf_emma":"Emma (natural British)","natural:bf_isabella":"Isabella (natural British)"};
+    const usingNatural=()=>naturalVoiceOptIn&&Object.hasOwn(naturalVoiceNames,flashEnglishVoiceChoice);
+    const naturalSupported=()=>typeof window.Worker==="function"&&typeof window.Audio==="function"&&typeof window.WebAssembly!=="undefined";
+    let naturalWorker=null,naturalAudio=null,naturalObjectUrl="",naturalId=0,naturalPending=0,naturalStatus="",naturalTimer=null,naturalLastKey="",naturalLastBlob=null,naturalRequestKey="";
+    function setNaturalStatus(value){naturalStatus=value;document.getElementById("naturalVoiceStatus").textContent=value;}
+    function persistEnglishVoice(){try{localStorage.setItem("lola_flash_english_voice",flashEnglishVoiceChoice);localStorage.setItem("lola_natural_voice_opt_in",naturalVoiceOptIn?"1":"0");localStorage.setItem("lola_natural_voice_dismissed",naturalVoiceDismissed?"1":"0");}catch(_){}}
+    function clearNaturalPlayback(){
+      naturalId++;naturalPending=0;clearTimeout(naturalTimer);naturalTimer=null;
+      if(naturalAudio){naturalAudio.pause();naturalAudio.removeAttribute("src");naturalAudio=null;}
+      if(naturalObjectUrl){URL.revokeObjectURL(naturalObjectUrl);naturalObjectUrl="";}
+      naturalWorker?.postMessage({type:"cancel"});setNaturalStatus("");
+    }
+    function naturalFailed(){
+      clearTimeout(naturalTimer);naturalTimer=null;naturalPending=0;
+      naturalWorker?.terminate();naturalWorker=null;
+      setNaturalStatus("Natural voice unavailable. Try Preview voice again on Wi-Fi, or select a device voice in Audio settings.");
+    }
+    function playNaturalBlob(blob,id){
+      naturalObjectUrl=URL.createObjectURL(blob);naturalAudio=new window.Audio(naturalObjectUrl);
+      naturalAudio.playbackRate=flashVoiceSpeed;naturalAudio.preservesPitch=true;
+      naturalAudio.onended=()=>{if(id===naturalId)clearNaturalPlayback();};
+      naturalAudio.play().then(()=>{if(id===naturalId)setNaturalStatus("");}).catch(()=>{if(id===naturalId)setNaturalStatus("Tap Speak or Preview voice to replay the natural voice.");});
+    }
+    function playNatural(text){
+      if(!naturalSupported()||text.length>800){setNaturalStatus("Natural voice unavailable for this device or long phrase. Select a device voice in Audio settings.");return;}
+      const id=++naturalId,key=JSON.stringify([flashEnglishVoiceChoice,text]);
+      if(naturalLastBlob&&naturalLastKey===key){try{playNaturalBlob(naturalLastBlob,id);}catch{naturalFailed();}return;}
+      naturalPending=id;naturalRequestKey=key;setNaturalStatus("Preparing natural voice… First use downloads the model.");
+      try{
+        if(!naturalWorker){
+          naturalWorker=new window.Worker("./natural-voice-worker.mjs",{type:"module"});
+          naturalWorker.onerror=()=>{if(naturalPending)naturalFailed();};
+          naturalWorker.onmessage=event=>{
+            const d=event.data;
+            if(d.type==="progress"){if(naturalPending)setNaturalStatus("Downloading natural voice… "+d.progress+"% (first use)");return;}
+            if(!naturalPending||d.id!==naturalPending||flashMuted)return;
+            if(d.type==="error"){naturalFailed();return;}
+            if(d.type!=="audio"||!d.blob)return;
+            clearTimeout(naturalTimer);naturalTimer=null;naturalPending=0;
+            try{
+              naturalLastBlob=d.blob;naturalLastKey=naturalRequestKey;playNaturalBlob(d.blob,d.id);
+            }catch{naturalFailed();}
+          };
+        }
+        clearTimeout(naturalTimer);naturalTimer=setTimeout(()=>{if(naturalPending===id)naturalFailed();},180000);
+        naturalWorker.postMessage({type:"speak",id,voice:flashEnglishVoiceChoice.split(":")[1],text});
+      }catch{naturalFailed();}
+    }
     function refreshEnglishVoiceOptions(){
       const panel=document.getElementById("flashEnglishVoicePanel"),select=document.getElementById("flashEnglishVoice");
-      const voices=(window.speechSynthesis?.getVoices()||[]).filter(britishEnglishVoice);
-      panel.classList.toggle("hidden",languages.native!=="en"||!("speechSynthesis" in window));
-      const choices='<option value="">Automatic (British English)</option>'+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang)+'</option>').join("");
+      const voices=(window.speechSynthesis?.getVoices()||[]).filter(britishEnglishVoice),supported=naturalSupported();
+      panel.classList.toggle("hidden",languages.native!=="en"||(!("speechSynthesis" in window)&&!supported));
+      const options=supported?Object.entries(naturalVoiceNames).map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join(""):"";
+      const choices='<option value="">Device voice (British English)</option>'+options+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang)+'</option>').join("");
       if(select.innerHTML!==choices)select.innerHTML=choices;
-      select.value=voices.some(v=>englishVoiceId(v)===flashEnglishVoiceChoice)?flashEnglishVoiceChoice:"";
-      document.getElementById("flashEnglishVoiceHint").textContent=voices.length?"":"No British voice detected. Your browser will try its British English default.";
+      select.value=(supported&&usingNatural())||voices.some(v=>englishVoiceId(v)===flashEnglishVoiceChoice)?flashEnglishVoiceChoice:"";
+      document.getElementById("flashEnglishVoiceHint").textContent=supported?"Natural voices are free and run on this device. First use downloads around 100–150 MB.":voices.length?"":"No British voice detected.";
+      document.getElementById("naturalVoiceOffer").classList.toggle("hidden",languages.native!=="en"||!supported||naturalVoiceOptIn||naturalVoiceDismissed);
+      document.getElementById("enableNaturalVoice").disabled=flashMuted;
     }
+    function speakEnglish(text){
+      cancelFlashSpeech();
+      if(usingNatural()){playNatural(text);return;}
+      if(!("speechSynthesis" in window))return;
+      const voice=pickEnglishVoice(window.speechSynthesis.getVoices(),"en-GB",flashEnglishVoiceChoice),u=new SpeechSynthesisUtterance(text);
+      u.lang=voice?.lang||"en-GB";if(voice)u.voice=voice;u.rate=flashVoiceSpeed;window.speechSynthesis.speak(u);
+    }
+    const naturalSample="A coffee, please. I would like to practise a little Spanish every day.";
+    document.getElementById("enableNaturalVoice").onclick=()=>{if(flashMuted||!naturalSupported())return;flashEnglishVoiceChoice="natural:bf_emma";naturalVoiceOptIn=true;persistEnglishVoice();refreshEnglishVoiceOptions();speakEnglish(naturalSample);};
+    document.getElementById("dismissNaturalVoice").onclick=()=>{naturalVoiceDismissed=true;persistEnglishVoice();refreshEnglishVoiceOptions();};
     document.getElementById("flashEnglishVoice").onchange=()=>{
       flashEnglishVoiceChoice=document.getElementById("flashEnglishVoice").value;
-      try{localStorage.setItem("lola_flash_english_voice",flashEnglishVoiceChoice);}catch(_){}
+      if(Object.hasOwn(naturalVoiceNames,flashEnglishVoiceChoice)){naturalVoiceOptIn=true;}
+      persistEnglishVoice();cancelFlashSpeech();refreshEnglishVoiceOptions();
       const card=flashSession?.cards[flashSession.index];
       if(card&&(card.direction==="target-native")===!!card.flipped)speakFlashFace();
     };
-    document.getElementById("flashPreviewEnglish").onclick=()=>{
-      if(flashMuted||!("speechSynthesis" in window))return;
-      const voice=pickEnglishVoice(window.speechSynthesis.getVoices(),"en-GB",flashEnglishVoiceChoice);
-      cancelFlashSpeech();
-      const sample=new SpeechSynthesisUtterance("A coffee, please. I would like to practise a little Spanish every day.");
-      sample.lang=voice?.lang||"en-GB";if(voice)sample.voice=voice;
-      sample.rate=flashVoiceSpeed;window.speechSynthesis.speak(sample);
-    };
+    document.getElementById("flashPreviewEnglish").onclick=()=>{if(!flashMuted)speakEnglish(naturalSample);};
     window.speechSynthesis?.addEventListener?.("voiceschanged",refreshEnglishVoiceOptions);
-    function cancelFlashSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();}
+    function cancelFlashSpeech(){clearNaturalPlayback();if("speechSynthesis" in window)window.speechSynthesis.cancel();}
     function refreshFlashAudio(){
-      const supported="speechSynthesis" in window;
+      const supported="speechSynthesis" in window||naturalSupported();
       const mute=document.getElementById("flashMuteBtn"),speakBtn=document.getElementById("flashSpeakBtn");
       mute.textContent=flashMuted?"Unmute":"Mute";mute.setAttribute("aria-pressed",String(flashMuted));mute.disabled=!supported;
       speakBtn.disabled=!supported||flashMuted;document.getElementById("flashPreviewEnglish").disabled=!supported||flashMuted;updateFlashVoiceSpeed();refreshEnglishVoiceOptions();
     }
     function speakFlashFace(){
-      if(flashMuted||!("speechSynthesis" in window)||!flashSession||flashPaused||document.getElementById("tab-flashcards").classList.contains("hidden"))return;
+      if(flashMuted||!flashSession||flashPaused||document.getElementById("tab-flashcards").classList.contains("hidden"))return;
       const item=flashSession.cards[flashSession.index],entry=state.vocab?.[item?.key];if(!entry)return;
       const back=!!item.flipped, target=(item.direction==="target-native")!==back;
       const text=target?(entry.term||item.key):entry.meaning;if(!text)return;
-      cancelFlashSpeech();
+      if(!target&&languages.native==="en"){speakEnglish(text);return;}
+      cancelFlashSpeech();if(!("speechSynthesis" in window))return;
       const u=new SpeechSynthesisUtterance(text);
-      const lang=target?languages.speech:languages.native==="en"?"en-GB":(languages.interface.split("-")[0]===languages.native?languages.interface:languages.native);
+      const lang=target?languages.speech:(languages.interface.split("-")[0]===languages.native?languages.interface:languages.native);
       const voices=window.speechSynthesis.getVoices();
-      const voice=target&&languages.target==="es"?selectedReaderVoice():!target&&languages.native==="en"?pickEnglishVoice(voices,lang,flashEnglishVoiceChoice):voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.split("-")[0]===lang.split("-")[0]);
+      const voice=target&&languages.target==="es"?selectedReaderVoice():voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.split("-")[0]===lang.split("-")[0]);
       u.lang=voice?.lang||lang;if(voice)u.voice=voice;u.rate=flashVoiceSpeed;window.speechSynthesis.speak(u);
     }
     // Active sessions are kept per account/language on this device, not in a shared global slot.
