@@ -1689,6 +1689,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 .lesson-info .reader-coverage{justify-self:start}
 .reader-lesson-cycle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px auto 14px;max-width:var(--reader-width,760px)}
 .reader-lesson-cycle button{font-size:.85rem;min-height:36px}
+#readerPracticeHint{flex-basis:100%;font-size:.8rem}
 #readerFocusBtn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 #readerFocusBtn .ui-icon{width:16px;height:16px}
 body.reader-focus-mode{padding-left:0!important;padding-top:0!important;background:var(--surface)}
@@ -1937,7 +1938,7 @@ body.reader-focus-mode #wordPopover{left:50%}
             <button type="button" id="readerFocusBtn" aria-pressed="false" title="Hide navigation for distraction-free reading"><span id="readerFocusLabel">Focus mode</span></button>
           </div>
         </div>
-        <div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><div class="reader-lesson-cycle hidden" id="readerLessonCycle"><button type="button" id="readerLessonPractice" class="primary">Practise lesson vocabulary</button><button type="button" id="readerBackToPractice" class="hidden">← Back to flashcards</button><span id="readerCoverage" class="reader-coverage"></span></div><p id="readerNotice" class="hidden" role="status"></p>
+        <div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><div class="reader-lesson-cycle hidden" id="readerLessonCycle"><button type="button" id="readerLessonPractice" class="primary">Practise lesson vocabulary</button><button type="button" id="readerBackToPractice" class="hidden">← Back to flashcards</button><span id="readerCoverage" class="reader-coverage"></span><small id="readerPracticeHint" class="muted hidden">Finish or end your other session in Vocabulary &amp; Practice first.</small></div><p id="readerNotice" class="hidden" role="status"></p>
         <div id="readerContent" class="reader-text"></div>
         <form id="readerEditor" class="hidden">
           <label for="editLessonTitle">Lesson title</label>
@@ -3443,12 +3444,16 @@ body.reader-focus-mode #wordPopover{left:50%}
       const container=document.getElementById("readerLessonCycle"),button=document.getElementById("readerLessonPractice"),back=document.getElementById("readerBackToPractice");
       if(!container||!button||!back||!readerVisible())return;
       const id=renderedLessonId,buckets=lessonVocabularyBuckets(id),count=buckets.known.length+buckets.learning.length,returning=!!flashSession&&readerPracticeReturn===flashSession;
+      const sameLesson=!!flashSession&&flashSession.lessonId===id,otherSession=!!flashSession&&!sameLesson;
       container.classList.toggle("hidden",!id||!!readerDraft);
       back.classList.toggle("hidden",!returning);
       button.classList.toggle("hidden",returning);
-      button.textContent=flashSession?(flashSession.lessonId===id?"Resume lesson practice":"Resume current practice"):"Practise lesson vocabulary ("+count+")";
-      button.title=flashSession?"Finish or end the current session before starting another.":count?"Practise only the saved vocabulary associated with this lesson.":"Save words or phrases in this lesson to practise them.";
-      button.disabled=vocabBusy()||(!count&&!flashSession);
+      button.textContent=sameLesson?"Resume lesson practice":"Practise lesson vocabulary ("+count+")";
+      button.title=sameLesson?"Continue the saved session for this lesson.":otherSession?"Finish or end your other session in Vocabulary & Practice first.":count?"Practise only the saved vocabulary associated with this lesson.":"Save words or phrases in this lesson to practise them.";
+      button.disabled=vocabBusy()||otherSession||(!count&&!sameLesson);
+      const hint=document.getElementById("readerPracticeHint");
+      hint.classList.toggle("hidden",!otherSession||returning||!count);
+      if(otherSession&&!returning&&count)button.setAttribute("aria-describedby","readerPracticeHint");else button.removeAttribute("aria-describedby");
     }
     function setReaderFocus(active,preserve=true){
       active=!!active&&readerVisible()&&!readerDraft&&!!renderedLessonId;
@@ -3531,7 +3536,13 @@ body.reader-focus-mode #wordPopover{left:50%}
     };
     document.getElementById("readerLessonPractice").onclick=()=>{
       if(vocabBusy()||readerDraft||!renderedLessonId)return;
-      if(flashSession){navigate("flashcards");return;}
+      if(flashSession){
+        if(flashSession.lessonId!==renderedLessonId)return;
+        if(navigate("flashcards")){
+          flashPaused=false;renderFlashcard();speakFlashFace();document.getElementById("activeCard").focus();
+        }
+        return;
+      }
       const id=renderedLessonId,buckets=lessonVocabularyBuckets(id),p={...readFlashSettings(),mode:"mixed",amount:"all",category:"all"};
       const next=makeFlashSession(p,buckets);if(!next.cards.length)return;
       if(!navigate("flashcards"))return;
