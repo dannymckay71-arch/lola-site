@@ -4423,7 +4423,7 @@ function vocabBuckets(filter="all") {
     }
     function ensureNaturalWorker(){
         if(!naturalWorker){
-          naturalWorker=new window.Worker("./natural-voice-worker.mjs?v=2",{type:"module"});
+          naturalWorker=new window.Worker("./natural-voice-worker.mjs?v=3",{type:"module"});
           naturalWorker.onerror=()=>{if(naturalPending)naturalFailed();};
           naturalWorker.onmessage=event=>{
             const d=event.data;
@@ -4439,9 +4439,19 @@ function vocabBuckets(filter="all") {
         }
 
     }
+    // Short flashcard fragments have no sentence boundary. End spoken English
+    // with a natural pause and remove invisible import artefacts, without
+    // editing the stored vocabulary or its displayed translation.
+    function englishSpeechText(value){
+      if(typeof value!=="string")return "";
+      const text=value.replace(/[\u00AD\u200B\u2060\uFEFF]/gu,"").replace(/\s+/gu," ").trim();
+      if(!text)return "";
+      if(/[.!?…](?:["”’')\]]*)$/u.test(text))return text;
+      return text.replace(/[,;:]+$/u,"")+".";
+    }
     function prefetchEnglishCards(){
       if(flashMuted||!usingNatural()||!naturalSupported()||languages.native!=="en"||!flashSession)return;
-      const texts=flashSession.cards.slice(flashSession.index,flashSession.index+3).map(c=>state.vocab?.[c.key]?.meaning).filter(t=>typeof t==="string"&&t.trim());
+      const texts=flashSession.cards.slice(flashSession.index,flashSession.index+3).map(c=>englishSpeechText(state.vocab?.[c.key]?.meaning)).filter(Boolean);
       if(!texts.length)return;
       try{ensureNaturalWorker();naturalWorker.postMessage({type:"prefetch",voice:flashEnglishVoiceChoice.split(":")[1],texts});}catch(_){}
     }
@@ -4471,10 +4481,12 @@ function vocabBuckets(filter="all") {
     }
     function speakEnglish(text){
       cancelFlashSpeech();
-      if(usingNatural()){playNatural(text);return;}
-      speakDeviceEnglish(text);
+      const spoken=englishSpeechText(text);if(!spoken)return;
+      if(usingNatural()){playNatural(spoken);return;}
+      speakDeviceEnglish(spoken);
     }
     function speakDeviceEnglish(text){
+      text=englishSpeechText(text);if(!text)return;
       if(!("speechSynthesis" in window)){setNaturalStatus("No device speech available. Try another browser or enable a system voice.");return;}
       const voice=pickEnglishVoice(window.speechSynthesis.getVoices(),"en-GB",flashEnglishVoiceChoice),u=new SpeechSynthesisUtterance(text);
       u.lang=voice?.lang||"en-GB";if(voice)u.voice=voice;u.rate=flashVoiceSpeed;u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))setNaturalStatus("Device speech failed. Check that browser audio is enabled and try Preview voice again.");};window.speechSynthesis.resume();window.speechSynthesis.speak(u);
