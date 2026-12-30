@@ -59,11 +59,26 @@ export function pdfRenderScale(viewport){
   if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)throw Error("Invalid PDF page dimensions.");
   return Math.min(2.5,2400/width,3200/height,Math.sqrt(5_000_000/(width*height)));
 }
-export function mountDrive(root,{zip,parse,readLessonFile,createLesson,loadPDF=loadPDFJS}){
+// Extract only the requested worksheet cells. Preserve absolute row numbers, including
+// sparse worksheets; never concatenate cells or guess their languages.
+export function extractFlashcardRows(sheet,from,to,target,native=0){
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>sheet.maxRow)throw Error("Enter a valid row range (1–"+sheet.maxRow+").");
+  if(!Number.isInteger(target)||target<1||target>sheet.maxCol||!Number.isInteger(native)||native<0||native>sheet.maxCol||native===target)throw Error("Choose different columns for the two languages.");
+  const rows=[];
+  for(let row=from;row<=to;row++){
+    const cells=sheet.rows.get(row),term=String(cells?.get(target)?.value??"").trim(),meaning=native?String(cells?.get(native)?.value??"").trim():"";
+    if(!term&&!meaning)continue;
+    rows.push({row,term,meaning});
+    if(rows.length>500)throw Error("Select no more than 500 non-empty rows at a time.");
+  }
+  return rows;
+}
+export function mountDrive(root,{zip,parse,readLessonFile,createLesson,createFlashcards,loadPDF=loadPDFJS}){
   const $=id=>root.querySelector("#"+id);
   const connect=$("diegoConnect"),disconnect=$("diegoDisconnect"),status=$("diegoStatus"),workspace=$("diegoWorkspace"),filesEl=$("diegoFiles"),crumbs=$("diegoCrumbs"),search=$("diegoSearch"),viewer=$("diegoViewer"),fileTitle=$("diegoFileTitle"),view=$("diegoPreview"),sheetTabs=$("diegoSheetTabs"),tools=$("diegoTools"),original=$("diegoOriginal"),importBtn=$("diegoImport"),rowControls=$("diegoRowControls"),rangeStart=$("diegoRowStart"),rangeEnd=$("diegoRowEnd"),zoom=$("diegoZoom"),pageInfo=$("diegoPageInfo"),prev=$("diegoPrev"),next=$("diegoNext"),result=$("diegoPreviewStatus"),full=$("diegoExpand");
   let token=null,expires=0,expiryTimer=null,epoch=0,request=null,oauth=null,folders=[],entries=[],roots=[],file=null,workbook=null,sheet=null,sheetIndex=-1,page=0,docText="",blobURL=null,active=false,expanded=false,oauthRequest=0,ready=false;
-  const sheetLayouts=new Map(),resetLayout=$("diegoResetLayout");
+  const sheetLayouts=new Map(),resetLayout=$("diegoResetLayout"),flashBtn=$("diegoFlashcards");
+  function showFlashButton(visible){if(flashBtn){flashBtn.classList.toggle("hidden",!visible||!createFlashcards);flashBtn.disabled=!visible||!sheetHasText;}}
   let pdf=null,pdfLoading=null,pdfRender=null,pdfRenderId=0,pdfPage=1,pdfCanvas=null;
   function closePDF(){
     ++pdfRenderId;
@@ -218,7 +233,7 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson,loadPDF=l
   function startOperation(){request?.abort();request=new AbortController();return {id:++epoch,signal:request.signal};}
   const valid=op=>op.id===epoch&&!op.signal.aborted;
   function closePreview(){
-    cancelResize();closePDF();sheetLayouts.clear();columnButtons.clear();sheetHasText=false;
+    cancelResize();closePDF();sheetLayouts.clear();columnButtons.clear();sheetHasText=false;showFlashButton(false);
     if(columnInput){columnInput.value="";columnInput.setAttribute("aria-invalid","false");columnHint.textContent=defaultColumnHint;columnHint.classList.remove("invalid");allColumns.disabled=true;}
     if(resetLayout){hide(resetLayout,true);resetLayout.disabled=true;}
     if(expanded){expanded=false;viewer.classList.remove("diego-expanded");full.textContent="Expand";document.body.classList.remove("diego-view-open");}
@@ -375,13 +390,13 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson,loadPDF=l
   async function selectSheet(index,opId=epoch){
     const current=workbook;if(!current)return;
     const attempt=++sheetSelectCounter;
-    cancelResize();hide(tools,true);hide(rowControls,true);if(resetLayout)hide(resetLayout,true);importBtn.disabled=true;view.replaceChildren(node("p","Opening worksheet…","diego-empty muted"));
+    cancelResize();showFlashButton(false);hide(tools,true);hide(rowControls,true);if(resetLayout)hide(resetLayout,true);importBtn.disabled=true;view.replaceChildren(node("p","Opening worksheet…","diego-empty muted"));
     try{
       const data=await current.sheet(index);
       if(opId!==epoch||current!==workbook||attempt!==sheetSelectCounter)return;
       sheet=data;sheetIndex=index;page=0;rangeStart.value=1;rangeEnd.value=sheet.maxRow;rangeStart.max=rangeEnd.max=sheet.maxRow;
       if(columnInput)columnInput.value="";
-      sheetHasText=!!sheetText(sheet);
+      sheetHasText=!!sheetText(sheet);showFlashButton(true);
       for(const b of sheetTabs.querySelectorAll("button")){const active=+b.dataset.sheet===index;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));}
       hide(tools,false);hide(rowControls,false);if(resetLayout)hide(resetLayout,false);importBtn.disabled=!sheetHasText;notice(sheet.truncated?"Preview limited to 10,000 rows and 200 columns. Open the original for the full file.":"Read-only preview; charts, images and advanced Excel formatting may differ. Open the original for exact formatting.");grid();
     }catch(e){if(opId===epoch&&attempt===sheetSelectCounter){sheet=null;view.replaceChildren(node("p",e.message,"diego-empty"));notice("Open the original in Google Drive.");}}
@@ -450,6 +465,14 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson,loadPDF=l
     if(!content.trim()){notice("No readable text in this selection.");return;}
     if(content.length>200000){notice("Select fewer rows or columns, or a smaller section (maximum 200,000 characters).");return;}
     createLesson({title,text:content.trim()});
+  };
+  if(flashBtn)flashBtn.onclick=()=>{
+    if(!file||!sheet||flashBtn.disabled||!createFlashcards)return;
+    const from=Number(rangeStart.value),to=Number(rangeEnd.value);
+    if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>sheet.maxRow){notice("Enter a valid row range (1–"+sheet.maxRow+").");return;}
+    let selected;try{selected=selectedColumns();}catch(e){notice(e.message);columnInput?.focus();return;}
+    const snapshot=sheet;
+    createFlashcards({title:file.name+" · "+sheet.name,from,to,maxRow:sheet.maxRow,maxCol:sheet.maxCol,selected:[...(selected||[])].sort((a,b)=>a-b),getRows:(a,b,c,d)=>extractFlashcardRows(snapshot,a,b,c,d)});
   };
   return {show(){active=true;prepare();},hide(){active=false;cancelResize();if(expanded)full.click();if(!token&&ready){++oauthRequest;connect.disabled=false;}},reset(){clearSession();message("Connect your Google Drive to access your class files.");}};
 }
