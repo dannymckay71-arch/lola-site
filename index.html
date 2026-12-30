@@ -1589,6 +1589,43 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 @media(max-width:850px){.mobile-menu-toggle{background:#2563eb;color:#fff;border-color:#3975eb}.mobile-menu-toggle:hover{background:#555E94}}
 .natural-voice-offer{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:10px;border:1px solid #D9D8F0;background:#f1f6ff;margin-bottom:10px}.natural-voice-offer>div{flex:1;min-width:0;display:grid;gap:4px}.natural-voice-offer strong{font-size:.87rem}.natural-voice-offer small{font-size:.75rem;line-height:1.4;color:var(--muted)}.natural-voice-offer button{font-size:.8rem;white-space:nowrap}.natural-voice-status{font-size:.8rem;margin:0 0 8px}.natural-voice-status:empty{display:none}@media(max-width:550px){.natural-voice-offer{flex-wrap:wrap}.natural-voice-offer>div{flex-basis:100%}}
 
+/* Diego’s Classes – responsive, read-only document library. */
+#tab-diego{min-width:0;padding-top:0}
+.diego-heading{position:sticky;top:var(--topbar-height,110px);z-index:12;background:var(--bg);padding:20px 0 12px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.diego-heading h1{margin:0 0 4px}.diego-heading p{margin:0}
+.diego-status{padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);margin-bottom:14px}
+.diego-connect-actions,.diego-view-actions,.diego-library-heading,.diego-viewer-heading,.diego-toolbar,.diego-pages,.diego-import-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#diegoWorkspace{display:grid;grid-template-columns:minmax(205px,300px) minmax(0,1fr);gap:16px;align-items:start}
+#diegoWorkspace:has(#diegoViewer.hidden){grid-template-columns:minmax(0,1fr)}
+.diego-library,.diego-viewer{padding:16px;min-width:0;margin:0}
+#diegoCrumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:1;min-width:0}
+#diegoCrumbs button{background:transparent;border:0;color:var(--accent);padding:4px;font-size:.83rem;min-height:30px;text-align:left}
+#diegoCrumbs button:disabled{color:var(--text);opacity:1}
+#diegoSearch{width:100%;margin:12px 0}
+.diego-files{display:grid;gap:6px;max-height:60vh;overflow:auto}
+.diego-file{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--surface);min-width:0;padding:11px;border-color:transparent}
+.diego-file.selected{border-color:var(--accent);background:#eaf2ff}
+.diego-file-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:8px;background:#e5edf6;color:#2563eb;font-size:1.25rem}
+.diego-file-label{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.diego-file-label small{font-size:.75rem}.diego-file-arrow{color:var(--muted)}
+.diego-viewer-heading h2{margin:0 0 5px;font-size:1.12rem;overflow-wrap:anywhere}.diego-viewer-heading a{color:var(--accent);font-size:.82rem;text-decoration:none}
+.diego-toolbar{margin:15px 0 0;gap:8px}.diego-zoom{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);white-space:nowrap}.diego-zoom input{width:92px;min-height:0}
+#diegoSheetTabs{display:flex;gap:4px;overflow:auto;flex:1;min-width:0;padding:4px 0}
+.diego-sheet-tab{white-space:nowrap;min-height:34px;border-radius:7px 7px 0 0;background:#edf2f8;font-size:.82rem;padding:6px 12px}.diego-sheet-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.diego-preview{overflow:auto;max-height:60vh;min-height:220px;border:1px solid var(--border);border-radius:7px;background:#fff;overscroll-behavior:contain}
+.diego-grid{table-layout:fixed;border-collapse:separate;border-spacing:0;width:max-content;font-size:13px;color:#212121}
+.diego-grid th,.diego-grid td{border-bottom:1px solid #d8dce3;border-right:1px solid #d8dce3;padding:5px 7px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;vertical-align:top;min-width:0;box-sizing:border-box}
+.diego-grid th{background:#edf2f8;color:#526073;font-size:11px;text-align:center;font-weight:600}
+.diego-grid thead th{position:sticky;top:0;z-index:2}.diego-grid tbody th{position:sticky;left:0;z-index:1;min-width:40px}.diego-grid thead th:first-child{left:0;z-index:3}
+.diego-document{white-space:pre-wrap;line-height:1.65;padding:16px;margin:0;color:var(--text);font:inherit}
+.diego-preview iframe{display:block;width:100%;height:58vh;border:0}.diego-preview img{display:block;max-width:100%;height:auto}
+.diego-pages{font-size:.8rem;margin:10px 0;color:var(--muted)}.diego-pages button{min-height:34px;font-size:.8rem;padding:5px 9px}
+.diego-import-bar{margin-top:14px}.diego-import-bar #diegoRowControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem}
+#diegoRowControls label{color:var(--muted);display:flex;gap:4px;align-items:center}#diegoRowControls input{width:72px;min-height:36px;padding:5px}
+.diego-preview-note,.diego-private-note{font-size:.78rem;margin:12px 0 0}.diego-empty{padding:14px;margin:0}
+.diego-expanded{position:fixed;inset:12px;z-index:10000;display:flex;flex-direction:column;box-shadow:0 0 0 20px #202c40a6;max-height:calc(100dvh - 24px);overflow:auto}
+.diego-expanded .diego-preview{flex:1;min-height:120px;max-height:none}.diego-view-open{overflow:hidden}
+@media(max-width:1100px){#diegoWorkspace{grid-template-columns:1fr}.diego-files{max-height:32vh}}
+@media(max-width:650px){.diego-heading h1{font-size:1.55rem}.diego-library,.diego-viewer{padding:12px}.diego-viewer-heading{align-items:flex-start}.diego-preview{max-height:55vh}}
 /* Modern Slate / Ocean Blue — approved branding */
 .app-sidebar .brand-home .brand-copy>span:first-child{font:750 clamp(2.5rem,4vw,3.7rem)/1 system-ui,sans-serif;letter-spacing:-.055em;color:#fff}
 .app-sidebar .brand-home .brand-motto{white-space:nowrap;font-size:clamp(.59rem,.85vw,.72rem);letter-spacing:0;line-height:1.4}
@@ -1608,6 +1645,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     <button type="button" data-tab="library"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 4 15-4 1z"/></svg><span>Lessons</span></button>
     <button type="button" data-tab="reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Reader</span></button>
     <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Vocabulary &amp; Practice</span></button>
+    <button type="button" data-tab="diego"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3zM7 13h10m-10 3h7"/></svg><span>Diego’s Classes</span></button>
     <button type="button" data-tab="progress"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg><span>My Progress</span></button>
   </nav>
       </div>
@@ -1770,6 +1808,29 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         </div>
       </div>
     </section>
+
+    <section id="tab-diego" class="hidden">
+      <div class="diego-heading"><div><h1>Diego’s Classes</h1><p class="muted">Your class materials, ready to read and turn into Lola lessons.</p></div>
+        <div class="diego-connect-actions"><button id="diegoConnect" type="button" class="primary" disabled>Connect Google Drive</button><button id="diegoDisconnect" type="button" class="hidden">Disconnect</button></div>
+      </div>
+      <div class="diego-status" id="diegoStatus" role="status">Connect your Google Drive to access your private class files.</div>
+      <div id="diegoWorkspace" class="hidden">
+        <div class="card diego-library">
+          <div class="diego-library-heading"><nav id="diegoCrumbs" aria-label="Folder path"></nav><button id="diegoRefresh" type="button">Refresh</button></div>
+          <input id="diegoSearch" type="search" placeholder="Search this folder" aria-label="Search this folder">
+          <div id="diegoFiles" class="diego-files" aria-label="Files"></div>
+        </div>
+        <div class="card diego-viewer hidden" id="diegoViewer"><div class="diego-viewer-heading"><div><h2 id="diegoFileTitle"></h2><a id="diegoOriginal" target="_blank" rel="noopener noreferrer">Open original in Google Drive ↗</a></div><div class="diego-view-actions"><button id="diegoExpand" type="button">Expand</button><button id="diegoClosePreview" type="button" aria-label="Close preview">Close</button></div></div>
+          <div class="diego-toolbar"><div id="diegoSheetTabs" role="tablist" aria-label="Worksheets"></div><label class="diego-zoom">Zoom <input id="diegoZoom" type="range" min="60" max="160" value="100" step="10"><output id="diegoZoomValue">100%</output></label></div>
+          <div id="diegoPreview" class="diego-preview" tabindex="0" aria-label="Document preview"></div>
+          <div class="diego-pages hidden" id="diegoTools"><button id="diegoPrev" type="button">Previous rows</button><span id="diegoPageInfo" aria-live="polite"></span><button id="diegoNext" type="button">Next rows</button></div>
+          <div class="diego-import-bar"><div id="diegoRowControls" class="hidden"><strong>Lesson rows</strong><label>From <input id="diegoRowStart" type="number" min="1" value="1"></label><label>To <input id="diegoRowEnd" type="number" min="1" value="1"></label></div><button class="primary" id="diegoImport" type="button" disabled>Create Lola lesson</button></div>
+          <p class="muted diego-preview-note" id="diegoPreviewStatus" role="status"></p>
+        </div>
+      </div>
+      <p class="muted diego-private-note">Google asks for read-only Drive access. Lola browses only this class folder; only text you choose to save becomes a Lola lesson.</p>
+    </section>
+    <dialog id="diegoDraftDialog" aria-labelledby="diegoDraftTitle"><form method="dialog"><h2 id="diegoDraftTitle">Replace unsaved lesson?</h2><p>You have an unsaved lesson draft. Replace it with text from this class file?</p><div class="row"><button value="cancel" autofocus>Keep draft</button><button value="replace" class="primary">Replace draft</button></div></form></dialog>
 
     <section id="tab-reader" class="hidden">
       <div class="card">
@@ -2921,6 +2982,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       home: document.getElementById("tab-home"),
       progress: document.getElementById("tab-progress"),
       library: document.getElementById("tab-library"),
+      diego: document.getElementById("tab-diego"),
       reader: document.getElementById("tab-reader"),
       vocab: document.getElementById("tab-vocab"),
       flashcards: document.getElementById("tab-flashcards")
@@ -3009,6 +3071,33 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if(delta){pageHistoryRestoring=true;refreshPageHistoryButtons();window.history.go(delta);}
       }
     });
+    let driveController=null,driveLoading=null,driveDraft=false;
+    function showDiego(){
+      if(driveController){driveController.show();return;}
+      if(driveLoading)return;
+      const section=document.getElementById("tab-diego");
+      driveLoading=import("./diego-drive.mjs").then(({mountDrive})=>{
+        driveController=mountDrive(section,{zip:openImportZip,parse:importXml,readLessonFile,createLesson:createDiegoLesson});
+        if(!section.classList.contains("hidden"))driveController.show();
+      }).catch(()=>{document.getElementById("diegoStatus").textContent="The class library could not load. Open another tab and try again.";}).finally(()=>driveLoading=null);
+    }
+    async function createDiegoLesson({title,text}){
+      if(lessonBusy)return;
+      const owner=currentUser?.uid||null,dialog=document.getElementById("diegoDraftDialog");
+      if(["lessonTitle","lessonBody","lessonUrl"].some(id=>document.getElementById(id).value.trim())){
+        if(dialog.open)return;
+        dialog.returnValue="cancel";
+        const confirmed=await new Promise(resolve=>{dialog.onclose=()=>{dialog.onclose=null;resolve(dialog.returnValue==="replace");};dialog.showModal();});
+        if(!confirmed||owner!==(currentUser?.uid||null))return;
+      }
+      if(!navigate("library","create"))return;
+      clearLessonForm();setLessonSource("text");driveDraft=true;
+      document.getElementById("lessonTitle").value=title;
+      document.getElementById("lessonBody").value=text;
+      refreshLessonEstimate();
+      document.getElementById("lessonSaveStatus").textContent="Imported from Diego’s Classes. Review the text, then select Save & Open.";
+      document.getElementById("lessonBody").focus();
+    }
     function navigate(tab, libraryView = "create", options={}) {
         const btn = tabButtons.find(b => b.dataset.tab === (tab === "vocab" ? "flashcards" : tab));
         if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
@@ -3031,6 +3120,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if(inPractice) syncPracticeView(tab);
         if (tab === "home" || tab === "progress") renderDashboard();
         if (tab === "library") setLibraryView(libraryView);
+        if (tab === "diego") showDiego(); else driveController?.hide();
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
@@ -3111,6 +3201,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     // Clear only the unsaved form; invalidate unfinished imports so they cannot refill it.
     let lessonImportVersion = 0;
     function clearLessonForm() {
+      driveDraft=false;
       ++lessonImportVersion;
       ["lessonUrl", "lessonTitle", "lessonBody"].forEach(id => { document.getElementById(id).value = ""; });
       const btn = document.getElementById("importUrlBtn");
@@ -4544,6 +4635,7 @@ function vocabBuckets(filter="all") {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
+      if(accountChanged){driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
       if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user; if(accountChanged)loadReaderPrefs();
       if(!user)restoreLastLesson();

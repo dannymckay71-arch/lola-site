@@ -1,0 +1,197 @@
+import {openWorkbook,columnName,sheetText} from "./diego-workbook.mjs";
+const CLIENT_ID="913283958466-ovvsps408aamp74ri9aiqekqe5u97a23.apps.googleusercontent.com";
+const SCOPE="https://www.googleapis.com/auth/drive.readonly";
+const FOLDER="application/vnd.google-apps.folder",SHEET="application/vnd.google-apps.spreadsheet",DOC="application/vnd.google-apps.document";
+const XLSX="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const ROOT_NAMES=["1. Diego's Classes","Diego's Classes","1. Diego’s Classes","Diego’s Classes"];
+const limit=10_000_000;
+const qstr=s=>"'"+String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+"'";
+const node=(tag,txt="",cls="")=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};
+const button=(txt,fn,cls="")=>{const b=node("button",txt,cls);b.type="button";b.onclick=fn;return b;};
+let gisPromise;
+function loadGIS(){
+  if(globalThis.google?.accounts?.oauth2)return Promise.resolve(globalThis.google.accounts.oauth2);
+  if(!gisPromise)gisPromise=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");script.src="https://accounts.google.com/gsi/client";script.async=true;
+    script.onload=()=>globalThis.google?.accounts?.oauth2?resolve(globalThis.google.accounts.oauth2):reject(Error("Google connection unavailable."));
+    script.onerror=()=>reject(Error("Google sign-in could not load. Check your internet connection and try again."));
+    document.head.append(script);
+  }).catch(e=>{gisPromise=null;throw e;});
+  return gisPromise;
+}
+function fileKind(file){
+  if(file.mimeType===FOLDER)return "Folder";
+  if(file.mimeType===SHEET||/\.xlsx$/i.test(file.name))return "Spreadsheet";
+  if(file.mimeType===DOC||/\.(docx|txt|md)$/i.test(file.name))return "Document";
+  if(file.mimeType==="application/pdf"||/\.pdf$/i.test(file.name))return "PDF";
+  if(/^image\/(png|jpeg|gif|webp)$/.test(file.mimeType))return "Image";
+  return "File";
+}
+export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
+  const $=id=>root.querySelector("#"+id);
+  const connect=$("diegoConnect"),disconnect=$("diegoDisconnect"),status=$("diegoStatus"),workspace=$("diegoWorkspace"),filesEl=$("diegoFiles"),crumbs=$("diegoCrumbs"),search=$("diegoSearch"),viewer=$("diegoViewer"),fileTitle=$("diegoFileTitle"),view=$("diegoPreview"),sheetTabs=$("diegoSheetTabs"),tools=$("diegoTools"),original=$("diegoOriginal"),importBtn=$("diegoImport"),rowControls=$("diegoRowControls"),rangeStart=$("diegoRowStart"),rangeEnd=$("diegoRowEnd"),zoom=$("diegoZoom"),pageInfo=$("diegoPageInfo"),prev=$("diegoPrev"),next=$("diegoNext"),result=$("diegoPreviewStatus"),full=$("diegoExpand");
+  let token=null,expires=0,expiryTimer=null,epoch=0,request=null,oauth=null,folders=[],entries=[],roots=[],file=null,workbook=null,sheet=null,sheetIndex=-1,page=0,docText="",blobURL=null,active=false,expanded=false,oauthRequest=0,ready=false;
+  const hide=(el,v)=>el.classList.toggle("hidden",v);
+  function message(msg){status.textContent=msg;}
+  function notice(msg){result.textContent=msg;}
+  function startOperation(){request?.abort();request=new AbortController();return {id:++epoch,signal:request.signal};}
+  const valid=op=>op.id===epoch&&!op.signal.aborted;
+  function closePreview(){
+    if(expanded){expanded=false;viewer.classList.remove("diego-expanded");full.textContent="Expand";document.body.classList.remove("diego-view-open");}
+    if(blobURL)URL.revokeObjectURL(blobURL);blobURL=null;file=null;workbook=null;sheet=null;sheetIndex=-1;docText="";
+    view.replaceChildren();sheetTabs.replaceChildren();hide(viewer,true);hide(rowControls,true);hide(tools,true);importBtn.disabled=true;original.removeAttribute("href");fileTitle.textContent="";notice("");
+  }
+  function clearSession(revoke=false){
+    ++oauthRequest;startOperation();clearTimeout(expiryTimer);const prior=token;token=null;expires=0;closePreview();folders=[];entries=[];roots=[];filesEl.replaceChildren();crumbs.replaceChildren();search.value="";hide(workspace,true);hide(disconnect,true);hide(connect,false);connect.disabled=false;connect.textContent="Connect Google Drive";
+    if(revoke&&prior)try{oauth?.revoke(prior,()=>{});}catch(_){}
+  }
+  function expired(){clearSession();message("Your Google Drive session expired. Connect again to continue.");}
+  async function api(path,params,signal,bytes=false){
+    if(!token||Date.now()>=expires){expired();throw Error("Please connect Google Drive again.");}
+    const url=new URL("https://www.googleapis.com/drive/v3/"+path);
+    for(const [key,value] of Object.entries(params||{}))url.searchParams.set(key,value);
+    const response=await fetch(url,{headers:{Authorization:"Bearer "+token},signal,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+    if(response.status===401){expired();throw Error("Google Drive session expired.");}
+    if(!response.ok)throw Error(response.status===403?"Google Drive did not allow access to this item. Check its sharing permissions.": "Google Drive could not complete this request ("+response.status+").");
+    if(!bytes)return response.json();
+    if(+response.headers.get("content-length")>limit)throw Error("This file is too large for Lola’s preview. Open the original in Google Drive.");
+    if(!response.body){const b=await response.arrayBuffer();if(b.byteLength>limit)throw Error("File exceeds 10 MB.");return b;}
+    const reader=response.body.getReader(),chunks=[];let size=0;
+    try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit)throw Error("File exceeds the 10 MB preview limit.");chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}
+    const out=new Uint8Array(size);let offset=0;for(const c of chunks){out.set(c,offset);offset+=c.length;}return out.buffer;
+  }
+  async function list(q,signal){
+    const found=[];let pageToken;
+    do{const data=await api("files",{q,fields:"nextPageToken,files(id,name,mimeType,size,modifiedTime)",pageSize:"100",orderBy:"folder,name_natural",supportsAllDrives:"true",includeItemsFromAllDrives:"true",...(pageToken?{pageToken}:{})},signal);
+      found.push(...(data.files||[]));pageToken=data.nextPageToken;
+      if(found.length>5000)throw Error("This folder is too large to list. Open it in Google Drive.");
+    }while(pageToken);
+    return found;
+  }
+  function renderEntries(items=entries){
+    filesEl.replaceChildren();
+    const query=search.value.trim().toLocaleLowerCase(),visible=items.filter(f=>f.name.toLocaleLowerCase().includes(query));
+    if(!visible.length){filesEl.append(node("p",query?"No matching files in this folder.":"This folder is empty.","muted diego-empty"));return;}
+    for(const f of visible){
+      const kind=fileKind(f),b=button("",()=>kind==="Folder"?openFolder(f):openFile(f),"diego-file");
+      if(file?.id===f.id)b.classList.add("selected");
+      const icon=node("span",({Folder:"▰",Spreadsheet:"▦",Document:"▤",PDF:"▧",Image:"◫",File:"▤"})[kind],"diego-file-icon");icon.setAttribute("aria-hidden","true");
+      const line=node("span","","diego-file-label");line.append(node("strong",f.name),node("small",kind,"muted"));b.append(icon,line,node("span","›","diego-file-arrow"));filesEl.append(b);
+    }
+  }
+  function renderCrumbs(){
+    crumbs.replaceChildren();crumbs.append(button("Diego’s Classes",()=>findRoots(),"diego-breadcrumb"));
+    folders.forEach((folder,i)=>{crumbs.append(node("span","/","muted"));const b=button(folder.name,()=>openFolder(folder,i),"diego-breadcrumb");if(i===folders.length-1){b.setAttribute("aria-current","location");b.disabled=true;}crumbs.append(b);});
+  }
+  async function findRoots(){
+    const op=startOperation();closePreview();folders=[];entries=[];search.value="";renderCrumbs();filesEl.replaceChildren();message("Finding Diego’s Classes…");
+    try{
+      const matches=await list("trashed = false and mimeType = "+qstr(FOLDER)+" and ("+ROOT_NAMES.map(n=>"name = "+qstr(n)).join(" or ")+")",op.signal);
+      if(!valid(op))return;roots=matches;
+      if(matches.length===1){await openFolder(matches[0],0);return;}
+      entries=matches;renderEntries();message(matches.length?"Choose the Diego’s Classes folder.":"No Diego’s Classes folder found in this Google account. Check the folder name and account, then reconnect.");
+    }catch(e){if(valid(op))message(e.message);}
+  }
+  async function openFolder(folder,index=folders.length){
+    const op=startOperation();closePreview();folders=folders.slice(0,index).concat(folder);search.value="";entries=[];renderCrumbs();filesEl.replaceChildren();message("Loading folder…");
+    try{const items=await list("trashed = false and "+qstr(folder.id)+" in parents",op.signal);if(!valid(op))return;entries=items;renderEntries();message(items.length+" "+(items.length===1?"item":"items")+" · read-only");}
+    catch(e){if(valid(op))message(e.message);}
+  }
+  function setZoom(){const table=view.querySelector("table");if(table)table.style.zoom=zoom.value/100;else if(view.firstElementChild)view.firstElementChild.style.zoom=zoom.value/100;}
+  function grid(){
+    if(!sheet)return;
+    const start=page*100+1,end=Math.min(sheet.maxRow,start+99);
+    const table=node("table","","diego-grid");table.setAttribute("aria-label",sheet.name+" spreadsheet");
+    const cols=node("colgroup"),rowNumberCol=node("col");rowNumberCol.style.width="40px";cols.append(rowNumberCol);let tableWidth=40;for(let c=1;c<=sheet.maxCol;c++){const col=node("col"),width=sheet.widths.get(c)||100;col.style.width=width+"px";tableWidth+=width;cols.append(col);}table.style.width=tableWidth+"px";table.append(cols);
+    const head=node("thead"),hr=node("tr");hr.append(node("th","#"));for(let c=1;c<=sheet.maxCol;c++){const th=node("th",columnName(c));th.scope="col";hr.append(th);}head.append(hr);table.append(head);
+    const body=node("tbody");
+    // A merge intersecting the current row window is represented by a single clipped cell.
+    const merges=new Map(),covered=new Set();
+    for(const m of sheet.merges){const first=Math.max(start,m.row),last=Math.min(end,m.endRow);if(first>last)continue;merges.set(first+":"+m.col,{...m,first,last});for(let r=first;r<=last;r++)for(let c=m.col;c<=m.endCol;c++)if(r!==first||c!==m.col)covered.add(r+":"+c);}
+    for(let r=start;r<=end;r++){
+      const tr=node("tr");if(sheet.heights.has(r))tr.style.height=sheet.heights.get(r)+"px";
+      const rowHead=node("th",String(r));rowHead.scope="row";tr.append(rowHead);
+      for(let c=1;c<=sheet.maxCol;c++){
+        const key=r+":"+c;if(covered.has(key))continue;
+        const m=merges.get(key),cell=sheet.rows.get(m?.row||r)?.get(c);const td=node("td",cell?.value||"");
+        if(m){td.rowSpan=m.last-m.first+1;td.colSpan=m.endCol-m.col+1;}
+        const s=cell?.style||{};if(s.bold)td.style.fontWeight="700";if(s.italic)td.style.fontStyle="italic";if(s.underline)td.style.textDecoration="underline";if(s.color)td.style.color=s.color;if(s.background)td.style.backgroundColor=s.background;if(s.size)td.style.fontSize=s.size+"pt";if(["left","right","center","justify"].includes(s.align))td.style.textAlign=s.align;if(["top","center","bottom"].includes(s.vertical))td.style.verticalAlign=s.vertical==="center"?"middle":s.vertical;if(s.wrap)td.style.whiteSpace="pre-wrap";
+        tr.append(td);
+      }body.append(tr);
+    }table.append(body);view.replaceChildren(table);setZoom();view.scrollTop=view.scrollLeft=0;pageInfo.textContent="Rows "+start+"–"+end+" of "+sheet.maxRow;prev.disabled=page===0;next.disabled=end>=sheet.maxRow;
+  }
+  async function selectSheet(index,opId=epoch){
+    const current=workbook;if(!current)return;
+    const attempt=++sheetSelectCounter;
+    hide(tools,true);hide(rowControls,true);importBtn.disabled=true;view.replaceChildren(node("p","Opening worksheet…","diego-empty muted"));
+    try{
+      const data=await current.sheet(index);
+      if(opId!==epoch||current!==workbook||attempt!==sheetSelectCounter)return;
+      sheet=data;sheetIndex=index;page=0;rangeStart.value=1;rangeEnd.value=sheet.maxRow;rangeStart.max=rangeEnd.max=sheet.maxRow;
+      for(const b of sheetTabs.querySelectorAll("button")){const active=+b.dataset.sheet===index;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));}
+      hide(tools,false);hide(rowControls,false);importBtn.disabled=!sheetText(sheet);notice(sheet.truncated?"Preview limited to 10,000 rows and 200 columns. Open the original for the full file.":"Read-only preview; charts, images and advanced Excel formatting may differ. Open the original for exact formatting.");grid();
+    }catch(e){if(opId===epoch&&attempt===sheetSelectCounter){sheet=null;view.replaceChildren(node("p",e.message,"diego-empty"));notice("Open the original in Google Drive.");}}
+  }
+  let sheetSelectCounter=0;
+  async function openFile(f){
+    const op=startOperation();closePreview();file=f;renderEntries();hide(viewer,false);fileTitle.textContent=f.name;original.href="https://drive.google.com/open?id="+encodeURIComponent(f.id);view.replaceChildren(node("p","Loading preview…","diego-empty muted"));zoom.value=100;$("diegoZoomValue").textContent="100%";
+    const kind=fileKind(f);
+    try{
+      if(f.size&&+f.size>limit)throw Error("This file exceeds the 10 MB preview limit. Open the original in Google Drive.");
+      if(kind==="Spreadsheet"){
+        const bytes=await api("files/"+encodeURIComponent(f.id)+(f.mimeType===SHEET?"/export":""),f.mimeType===SHEET?{mimeType:XLSX}:{alt:"media",supportsAllDrives:"true"},op.signal,true);
+        if(!valid(op))return;const wb=await openWorkbook(new Uint8Array(bytes),zip,parse);if(!valid(op))return;
+        workbook=wb;sheetTabs.replaceChildren();wb.sheets.forEach((s,i)=>{const b=button(s.name,()=>selectSheet(i),"diego-sheet-tab");b.dataset.sheet=i;b.setAttribute("role","tab");b.setAttribute("aria-selected","false");sheetTabs.append(b);});await selectSheet(0,op.id);
+      }else if(kind==="Document"||kind==="PDF"||kind==="Image"){
+        const bytes=await api("files/"+encodeURIComponent(f.id)+(f.mimeType===DOC?"/export":""),f.mimeType===DOC?{mimeType:"text/plain"}:{alt:"media",supportsAllDrives:"true"},op.signal,true);
+        if(!valid(op))return;
+        if(kind==="Image"||kind==="PDF"){
+          const mime=kind==="PDF"?"application/pdf":f.mimeType;blobURL=URL.createObjectURL(new Blob([bytes],{type:mime}));
+          const el=node(kind==="PDF"?"iframe":"img");el.src=blobURL;if(kind==="PDF"){el.title=f.name;el.setAttribute("sandbox","");}else el.alt=f.name;view.replaceChildren(el);
+          if(kind==="PDF"){notice("Use the original for PDFs that your browser cannot preview.");try{const content=await readLessonFile(new File([bytes],f.name.endsWith(".pdf")?f.name:f.name+".pdf",{type:mime}));if(!valid(op))return;docText=content;importBtn.disabled=!docText.trim();notice(docText.trim()?"Create a lesson from the document text.":"No selectable PDF text. Open the original.");}catch(_){if(valid(op))notice("PDF preview available; text extraction is unavailable for this file.");}}
+        }else{
+          const content=f.mimeType===DOC?new TextDecoder().decode(bytes):await readLessonFile(new File([bytes],f.name,{type:f.mimeType}));
+          if(!valid(op))return;docText=content;view.replaceChildren(node("pre",docText,"diego-document"));importBtn.disabled=!docText.trim();notice("Text preview; open the original for the full document layout.");
+        }
+        if(valid(op))setZoom();
+      }else throw Error("No in-app preview for this file type. Open the original in Google Drive.");
+    }catch(e){if(valid(op)){view.replaceChildren(node("p",e.message,"diego-empty"));notice("");}}
+  }
+  async function prepare(){
+    if(ready)return;connect.disabled=true;message("Loading Google connection…");
+    try{oauth=await loadGIS();ready=true;connect.disabled=false;message("Connect your Google Drive once to browse your private class files.");}
+    catch(e){connect.disabled=false;connect.textContent="Retry Google connection";message(e.message);}
+  }
+  connect.onclick=()=>{
+    if(!ready){prepare();return;}
+    const session=++oauthRequest;connect.disabled=true;message("Waiting for Google consent…");
+    const client=oauth.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,include_granted_scopes:false,
+      callback:response=>{
+        if(session!==oauthRequest||!active)return;connect.disabled=false;
+        if(response.error||!response.access_token||!oauth.hasGrantedAllScopes(response,SCOPE)){message("Google Drive access was not granted. Try connecting again.");return;}
+        token=response.access_token;expires=Date.now()+Math.max(1,Number(response.expires_in)||3600)*1000;clearTimeout(expiryTimer);expiryTimer=setTimeout(expired,Math.max(0,expires-Date.now()));
+        hide(connect,true);hide(disconnect,false);hide(workspace,false);findRoots();
+      },
+      error_callback:()=>{if(session===oauthRequest){connect.disabled=false;message("Google sign-in was cancelled or blocked. Try connecting again.");}}
+    });
+    try{client.requestAccessToken({prompt:"select_account"});}catch(_){connect.disabled=false;message("Google sign-in could not open. Allow pop-ups and retry.");}
+  };
+  disconnect.onclick=()=>{clearSession(true);message("Disconnected from Google Drive.");};
+  search.oninput=()=>renderEntries();
+  $("diegoRefresh").onclick=()=>folders.length?openFolder(folders[folders.length-1],folders.length-1):findRoots();
+  $("diegoClosePreview").onclick=()=>{startOperation();closePreview();renderEntries();};
+  zoom.oninput=()=>{setZoom();$("diegoZoomValue").textContent=zoom.value+"%";};
+  prev.onclick=()=>{if(page>0){page--;grid();}};next.onclick=()=>{if(sheet&&(page+1)*100<sheet.maxRow){page++;grid();}};
+  full.onclick=()=>{expanded=!expanded;viewer.classList.toggle("diego-expanded",expanded);document.body.classList.toggle("diego-view-open",expanded);full.textContent=expanded?"Exit expanded view":"Expand";};
+  document.addEventListener("keydown",e=>{if(expanded&&e.key==="Escape"){e.preventDefault();full.click();}});
+  importBtn.onclick=()=>{
+    if(!file)return;
+    let content=docText,title=file.name.replace(/\.[^.]+$/,"");
+    if(sheet){const from=Number(rangeStart.value),to=Number(rangeEnd.value);if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>sheet.maxRow){notice("Enter a valid row range (1–"+sheet.maxRow+").");return;}content=sheetText(sheet,from,to);title+=" · "+sheet.name;}
+    else{const selection=window.getSelection();if(selection?.toString().trim()&&view.contains(selection.anchorNode)&&view.contains(selection.focusNode))content=selection.toString();}
+    if(!content.trim()){notice("No readable text in this selection.");return;}
+    if(content.length>200000){notice("Select fewer rows or a smaller section (maximum 200,000 characters).");return;}
+    createLesson({title,text:content.trim()});
+  };
+  return {show(){active=true;prepare();},hide(){active=false;if(expanded)full.click();if(!token&&ready){++oauthRequest;connect.disabled=false;}},reset(){clearSession();message("Connect your Google Drive to access your class files.");}};
+}
