@@ -46,11 +46,86 @@ function fileKind(file){
   if(/^image\/(png|jpeg|gif|webp)$/.test(file.mimeType))return "Image";
   return "File";
 }
-export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
+// Use the same PDF.js release as lesson/flashcard import, instead of an embedded
+// browser PDF plug-in. The document is rendered to pixels, not executed in a frame.
+async function loadPDFJS(){
+  const base="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+  const pdfjs=await import(base+"pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc=base+"pdf.worker.min.mjs";
+  return pdfjs;
+}
+export function pdfRenderScale(viewport){
+  const {width,height}=viewport;
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)throw Error("Invalid PDF page dimensions.");
+  return Math.min(2.5,2400/width,3200/height,Math.sqrt(5_000_000/(width*height)));
+}
+export function mountDrive(root,{zip,parse,readLessonFile,createLesson,loadPDF=loadPDFJS}){
   const $=id=>root.querySelector("#"+id);
   const connect=$("diegoConnect"),disconnect=$("diegoDisconnect"),status=$("diegoStatus"),workspace=$("diegoWorkspace"),filesEl=$("diegoFiles"),crumbs=$("diegoCrumbs"),search=$("diegoSearch"),viewer=$("diegoViewer"),fileTitle=$("diegoFileTitle"),view=$("diegoPreview"),sheetTabs=$("diegoSheetTabs"),tools=$("diegoTools"),original=$("diegoOriginal"),importBtn=$("diegoImport"),rowControls=$("diegoRowControls"),rangeStart=$("diegoRowStart"),rangeEnd=$("diegoRowEnd"),zoom=$("diegoZoom"),pageInfo=$("diegoPageInfo"),prev=$("diegoPrev"),next=$("diegoNext"),result=$("diegoPreviewStatus"),full=$("diegoExpand");
   let token=null,expires=0,expiryTimer=null,epoch=0,request=null,oauth=null,folders=[],entries=[],roots=[],file=null,workbook=null,sheet=null,sheetIndex=-1,page=0,docText="",blobURL=null,active=false,expanded=false,oauthRequest=0,ready=false;
   const sheetLayouts=new Map(),resetLayout=$("diegoResetLayout");
+  let pdf=null,pdfLoading=null,pdfRender=null,pdfRenderId=0,pdfPage=1,pdfCanvas=null;
+  function closePDF(){
+    ++pdfRenderId;
+    if(pdfRender){try{pdfRender.cancel();}catch(_){}pdfRender=null;}
+    const loading=pdfLoading;pdfLoading=null;pdf=null;pdfCanvas=null;pdfPage=1;
+    if(loading){try{Promise.resolve(loading.destroy()).catch(()=>{});}catch(_){}}
+    prev.textContent="Previous rows";next.textContent="Next rows";
+  }
+  function fitPDF(){
+    if(!pdfCanvas)return;
+    // At 100%, fit to the available width; higher zoom scrolls horizontally.
+    const width=Math.max(120,(view.clientWidth||720)-24)*zoomScale();
+    pdfCanvas.style.width=Math.round(width)+"px";
+  }
+  async function renderPDFPage(number,opId=epoch){
+    if(!pdf||number<1||number>pdf.numPages)return;
+    const current=pdf,attempt=++pdfRenderId;
+    if(pdfRender){try{pdfRender.cancel();}catch(_){}pdfRender=null;}
+    pdfPage=number;pdfCanvas=null;
+    pageInfo.textContent="Page "+number+" of "+current.numPages;
+    prev.disabled=number<=1;next.disabled=number>=current.numPages;
+    view.replaceChildren(node("p","Rendering page "+number+"…","diego-empty muted"));
+    const stillCurrent=()=>opId===epoch&&current===pdf&&attempt===pdfRenderId;
+    try{
+      const page=await current.getPage(number);if(!stillCurrent())return;
+      const base=page.getViewport({scale:1}),viewport=page.getViewport({scale:pdfRenderScale(base)});
+      const canvas=node("canvas","","diego-pdf-page");
+      canvas.width=Math.max(1,Math.floor(viewport.width));canvas.height=Math.max(1,Math.floor(viewport.height));
+      canvas.setAttribute("role","img");canvas.setAttribute("aria-label","PDF page "+number+" of "+current.numPages);
+      const context=canvas.getContext("2d",{alpha:false});if(!context)throw Error("Canvas unavailable.");
+      const task=page.render({canvasContext:context,viewport,background:"white"});
+      pdfRender=task;await task.promise;if(!stillCurrent())return;
+      pdfRender=null;pdfCanvas=canvas;view.replaceChildren(canvas);fitPDF();
+      view.scrollTop=0;view.scrollLeft=0;
+    }catch(e){
+      if(stillCurrent()){pdfRender=null;view.replaceChildren(node("p","This PDF page could not be displayed. Try another page or Open original in Google Drive.","diego-empty"));}
+    }
+  }
+  async function openPDF(bytes,op){
+    const pdfjs=await loadPDF();if(!valid(op))return;
+    const loading=pdfjs.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,enableXfa:false});
+    pdfLoading=loading;
+    const documentPDF=await loading.promise;if(!valid(op)||pdfLoading!==loading)return;
+    pdf=documentPDF;prev.textContent="Previous page";next.textContent="Next page";hide(tools,false);
+    notice("Extracting lesson text…");
+    // Render page one immediately; text extraction runs separately with a bounded
+    // page count, without preventing scanned PDFs from being read visually.
+    const firstPage=renderPDFPage(1,op.id);
+    try{
+      if(pdf.numPages>50){notice("PDF preview available. To create a lesson, use a PDF of 50 pages or fewer.");await firstPage;return;}
+      const text=[];
+      for(let n=1;n<=documentPDF.numPages;n++){
+        const page=await documentPDF.getPage(n);if(!valid(op)||pdf!==documentPDF)return;
+        const content=await page.getTextContent();if(!valid(op)||pdf!==documentPDF)return;
+        text.push(content.items.map(x=>(x.str||"")+(x.hasEOL?"\n":" ")).join(""));
+      }
+      docText=text.join("\n\n");
+      importBtn.disabled=!docText.trim();
+      notice(docText.trim()?"Create a lesson from the PDF text.":"Image-only PDF: you can read it here, but creating a lesson requires selectable text (OCR).");
+    }catch(_){if(valid(op)&&pdf===documentPDF)notice("PDF preview available; text extraction is unavailable for this file.");}
+    await firstPage;
+  }
   const columnInput=$("diegoColumns"),allColumns=$("diegoAllColumns"),columnHint=$("diegoColumnHint");
   const columnButtons=new Map();
   let sheetHasText=false;
@@ -143,7 +218,7 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
   function startOperation(){request?.abort();request=new AbortController();return {id:++epoch,signal:request.signal};}
   const valid=op=>op.id===epoch&&!op.signal.aborted;
   function closePreview(){
-    cancelResize();sheetLayouts.clear();columnButtons.clear();sheetHasText=false;
+    cancelResize();closePDF();sheetLayouts.clear();columnButtons.clear();sheetHasText=false;
     if(columnInput){columnInput.value="";columnInput.setAttribute("aria-invalid","false");columnHint.textContent=defaultColumnHint;columnHint.classList.remove("invalid");allColumns.disabled=true;}
     if(resetLayout){hide(resetLayout,true);resetLayout.disabled=true;}
     if(expanded){expanded=false;viewer.classList.remove("diego-expanded");full.textContent="Expand";document.body.classList.remove("diego-view-open");}
@@ -206,7 +281,7 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
     try{const items=await list("trashed = false and "+qstr(folder.id)+" in parents",op.signal);if(!valid(op))return;entries=items;renderEntries();message(items.length+" "+(items.length===1?"item":"items")+" · read-only");}
     catch(e){if(valid(op))message(e.message);}
   }
-  function setZoom(){const table=view.querySelector("table");if(table)table.style.zoom=zoom.value/100;else if(view.firstElementChild)view.firstElementChild.style.zoom=zoom.value/100;}
+  function setZoom(){if(pdf){fitPDF();return;}const table=view.querySelector("table");if(table)table.style.zoom=zoom.value/100;else if(view.firstElementChild)view.firstElementChild.style.zoom=zoom.value/100;}
   function grid({preserveScroll=false}={}){
     if(!sheet)return;
     cancelResize();
@@ -324,10 +399,12 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
       }else if(kind==="Document"||kind==="PDF"||kind==="Image"){
         const bytes=await api("files/"+encodeURIComponent(f.id)+(f.mimeType===DOC?"/export":""),f.mimeType===DOC?{mimeType:"text/plain"}:{alt:"media",supportsAllDrives:"true"},op.signal,true);
         if(!valid(op))return;
-        if(kind==="Image"||kind==="PDF"){
-          const mime=kind==="PDF"?"application/pdf":f.mimeType;blobURL=URL.createObjectURL(new Blob([bytes],{type:mime}));
-          const el=node(kind==="PDF"?"iframe":"img");el.src=blobURL;if(kind==="PDF"){el.title=f.name;el.setAttribute("sandbox","");}else el.alt=f.name;view.replaceChildren(el);
-          if(kind==="PDF"){notice("Use the original for PDFs that your browser cannot preview.");try{const content=await readLessonFile(new File([bytes],f.name.endsWith(".pdf")?f.name:f.name+".pdf",{type:mime}));if(!valid(op))return;docText=content;importBtn.disabled=!docText.trim();notice(docText.trim()?"Create a lesson from the document text.":"No selectable PDF text. Open the original.");}catch(_){if(valid(op))notice("PDF preview available; text extraction is unavailable for this file.");}}
+        if(kind==="PDF"){
+          try{await openPDF(bytes,op);}
+          catch(_){if(valid(op)){closePDF();hide(tools,true);view.replaceChildren(node("p","This PDF could not be opened here. It may be protected, damaged, or the PDF renderer could not load. Use Open original in Google Drive.","diego-empty"));notice("");}}
+        }else if(kind==="Image"){
+          blobURL=URL.createObjectURL(new Blob([bytes],{type:f.mimeType}));
+          const el=node("img");el.src=blobURL;el.alt=f.name;view.replaceChildren(el);
         }else{
           const content=f.mimeType===DOC?new TextDecoder().decode(bytes):await readLessonFile(new File([bytes],f.name,{type:f.mimeType}));
           if(!valid(op))return;docText=content;view.replaceChildren(node("pre",docText,"diego-document"));importBtn.disabled=!docText.trim();notice("Text preview; open the original for the full document layout.");
@@ -361,8 +438,9 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
   $("diegoClosePreview").onclick=()=>{startOperation();closePreview();renderEntries();};
   if(resetLayout)resetLayout.onclick=()=>{if(!sheet)return;cancelResize();sheetLayouts.delete(sheetIndex);grid({preserveScroll:true});};
   zoom.oninput=()=>{cancelResize();setZoom();$("diegoZoomValue").textContent=zoom.value+"%";};
-  prev.onclick=()=>{if(page>0){page--;grid();}};next.onclick=()=>{if(sheet&&(page+1)*100<sheet.maxRow){page++;grid();}};
-  full.onclick=()=>{cancelResize();expanded=!expanded;viewer.classList.toggle("diego-expanded",expanded);document.body.classList.toggle("diego-view-open",expanded);full.textContent=expanded?"Exit expanded view":"Expand";};
+  prev.onclick=()=>{if(pdf){return renderPDFPage(pdfPage-1);}if(page>0){page--;grid();}};next.onclick=()=>{if(pdf){return renderPDFPage(pdfPage+1);}if(sheet&&(page+1)*100<sheet.maxRow){page++;grid();}};
+  full.onclick=()=>{cancelResize();expanded=!expanded;viewer.classList.toggle("diego-expanded",expanded);document.body.classList.toggle("diego-view-open",expanded);full.textContent=expanded?"Exit expanded view":"Expand";if(pdf)fitPDF();};
+  if(globalThis.ResizeObserver){const observer=new ResizeObserver(()=>{if(pdfCanvas)fitPDF();});observer.observe(view);}
   document.addEventListener("keydown",e=>{if(expanded&&e.key==="Escape"){e.preventDefault();full.click();}});
   importBtn.onclick=()=>{
     if(!file)return;
