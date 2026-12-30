@@ -2023,7 +2023,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         <div id="flashResultsPanel" class="card flash-results hidden" aria-live="polite">
           <div class="flash-result-mark" aria-hidden="true">✓</div><h2 id="flashResultTitle">Practice complete</h2><p id="flashResultDetail" class="muted"></p>
           <div class="flash-result-stats"><div><strong id="flashResultKnown">0</strong><span>Remembered</span></div><div><strong id="flashResultMissed">0</strong><span>To review</span></div><div><strong id="flashResultSkipped">0</strong><span>Skipped / unfinished</span></div></div>
-          <div class="flash-result-actions"><button type="button" class="primary" id="reviewMissedBtn">Practise difficult cards</button><button type="button" id="newPracticeBtn">New practice</button></div>
+          <div class="flash-result-actions"><button type="button" class="primary" id="reviewMissedBtn">Practise difficult cards</button><button type="button" id="practiceLastImportBtn" class="hidden" disabled>Practise last import</button><button type="button" id="newPracticeBtn">New practice</button></div>
         </div>
       </div>
       </section>
@@ -3861,7 +3861,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       const next={...vocab},added=[],updated=[],skipped=[];
       for(const row of rows){
         const existing=readerVocabKey(next,row.term);
-        if(existing!==null){const categories=mergeCategories(next[existing].categories,row.categories);if(update&&(next[existing].meaning!==row.meaning||!categoryEqual(next[existing].categories,categories))){next[existing]={...next[existing],meaning:row.meaning,categories};updated.push(existing);}else skipped.push(existing);continue;}
+        if(existing!==null){const categories=mergeCategories(next[existing].categories,row.categories);if(update&&(next[existing].meaning!==row.meaning||!categoryEqual(next[existing].categories,categories))){next[existing]={...next[existing],meaning:row.meaning,categories,importedAt:stamp};updated.push(existing);}else skipped.push(existing);continue;}
         const key=normalize(row.term)||canonicalVocabTerm(row.term);
         if(!key||Object.hasOwn(next,key)){skipped.push(key);continue;}
         Object.defineProperty(next,key,{value:{term:row.term,meaning:row.meaning,status,createdAt:stamp,listAddedAt:stamp,importedAt:stamp,categories:categoryList(row.categories)},enumerable:true,writable:true,configurable:true});added.push(key);
@@ -4043,14 +4043,23 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       importSaving=true;vocabManagementPending=true;let importError="";
       const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","importReverseColumns","importCategory","importCategorySelect","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn","diegoFlashMapping","diegoSuggestBtn"];ids.forEach(id=>importEl(id).disabled=true);if(diegoImportDraft!==null)refreshDiegoPreview();
       try{
-        let result;
+        let result,batchStamp=stamp;
+        const changed=()=>!!(result.added.length||result.updated.length);
         if(owner){
-          await runTransaction(db,async tx=>{const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud vocabulary unavailable.");result=applyImportedVocab(snap.data().vocab||{},rows,target,update,stamp);tx.update(ref,{vocab:result.vocab,vocabCategories:categoryNames(result.vocab,snap.data().vocabCategories||[])});});
+          await runTransaction(db,async tx=>{
+            const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud vocabulary unavailable.");
+            const data=snap.data(),previous=Number(data.lastImportAt)||0;
+            batchStamp=Math.max(stamp,Number.isSafeInteger(previous)?previous+1:stamp);
+            result=applyImportedVocab(data.vocab||{},rows,target,update,batchStamp);
+            tx.update(ref,{vocab:result.vocab,vocabCategories:categoryNames(result.vocab,data.vocabCategories||[]),...(changed()?{lastImportAt:batchStamp}:{})});
+          });
           if((currentUser?.uid||null)!==owner)return;
           const next={...state.vocab};for(const k of [...result.added,...result.updated])Object.defineProperty(next,k,{value:result.vocab[k],writable:true,enumerable:true,configurable:true});
-          state={...state,vocab:next,vocabCategories:categoryNames(next)};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+          state={...state,vocab:next,vocabCategories:categoryNames(next),...(changed()?{lastImportAt:batchStamp}:{})};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
         }else{
-          result=applyImportedVocab(state.vocab||{},rows,target,update,stamp);const next={...state,vocab:result.vocab,vocabCategories:categoryNames(result.vocab)};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+          const previous=Number(state.lastImportAt)||0;batchStamp=Math.max(stamp,Number.isSafeInteger(previous)?previous+1:stamp);
+          result=applyImportedVocab(state.vocab||{},rows,target,update,batchStamp);
+          const next={...state,vocab:result.vocab,vocabCategories:categoryNames(result.vocab),...(changed()?{lastImportAt:batchStamp}:{})};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
         }
         const message=result.added.length+" added · "+result.updated.length+" updated · "+result.skipped.length+" skipped.";
         if(diegoImportSource){diegoImportSource=null;diegoImportDraft=null;importEl("diegoFlashMapping").classList.add("hidden");importEl("diegoFlashSuggestions").classList.add("hidden");}
@@ -4067,8 +4076,16 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     importEl("cancelImportWordsBtn").onclick=()=>{if(!importSaving){importVersion++;importEl("importWordsDialog").close();}};
     importEl("importWordsDialog").addEventListener("cancel",e=>{if(importSaving)e.preventDefault();else importVersion++;});
 
-    // Old imports share their creation timestamp; future imports also carry an explicit batch timestamp.
-    function latestImportKeys(vocab=state.vocab){
+    // A saved batch marker keeps the latest import exact even when its cards are
+    // deleted later. Older accounts fall back to the existing timestamp grouping.
+    function latestImportKeys(vocab=state.vocab,lastImportAt=vocab===state.vocab?state.lastImportAt:null){
+      const marked=Number(lastImportAt);
+      if(Number.isFinite(marked)&&marked>0){
+        // A still-open older app version may have imported a newer batch without
+        // writing lastImportAt. Prefer that explicit newer timestamp if present.
+        const entries=Object.entries(vocab||{}),stamp=entries.reduce((max,[,entry])=>Math.max(max,Number(entry?.importedAt)||0),marked);
+        return entries.filter(([,entry])=>Number(entry?.importedAt)===stamp).map(([key])=>key);
+      }
       const groups=new Map();
       for(const [key,entry] of Object.entries(vocab||{})){
         const stamp=Number(entry?.importedAt||entry?.createdAt);
@@ -4137,6 +4154,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         // preserves different translations and combines both category lists.
         const destination=row.mergeKey?vocab[row.mergeKey]:null;
         const merged=destination?{...entry,...destination,term:row.mergeTerm,meaning:row.mergedMeaning,categories:mergeCategories(destination.categories,entry.categories),activityKey:destination.activityKey||row.mergeKey}:{...entry,term:row.meaning,meaning:row.term,activityKey:entry.activityKey||row.oldKey};
+        if(destination){const importStamp=Math.max(Number(entry.importedAt)||0,Number(destination.importedAt)||0);if(importStamp>0)merged.importedAt=importStamp;}
         Object.defineProperty(next,row.newKey,{value:merged,enumerable:true,writable:true,configurable:true});
       }
       return {vocab:next,plan};
@@ -4559,6 +4577,17 @@ function vocabBuckets(filter="all") {
       });
       return {cards,index:0,initialCount:cards.length};
     }
+    function latestImportBuckets(){
+      const keys=new Set(latestImportKeys()),all=vocabBuckets("all");
+      return {known:all.known.filter(([key])=>keys.has(key)),learning:all.learning.filter(([key])=>keys.has(key))};
+    }
+    function updateLastImportPracticeButton(){
+      const button=document.getElementById("practiceLastImportBtn"),buckets=latestImportBuckets(),count=buckets.known.length+buckets.learning.length;
+      button.classList.toggle("hidden",!count);
+      button.disabled=!count||!authReady||(!!currentUser&&!cloudReady)||flashRatingPending||vocabManagementPending||!!flashSession;
+      button.textContent="Practise last import ("+count+")";
+      button.title="Practise words and phrases from your most recent import";
+    }
     function refreshFlashSetup(){
       fillCategoryFilter("flashCategory");const p=readFlashSettings(),buckets=vocabBuckets(p.category);
       const counts={learning:buckets.learning.length,known:buckets.known.length};
@@ -4888,6 +4917,7 @@ function vocabBuckets(filter="all") {
           document.getElementById("flashResultTitle").textContent=r.skipped?"Practice summary":"Practice complete";
           document.getElementById("flashResultDetail").textContent=r.firstPass+" of "+r.total+" remembered on the first attempt.";
           document.getElementById("reviewMissedBtn").classList.toggle("hidden",!r.difficult.some(c=>state.vocab?.[c.key]));
+          updateLastImportPracticeButton();
         }else refreshFlashSetup();
         saveFlashSession();return;
       }
@@ -4939,6 +4969,16 @@ function vocabBuckets(filter="all") {
     document.getElementById("prevCardBtn").onclick=()=>moveFlashCard(-1);document.getElementById("nextCardBtn").onclick=()=>moveFlashCard(1);
     document.getElementById("retryFlashBtn").onclick=()=>rateFlashCard("retry");document.getElementById("correctFlashBtn").onclick=()=>rateFlashCard("correct");
     document.getElementById("newPracticeBtn").onclick=()=>{flashResults=null;renderFlashcard();};
+    document.getElementById("practiceLastImportBtn").onclick=()=>{
+      if(!flashResults||flashSession||flashRatingPending||vocabBusy())return;
+      // Include every word in the last batch, across statuses and categories,
+      // without applying smart due dates, ratios or a normal session-size limit.
+      const p={...readFlashSettings(),mode:"mixed",amount:"all",category:"all"};
+      const next=makeFlashSession(p,latestImportBuckets());
+      if(!next.cards.length){updateLastImportPracticeButton();return;}
+      flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;
+      renderFlashcard();speakFlashFace();document.getElementById("activeCard")?.focus();
+    };
     document.getElementById("reviewMissedBtn").onclick=()=>{
       if(!flashResults||vocabManagementPending)return;
       const cards=flashResults.difficult.filter(c=>Object.hasOwn(state.vocab||{},c.key)).map(c=>({...c,result:null,repeat:false,flipped:false}));
