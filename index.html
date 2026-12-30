@@ -1485,6 +1485,28 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 .library-tabs button:hover:not(.active),.practice-tabs button:not(.active):hover{background:#D5E0E6;color:#192C39}
 .read-chart-col b{font-size:.7rem;color:var(--muted);font-weight:600}
 
+
+/* The Lola method: an on-demand reading-first learning cycle. */
+#learningJourney{width:min(560px,calc(100% - 28px));background:#fff;border:1px solid var(--border);overflow:auto;padding:24px;color:#192C39;box-shadow:0 20px 70px #192C3933}
+#learningJourney::backdrop{background:#192C3977}
+#learningJourney .guide-dialog-heading{margin-bottom:12px}
+#learningJourney .guide-dialog-heading button{background:#EFF3F5;color:#192C39}
+.philosophy-intro h3{margin:0 0 6px;font-size:1.4rem;letter-spacing:-.035em;color:#B52D40}
+.philosophy-intro p{margin:0 0 18px;font-size:.9rem;line-height:1.55;color:#526572}
+#learningJourney .philosophy-flow{display:grid;grid-template-columns:1fr;gap:23px;list-style:none;padding:0;margin:0}
+#learningJourney .philosophy-flow li{position:relative;min-width:0}
+#learningJourney .philosophy-flow li:not(:last-child)::after{content:"";display:block;position:absolute;top:auto;bottom:-18px;left:50%;right:auto;width:8px;height:8px;border:solid #B52D40;border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+#learningJourney .philosophy-flow button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 12px;text-align:left;padding:10px 13px;border:1px solid var(--border);border-radius:11px;background:#fff;color:#192C39;box-shadow:none;white-space:normal}
+#learningJourney .philosophy-flow .journey-icon{display:grid;place-items:center;grid-row:1/3;width:40px;height:40px;border-radius:9px;background:#EAF0F4;color:#192C39}
+#learningJourney .philosophy-flow .journey-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
+#learningJourney .philosophy-flow strong{grid-column:2;font-size:.98rem;line-height:1.3;font-weight:700}
+#learningJourney .philosophy-flow button>span:last-child{grid-column:2;font-size:.8rem;color:#526572;line-height:1.35}
+#learningJourney .philosophy-flow button:hover{background:#F4F7F8;border-color:#A9BBC6}
+#learningJourney .philosophy-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+#learningJourney .philosophy-footer p{margin:0;font-size:.8rem;font-weight:600;color:#526572}
+#learningJourney .philosophy-footer button{padding:7px 10px;font-size:.8rem;color:#B52D40;background:transparent;border:1px solid var(--border);white-space:nowrap}
+@media(max-width:480px){#learningJourney{padding:17px;max-height:calc(100dvh - 24px)}#learningJourney .philosophy-flow button{padding:10px;gap:3px 9px}#learningJourney .philosophy-footer{flex-wrap:wrap}}
+
 </style>
 </head>
 <body>
@@ -1576,27 +1598,18 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 
   <dialog id="learningJourney" class="learning-guide-dialog" aria-labelledby="learningGuideTitle">
     <div class="guide-dialog-heading">
-      <h2 id="learningGuideTitle">How to learn with Lola</h2>
+      <h2 id="learningGuideTitle">The Lola method</h2>
       <button type="button" id="closeLearningGuide" aria-label="Close learning guide" autofocus>×</button>
     </div>
-        <ol class="journey-steps" aria-label="Learning steps">
-          <li><button type="button" data-journey-go="library">
-            <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 4 15-4 1z"/></svg></span>
-            <strong>Create or select a lesson</strong><span>Import or choose a saved lesson.</span>
-          </button></li>
-          <li><button type="button" data-journey-go="reader">
-            <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span>
-            <strong>Read and save words</strong><span>Read and mark words Know or Don't Know.</span>
-          </button></li>
-          <li><button type="button" data-journey-go="flashcards">
-            <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span>
-            <strong>Practise vocabulary</strong><span>Review your saved words with flashcards.</span>
-          </button></li>
-          <li><button type="button" data-journey-go="progress">
-            <span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg></span>
-            <strong>View My Progress</strong><span>Track your activity and consistency.</span>
-          </button></li>
-        </ol>
+    <div class="philosophy-intro"><h3>Read a little. Learn every day.</h3><p>Lola is built around regular reading. Meeting the same words, phrases and grammar in meaningful contexts helps them become familiar over time. Flashcards reinforce what you discover; consistency matters more than finishing a lesson.</p></div>
+    <ol class="journey-steps philosophy-flow" aria-label="The Lola learning cycle">
+          <li><button type="button" data-journey-go="library"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span><strong>Read</strong><span>Choose a lesson or import something you want to read.</span></button></li>
+          <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8-7 7-8-8zM6 10l-3 3v5h5l3-3M3 21h12"/></svg></span><strong>Recognise words and phrases</strong><span>Notice vocabulary and grammar in context.</span></button></li>
+          <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><strong>Save unfamiliar vocabulary</strong><span>Tap a word or select a phrase and mark it Don’t Know.</span></button></li>
+          <li><button type="button" data-journey-go="flashcards"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span><strong>Practise and reinforce</strong><span>Review your saved words with flashcards.</span></button></li>
+          <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H5l3-3M5 7l3 3M4 17h15l-3-3M19 17l-3 3M20 7v4M4 17v-4"/></svg></span><strong>Read again tomorrow</strong><span>Build a daily habit, even if you only read a little.</span></button></li>
+    </ol>
+    <div class="philosophy-footer"><p>Small steps, repeated daily, add up.</p><button type="button" data-journey-go="progress">View My Progress <span aria-hidden="true">↗</span></button></div>
   </dialog>
   <dialog id="goalSettingsDialog" aria-labelledby="goalDialogTitle">
     <h2 id="goalDialogTitle">Edit daily goals</h2>
