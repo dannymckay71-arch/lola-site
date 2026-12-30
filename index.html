@@ -1538,6 +1538,19 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 #flashSetup #flashSessionSummary:not(.hidden){margin-bottom:15px}
 @media(max-width:650px){#flashSetup{padding:16px}.practice-ready{padding:15px;grid-template-columns:44px 1fr;gap:12px}.practice-ready-icon{width:44px;height:44px}.practice-ready-icon svg{width:35px;height:35px}.practice-ready-main h3{font-size:1.2rem}.practice-ready-action{flex-direction:column;align-items:stretch;gap:10px}#flashSetup .practice-ready-action .flash-start{width:100%}.practice-customise-body{padding:12px}.practice-customise>summary{padding:12px}.practice-customise-footer #practiceResetBtn{padding:5px}.practice-customise-footer #practiceDoneBtn{min-width:72px}}
 
+
+/* Use the same grid tracks and gutters for both dashboard rows. */
+#tab-home{--dashboard-gap:14px;--dashboard-columns:repeat(2,minmax(0,1fr))}
+#tab-home .dash-stats,#tab-home .dashboard-today{display:grid;grid-template-columns:var(--dashboard-columns);gap:var(--dashboard-gap)}
+#tab-home .dash-stats{margin-bottom:var(--dashboard-gap)}
+#tab-home .dashboard-today{align-items:stretch}
+#tab-home .dashboard-today .dash-panel{min-width:0}
+#tab-home .dashboard-today .dash-panel-heading{min-height:32px;margin-bottom:15px}
+#tab-home .dashboard-today .dash-panel-heading h2{margin:0}
+#tab-home .dash-stat:nth-child(1)::after{content:"↗";position:absolute;right:18px;top:17px;font-size:1.15rem;color:currentColor;opacity:.7}
+@media(max-width:900px){#tab-home .dashboard-today{grid-template-columns:1fr}#tab-home{--dashboard-gap:12px}}
+@media(max-width:650px){#tab-home .dash-stat:nth-child(1)::after{display:none}#tab-home .dashboard-today .dash-panel-heading{min-height:30px}}
+
 </style>
 </head>
 <body>
