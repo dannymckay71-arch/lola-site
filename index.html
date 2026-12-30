@@ -1395,6 +1395,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .flash-tap-hint{font-size:.75rem;font-weight:450;color:#81807e}
 .flash-new #flashFeedback{font-size:.88rem;text-align:center;margin:8px 0;min-height:0}.flash-new #flashFeedback:empty{display:none}
 .flash-new .flash-rating{margin-top:16px;gap:10px}.flash-new .flash-rating button{border-radius:11px;min-height:62px;padding:10px 12px}
+.flash-new .flash-rating button[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:2px}
 .flash-new .flash-navigation{margin-top:9px;justify-content:space-between}.flash-new .flash-navigation button{font-size:.85rem;min-height:36px;background:transparent;border-color:transparent}
 .flash-shortcuts{text-align:center;font-size:.71rem;margin:8px 0 0}
 .flash-results{text-align:center;padding:30px 20px}.flash-result-mark{margin:auto auto 12px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:#e2efe6;color:#24684e;font-size:1.9rem}
@@ -2006,8 +2007,8 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
           </span></button></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p><div id="flashExample" class="flash-example hidden"></div>
           <div class="flash-rating" id="flashRating">
-            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>Don't Know</strong><span>Review again</span></button>
-            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Continue</span></button>
+            <button type="button" id="retryFlashBtn" class="flash-recall-missed" aria-pressed="false"><strong>Don't Know</strong><span>Review again</span></button>
+            <button type="button" id="correctFlashBtn" class="flash-recall-known" aria-pressed="false"><strong>Know</strong><span>Continue</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">← Previous</button><button type="button" id="nextCardBtn">Skip →</button></div>
           <p class="flash-shortcuts muted">Space: flip · 1: Don't Know · 2: Know · ← →: navigate</p>
@@ -4839,7 +4840,7 @@ function vocabBuckets(filter="all") {
         if(!saved||!Array.isArray(saved.cards)||!saved.cards.length)return;
         const originalIndex=Math.max(0,Math.min(saved.cards.length-1,Number(saved.index)||0));
         const valid=c=>c&&typeof c.key==="string"&&Object.hasOwn(state.vocab||{},c.key)&&FLASH_DIRECTIONS.includes(c.direction);
-        const cards=saved.cards.filter(valid).map(c=>({key:c.key,direction:c.direction,result:["correct","retry","skipped"].includes(c.result)?c.result:null,repeat:!!c.repeat,flipped:!!c.flipped}));
+        const cards=saved.cards.filter(valid).map(c=>({key:c.key,direction:c.direction,result:["correct","retry","skipped"].includes(c.result)?c.result:null,repeat:!!c.repeat,flipped:!!c.flipped,...(validRecallRating(c.rating)?{rating:c.rating}:{})}));
         if(!cards.length)return;
         const index=Math.min(cards.length-1,saved.cards.slice(0,originalIndex).filter(valid).length);
         flashSession={cards,index,initialCount:cards.filter(c=>!c.repeat).length};flashPaused=true;
@@ -4877,38 +4878,105 @@ function vocabBuckets(filter="all") {
       if(i>=flashSession.cards.length){finishFlashSession();return;}
       flashSession.index=Math.max(0,i);flashSession.cards[flashSession.index].flipped=false;flashRatingError="";renderFlashcard();speakFlashFace();
     }
-    async function saveRecallReview(key,direction,result,owner){
-      const now=Date.now();let committed;
+    function recallSnapshot(entry){
+      // Only scheduling fields, never vocabulary text or categories.
+      return {status:entry.status??null,listAddedAt:entry.listAddedAt??null,
+        review:Object.fromEntries(FLASH_DIRECTIONS.filter(d=>entry.flashReview?.[d]).map(d=>[d,reviewFor(entry,d)]))};
+    }
+    function validRecallRating(r){
+      return !!r&&Number.isFinite(r.at)&&r.at>0&&Number.isSafeInteger(r.order)&&r.order>0&&
+        [r.before,r.after].every(s=>s&&s.review&&typeof s.review==="object"&&Object.hasOwn(s,"status")&&Object.hasOwn(s,"listAddedAt"));
+    }
+    function applyRecallSnapshot(entry,snapshot){
+      const next={...entry,flashReview:{...(entry.flashReview||{})}};
+      for(const field of ["status","listAddedAt"]){if(snapshot[field]==null)delete next[field];else next[field]=snapshot[field];}
+      for(const direction of FLASH_DIRECTIONS){
+        if(Object.hasOwn(snapshot.review,direction))next.flashReview[direction]=snapshot.review[direction];
+        else delete next.flashReview[direction];
+      }
+      if(!Object.keys(next.flashReview).length)delete next.flashReview;
+      return next;
+    }
+    function planRecallRating(entry,session,item,result,now){
+      const prior=item.result==="retry"||item.result==="correct";
+      const order=Math.max(0,...session.cards.map(c=>validRecallRating(c.rating)?c.rating.order:0))+1;
+      const record=(card,base,answer,at,sequence)=>{
+        const next=scheduleRecall(base,card.direction,answer,at);
+        return {next,update:{card,rating:{at,order:sequence,before:recallSnapshot(base),after:recallSnapshot(next)}}};
+      };
+      if(!prior){
+        const {next,update}=record(item,entry,result,now,order);
+        return {next,updates:[update]};
+      }
+      if(validRecallRating(item.rating)){
+        const later=session.cards.filter(c=>c!==item&&c.key===item.key&&validRecallRating(c.rating)&&c.rating.order>item.rating.order).sort((a,b)=>a.rating.order-b.rating.order);
+        const last=(later.at(-1)||item).rating;
+        // Don't overwrite reviews or classifications that changed outside this session.
+        if(JSON.stringify(recallSnapshot(entry))!==JSON.stringify(last.after))return {next:entry,updates:[]};
+        let base=applyRecallSnapshot(entry,item.rating.before);
+        const updates=[];
+        for(const card of [item,...later]){
+          const replacement=record(card,base,card===item?result:card.result,card.rating.at,card.rating.order);
+          base=replacement.next;updates.push(replacement.update);
+        }
+        return {next:base,updates};
+      }
+      // Sessions paused before this release lack the original pre-answer snapshot.
+      // Correct the most recent answer in place using its original review date;
+      // a later completed repeat or newer review must not be overwritten.
+      const later=session.cards.slice(session.cards.indexOf(item)+1).some(c=>c.key===item.key&&(c.result==="retry"||c.result==="correct"));
+      const previous=reviewFor(entry,item.direction);
+      if(later||(previous.lastAt&&((previous.streak>0)!==(item.result==="correct"))))return {next:entry,updates:[]};
+      const at=previous.lastAt||now;
+      let base=entry;
+      if(item.result==="retry"&&previous.lapses>0){
+        base={...entry,flashReview:{...entry.flashReview,[item.direction]:{...previous,lapses:previous.lapses-1}}};
+      }
+      const replacement=record(item,base,result,at,order);
+      return {next:replacement.next,updates:[replacement.update]};
+    }
+    async function saveRecallReview(session,item,result,owner){
+      const key=item.key,now=Date.now();let committed,updates=[];
+      const grade=entry=>{const plan=planRecallRating(entry,session,item,result,now);committed=plan.next;updates=plan.updates;return plan.next;};
       if(owner){
         await runTransaction(db,async tx=>{
           const ref=doc(db,"users",owner),snap=await tx.get(ref),vocab=snap.exists()?snap.data().vocab:null;
           if(!vocab?.[key])throw Error("This word is no longer in your vocabulary.");
-          committed=scheduleRecall(vocab[key],direction,result,now);
-          tx.update(ref,{vocab:{...vocab,[key]:committed}});
+          const next=grade(vocab[key]);
+          if(next!==vocab[key])tx.update(ref,{vocab:{...vocab,[key]:next}});
         });
-        if((currentUser?.uid||null)!==owner)return;
+        if((currentUser?.uid||null)!==owner)return [];
         const local=state.vocab?.[key];
-        if(local&&committed){const nextEntry={...local,status:committed.status,flashReview:committed.flashReview};if(committed.listAddedAt!=null)nextEntry.listAddedAt=committed.listAddedAt;if(committed.createdAt!=null)nextEntry.createdAt=committed.createdAt;state={...state,vocab:{...state.vocab,[key]:nextEntry}};}
+        if(local&&committed){state={...state,vocab:{...state.vocab,[key]:applyRecallSnapshot(local,recallSnapshot(committed))}};}
         try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
       }else{
         const latest=state.vocab?.[key];if(!latest)throw Error("This word is no longer in your vocabulary.");
-        committed=scheduleRecall(latest,direction,result,now);
-        const next={...state,vocab:{...state.vocab,[key]:committed}};
+        const next={...state,vocab:{...state.vocab,[key]:grade(latest)}};
         localStorage.setItem("lola_state",JSON.stringify(next));state=next;
       }
+      return updates;
     }
     async function rateFlashCard(result){
       if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending||!["retry","correct"].includes(result))return;
       const session=flashSession,item=session.cards[session.index],owner=currentUser?.uid||null;
-      if(!item||(item.result&&item.result!=="skipped")||!state.vocab?.[item.key])return;
+      if(!item||!state.vocab?.[item.key])return;
+      // Choosing the same answer simply continues; no second review or daily-goal credit.
+      if(item.result===result){moveFlashCard(1);document.getElementById("activeCard")?.focus();return;}
+      const wasRated=item.result==="retry"||item.result==="correct";
       flashRatingPending=true;flashRatingError="";renderFlashcard();let saved=false;
       try{
-        await saveRecallReview(item.key,item.direction,result,owner);
+        const updates=await saveRecallReview(session,item,result,owner);
         if(flashSession!==session||(currentUser?.uid||null)!==owner)return;
         item.result=result;
-        recordActivity("cards",state.vocab[item.key]?.activityKey||item.key,owner);
-        // Only one additional attempt per initial card; the session cannot grow forever.
-        if(result==="retry"&&!item.repeat&&state.vocab?.[item.key]&&!session.cards.some(c=>c.repeat&&c.key===item.key&&c.direction===item.direction))session.cards.push({key:item.key,direction:item.direction,result:null,repeat:true,flipped:false});
+        for(const update of updates)update.card.rating=update.rating;
+        if(!wasRated)recordActivity("cards",state.vocab[item.key]?.activityKey||item.key,owner);
+        // Only one extra attempt. Cancel an unattempted repeat after correcting a miss.
+        const sameRepeat=c=>c.repeat&&c.key===item.key&&c.direction===item.direction;
+        if(!item.repeat){
+          if(result==="retry"&&state.vocab?.[item.key]&&!session.cards.some(sameRepeat))session.cards.push({key:item.key,direction:item.direction,result:null,repeat:true,flipped:false});
+          if(result==="correct")session.cards=session.cards.filter(c=>!sameRepeat(c)||c.result==="retry"||c.result==="correct");
+          session.index=session.cards.indexOf(item);
+        }
         renderReader();renderVocab();renderDashboard();saved=true;
       }catch(error){if(flashSession===session)flashRatingError="Could not save your answer. Please try again.";console.warn("Flashcard response not saved",error);}
       finally{flashRatingPending=false;if(saved&&flashSession===session){moveFlashCard(1);document.getElementById("activeCard")?.focus();}else renderFlashcard();}
@@ -4954,11 +5022,14 @@ function vocabBuckets(filter="all") {
       document.getElementById("flashFrontFace").setAttribute("aria-hidden",String(!!item.flipped));document.getElementById("flashBackFace").setAttribute("aria-hidden",String(!item.flipped));
       card.setAttribute("aria-label",(item.flipped?backLang+": "+back:frontLang+": "+front)+". Flip flashcard");card.setAttribute("aria-pressed",String(!!item.flipped));
       const rated=item.result==="retry"||item.result==="correct",busy=flashRatingPending||vocabManagementPending;
-      document.getElementById("flashFeedback").textContent=flashRatingError||(busy?"Saving…":rated?(item.result==="correct"?"Remembered.":"Added for review."):"");
-      // Keep both recall actions visible on either face. A saved rating cannot be counted twice.
+      document.getElementById("flashFeedback").textContent=flashRatingError||(busy?"Saving…":rated?(item.result==="correct"?"Previous answer: Know":"Previous answer: Don't Know"):"");
+      // Both actions stay active on revisited cards; the selected answer is indicated.
       card.disabled=busy;
       refreshFlashAudio();
-      document.getElementById("retryFlashBtn").disabled=busy||rated;document.getElementById("correctFlashBtn").disabled=busy||rated;
+      const retryButton=document.getElementById("retryFlashBtn"),knownButton=document.getElementById("correctFlashBtn");
+      retryButton.disabled=knownButton.disabled=busy;
+      retryButton.setAttribute("aria-pressed",String(item.result==="retry"));
+      knownButton.setAttribute("aria-pressed",String(item.result==="correct"));
       document.getElementById("prevCardBtn").disabled=busy||flashSession.index===0;document.getElementById("nextCardBtn").disabled=busy;
       document.getElementById("pausePracticeBtn").disabled=document.getElementById("endPracticeBtn").disabled=busy;
       const edit=document.getElementById("editCardBtn"),del=document.getElementById("deleteCardBtn"),swap=document.getElementById("swapCardBtn"),add=document.getElementById("addCardCategoryBtn");
