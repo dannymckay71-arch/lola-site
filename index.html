@@ -1305,7 +1305,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #tab-reader.hidden #readingTimer{display:none!important}
 .import-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .import-heading h2{margin:0}.flash-setup .import-heading{justify-content:flex-end}
-.flash-face-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
 .flash-speed{display:flex;align-items:center;gap:10px;max-width:340px;margin:0 auto 14px;font-size:.85rem;color:var(--muted)}
 .flash-speed label{font-weight:600;white-space:nowrap}
 .flash-speed input[type=range]{flex:1;min-width:0;accent-color:var(--accent);margin:0;padding:0;cursor:pointer}
@@ -1394,9 +1393,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .flash-card-face .flash-language{text-transform:uppercase;letter-spacing:.10em;font-size:.74rem;font-weight:650;color:#72716f;align-self:flex-start}
 .flash-card-face .term{font-size:clamp(1.65rem,4vw,2.65rem);font-weight:680;letter-spacing:-.035em;white-space:pre-wrap;line-height:1.22;max-width:100%;overflow-wrap:anywhere}
 .flash-tap-hint{font-size:.75rem;font-weight:450;color:#81807e}
-.flash-new .flash-face-tools{margin:17px 0 8px}.flash-new #flipFlashBtn{min-width:180px}
-.flash-new #flashFeedback{font-size:.88rem;text-align:center;margin:8px 0;min-height:0}
-.flash-new .flash-rating{margin-top:10px;gap:10px}.flash-new .flash-rating button{border-radius:11px;min-height:62px;padding:10px 12px}
+.flash-new #flashFeedback{font-size:.88rem;text-align:center;margin:8px 0;min-height:0}.flash-new #flashFeedback:empty{display:none}
+.flash-new .flash-rating{margin-top:16px;gap:10px}.flash-new .flash-rating button{border-radius:11px;min-height:62px;padding:10px 12px}
 .flash-new .flash-navigation{margin-top:9px;justify-content:space-between}.flash-new .flash-navigation button{font-size:.85rem;min-height:36px;background:transparent;border-color:transparent}
 .flash-shortcuts{text-align:center;font-size:.71rem;margin:8px 0 0}
 .flash-results{text-align:center;padding:30px 20px}.flash-result-mark{margin:auto auto 12px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:#e2efe6;color:#24684e;font-size:1.9rem}
@@ -2006,9 +2004,8 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
             <span class="flash-card-face flash-card-front" id="flashFrontFace"><span class="flash-language" id="flashFrontLang"></span><span class="term" id="flashFrontText"></span><span class="flash-tap-hint">Tap to flip</span></span>
             <span class="flash-card-face flash-card-back" id="flashBackFace" aria-hidden="true"><span class="flash-language" id="flashBackLang"></span><span class="term" id="flashBackText"></span><span class="flash-tap-hint">Tap to flip back</span></span>
           </span></button></div>
-          <div class="flash-face-tools"><button type="button" id="flipFlashBtn" class="primary">↻ Flip card</button></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p><div id="flashExample" class="flash-example hidden"></div>
-          <div class="flash-rating hidden" id="flashRating">
+          <div class="flash-rating" id="flashRating">
             <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>Don't Know</strong><span>Review again</span></button>
             <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Continue</span></button>
           </div>
@@ -4853,7 +4850,6 @@ function vocabBuckets(filter="all") {
       const item=flashSession.cards[flashSession.index];if(!item)return;
       item.flipped=!item.flipped;renderFlashcard();speakFlashFace();
     }
-    document.getElementById("flipFlashBtn").onclick=flipCurrentFlashcard;
     document.getElementById("activeCard").onclick=flipCurrentFlashcard;
     document.getElementById("flashSpeakBtn").onclick=speakFlashFace;
     document.getElementById("flashMuteBtn").onclick=()=>{flashMuted=!flashMuted;try{localStorage.setItem("lola_flash_muted",flashMuted?"1":"0");}catch(_){}if(flashMuted)cancelFlashSpeech();refreshFlashAudio();};
@@ -4904,7 +4900,7 @@ function vocabBuckets(filter="all") {
     async function rateFlashCard(result){
       if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending||!["retry","correct"].includes(result))return;
       const session=flashSession,item=session.cards[session.index],owner=currentUser?.uid||null;
-      if(!item||!item.flipped||(item.result&&item.result!=="skipped")||!state.vocab?.[item.key])return;
+      if(!item||(item.result&&item.result!=="skipped")||!state.vocab?.[item.key])return;
       flashRatingPending=true;flashRatingError="";renderFlashcard();let saved=false;
       try{
         await saveRecallReview(item.key,item.direction,result,owner);
@@ -4959,11 +4955,10 @@ function vocabBuckets(filter="all") {
       card.setAttribute("aria-label",(item.flipped?backLang+": "+back:frontLang+": "+front)+". Flip flashcard");card.setAttribute("aria-pressed",String(!!item.flipped));
       const rated=item.result==="retry"||item.result==="correct",busy=flashRatingPending||vocabManagementPending;
       document.getElementById("flashFeedback").textContent=flashRatingError||(busy?"Saving…":rated?(item.result==="correct"?"Remembered.":"Added for review."):"");
-      document.getElementById("flashRating").classList.toggle("hidden",!item.flipped||rated);
-      document.getElementById("flipFlashBtn").classList.toggle("hidden",!!item.flipped&&!rated);
-      document.getElementById("flipFlashBtn").disabled=busy;card.disabled=busy;document.getElementById("flipFlashBtn").textContent=item.flipped?"↻ Flip back":"↻ Flip card";
+      // Keep both recall actions visible on either face. A saved rating cannot be counted twice.
+      card.disabled=busy;
       refreshFlashAudio();
-      document.getElementById("retryFlashBtn").disabled=busy||rated||!item.flipped;document.getElementById("correctFlashBtn").disabled=busy||rated||!item.flipped;
+      document.getElementById("retryFlashBtn").disabled=busy||rated;document.getElementById("correctFlashBtn").disabled=busy||rated;
       document.getElementById("prevCardBtn").disabled=busy||flashSession.index===0;document.getElementById("nextCardBtn").disabled=busy;
       document.getElementById("pausePracticeBtn").disabled=document.getElementById("endPracticeBtn").disabled=busy;
       const edit=document.getElementById("editCardBtn"),del=document.getElementById("deleteCardBtn"),swap=document.getElementById("swapCardBtn"),add=document.getElementById("addCardCategoryBtn");
