@@ -1616,6 +1616,19 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 .diego-grid th,.diego-grid td{border-bottom:1px solid #d8dce3;border-right:1px solid #d8dce3;padding:5px 7px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;vertical-align:top;min-width:0;box-sizing:border-box}
 .diego-grid th{background:#edf2f8;color:#526073;font-size:11px;text-align:center;font-weight:600}
 .diego-grid thead th{position:sticky;top:0;z-index:2}.diego-grid tbody th{position:sticky;left:0;z-index:1;min-width:40px}.diego-grid thead th:first-child{left:0;z-index:3}
+.diego-nav-divider{height:1px;background:rgba(191,219,254,.24);margin:10px 12px 7px;flex:none}
+.diego-view-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#diegoResetLayout{font-size:.78rem;min-height:32px;padding:5px 9px;white-space:nowrap}
+.diego-grid tbody th{padding:3px 7px;line-height:14px}
+.diego-cell-content{display:block;min-width:0;white-space:inherit;overflow-wrap:anywhere}
+.diego-resize-handle{display:block;position:absolute;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none;background:transparent;outline:none}
+.diego-resize-column{top:0;right:0;bottom:0;width:10px;cursor:col-resize}
+.diego-resize-row{left:0;right:0;bottom:0;height:9px;cursor:row-resize}
+.diego-resize-handle:hover,.diego-resize-handle:focus-visible{background:#2563eb99;outline:2px solid #2563eb;outline-offset:-2px}
+.diego-resizing-column,.diego-resizing-column *{cursor:col-resize!important;user-select:none!important;-webkit-user-select:none!important}
+.diego-resizing-row,.diego-resizing-row *{cursor:row-resize!important;user-select:none!important;-webkit-user-select:none!important}
+@media(pointer:coarse){.diego-resize-column{width:14px}.diego-resize-row{height:12px}}
+
 .diego-document{white-space:pre-wrap;line-height:1.65;padding:16px;margin:0;color:var(--text);font:inherit}
 .diego-preview iframe{display:block;width:100%;height:58vh;border:0}.diego-preview img{display:block;max-width:100%;height:auto}
 .diego-pages{font-size:.8rem;margin:10px 0;color:var(--muted)}.diego-pages button{min-height:34px;font-size:.8rem;padding:5px 9px}
@@ -1645,8 +1658,9 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     <button type="button" data-tab="library"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 4 15-4 1z"/></svg><span>Lessons</span></button>
     <button type="button" data-tab="reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Reader</span></button>
     <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Vocabulary &amp; Practice</span></button>
-    <button type="button" data-tab="diego"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3zM7 13h10m-10 3h7"/></svg><span>Diego’s Classes</span></button>
     <button type="button" data-tab="progress"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg><span>My Progress</span></button>
+    <div class="diego-nav-divider" aria-hidden="true"></div>
+    <button type="button" data-tab="diego"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3zM7 13h10m-10 3h7"/></svg><span>Diego’s Classes</span></button>
   </nav>
       </div>
     </aside>
@@ -1821,7 +1835,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
           <div id="diegoFiles" class="diego-files" aria-label="Files"></div>
         </div>
         <div class="card diego-viewer hidden" id="diegoViewer"><div class="diego-viewer-heading"><div><h2 id="diegoFileTitle"></h2><a id="diegoOriginal" target="_blank" rel="noopener noreferrer">Open original in Google Drive ↗</a></div><div class="diego-view-actions"><button id="diegoExpand" type="button">Expand</button><button id="diegoClosePreview" type="button" aria-label="Close preview">Close</button></div></div>
-          <div class="diego-toolbar"><div id="diegoSheetTabs" role="tablist" aria-label="Worksheets"></div><label class="diego-zoom">Zoom <input id="diegoZoom" type="range" min="60" max="160" value="100" step="10"><output id="diegoZoomValue">100%</output></label></div>
+          <div class="diego-toolbar"><div id="diegoSheetTabs" role="tablist" aria-label="Worksheets"></div><div class="diego-view-controls"><button id="diegoResetLayout" type="button" class="hidden" disabled title="Restore the original row heights and column widths">Reset layout</button><label class="diego-zoom">Zoom <input id="diegoZoom" type="range" min="60" max="160" value="100" step="10"><output id="diegoZoomValue">100%</output></label></div></div>
           <div id="diegoPreview" class="diego-preview" tabindex="0" aria-label="Document preview"></div>
           <div class="diego-pages hidden" id="diegoTools"><button id="diegoPrev" type="button">Previous rows</button><span id="diegoPageInfo" aria-live="polite"></span><button id="diegoNext" type="button">Next rows</button></div>
           <div class="diego-import-bar"><div id="diegoRowControls" class="hidden"><strong>Lesson rows</strong><label>From <input id="diegoRowStart" type="number" min="1" value="1"></label><label>To <input id="diegoRowEnd" type="number" min="1" value="1"></label></div><button class="primary" id="diegoImport" type="button" disabled>Create Lola lesson</button></div>
