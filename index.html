@@ -1682,6 +1682,28 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 #greetingNameStatus{font-size:.85rem;color:var(--accent-dark)}
 #greetingNameStatus:empty{display:none}
 @media(max-width:480px){.header-greeting:not(.hidden){gap:4px}#editGreetingName{flex-basis:28px;width:28px;min-height:28px}}
+/* The reading cycle: quiet reading, lesson vocabulary and recognisable coverage. */
+.reader-coverage{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);font-weight:600}
+.reader-coverage-meter{display:inline-flex;align-items:center;height:6px;width:48px;background:var(--neutral-soft);border-radius:8px;overflow:hidden}
+.reader-coverage-meter>span{height:100%;background:var(--success);border-radius:8px}
+.lesson-info .reader-coverage{justify-self:start}
+.reader-lesson-cycle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px auto 14px;max-width:var(--reader-width,760px)}
+.reader-lesson-cycle button{font-size:.85rem;min-height:36px}
+#readerFocusBtn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#readerFocusBtn .ui-icon{width:16px;height:16px}
+body.reader-focus-mode{padding-left:0!important;padding-top:0!important;background:var(--surface)}
+body.reader-focus-mode .lola-topbar{display:none!important}
+body.reader-focus-mode main{max-width:1100px;margin:0 auto;padding:0 clamp(14px,3vw,36px) 24px}
+body.reader-focus-mode #tab-reader>.card{border:0;box-shadow:none;padding:0}
+body.reader-focus-mode #tab-reader .reader-toolbar{top:0;padding:10px 0;background:var(--surface);gap:8px;flex-wrap:nowrap}
+body.reader-focus-mode .reader-heading{min-width:0;flex:1}body.reader-focus-mode .reader-toolbar-actions{flex:none}
+body.reader-focus-mode #readerTitle{min-width:0;max-width:100%;font-size:1.05rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.reader-focus-mode #readerLessonInfo,body.reader-focus-mode #readerLegend,body.reader-focus-mode #readerSecondary,body.reader-focus-mode #readerLessonCycle,body.reader-focus-mode #readingTimer,body.reader-focus-mode #editLessonBtn,body.reader-focus-mode #readAloudBtn,body.reader-focus-mode #readerSettingsBtn{display:none!important}
+body.reader-focus-mode #wordPopover{left:50%}
+#readerContent .reader-source-target{outline:2px solid var(--accent);outline-offset:2px;scroll-margin-top:140px}
+.flash-context-actions{display:flex;justify-content:center;margin:6px 0}
+.flash-context-actions button{min-height:34px;font-size:.82rem}
+@media(max-width:480px){.reader-lesson-cycle{gap:6px}.reader-lesson-cycle button{flex:1 1 100%}body.reader-focus-mode #readerTitle{font-size:.95rem}body.reader-focus-mode #readerFocusBtn{font-size:.78rem;padding:7px 8px}}
 </style>
 </head>
 <body>
@@ -1912,9 +1934,10 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
             <span id="readingTimer" class="reading-timer" title="Counts time in the active Reader and pauses after two minutes without interaction.">Reading today: 0 / 10 min</span>
             <button type="button" id="editLessonBtn" disabled>Edit</button>
             <button type="button" id="readAloudBtn">Read Aloud</button><button type="button" id="readerSettingsBtn" aria-haspopup="dialog">Settings</button>
+            <button type="button" id="readerFocusBtn" aria-pressed="false" title="Hide navigation for distraction-free reading"><span id="readerFocusLabel">Focus mode</span></button>
           </div>
         </div>
-        <div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><p id="readerNotice" class="hidden" role="status"></p>
+        <div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><div class="reader-lesson-cycle hidden" id="readerLessonCycle"><button type="button" id="readerLessonPractice" class="primary">Practise lesson vocabulary</button><button type="button" id="readerBackToPractice" class="hidden">← Back to flashcards</button><span id="readerCoverage" class="reader-coverage"></span></div><p id="readerNotice" class="hidden" role="status"></p>
         <div id="readerContent" class="reader-text"></div>
         <form id="readerEditor" class="hidden">
           <label for="editLessonTitle">Lesson title</label>
@@ -1992,7 +2015,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
           </div>
         </div>
         <div id="flashSessionPanel" class="card flash-session hidden flash-new">
-          <div class="flash-session-header"><div><h2>Flashcard Practice</h2><p id="flashProgress" class="muted" aria-live="polite"></p></div><div class="flash-session-actions"><button type="button" id="pausePracticeBtn" title="Save your place and resume later">Pause</button><button type="button" id="endPracticeBtn">End session</button></div></div>
+          <div class="flash-session-header"><div><h2 id="flashSessionTitle">Flashcard Practice</h2><p id="flashProgress" class="muted" aria-live="polite"></p></div><div class="flash-session-actions"><button type="button" id="pausePracticeBtn" title="Save your place and resume later">Pause</button><button type="button" id="endPracticeBtn">End session</button></div></div>
           <div class="flash-progress-track" role="progressbar" aria-label="Initial round progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="flashProgressTrack"><div id="flashProgressFill"></div></div>
           <div class="flash-card-top"><span id="flashCardCategory" class="muted"></span><div class="flash-card-tools">
             <button type="button" id="flashSpeakBtn" aria-label="Speak displayed side" title="Speak"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
@@ -2005,7 +2028,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
             <span class="flash-card-face flash-card-front" id="flashFrontFace"><span class="flash-language" id="flashFrontLang"></span><span class="term" id="flashFrontText"></span><span class="flash-tap-hint">Tap to flip</span></span>
             <span class="flash-card-face flash-card-back" id="flashBackFace" aria-hidden="true"><span class="flash-language" id="flashBackLang"></span><span class="term" id="flashBackText"></span><span class="flash-tap-hint">Tap to flip back</span></span>
           </span></button></div>
-          <p id="flashFeedback" class="muted" aria-live="polite"></p><div id="flashExample" class="flash-example hidden"></div>
+          <p id="flashFeedback" class="muted" aria-live="polite"></p><div id="flashExample" class="flash-example hidden"></div><div id="flashContextActions" class="flash-context-actions hidden"><button type="button" id="flashOpenSource">Open source passage ↗</button></div>
           <div class="flash-rating" id="flashRating">
             <button type="button" id="retryFlashBtn" class="flash-recall-missed" aria-pressed="false"><strong>Don't Know</strong><span>Review again</span></button>
             <button type="button" id="correctFlashBtn" class="flash-recall-known" aria-pressed="false"><strong>Know</strong><span>Continue</span></button>
@@ -2016,7 +2039,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         <div id="flashResultsPanel" class="card flash-results hidden" aria-live="polite">
           <div class="flash-result-mark" aria-hidden="true">✓</div><h2 id="flashResultTitle">Practice complete</h2><p id="flashResultDetail" class="muted"></p>
           <div class="flash-result-stats"><div><strong id="flashResultKnown">0</strong><span>Remembered</span></div><div><strong id="flashResultMissed">0</strong><span>To review</span></div><div><strong id="flashResultSkipped">0</strong><span>Skipped / unfinished</span></div></div>
-          <div class="flash-result-actions"><button type="button" class="primary" id="reviewMissedBtn">Practise difficult cards</button><button type="button" id="practiceLastImportBtn" class="hidden" disabled>Practise last import</button><button type="button" id="newPracticeBtn">New practice</button></div>
+          <div class="flash-result-actions"><button type="button" id="rereadLessonBtn" class="hidden">Reread lesson</button><button type="button" class="primary" id="reviewMissedBtn">Practise difficult cards</button><button type="button" id="practiceLastImportBtn" class="hidden" disabled>Practise last import</button><button type="button" id="newPracticeBtn">New practice</button></div>
         </div>
       </div>
       </section>
@@ -2255,8 +2278,9 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       if(!restoreLessonPending)return;restoreLessonPending=false;try{const id=localStorage.getItem(lastLessonKey());if(state.lessons?.some(l=>l.id===id))currentLessonId=id;}catch(_){}
     }
     function positionKey(id){return "lola_read_position:"+(currentUser?.uid||"local")+":"+progressProfile+":"+id;}
+    let readerFocusActive=false,readerPracticeReturn=null;
     function readerViewportTop(){
-      const top=document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0;
+      const top=readerFocusActive?0:(document.querySelector(".lola-topbar")?.getBoundingClientRect().bottom||0);
       const toolbar=document.getElementById("readerToolbar");
       return top+(toolbar?.getBoundingClientRect().height||0)+8;
     }
@@ -2429,9 +2453,10 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       if(!lessons.length){list.innerHTML='<p class="muted">'+(all.length?"No lessons match your filters.":"No lessons yet. Create a lesson to start reading.")+'</p>';return;}
       const sorted=[...lessons].sort((a,b)=>{if(lessonSort.key==="title")return lessonSort.dir*(a.title||"").localeCompare(b.title||"",languages.target,{sensitivity:"base",numeric:true});const x=lessonStamp(a),y=lessonStamp(b);return !x||!y?x?-1:y?1:0:lessonSort.dir*(x-y);});
       const sortLabel=key=>lessonSort.key===key?(lessonSort.dir===1?" ▲":" ▼"):" ↕";
+      const coverageFor=lessonCoverageForList(all,state.vocab||{});
       list.innerHTML='<div class="lesson-columns"><button type="button" data-sort="title">Title'+sortLabel("title")+'</button><button type="button" data-sort="date">Date Added'+sortLabel("date")+'</button></div>'+sorted.map(l=>{
         const pos=getLessonPosition(l.id),meta=lessonDetails(l)+" · "+lessonPositionLabel(l)+" · Added "+lessonDate(lessonStamp(l))+(pos?.openedAt?" · Last read "+lessonDate(pos.openedAt):"");
-        return '<div class="lesson-item lola-lesson" data-id="'+esc(l.id)+'"><div class="lesson-info"><strong class="lesson-title">'+esc(l.title||"Untitled Lesson")+'</strong><span class="lesson-meta">'+esc(meta)+'</span></div><div class="lesson-actions"><button type="button" data-favourite="'+esc(l.id)+'" class="lesson-favourite" aria-label="'+(l.favourite?"Remove favourite":"Add favourite")+'" aria-pressed="'+!!l.favourite+'">'+(l.favourite?"★":"☆")+'</button><button type="button" class="primary" data-open="'+esc(l.id)+'">Open</button><button type="button" data-edit="'+esc(l.id)+'">Rename</button><button type="button" class="danger" data-del="'+esc(l.id)+'">Delete</button></div></div>';
+        return '<div class="lesson-item lola-lesson" data-id="'+esc(l.id)+'"><div class="lesson-info"><strong class="lesson-title">'+esc(l.title||"Untitled Lesson")+'</strong><span class="lesson-meta">'+esc(meta)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-actions"><button type="button" data-favourite="'+esc(l.id)+'" class="lesson-favourite" aria-label="'+(l.favourite?"Remove favourite":"Add favourite")+'" aria-pressed="'+!!l.favourite+'">'+(l.favourite?"★":"☆")+'</button><button type="button" class="primary" data-open="'+esc(l.id)+'">Open</button><button type="button" data-edit="'+esc(l.id)+'">Rename</button><button type="button" class="danger" data-del="'+esc(l.id)+'">Delete</button></div></div>';
       }).join("");
       list.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{const key=b.dataset.sort;lessonSort={key,dir:lessonSort.key===key?-lessonSort.dir:1};renderLessons();list.querySelector('[data-sort="'+key+'"]')?.focus();});
       list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>navigate("reader","create",{lessonId:b.dataset.open}));
@@ -2505,9 +2530,10 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       const lesson = lessons.find(function(l) { return l.id === currentLessonId; }) || lessons[0];
       document.getElementById("editLessonBtn").disabled = !lesson || !authReady || (!!currentUser && !cloudReady);
       document.getElementById("readAloudBtn").disabled = !lesson;
+      document.getElementById("readerFocusBtn").disabled = !lesson;
       refreshReadingTimer();
       if (!lesson) {
-        renderedLessonId=null;
+        renderedLessonId=null;setReaderFocus(false,false);document.getElementById("readerLessonCycle").classList.add("hidden");
         t.textContent = "Select a lesson";document.getElementById("readerLessonInfo").textContent="";document.getElementById("readerPosition").textContent="";document.getElementById("markReadBtn").disabled=true;
         c.innerHTML = '<p class="muted">No lesson available.</p>';
         return;
@@ -2516,7 +2542,10 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       renderedLessonId=lesson.id;document.getElementById("markReadBtn").disabled=lessonBusy;
       refreshReadingTimer();
       t.textContent = lesson.title || "Untitled Lesson";
-      c.innerHTML = renderReadingText(String(lesson.text||""),state.vocab||{});
+      const reading=readingTextAndCoverage(String(lesson.text||""),state.vocab||{});
+      c.innerHTML = reading.html;
+      document.getElementById("readerCoverage").innerHTML=coverageMarkup(reading.coverage);
+      refreshReaderLessonCycle();
       document.getElementById("readerLessonInfo").textContent=lessonDetails(lesson);
       document.getElementById("markReadBtn").textContent=lesson.readAt?"Mark unread":"Mark as read";
       refreshReadingPosition();
@@ -2535,6 +2564,9 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       const el = document.getElementById("readerNotice"); el.textContent = message; el.classList.toggle("hidden", !message);
     }
     function setReaderEditing(editing) {
+      if(editing)setReaderFocus(false,false);
+      document.getElementById("readerFocusBtn").classList.toggle("hidden",editing);
+      document.getElementById("readerLessonCycle").classList.toggle("hidden",editing||!renderedLessonId);
       document.getElementById("readerEditor").classList.toggle("hidden", !editing);
       document.getElementById("readerContent").classList.toggle("hidden", editing);
       document.getElementById("readingTimer").classList.toggle("hidden", editing);
@@ -2705,7 +2737,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if(!match)match=[m.index,m.index+m[0].length];else match[1]=m.index+m[0].length;
       }
       if(!match||cleanReaderTerm(sentence.slice(...match))!==clean)return null;
-      return {text:sentence,start:match[0],end:match[1]};
+      return {text:sentence,start:match[0],end:match[1],lessonOffset:a+match[0]};
     }
     function readerWordContext(reader,node){
       try{const range=document.createRange();range.selectNodeContents(reader);range.setEndBefore(node);const start=range.toString().length;return readerContextAt(reader.textContent,start,start+node.textContent.length,node.textContent);}catch(_){return null;}
@@ -2988,7 +3020,14 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         }
         const next=existing?withVocabStatus({...existing,term:draft.term,meaning},status,stamp):{term:draft.term,meaning,status,createdAt:stamp,listAddedAt:stamp};
         if(!isQuick||!existing)next.categories=categories;
-        if(!next.example&&draft.context?.text){next.example=String(draft.context.text).trim().slice(0,240);next.sourceLessonId=draft.lessonId;}
+        if(draft.lessonId){
+          next.sourceLessonIds=[...new Set([...vocabularySourceIds(next),draft.lessonId])];
+          if(!next.example&&draft.context?.text){
+            next.example=String(draft.context.text).trim().slice(0,240);
+            next.sourceLessonId=draft.lessonId;
+            if(Number.isInteger(draft.context.lessonOffset))next.sourceOffset=draft.context.lessonOffset;
+          }else if(!next.sourceLessonId&&!next.example){next.sourceLessonId=draft.lessonId;}
+        }
         return {vocab:{...vocab,[key]:next},entry:next,isNew:!existing};
       }
       readerPopupError();setReaderPopupSaving(true);vocabManagementPending=true;
@@ -3260,13 +3299,14 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
         setMobileMenu(false);
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
+        if(tab!=="reader"||(options.lessonId&&options.lessonId!==currentLessonId)){setReaderFocus(false,false);readerPracticeReturn=null;}
         if(tab!=="reader")pendingHistoryReader=null;
         if(tab==="reader"&&options.lessonId){
           if(!authReady||(currentUser&&!cloudReady))pendingHistoryReader=options.lessonId;
           else pendingHistoryReader=null;
           if(state.lessons.some(l=>l.id===options.lessonId)){currentLessonId=options.lessonId;restoreLessonPending=false;}
         }
-        if (tab !== "reader") readerNotice("");
+        if (tab !== "reader" || options.readerSource || options.startAtBeginning) readerNotice("");
         if(tab!=="flashcards"){cancelFlashSpeech();closeFlashAudioMenu();closeFlashManageMenu();}
         if (tab !== "reader") {
           stopReadAloud();
@@ -3287,7 +3327,13 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
         try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
-        window.scrollTo(0,0); if(tab==="reader"){ rememberLastLesson();restoreReadingPosition();startReadingClock(); }
+        window.scrollTo(0,0); if(tab==="reader"){
+          rememberLastLesson();
+          if(options.readerSource)scrollToReaderSource(options.readerSource);
+          else if(options.startAtBeginning){++positionRestoreId;captureReadingPosition();}
+          else restoreReadingPosition();
+          startReadingClock();
+        }
         if(!options.fromHistory)rememberPageHistory(tab,libraryView);
         return true;
     }
@@ -3323,20 +3369,175 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.go)));
 
 
-    // Preserve the original text exactly. Match the longest saved phrase at each word boundary.
-    function renderReadingText(text,vocab){
-      const tokenRx=/[\p{L}\p{M}\p{N}]+(?:['’\u2010\u2011-][\p{L}\p{M}\p{N}]+)*/gu,tokens=[...text.matchAll(tokenRx)],trie=new Map();
-      for(const [key,v] of Object.entries(vocab)){const words=cleanReaderTerm(v.term||key).toLocaleLowerCase(languages.target).split(" ").filter(Boolean);let level=trie;for(const word of words){if(!level.has(word))level.set(word,{children:new Map(),entry:null});const n=level.get(word);level=n.children;if(word===words[words.length-1]){}}
-        let node=null,depth=trie;for(const word of words){node=depth.get(word);depth=node.children;}if(node)node.entry={key,status:vocabBucket(v)};
+    // The same longest-phrase matcher drives highlights and vocabulary coverage.
+    // Coverage counts word occurrences, not a test of overall language comprehension.
+    function readingVocabularyTrie(vocab){
+      const trie=new Map();
+      for(const [key,v] of Object.entries(vocab||{})){
+        const words=cleanReaderTerm(v.term||key).toLocaleLowerCase(languages.target).split(" ").filter(Boolean);
+        let level=trie,node=null;
+        for(const word of words){
+          if(!level.has(word))level.set(word,{children:new Map(),entry:null});
+          node=level.get(word);level=node.children;
+        }
+        if(node)node.entry={key,status:vocabBucket(v)};
       }
-      let html="",offset=0;
-      for(let i=0;i<tokens.length;i++){const first=tokens[i];html+=esc(text.slice(offset,first.index));let level=trie,best=null,last=i;
-        for(let j=i;j<tokens.length;j++){const tok=tokens[j];if(j>i&&!/^[ \t]+$/.test(text.slice(tokens[j-1].index+tokens[j-1][0].length,tok.index)))break;const node=level.get(tok[0].normalize("NFC").toLocaleLowerCase(languages.target));if(!node)break;if(node.entry){best=node.entry;last=j;}level=node.children;}
-        const end=tokens[last].index+tokens[last][0].length,term=text.slice(first.index,end),key=best?.key||normalize(term);
-        html+='<span class="word '+(best?.status||"new")+'" data-k="'+esc(key)+'" data-t="'+esc(term)+'">'+esc(term)+'</span>';offset=end;i=last;
-      }
-      return html+esc(text.slice(offset));
+      return trie;
     }
+    function scanReadingText(text,trie,onSpan=null){
+      const tokenRx=/[\p{L}\p{M}\p{N}]+(?:['’‐‑-][\p{L}\p{M}\p{N}]+)*/gu,tokens=[...text.matchAll(tokenRx)];
+      const coverage={known:0,learning:0,new:0,total:tokens.length};
+      for(let i=0;i<tokens.length;i++){
+        const first=tokens[i];let level=trie,best=null,last=i;
+        for(let j=i;j<tokens.length;j++){
+          const tok=tokens[j];if(j>i&&!/^[ 	]+$/.test(text.slice(tokens[j-1].index+tokens[j-1][0].length,tok.index)))break;
+          const node=level.get(tok[0].normalize("NFC").toLocaleLowerCase(languages.target));if(!node)break;
+          if(node.entry){best=node.entry;last=j;}level=node.children;
+        }
+        const end=tokens[last].index+tokens[last][0].length,term=text.slice(first.index,end),status=best?.status||"new";
+        coverage[status]+=last-i+1;
+        if(onSpan)onSpan(first.index,end,term,status,best?.key||normalize(term));
+        i=last;
+      }
+      return coverage;
+    }
+    function readingTextAndCoverage(text,vocab){
+      let html="",offset=0;
+      const coverage=scanReadingText(text,readingVocabularyTrie(vocab),(start,end,term,status,key)=>{
+        html+=esc(text.slice(offset,start));
+        html+='<span class="word '+status+'" data-k="'+esc(key)+'" data-t="'+esc(term)+'" data-start="'+start+'">'+esc(term)+'</span>';
+        offset=end;
+      });
+      return {html:html+esc(text.slice(offset)),coverage};
+    }
+    function renderReadingText(text,vocab){return readingTextAndCoverage(text,vocab).html;}
+    // Cloud progress snapshots may redraw the library even without vocabulary changes.
+    // Cache by lesson text and the fields that actually affect classification.
+    let lessonCoverageSignature="",lessonCoverageCache=new Map();
+    function lessonCoverageForList(lessons,vocab){
+      const signature=JSON.stringify(Object.entries(vocab).map(([key,v])=>[key,v.term||key,vocabBucket(v)]));
+      if(signature!==lessonCoverageSignature){lessonCoverageCache.clear();lessonCoverageSignature=signature;}
+      const ids=new Set(lessons.map(l=>l.id));for(const id of lessonCoverageCache.keys())if(!ids.has(id))lessonCoverageCache.delete(id);
+      let trie=null;
+      return lesson=>{
+        const text=String(lesson.text||""),cached=lessonCoverageCache.get(lesson.id);
+        if(cached?.text===text)return cached.coverage;
+        if(!trie)trie=readingVocabularyTrie(vocab);
+        const coverage=scanReadingText(text,trie);lessonCoverageCache.set(lesson.id,{text,coverage});return coverage;
+      };
+    }
+    function coverageMarkup(c){
+      const percent=c.total?Math.round(c.known/c.total*100):0;
+      const description=c.total?c.known+" of "+c.total+" word occurrences marked Know; "+c.learning+" marked Don't Know; "+c.new+" not classified. This reflects saved vocabulary, not a comprehension test.":"No words to classify.";
+      const markup='<span class="reader-coverage-meter" aria-hidden="true"><span style="width:'+percent+'%"></span></span><span>'+percent+'% marked Know</span>';
+      return '<span class="reader-coverage" title="'+esc(description)+'" aria-label="'+esc(description)+'">'+markup+'</span>';
+    }
+    function vocabularySourceIds(entry){
+      return [...new Set([entry?.sourceLessonId,...(Array.isArray(entry?.sourceLessonIds)?entry.sourceLessonIds:[])].filter(id=>typeof id==="string"&&id))];
+    }
+    function lessonVocabularyBuckets(id){
+      const entries=Object.entries(state.vocab||{}).filter(([key,v])=>v&&vocabularySourceIds(v).includes(id));
+      return {known:entries.filter(([,v])=>vocabBucket(v)==="known"),learning:entries.filter(([,v])=>vocabBucket(v)==="learning")};
+    }
+    function refreshReaderLessonCycle(){
+      const container=document.getElementById("readerLessonCycle"),button=document.getElementById("readerLessonPractice"),back=document.getElementById("readerBackToPractice");
+      if(!container||!button||!back||!readerVisible())return;
+      const id=renderedLessonId,buckets=lessonVocabularyBuckets(id),count=buckets.known.length+buckets.learning.length,returning=!!flashSession&&readerPracticeReturn===flashSession;
+      container.classList.toggle("hidden",!id||!!readerDraft);
+      back.classList.toggle("hidden",!returning);
+      button.classList.toggle("hidden",returning);
+      button.textContent=flashSession?(flashSession.lessonId===id?"Resume lesson practice":"Resume current practice"):"Practise lesson vocabulary ("+count+")";
+      button.title=flashSession?"Finish or end the current session before starting another.":count?"Practise only the saved vocabulary associated with this lesson.":"Save words or phrases in this lesson to practise them.";
+      button.disabled=vocabBusy()||(!count&&!flashSession);
+    }
+    function setReaderFocus(active,preserve=true){
+      active=!!active&&readerVisible()&&!readerDraft&&!!renderedLessonId;
+      if(active===readerFocusActive)return;
+      let anchor=null;
+      if(preserve){
+        captureReadingPosition();
+        const nodes=document.getElementById("readerContent").querySelectorAll(".word"),top=readerViewportTop();
+        if(nodes.length&&document.getElementById("readerContent").getBoundingClientRect().top<top){
+          // Find the first word whose line is still visible, without scanning every word.
+          let lo=0,hi=nodes.length-1;
+          while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().bottom<=top)lo=mid+1;else hi=mid;}
+          const node=nodes[lo];anchor={node,delta:node.getBoundingClientRect().top-top};
+        }
+      }
+      readerFocusActive=active;
+      document.body?.classList.toggle("reader-focus-mode",active);
+      const button=document.getElementById("readerFocusBtn");
+      button.setAttribute("aria-pressed",String(active));
+      document.getElementById("readerFocusLabel").textContent=active?"Exit focus mode":"Focus mode";
+      if(preserve){
+        if(!anchor)restoreReadingPosition();
+        else {const token=++positionRestoreId,id=renderedLessonId;requestAnimationFrame(()=>{
+          if(token!==positionRestoreId||id!==renderedLessonId||!readerVisible())return;
+          if(!anchor.node.isConnected){restoreReadingPosition();return;}
+          window.scrollTo(0,Math.max(0,window.scrollY+anchor.node.getBoundingClientRect().top-readerViewportTop()-anchor.delta));
+          captureReadingPosition();
+        });}
+      }
+    }
+    document.getElementById("readerFocusBtn").onclick=()=>setReaderFocus(!readerFocusActive);
+    // Escape exits focus mode only if a modal or translation popup isn't being dismissed.
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&readerFocusActive&&!document.querySelector("dialog[open]")?.open&&document.getElementById("wordPopover").classList.contains("hidden")){
+        event.preventDefault();setReaderFocus(false);document.getElementById("readerFocusBtn").focus();
+      }
+    },true);
+    function sourceLessonForEntry(entry){
+      const ids=vocabularySourceIds(entry);
+      return ids.map(id=>state.lessons.find(l=>l.id===id)).find(Boolean)||null;
+    }
+    function readerSourceOffset(lesson,entry){
+      const text=String(lesson.text||""),term=cleanReaderTerm(entry.term||"").toLocaleLowerCase(languages.target),sameSource=entry.sourceLessonId===lesson.id;
+      if(!term)return null;
+      const tokens=[...text.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’‐‑-][\p{L}\p{M}\p{N}]+)*/gu)];
+      const words=term.split(" "),matches=[];
+      for(let i=0;i+words.length<=tokens.length;i++){
+        if(words.every((word,j)=>tokens[i+j][0].normalize("NFC").toLocaleLowerCase(languages.target)===word)){
+          const start=tokens[i].index,end=tokens[i+words.length-1].index+tokens[i+words.length-1][0].length;
+          if(cleanReaderTerm(text.slice(start,end)).toLocaleLowerCase(languages.target)===term)matches.push(start);
+        }
+      }
+      if(sameSource&&Number.isInteger(entry.sourceOffset)&&matches.includes(entry.sourceOffset)){
+        const sentence=String(entry.example||"").trim(),i=sentence?text.lastIndexOf(sentence,entry.sourceOffset):-1;
+        if(!sentence||i<0||entry.sourceOffset>=i&&entry.sourceOffset<i+sentence.length)return entry.sourceOffset;
+      }
+      if(sameSource&&entry.example){
+        const sentence=entry.example.trim(),start=text.indexOf(sentence);
+        if(start>=0){const inSentence=matches.find(offset=>offset>=start&&offset<start+sentence.length);if(inSentence!==undefined)return inSentence;}
+      }
+      return matches[0]??null;
+    }
+    function scrollToReaderSource({offset}){
+      const token=++positionRestoreId,id=renderedLessonId;
+      if(!Number.isInteger(offset)){restoreReadingPosition();readerNotice("The original passage has changed or is unavailable. The lesson is open.");return;}
+      requestAnimationFrame(()=>{
+        if(token!==positionRestoreId||id!==renderedLessonId||!readerVisible())return;
+        const node=Array.from(document.getElementById("readerContent").querySelectorAll(".word")).find(el=>{
+          const start=Number(el.dataset.start);return start<=offset&&offset<start+el.textContent.length;
+        });
+        if(!node){restoreReadingPosition();return;}
+        node.classList.add("reader-source-target");
+        window.scrollTo(0,Math.max(0,window.scrollY+node.getBoundingClientRect().top-readerViewportTop()-22));
+        setTimeout(()=>node.classList.remove("reader-source-target"),4500);
+        captureReadingPosition();
+      });
+    }
+    document.getElementById("readerBackToPractice").onclick=()=>{
+      if(flashSession&&navigate("flashcards")){document.getElementById("activeCard").focus();speakFlashFace();}
+    };
+    document.getElementById("readerLessonPractice").onclick=()=>{
+      if(vocabBusy()||readerDraft||!renderedLessonId)return;
+      if(flashSession){navigate("flashcards");return;}
+      const id=renderedLessonId,buckets=lessonVocabularyBuckets(id),p={...readFlashSettings(),mode:"mixed",amount:"all",category:"all"};
+      const next=makeFlashSession(p,buckets);if(!next.cards.length)return;
+      if(!navigate("flashcards"))return;
+      flashSession={...next,lessonId:id};flashResults=null;flashSummary="";flashRatingError="";flashPaused=false;
+      renderFlashcard();speakFlashFace();document.getElementById("activeCard").focus();
+    };
     function refreshReadingPosition(){const el=document.getElementById("readerPosition");if(!renderedLessonId||!readerVisible())return;const pos=getLessonPosition(renderedLessonId);el.textContent=pos?.height>0?Math.min(99,Math.floor(100*pos.offset/pos.height))+"% reading position":"Start of lesson";}
     const readerDefaults={font:22,line:1.85,width:760,rate:1,known:true,learning:true,voice:""};
     function validReaderPrefs(p){p=p||{};const n=(v,min,max,d)=>Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max?Number(v):d;return {font:n(p.font,17,32,22),line:n(p.line,1.6,2.1,1.85),width:n(p.width,620,1050,760),rate:n(p.rate,.5,1.5,1),known:p.known!==false,learning:p.learning!==false,voice:typeof p.voice==="string"?p.voice:""};}
@@ -4167,7 +4368,11 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         // preserves different translations and combines both category lists.
         const destination=row.mergeKey?vocab[row.mergeKey]:null;
         const merged=destination?{...entry,...destination,term:row.mergeTerm,meaning:row.mergedMeaning,categories:mergeCategories(destination.categories,entry.categories),activityKey:destination.activityKey||row.mergeKey}:{...entry,term:row.meaning,meaning:row.term,activityKey:entry.activityKey||row.oldKey};
-        if(destination){const importStamp=Math.max(Number(entry.importedAt)||0,Number(destination.importedAt)||0);if(importStamp>0)merged.importedAt=importStamp;}
+        if(destination){
+          const importStamp=Math.max(Number(entry.importedAt)||0,Number(destination.importedAt)||0);if(importStamp>0)merged.importedAt=importStamp;
+          const sources=[...new Set([...vocabularySourceIds(destination),...vocabularySourceIds(entry)])];if(sources.length)merged.sourceLessonIds=sources;
+          if(destination.example){for(const field of ["sourceLessonId","sourceOffset"]){if(destination[field]!=null)merged[field]=destination[field];else delete merged[field];}}
+        }
         Object.defineProperty(next,row.newKey,{value:merged,enumerable:true,writable:true,configurable:true});
       }
       return {vocab:next,plan};
@@ -4843,7 +5048,7 @@ function vocabBuckets(filter="all") {
         const cards=saved.cards.filter(valid).map(c=>({key:c.key,direction:c.direction,result:["correct","retry","skipped"].includes(c.result)?c.result:null,repeat:!!c.repeat,flipped:!!c.flipped,...(validRecallRating(c.rating)?{rating:c.rating}:{})}));
         if(!cards.length)return;
         const index=Math.min(cards.length-1,saved.cards.slice(0,originalIndex).filter(valid).length);
-        flashSession={cards,index,initialCount:cards.filter(c=>!c.repeat).length};flashPaused=true;
+        flashSession={cards,index,initialCount:cards.filter(c=>!c.repeat).length,...(typeof saved.lessonId==="string"?{lessonId:saved.lessonId}:{})};flashPaused=true;
       }catch(_){}
     }
     function flipCurrentFlashcard(){
@@ -4859,7 +5064,7 @@ function vocabBuckets(filter="all") {
       for(const c of session.cards)if(c.result==="correct"||c.result==="retry")latest.set(c.key+"\u0000"+c.direction,c);
       const key=c=>c.key+"\u0000"+c.direction;
       const difficult=initial.filter(c=>latest.get(key(c))?.result==="retry");
-      return {total:initial.length,known:initial.filter(c=>latest.get(key(c))?.result==="correct").length,missed:difficult.length,skipped:initial.filter(c=>!latest.has(key(c))).length,firstPass:initial.filter(c=>c.result==="correct").length,difficult:difficult.map(c=>({key:c.key,direction:c.direction}))};
+      return {lessonId:session.lessonId||null,total:initial.length,known:initial.filter(c=>latest.get(key(c))?.result==="correct").length,missed:difficult.length,skipped:initial.filter(c=>!latest.has(key(c))).length,firstPass:initial.filter(c=>c.result==="correct").length,difficult:difficult.map(c=>({key:c.key,direction:c.direction}))};
     }
     function finishFlashSession(){
       if(flashRatingPending||vocabManagementPending)return;
@@ -4984,6 +5189,7 @@ function vocabBuckets(filter="all") {
     function renderFlashcard(){
       const setup=document.getElementById("flashSetup"),panel=document.getElementById("flashSessionPanel"),results=document.getElementById("flashResultsPanel");
       if(!setup||!panel||!results)return;
+      refreshReaderLessonCycle();
       if(flashSession){
         const session=flashSession,current=session.cards[session.index],before=session.cards.slice(0,session.index).filter(c=>state.vocab?.[c.key]).length;
         session.cards=session.cards.filter(c=>Object.hasOwn(state.vocab||{},c.key));
@@ -4998,6 +5204,7 @@ function vocabBuckets(filter="all") {
         if(flashResults){
           const r=flashResults;document.getElementById("flashResultKnown").textContent=r.known;document.getElementById("flashResultMissed").textContent=r.missed;document.getElementById("flashResultSkipped").textContent=r.skipped;
           document.getElementById("flashResultTitle").textContent=r.skipped?"Practice summary":"Practice complete";
+          document.getElementById("rereadLessonBtn").classList.toggle("hidden",!state.lessons.some(l=>l.id===r.lessonId));
           document.getElementById("flashResultDetail").textContent=r.firstPass+" of "+r.total+" remembered on the first attempt.";
           document.getElementById("reviewMissedBtn").classList.toggle("hidden",!r.difficult.some(c=>state.vocab?.[c.key]));
           updateLastImportPracticeButton();
@@ -5007,6 +5214,11 @@ function vocabBuckets(filter="all") {
       const item=flashSession.cards[flashSession.index];if(!item)return;
       const key=item.key,entry=state.vocab[key],nativeFirst=item.direction==="native-target",term=entry.term||key,meaning=entry.meaning||"(No translation saved)";
       const example=document.getElementById("flashExample");example.textContent=entry.example||"";example.classList.toggle("hidden",!item.flipped||!entry.example);
+      const source=sourceLessonForEntry(entry),sourceActions=document.getElementById("flashContextActions");
+      sourceActions.classList.toggle("hidden",!item.flipped||!source);
+      document.getElementById("flashOpenSource").disabled=flashRatingPending||vocabManagementPending;
+      const sourceLesson=state.lessons.find(l=>l.id===flashSession.lessonId);
+      document.getElementById("flashSessionTitle").textContent=sourceLesson?"Lesson practice · "+(sourceLesson.title||"Untitled Lesson"):"Flashcard Practice";
       const front=nativeFirst?meaning:term,back=nativeFirst?term:meaning,frontLang=nativeFirst?languages.nativeLabel:languages.targetLabel,backLang=nativeFirst?languages.targetLabel:languages.nativeLabel;
       const initial=flashSession.cards.filter(c=>!c.repeat),review=flashSession.cards.filter(c=>c.repeat),completed=initial.filter(c=>c.result).length,percent=initial.length?Math.round(completed/initial.length*100):100;
       document.getElementById("flashProgress").textContent=item.repeat?"Review · "+(review.indexOf(item)+1)+" of "+review.length:"Card "+(initial.indexOf(item)+1)+" of "+initial.length;
@@ -5054,6 +5266,20 @@ function vocabBuckets(filter="all") {
     document.getElementById("prevCardBtn").onclick=()=>moveFlashCard(-1);document.getElementById("nextCardBtn").onclick=()=>moveFlashCard(1);
     document.getElementById("retryFlashBtn").onclick=()=>rateFlashCard("retry");document.getElementById("correctFlashBtn").onclick=()=>rateFlashCard("correct");
     document.getElementById("newPracticeBtn").onclick=()=>{flashResults=null;renderFlashcard();};
+    document.getElementById("flashOpenSource").onclick=()=>{
+      if(!flashSession||flashPaused||vocabBusy())return;
+      const item=flashSession.cards[flashSession.index],entry=state.vocab[item?.key],lesson=entry&&sourceLessonForEntry(entry);
+      if(!lesson||!item.flipped)return;
+      const session=flashSession,offset=readerSourceOffset(lesson,entry);
+      if(navigate("reader","create",{lessonId:lesson.id,readerSource:{offset}})){
+        readerPracticeReturn=session;refreshReaderLessonCycle();
+        if(offset!==null&&entry.sourceLessonId===lesson.id&&entry.example&&!String(lesson.text||"").includes(entry.example.trim()))readerNotice("The original passage has changed. Showing a matching word or phrase in the lesson.");
+      }
+    };
+    document.getElementById("rereadLessonBtn").onclick=()=>{
+      const id=flashResults?.lessonId;
+      if(id&&state.lessons.some(l=>l.id===id))navigate("reader","create",{lessonId:id,startAtBeginning:true});
+    };
     function startLatestImportPractice(){
       if(flashSession||flashRatingPending||vocabBusy())return;
       // Include every word in the last batch, across statuses and categories,
@@ -5070,7 +5296,7 @@ function vocabBuckets(filter="all") {
     document.getElementById("reviewMissedBtn").onclick=()=>{
       if(!flashResults||vocabManagementPending)return;
       const cards=flashResults.difficult.filter(c=>Object.hasOwn(state.vocab||{},c.key)).map(c=>({...c,result:null,repeat:false,flipped:false}));
-      if(!cards.length)return;flashResults=null;flashPaused=false;flashSession={cards,index:0,initialCount:cards.length};renderFlashcard();speakFlashFace();
+      if(!cards.length)return;const lessonId=flashResults.lessonId;flashResults=null;flashPaused=false;flashSession={cards,index:0,initialCount:cards.length,...(lessonId?{lessonId}:{})};renderFlashcard();speakFlashFace();
     };
     document.addEventListener("keydown",event=>{
       if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending||document.getElementById("tab-flashcards").classList.contains("hidden")||document.querySelector("dialog[open]")?.open||event.ctrlKey||event.metaKey||event.altKey||event.repeat)return;
@@ -5096,7 +5322,7 @@ function vocabBuckets(filter="all") {
       if(accountChanged){ cloudGreetingName="";greetingNameSession++;captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","greetingNameDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user; if(accountChanged)loadReaderPrefs();
       if(!user)restoreLastLesson();
-      if (accountChanged) { lessonAction=null;swapDraft=null;catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
+      if (accountChanged) { setReaderFocus(false,false);readerPracticeReturn=null;lessonCoverageCache.clear();lessonCoverageSignature="";lessonAction=null;swapDraft=null;catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
       renderReader(); renderVocab(); renderFlashcard(); renderDashboard();startReadingClock();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
