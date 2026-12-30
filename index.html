@@ -1507,6 +1507,37 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 #learningJourney .philosophy-footer button{padding:7px 10px;font-size:.8rem;color:#B52D40;background:transparent;border:1px solid var(--border);white-space:nowrap}
 @media(max-width:480px){#learningJourney{padding:17px;max-height:calc(100dvh - 24px)}#learningJourney .philosophy-flow button{padding:10px;gap:3px 9px}#learningJourney .philosophy-footer{flex-wrap:wrap}}
 
+
+/* A single clear starting point for flashcard practice; settings only on demand. */
+#flashSetup{padding:26px;max-width:860px}
+#flashSetup .flash-setup-heading{margin:0 0 20px;align-items:center}
+#flashSetup .flash-setup-heading h2{font-size:1.32rem;margin:0}
+#flashSetup #importFlashBtn{display:flex;align-items:center;gap:8px;background:#fff;color:var(--muted);font-weight:600}
+#flashSetup #importFlashBtn svg{width:17px;height:17px}
+.practice-ready{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:start;gap:16px;padding:23px;border:1px solid #DDE5E9;border-radius:14px;background:#F5F8FA}
+.practice-ready-icon{width:60px;height:60px;display:grid;place-items:center;background:#E4EDF2;border-radius:13px;color:#192C39}
+.practice-ready-icon svg{width:44px;height:44px}
+.practice-ready-main h3{margin:0 0 6px;font-size:1.4rem;font-weight:720;letter-spacing:-.03em;color:#192C39}
+.practice-ready-main p{margin:0;line-height:1.5;font-size:.92rem;color:#526572}
+.practice-ready-main .practice-settings-summary{margin-top:13px;font-size:.81rem;font-weight:600;color:#526572;overflow-wrap:anywhere}
+.practice-ready-action{grid-column:1/-1;border-top:1px solid #DCE4E9;padding-top:16px;margin-top:2px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.practice-ready-action #flashAvailability{min-width:0;margin:0;font-size:.9rem;line-height:1.4;color:#192C39;font-weight:600}
+#flashSetup .practice-ready-action .flash-start{display:flex;justify-content:center;align-items:center;gap:12px;flex:0 0 auto;width:auto;min-width:182px;margin:0;font-weight:650;border-radius:10px;min-height:47px;padding:10px 18px}
+.practice-customise{margin-top:15px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.practice-customise>summary{display:flex;align-items:center;gap:10px;list-style:none;padding:15px 16px;cursor:pointer;color:#192C39;border-radius:12px;min-height:48px}
+.practice-customise>summary::-webkit-details-marker{display:none}
+.practice-customise>summary strong{font-size:.92rem;font-weight:650}
+.practice-customise>summary .practice-chevron{margin-left:auto;width:18px;height:18px;transition:transform .15s ease}
+.practice-customise[open]>summary .practice-chevron{transform:rotate(180deg)}
+.practice-customise>summary:hover{background:#F5F8FA}
+.practice-customise-body{padding:17px 17px 14px;border-top:1px solid var(--border)}
+.practice-customise-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--border);padding-top:14px}
+.practice-customise-footer #practiceResetBtn{color:#526572;font-size:.82rem;border:0;background:transparent;text-align:left}
+.practice-customise-footer #practiceDoneBtn{min-width:90px}
+#flashSetup .flash-resume{margin-bottom:0;border-color:#E4D39B;background:#FFF7DF;padding:18px}
+#flashSetup #flashSessionSummary:not(.hidden){margin-bottom:15px}
+@media(max-width:650px){#flashSetup{padding:16px}.practice-ready{padding:15px;grid-template-columns:44px 1fr;gap:12px}.practice-ready-icon{width:44px;height:44px}.practice-ready-icon svg{width:35px;height:35px}.practice-ready-main h3{font-size:1.2rem}.practice-ready-action{flex-direction:column;align-items:stretch;gap:10px}#flashSetup .practice-ready-action .flash-start{width:100%}.practice-customise-body{padding:12px}.practice-customise>summary{padding:12px}.practice-customise-footer #practiceResetBtn{padding:5px}.practice-customise-footer #practiceDoneBtn{min-width:72px}}
+
 </style>
 </head>
 <body>
@@ -1735,10 +1766,17 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
       <section id="tab-flashcards" class="hidden" role="tabpanel" aria-labelledby="practiceFlashTab">
       <div class="flash-workspace">
         <div id="flashSetup" class="card flash-setup flash-new">
-          <div class="flash-setup-heading"><h2>Practice setup</h2><button type="button" id="importFlashBtn">Import words</button></div>
+          <div class="flash-setup-heading"><h2>Your next session</h2><button type="button" id="importFlashBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Import words</button></div>
           <p id="flashSessionSummary" class="flash-summary hidden" role="status"></p>
           <div id="flashResumePanel" class="flash-resume hidden"><div><strong>Resume your practice</strong><p id="flashResumeText" class="muted"></p></div><div><button type="button" id="resumePracticeBtn" class="primary">Resume</button><button type="button" id="discardPracticeBtn">End session</button></div></div>
-          <fieldset class="flash-mode-field">
+          <div id="flashNewSession">
+            <div class="practice-ready">
+              <div class="practice-ready-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="28" height="31" rx="5" transform="rotate(7 24 24)"/><rect x="5" y="11" width="28" height="31" rx="5" fill="#fff"/><path d="M13 22h12M13 28h8"/><path d="m32 15 2-5m2 7 5-2" stroke="#B52D40"/></svg></div>
+              <div class="practice-ready-main"><h3 id="practiceModeTitle">Smart practice</h3><p id="practiceModeDescription">Prioritise unfamiliar words and reviews that are due.</p><p id="practiceSettingsSummary" class="practice-settings-summary"></p></div>
+              <div class="practice-ready-action"><p id="flashAvailability" class="muted" aria-live="polite"></p><button id="startPracticeBtn" class="primary flash-start" type="button">Start practice <span aria-hidden="true">→</span></button></div>
+            </div>
+            <details class="practice-customise" id="practiceCustomise"><summary><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg><strong>Customise practice</strong><svg class="practice-chevron ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="practice-customise-body"><fieldset class="flash-mode-field">
             <legend>What would you like to practise?</legend>
             <label class="flash-choice smart-choice"><input name="flashMode" type="radio" value="smart" checked><span><strong>Smart practice</strong><small>Prioritise unfamiliar words and reviews that are due.</small></span><span id="flashSmartCount" class="flash-count"></span></label>
             <div class="flash-options flash-mode-options">
@@ -1759,7 +1797,9 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
             <label class="flash-choice"><input type="radio" name="flashDirection" value="native-target" checked><span id="flashNativeTarget"></span></label>
             <label class="flash-choice"><input type="radio" name="flashDirection" value="both"><span>Both directions</span></label>
           </div></fieldset>
-          <div class="flash-start-row"><p id="flashAvailability" class="muted" aria-live="polite"></p><button id="startPracticeBtn" class="primary flash-start" type="button">Start practice</button></div>
+          <div class="practice-customise-footer"><button id="practiceResetBtn" type="button">Use recommended settings</button><button id="practiceDoneBtn" type="button" class="primary">Done</button></div></div>
+            </details>
+          </div>
         </div>
         <div id="flashSessionPanel" class="card flash-session hidden flash-new">
           <div class="flash-session-header"><div><h2>Flashcard Practice</h2><p id="flashProgress" class="muted" aria-live="polite"></p></div><div class="flash-session-actions"><button type="button" id="pausePracticeBtn" title="Save your place and resume later">Pause</button><button type="button" id="endPracticeBtn">End session</button></div></div>
@@ -3877,11 +3917,19 @@ function vocabBuckets(filter="all") {
     function loadFlashSettings() {
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(flashPreferenceKey()) || "{}") || {}; } catch (_) {}
-      const p = validFlashPreferences(saved);
+      applyFlashPreferences(validFlashPreferences(saved));
+    }
+    function applyFlashPreferences(p) {
       document.querySelectorAll('input[name="flashMode"]').forEach(el => el.checked = el.value === p.mode);
       document.querySelectorAll('input[name="flashAmount"]').forEach(el => el.checked = el.value === p.amount);
       document.querySelectorAll('input[name="flashDirection"]').forEach(el => el.checked = el.value === p.direction);
       document.getElementById("flashMix").value = p.ratio;fillCategoryFilter("flashCategory");catEl("flashCategory").value=p.category;
+    }
+    function practiceSetupDescription(p) {
+      const descriptions={smart:["Smart practice","Prioritise unfamiliar words and reviews that are due."],learning:["Don't Know","Focus on unfamiliar words and phrases."],known:["Know","Refresh vocabulary you've already learned."],mixed:["Mixed practice","Review a combination of both vocabulary lists."]};
+      const category=p.category==="all"?"All categories":p.category==="none"?"Uncategorised":categoryNames().find(n=>"cat:"+categoryKey(n)===p.category)||"All categories";
+      const direction=p.direction==="both"?"Both directions":p.direction==="target-native"?languages.targetLabel+" → "+languages.nativeLabel:languages.nativeLabel+" → "+languages.targetLabel;
+      return {title:descriptions[p.mode][0],description:descriptions[p.mode][1],summary:[p.amount==="all"?"All cards":"Up to "+p.amount+" cards",category,direction].join(" · ")};
     }
     function persistFlashSettings() {
       try { localStorage.setItem(flashPreferenceKey(), JSON.stringify(readFlashSettings())); } catch (_) {}
@@ -3969,6 +4017,12 @@ function vocabBuckets(filter="all") {
       const ready=authReady&&(!currentUser||cloudReady);
       const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+(p.mode==="smart"?" ready to review":p.mode==="mixed"?" · "+plan.learning+" Don't Know · "+plan.known+" Know":""):p.mode==="smart"&&counts.learning+counts.known?"You're up to date. Select another practice mode to review more.":"No words in this selection. Choose another list or save vocabulary in the Reader.";
       document.getElementById("flashAvailability").textContent=ready?preview:"Loading your vocabulary…";
+      const setupDescription=practiceSetupDescription(p);
+      document.getElementById("practiceModeTitle").textContent=setupDescription.title;
+      document.getElementById("practiceModeDescription").textContent=setupDescription.description;
+      document.getElementById("practiceSettingsSummary").textContent=setupDescription.summary;
+      document.getElementById("flashNewSession").classList.toggle("hidden",!!flashSession&&flashPaused);
+
       document.getElementById("startPracticeBtn").disabled=!ready||!plan.total||flashRatingPending||vocabManagementPending||!!flashSession;
       const summary=document.getElementById("flashSessionSummary");summary.textContent=flashSummary;summary.classList.toggle("hidden",!flashSummary);
       document.getElementById("flashResumePanel").classList.toggle("hidden",!flashSession||!flashPaused);
@@ -4157,10 +4211,12 @@ function vocabBuckets(filter="all") {
       saveFlashSession();
     }
     document.querySelectorAll("#flashSetup input").forEach(input=>{input.addEventListener("change",()=>{persistFlashSettings();refreshFlashSetup();});if(input.id==="flashMix")input.addEventListener("input",refreshFlashSetup);});
+    document.getElementById("practiceResetBtn").onclick=()=>{applyFlashPreferences(validFlashPreferences({}));persistFlashSettings();refreshFlashSetup();};
+    document.getElementById("practiceDoneBtn").onclick=()=>{document.getElementById("practiceCustomise").open=false;document.getElementById("startPracticeBtn").focus();};
     document.getElementById("startPracticeBtn").onclick=()=>{
       if(!authReady||(currentUser&&!cloudReady)||flashRatingPending||vocabManagementPending||flashSession)return;
       const p=readFlashSettings(),next=makeFlashSession(p,vocabBuckets(p.category));if(!next.cards.length){refreshFlashSetup();return;}
-      persistFlashSettings();flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;renderFlashcard();speakFlashFace();
+      persistFlashSettings();document.getElementById("practiceCustomise").open=false;flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;renderFlashcard();speakFlashFace();
     };
     document.getElementById("resumePracticeBtn").onclick=()=>{if(!flashSession||flashRatingPending||vocabManagementPending||!authReady||(currentUser&&!cloudReady))return;flashPaused=false;renderFlashcard();speakFlashFace();};
     document.getElementById("discardPracticeBtn").onclick=finishFlashSession;
