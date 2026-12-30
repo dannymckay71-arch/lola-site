@@ -1671,8 +1671,8 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 @media(max-width:650px){.diego-heading h1{font-size:1.55rem}.diego-library,.diego-viewer{padding:12px}.diego-viewer-heading{align-items:flex-start}.diego-preview{max-height:55vh}}
 /* Modern Slate / Ocean Blue — approved branding */
 .app-sidebar .brand-home .brand-copy>span:first-child{font:750 clamp(2.5rem,4vw,3.7rem)/1 system-ui,sans-serif;letter-spacing:-.055em;color:#fff}
-.app-sidebar .brand-home .brand-motto{white-space:nowrap;font-size:.78rem;letter-spacing:0;line-height:1.4}
-.app-sidebar .brand-home .brand-accent{display:block!important;width:68px;height:5px;margin-top:5px;background:linear-gradient(90deg,#aa151b 25%,#f1bf00 25%,#f1bf00 75%,#aa151b 75%)!important}
+.app-sidebar .brand-home .brand-motto{display:inline-block;width:max-content;white-space:nowrap;font-size:.78rem;letter-spacing:0;line-height:1.4}
+.app-sidebar .brand-home .brand-accent{display:block!important;width:100%;height:5px;margin-top:10px;background:linear-gradient(90deg,#aa151b 25%,#f1bf00 25%,#f1bf00 75%,#aa151b 75%)!important}
 @media(max-width:850px){.app-sidebar .brand-home .brand-copy>span:first-child{font-size:2.3rem}.app-sidebar .brand-home .brand-motto{font-size:.68rem}}
 </style>
 </head>
@@ -1680,7 +1680,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
   <div class="lola-topbar">
     <aside class="app-sidebar" aria-label="Lola navigation">
     <button type="button" data-tab="home" class="brand brand-home active" aria-label="Home" aria-current="page" title="Lola — home">
-      <span class="brand-copy"><span>Lola</span><span class="brand-motto">Read. Recognise. Remember.</span><span class="brand-accent" aria-hidden="true"></span></span>
+      <span class="brand-copy"><span>Lola</span><span class="brand-motto">Read. Recognise. Remember.<span class="brand-accent" aria-hidden="true"></span></span></span>
     </button>
       <button type="button" class="mobile-menu-toggle" id="mobileNavToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebarMenu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
       <div id="sidebarMenu" class="sidebar-menu">
