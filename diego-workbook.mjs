@@ -97,11 +97,36 @@ export async function openWorkbook(bytes,zip,parse){
     return {name:meta.name,rows,widths,heights,merges,maxRow,maxCol,truncated};
   }};
 }
-export function sheetText(sheet,from=1,to=sheet.maxRow){
+// Blank means all columns. Explicit Excel letters/ranges allow non-contiguous selections.
+export function parseColumns(value,maxCol){
+  const input=String(value??"").trim().toUpperCase();
+  if(!input)return null;
+  const selected=new Set(),invalid=()=>Error("Enter column letters or ranges from A to "+columnName(maxCol)+" (e.g. A, C or A:C).");
+  const index=letters=>[...letters].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0);
+  for(const part of input.split(",")){
+    const m=/^([A-Z]{1,3})(?:\s*[:–-]\s*([A-Z]{1,3}))?$/.exec(part.trim());
+    if(!m)throw invalid();
+    const from=index(m[1]),to=index(m[2]||m[1]);
+    if(from<1||to<from||to>maxCol)throw invalid();
+    for(let col=from;col<=to;col++)selected.add(col);
+  }
+  return selected;
+}
+export function formatColumns(selected){
+  if(!selected?.size)return "";
+  const ordered=[...selected].sort((a,b)=>a-b),parts=[];
+  let first=ordered[0],last=first;
+  const add=()=>parts.push(first===last?columnName(first):columnName(first)+":"+columnName(last));
+  for(const col of ordered.slice(1)){
+    if(col===last+1)last=col;else{add();first=last=col;}
+  }
+  add();return parts.join(", ");
+}
+export function sheetText(sheet,from=1,to=sheet.maxRow,columns=null){
   const result=[];
   for(const [row,cells] of [...sheet.rows].sort((a,b)=>a[0]-b[0])){
     if(row<from||row>to)continue;
-    const line=[...cells].sort((a,b)=>a[0]-b[0]).map(([,cell])=>cell.value.trim()).filter(Boolean).join("   ");
+    const line=[...cells].sort((a,b)=>a[0]-b[0]).filter(([col])=>columns===null||columns.has(col)).map(([,cell])=>cell.value.trim()).filter(Boolean).join("   ");
     if(line)result.push(line);
   }
   return result.join("\n");
