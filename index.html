@@ -798,15 +798,14 @@ main{max-width:var(--layout-width);padding-left:var(--layout-inset);padding-righ
 .library-tabs button{border:1px solid #D6D1C7;color:#343D42;background:#F6F3ED;min-height:44px}
 .library-tabs button.active{background:#343D42;border-color:#343D42;color:#fff;box-shadow:none}
 .library-tabs button:hover:not(.active){background:#E2DDD3;color:#343D42}
-.lesson-source-options{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:12px;margin:16px 0 20px}
-.lesson-source-or{align-self:center;justify-self:center;font-size:1.12rem;font-weight:800;color:var(--muted)}
-@media(max-width:480px){.lesson-source-options{grid-template-columns:minmax(0,1fr)}.lesson-source-or{line-height:1.3}}
-.lesson-source-options button{display:flex;align-items:center;gap:12px;background:#FAF8F3;border:1px solid #DAD4C9;text-align:left;padding:14px;color:#303940;min-height:72px;border-radius:9px}
-.lesson-source-options button.active{background:#F1EDE5;border-color:#766A55;box-shadow:inset 0 0 0 1px #766A55}
-.lesson-source-options button:hover{border-color:#766A55}
-.lesson-source-options .ui-icon{flex:none;width:23px;height:23px}
-.lesson-source-options button span{display:flex;flex-direction:column;gap:3px}
-.lesson-source-options small{font-weight:400;color:#635D55;font-size:.82rem}
+/* Secondary tabs select how the shared lesson draft is created. */
+.lesson-source-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:8px 0 18px}
+.lesson-source-tabs button{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:10px 12px;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:7px 7px 0 0;font-weight:650;font-size:.95rem}
+.lesson-source-tabs button.active{color:var(--accent-dark);border-bottom-color:var(--accent);background:var(--warm-soft)}
+.lesson-source-tabs button:not(.active):hover{color:var(--accent-dark);background:var(--warm-hover)}
+.lesson-source-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.lesson-source-tabs .ui-icon{flex:none;width:19px;height:19px}
+@media(max-width:480px){.lesson-source-tabs button{font-size:.82rem;padding:8px 5px;gap:5px}.lesson-source-tabs .ui-icon{width:16px;height:16px}}
 .lesson-import-help{font-size:.82rem;margin:6px 0 17px}
 #lessonBody:placeholder-shown+#lessonContentHelp{display:none}
 .clear-lesson-btn{background:transparent;color:#41464C;border-color:#CCC6BC}
@@ -818,7 +817,6 @@ main{max-width:var(--layout-width);padding-left:var(--layout-inset);padding-righ
  .header-greeting{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
  .header-greeting h1{font-size:1.25rem}.header-greeting #dashDate{margin:0;font-size:.72rem}
  .header-greeting .dash-next-action{width:auto;margin-left:auto}.header-greeting .dash-continue{min-height:32px;font-size:.74rem}
- .lesson-source-options{gap:7px}.lesson-source-options button{padding:10px;gap:7px;font-size:.83rem}.lesson-source-options small{font-size:.72rem}
 }
 
 
@@ -1112,10 +1110,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .library-tabs button,.practice-tabs button{background:transparent;border:1px solid transparent;color:#515154}
 .library-tabs button.active,.practice-tabs button.active{background:#242426;border-color:#242426;color:#FFFFFF;box-shadow:none}
 .library-tabs button:hover:not(.active),.practice-tabs button:not(.active):hover{color:#242426;background:#DAD9D6;border-color:transparent}
-.lesson-source-options button{background:#F8F8F6;color:var(--text);border-color:var(--border)}
-.lesson-source-options button.active{background:#FFF0F2;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.lesson-source-options button.active .ui-icon{color:var(--accent-dark)}
-.lesson-source-options button:hover{border-color:var(--accent)}
 .lesson-item:hover{background:var(--warm-hover);border-color:#E2A0AA}
 .reading-timer{background:var(--success-soft);color:#176648}
 .reading-timer.paused{background:var(--neutral-soft);color:var(--muted)}
@@ -1589,7 +1583,6 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 .lola-topbar .auth-bar button.primary:hover,.lola-topbar .auth-bar #signOutBtn:hover{background:#2563eb;border-color:#2563eb}
 .lola-topbar .auth-bar .account-actions #openLearningGuide:hover{background:#e5eefc;border-color:#C4C4E0;color:#202c40}
 button:not(.primary):not(.danger):not(:disabled):hover{border-color:#B5B5DB}
-.lesson-source-options button.active{background:var(--warm-soft);border-color:var(--accent)}
 .lesson-item:hover{background:var(--warm-hover);border-color:#C4C4E0}
 .dash-link:hover{color:var(--accent-dark)}
 .dash-meter>div,.goal-bar i{background:#C94C38}
@@ -1859,19 +1852,19 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       </div>
       <div id="libraryCreatePanel" class="card" role="tabpanel" aria-labelledby="libraryCreateTab">
         <h2>Create Lesson</h2>
-        <div class="lesson-source-options" role="group" aria-label="How would you like to create a lesson?">
-          <button type="button" id="lessonSourceUrl" class="active" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span><strong>Import from a website</strong><small>Use a website URL</small></span></button>
-          <span class="lesson-source-or">OR</span>
-          <button type="button" id="lessonSourceText" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><strong>Paste or type text</strong><small>Use your own content</small></span></button>
+        <div class="lesson-source-tabs" role="tablist" aria-label="Lesson creation method">
+          <button type="button" id="lessonSourceUrl" class="active" role="tab" aria-selected="true" aria-controls="lessonUrlPanel" tabindex="0"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span>Import from a website</span></button>
+          <button type="button" id="lessonSourceText" role="tab" aria-selected="false" aria-controls="lessonTextPanel" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Paste text or import file</span></button>
         </div>
-        <div id="lessonUrlPanel">
+        <div id="lessonUrlPanel" role="tabpanel" aria-labelledby="lessonSourceUrl">
           <label for="lessonUrl"><strong>Website URL</strong></label>
           <div class="row library-import-row">
             <input id="lessonUrl" type="url" placeholder="https://..." style="flex:1">
             <button type="button" id="importUrlBtn">Import URL</button>
           </div>
         </div>
-        <div class="lesson-upload"><label for="lessonFile">Or import a file (TXT, Markdown, Word or PDF)</label><input id="lessonFile" type="file" accept=".txt,.md,.docx,.pdf"><p class="muted" id="lessonFileStatus" role="status"></p></div><label for="lessonTitle"><strong>Lesson title (optional)</strong></label>
+        <div id="lessonTextPanel" role="tabpanel" aria-labelledby="lessonSourceText" class="lesson-upload hidden"><label for="lessonFile"><strong>Import a file (optional)</strong></label><input id="lessonFile" type="file" accept=".txt,.md,.docx,.pdf" aria-describedby="lessonFileTypes"><p id="lessonFileTypes" class="muted">TXT, Markdown, Word or PDF</p><p class="muted" id="lessonFileStatus" role="status"></p></div>
+        <label for="lessonTitle"><strong>Lesson title (optional)</strong></label>
         <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy">
         <label for="lessonBody"><strong>Lesson content</strong></label>
         <textarea id="lessonBody" dir="auto" placeholder="Edit the imported text to remove anything you don’t want in your lesson." aria-describedby="lessonContentHelp"></textarea>
@@ -3379,28 +3372,48 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       btn.disabled = false;
       btn.textContent = "Import URL";document.getElementById("lessonFile").value="";document.getElementById("lessonFileStatus").textContent="";refreshLessonEstimate();
     }
+    let activeLessonSource = "url";
     function setLessonSource(source) {
       const isUrl = source === "url";
+      activeLessonSource = isUrl ? "url" : "text";
       document.getElementById("lessonUrlPanel").classList.toggle("hidden", !isUrl);
-      document.getElementById("lessonBody").placeholder=isUrl?"Edit the imported text to remove anything you don’t want in your lesson.":"Paste your article, story or dialogue here...";
+      document.getElementById("lessonTextPanel").classList.toggle("hidden", isUrl);
+      document.getElementById("lessonBody").placeholder=isUrl?"Edit the imported text to remove anything you don’t want in your lesson.":"Paste or type your article, story or dialogue here...";
       document.getElementById("lessonContentHelp").classList.toggle("hidden",!isUrl);
       if(isUrl)document.getElementById("lessonBody").setAttribute("aria-describedby","lessonContentHelp");
       else document.getElementById("lessonBody").removeAttribute("aria-describedby");
       [["lessonSourceUrl",isUrl],["lessonSourceText",!isUrl]].forEach(([id,active]) => {
         const button = document.getElementById(id);
         button.classList.toggle("active",active);
-        button.setAttribute("aria-pressed",String(active));
+        button.setAttribute("aria-selected",String(active));
+        button.tabIndex = active ? 0 : -1;
       });
     }
-    document.getElementById("lessonSourceUrl").onclick = () => {++lessonImportVersion;document.getElementById("importUrlBtn").disabled=false;document.getElementById("importUrlBtn").textContent="Import URL";setLessonSource("url");};
-    document.getElementById("lessonSourceText").onclick = () => {
-      // Don't let an earlier import overwrite text after switching to manual entry.
+    function changeLessonSource(source) {
+      if (source === activeLessonSource) return;
+      // Keep the shared draft, but prevent an unfinished import from overwriting it.
       ++lessonImportVersion;
       const btn = document.getElementById("importUrlBtn");
       btn.disabled = false;
       btn.textContent = "Import URL";
-      setLessonSource("text");
-    };
+      document.getElementById("lessonFile").value = "";
+      document.getElementById("lessonFileStatus").textContent = "";
+      setLessonSource(source);
+    }
+    const lessonSourceButtons = ["lessonSourceUrl","lessonSourceText"].map(id=>document.getElementById(id));
+    lessonSourceButtons.forEach((button,index) => {
+      button.onclick = () => changeLessonSource(index===0?"url":"text");
+      button.addEventListener("keydown",event=>{
+        let next;
+        if(event.key==="ArrowLeft"||event.key==="ArrowRight")next=1-index;
+        else if(event.key==="Home")next=0;
+        else if(event.key==="End")next=1;
+        else return;
+        event.preventDefault();
+        changeLessonSource(next===0?"url":"text");
+        lessonSourceButtons[next].focus();
+      });
+    });
     document.getElementById("clearLessonBtn").onclick = clearLessonForm;
 
     function refreshLessonEstimate(){
@@ -5085,7 +5098,7 @@ function vocabBuckets(filter="all") {
         if (bodyInput) bodyInput.value = cleaned || text;refreshLessonEstimate();
       } catch (err) {
         if (importVersion !== lessonImportVersion) return;
-        alert("Could not import that URL automatically (the site may block automated readers). Copy and paste the article text into the box below instead.\n\nDetails: " + err.message);
+        alert("Could not import that URL automatically (the site may block automated readers). Choose the Paste text or import file tab to add the article manually.\n\nDetails: " + err.message);
       } finally {
         if (importVersion === lessonImportVersion) {
           btn.disabled = false;
