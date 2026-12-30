@@ -1560,6 +1560,12 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 .flash-english-voice{display:grid;gap:6px;margin-top:8px}
 .flash-english-voice label{font-size:.82rem;font-weight:600;color:var(--muted)}
 .flash-english-voice select{min-height:38px;max-width:100%;width:100%;font:inherit;font-size:.82rem;border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);background:#fff}
+.swap-merge-options{padding:12px 14px;margin:10px 0;border:1px solid #E4D39B;background:#FFF7DF;border-radius:9px;color:#192C39}
+.swap-merge-options label{display:flex;align-items:center;gap:8px;font-weight:650;font-size:.9rem;cursor:pointer}
+.swap-merge-options input[type=checkbox]{width:18px;height:18px;accent-color:var(--success)}
+.swap-merge-options small{display:block;margin:6px 0 0 26px;font-size:.8rem;color:#526572;line-height:1.45}
+#swapLanguagesPreview th:first-child{width:58px;white-space:nowrap;overflow-wrap:normal}
+@media(max-width:650px){#swapLanguagesPreview th:first-child{width:44px;font-size:.72rem}}
 </style>
 </head>
 <body>
@@ -1624,6 +1630,7 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
     <h2 id="swapLanguagesTitle">Review latest import</h2>
     <p class="muted" id="swapLanguagesHelp"></p>
     <p id="swapLanguagesStatus" role="status"></p><div id="swapScanOptions" class="hidden"><label><input id="swapShowUncertain" type="checkbox"> <span id="swapUncertainLabel">Show uncertain pairs</span></label></div>
+    <div id="swapMergeOptions" class="swap-merge-options hidden"><label><input id="swapMergeExisting" type="checkbox"> Merge with existing Spanish entries</label><small>The correct Spanish entry is kept. Different English translations and categories are combined, and the reversed duplicate is removed.</small></div>
     <div id="swapLanguagesPreview" tabindex="0" role="region" aria-label="Vocabulary correction preview"></div>
     <div class="dialog-actions"><button type="button" id="cancelLanguageSwap">Cancel</button><button type="button" class="primary" id="saveLanguageSwap" disabled>Swap 0 entries</button></div>
   </dialog>
@@ -3641,7 +3648,7 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
       }
       return [...groups.entries()].filter(([,g])=>g.explicit||g.keys.length>1).sort(([a],[b])=>b-a)[0]?.[1].keys||[];
     }
-    function planLanguageSwap(vocab,keys){
+    function planLanguageSwap(vocab,keys,allowMerge=false){
       const rows=[...new Set(keys)].filter(k=>Object.hasOwn(vocab||{},k)).map(oldKey=>{
         const entry=vocab[oldKey],term=String(entry.term||oldKey),meaning=String(entry.meaning||"").trim(),clean=cleanReaderTerm(meaning);
         const newKey=normalize(clean)||canonicalVocabTerm(clean);
@@ -3662,27 +3669,45 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
         const moving=new Set(rows.filter(r=>!r.issue).map(r=>r.oldKey));
         for(const row of rows){
           if(row.issue)continue;
-          const conflict=Object.entries(vocab).some(([key,entry])=>!moving.has(key)&&(
+          const conflicts=Object.entries(vocab).filter(([key,entry])=>!moving.has(key)&&(
             key===row.newKey||canonicalVocabTerm(cleanReaderTerm(key))===row.canonical||
-            canonicalVocabTerm(cleanReaderTerm(entry?.term))===row.canonical));
-          if(conflict){row.issue="Corrected word already exists";changed=true;}
+            canonicalVocabTerm(cleanReaderTerm(entry?.term||key))===row.canonical));
+          if(conflicts.length){
+            const [matchKey,matchEntry]=conflicts[0],matchTerm=String(matchEntry?.term||matchKey);
+            // Merge only a single actual matching Spanish term, never another unrelated key collision.
+            const canMerge=conflicts.length===1&&canonicalVocabTerm(cleanReaderTerm(matchTerm))===row.canonical;
+            if(canMerge){
+              row.mergeCandidate=true;
+              if(allowMerge){row.mergeKey=matchKey;row.mergeTerm=matchTerm;row.mergeMeaning=String(matchEntry.meaning||"").trim();row.newKey=matchKey;row.mergedMeaning=combineSwapMeanings(row.mergeMeaning,row.term);continue;}
+            }
+            row.issue="Corrected word already exists";changed=true;
+          }
         }
       }
       return rows;
+    }
+    function combineSwapMeanings(existing,incoming){
+      const text=String(existing||"").trim(),other=String(incoming||"").trim(),norm=v=>cleanReaderTerm(v).toLocaleLowerCase(languages.native);
+      if(!text)return other;
+      if(!other||norm(text)===norm(other)||text.split(/\n|; /).some(part=>norm(part)===norm(other)))return text;
+      return text+"; "+other;
     }
     function applyLanguageSwap(vocab,expected){
       for(const row of expected){
         const entry=Object.hasOwn(vocab,row.oldKey)?vocab[row.oldKey]:null;
         if(!entry||String(entry.term||row.oldKey)!==row.term||String(entry.meaning||"").trim()!==row.meaning)throw Error("One or more selected entries changed. Cancel and reopen the review.");
       }
-      const plan=planLanguageSwap(vocab,expected.map(r=>r.oldKey));
-      if(plan.length!==expected.length||plan.some(r=>r.issue))throw Error("The vocabulary changed or now contains a duplicate. Cancel and reopen the review.");
+      const plan=planLanguageSwap(vocab,expected.map(r=>r.oldKey),expected.some(r=>r.mergeKey));
+      if(plan.length!==expected.length||plan.some(r=>r.issue||!expected.some(e=>e.oldKey===r.oldKey&&e.newKey===r.newKey&&e.mergeKey===r.mergeKey&&e.mergeTerm===r.mergeTerm&&e.mergeMeaning===r.mergeMeaning)))throw Error("The vocabulary changed or now contains a duplicate. Cancel and reopen the review.");
       const next={...vocab};
       for(const row of plan)delete next[row.oldKey];
       for(const row of plan){
         const entry=vocab[row.oldKey];
-        // Keep all metadata, including original timestamps, status, categories and practice identity.
-        Object.defineProperty(next,row.newKey,{value:{...entry,term:row.meaning,meaning:row.term,activityKey:entry.activityKey||row.oldKey},enumerable:true,writable:true,configurable:true});
+        // A confirmed duplicate merge retains the correct entry's status, review history and identity,
+        // preserves different translations and combines both category lists.
+        const destination=row.mergeKey?vocab[row.mergeKey]:null;
+        const merged=destination?{...entry,...destination,term:row.mergeTerm,meaning:row.mergedMeaning,categories:mergeCategories(destination.categories,entry.categories),activityKey:destination.activityKey||row.mergeKey}:{...entry,term:row.meaning,meaning:row.term,activityKey:entry.activityKey||row.oldKey};
+        Object.defineProperty(next,row.newKey,{value:merged,enumerable:true,writable:true,configurable:true});
       }
       return {vocab:next,plan};
     }
@@ -3714,7 +3739,7 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
       swapDraft=draft;
       swapEl("swapLanguagesTitle").textContent="Find reversed cards";
       swapEl("swapLanguagesHelp").textContent="Review the suggestions before swapping. The checked rows show Spanish first; uncertain pairs stay unchanged unless you select them.";
-      swapEl("swapScanOptions").classList.remove("hidden");swapEl("swapShowUncertain").checked=false;
+      swapEl("swapScanOptions").classList.remove("hidden");swapEl("swapShowUncertain").checked=false;swapEl("swapMergeOptions").classList.add("hidden");swapEl("swapMergeExisting").checked=false;
       swapEl("swapLanguagesPreview").innerHTML="";swapEl("saveLanguageSwap").disabled=true;swapEl("saveLanguageSwap").textContent="Scanning…";
       swapMessage("Checking "+records.length+" word and phrase pairs…");
       swapEl("swapLanguagesDialog").showModal();
@@ -3761,15 +3786,18 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
     function renderSwapPreview(){
       if(!swapDraft||swapDraft.scanning)return;
       const {records,chosen}=swapDraft;
-      const plan=planLanguageSwap(state.vocab,[...chosen]),byKey=new Map(plan.map(r=>[r.oldKey,r]));
-      const eligible=plan.filter(r=>!r.issue);
+      const possible=planLanguageSwap(state.vocab,[...chosen],true),mergeCandidates=possible.filter(r=>r.mergeKey).length;
+      swapEl("swapMergeOptions").classList.toggle("hidden",!mergeCandidates);
+      swapEl("swapMergeExisting").disabled=swapPending;
+      const plan=swapEl("swapMergeExisting").checked?possible:planLanguageSwap(state.vocab,[...chosen]),byKey=new Map(plan.map(r=>[r.oldKey,r]));
+      const eligible=plan.filter(r=>!r.issue),merges=eligible.filter(r=>r.mergeKey).length;
       swapDraft.eligible=eligible;
       const table=swapEl("swapLanguagesPreview");
       const visibleRecords=swapDraft.scan&&!swapEl("swapShowUncertain").checked?records.filter(r=>r.orientation==="reversed"||chosen.has(r.key)):records;
       const body=visibleRecords.map(({key,term,meaning,orientation})=>{
-        const selected=chosen.has(key),row=byKey.get(key),swap=selected&&row&&!row.issue;
-        const label=!selected?(swapDraft.scan?(orientation==="reversed"?"Likely reversed":"Uncertain"):"Unchanged"):row?.issue||"Will swap";
-        return '<tr><td><input type="checkbox" data-swap-key="'+esc(key)+'" aria-label="Swap '+esc(term)+' and '+esc(meaning)+'" '+(selected?'checked':'')+(swapPending?' disabled':'')+'></td><td>'+esc(swap?meaning:term)+'</td><td>'+esc(swap?term:meaning)+'</td><td>'+esc(label)+'</td></tr>';
+        const selected=chosen.has(key),row=byKey.get(key),preview=selected&&row&&(!row.issue||row.mergeCandidate);
+        const label=!selected?(swapDraft.scan?(orientation==="reversed"?"Likely reversed":"Uncertain"):"Unchanged"):row?.mergeKey?"Will merge duplicate":row?.mergeCandidate?"Corrected word already exists — merge available":row?.issue||"Will swap";
+        return '<tr><td><input type="checkbox" data-swap-key="'+esc(key)+'" aria-label="Swap '+esc(term)+' and '+esc(meaning)+'" '+(selected?'checked':'')+(swapPending?' disabled':'')+'></td><td>'+esc(preview?(row.mergeTerm||meaning):term)+'</td><td>'+esc(preview?(row.mergedMeaning||term):meaning)+'</td><td>'+esc(label)+'</td></tr>';
       }).join("");
       // Retain keyboard focus and scroll position when re-rendering a checkbox.
       const previousScroll=table.scrollTop,focusKey=document.activeElement?.dataset?.swapKey;
@@ -3780,8 +3808,8 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
         if(focusKey&&box.dataset.swapKey===focusKey)box.focus({preventScroll:true});
       });
       swapEl("saveLanguageSwap").disabled=swapPending||!eligible.length;
-      swapEl("saveLanguageSwap").textContent="Swap "+eligible.length+" "+(eligible.length===1?"entry":"entries");
-      swapMessage((swapDraft.scan?swapDraft.likely+" likely reversed · "+swapDraft.uncertain+" uncertain · ":"")+chosen.size+" selected · "+eligible.length+" ready to swap"+(chosen.size>eligible.length?" · "+(chosen.size-eligible.length)+" will be skipped to avoid duplicates or invalid pairs.":"."));
+      swapEl("saveLanguageSwap").textContent=merges===1&&eligible.length===1?"Merge duplicate":merges===eligible.length&&merges?"Merge "+merges+" duplicates":merges?"Correct "+eligible.length+" entries":"Swap "+eligible.length+" "+(eligible.length===1?"entry":"entries");
+      swapMessage((swapDraft.scan?swapDraft.likely+" likely reversed · "+swapDraft.uncertain+" uncertain · ":"")+chosen.size+" selected · "+(eligible.length-merges)+" to swap"+(merges?" · "+merges+" to merge":"")+(chosen.size>eligible.length?" · "+(chosen.size-eligible.length)+" will be left unchanged.":"."));
     }
     function openSwapLanguages(reviewLatest=false,cardKey=null){
       if(vocabBusy()||vocabDialogPending||swapPending)return;
@@ -3791,7 +3819,7 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
       swapDraft={owner:currentUser?.uid||null,cardKey,records,chosen:new Set(reviewLatest?[]:records.map(r=>r.key)),eligible:[]};
       swapEl("swapLanguagesTitle").textContent=cardKey!==null?"Swap flashcard languages":reviewLatest?"Review latest import":"Swap languages";
       swapEl("swapLanguagesHelp").textContent=cardKey!==null?"Check the corrected word and translation, then confirm to save the change and continue practising.":reviewLatest?"Tick only the rows where the languages were reversed. The checked rows show the corrected values; unchecked rows stay unchanged.":"Review each selected entry. Untick any that should stay unchanged. Checked rows show the corrected values.";
-      swapEl("swapScanOptions").classList.add("hidden");renderSwapPreview();swapEl("swapLanguagesDialog").showModal();
+      swapEl("swapScanOptions").classList.add("hidden");swapEl("swapMergeExisting").checked=cardKey!==null;renderSwapPreview();swapEl("swapLanguagesDialog").showModal();
     }
     async function saveLanguageSwap(){
       const draft=swapDraft;
@@ -3819,21 +3847,28 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
         }else{
           result=applyLanguageSwap(state.vocab||{},expected);const next={...state,vocab:result.vocab};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
         }
-        const affected=new Set(result.plan.map(r=>r.oldKey));
+        const affected=new Set(result.plan.flatMap(r=>r.mergeKey?[r.oldKey,r.mergeKey]:[r.oldKey]));
         if(sessionBefore){
           cancelFlashSpeech();
           const mapping=new Map(result.plan.map(r=>[r.oldKey,r.newKey]));
-          flashSession={...sessionBefore,cards:sessionBefore.cards.map(c=>mapping.has(c.key)?{...c,key:mapping.get(c.key),flipped:false}:c)};
+          const mapped=sessionBefore.cards.map(c=>mapping.has(c.key)?{...c,key:mapping.get(c.key),flipped:false}:c),current=mapped[sessionBefore.index],mergedKeys=new Set(result.plan.filter(r=>r.mergeKey).map(r=>r.newKey));
+          const group=c=>JSON.stringify([c.key,c.direction,!!c.repeat]),preferred=new Map();
+          if(current)preferred.set(group(current),current);
+          for(const c of mapped)if(c.result&&!preferred.has(group(c)))preferred.set(group(c),c);
+          for(const c of mapped)if(!preferred.has(group(c)))preferred.set(group(c),c);
+          const cards=mapped.filter(c=>!mergedKeys.has(c.key)||c===preferred.get(group(c))||!!c.result);
+          flashSession={...sessionBefore,cards,index:Math.max(0,cards.indexOf(current)),initialCount:cards.filter(c=>!c.repeat).length};
           flashRatingError="";
         }else if(flashSession?.cards.some(c=>affected.has(c.key))){cancelFlashSpeech();flashSession=null;flashPaused=false;flashResults=null;saveFlashSession();flashSummary="Vocabulary corrected. Start a new practice session.";}
         if(vocabUndo?.changes.some(c=>affected.has(c.key)))vocabUndo=null;
-        vocabSelected.clear();vocabNotice=result.plan.length+" "+(result.plan.length===1?"entry corrected.":"entries corrected.")+(draft.chosen.size>result.plan.length?" Other entries were left unchanged.":"");vocabNoticeError=false;
+        vocabSelected.clear();vocabNotice=result.plan.length+" "+(result.plan.length===1?"entry corrected.":"entries corrected.")+(result.plan.some(r=>r.mergeKey)?" Duplicate entries merged.":"")+(draft.chosen.size>result.plan.length?" Other entries were left unchanged.":"");vocabNoticeError=false;
         swapEl("swapLanguagesDialog").close("save");swapDraft=null;renderReader();renderDashboard();
       }catch(e){if(swapDraft===draft)swapMessage(e?.message||"Could not correct the selected entries.");}
       finally{swapPending=false;vocabManagementPending=false;swapEl("cancelLanguageSwap").disabled=false;if(swapDraft===draft){const status=swapEl("swapLanguagesStatus").textContent;renderSwapPreview();swapMessage(status);}renderVocab();renderFlashcard();}
     }
     swapEl("findReversedCardsBtn").onclick=scanVocabularyOrientation;
     swapEl("swapShowUncertain").onchange=renderSwapPreview;
+    swapEl("swapMergeExisting").onchange=renderSwapPreview;
     swapEl("reviewLatestImportBtn").onclick=()=>openSwapLanguages(true);
     swapEl("vocabBulkSwap").onclick=()=>openSwapLanguages(false);
     swapEl("saveLanguageSwap").onclick=saveLanguageSwap;
