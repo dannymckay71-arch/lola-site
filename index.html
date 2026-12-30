@@ -1349,6 +1349,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .flash-session .flash-management{flex-wrap:wrap}
 #categoryCurrent{margin:0 0 12px;overflow-wrap:anywhere}
 @media(max-width:650px){#vocabList .vocab-table th:nth-child(4){width:116px}#vocabList .vocab-table th:nth-child(2){width:29%}#vocabList .vocab-actions .vocab-icon-btn{width:34px;min-width:32px}}
+/* Persistent app navigation controls. */
+.lola-history-controls{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.lola-history-controls button{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:10px;background:var(--surface,#fff);color:var(--text);border:1px solid var(--border)}
+.lola-history-controls button:disabled{opacity:.38;cursor:default}
+.lola-history-controls button:not(:disabled):hover{background:var(--neutral-soft,#eee)}
+.lola-history-controls svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:650px){.lola-history-controls{gap:4px}.lola-history-controls button{width:34px;height:36px}.lola-history-controls svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -1369,6 +1376,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       </div>
     </aside>
   <header>
+    <div class="lola-history-controls" role="group" aria-label="Page navigation">
+      <button type="button" id="appBackBtn" title="Back" aria-label="Go back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+      <button type="button" id="appForwardBtn" title="Forward" aria-label="Go forward" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+    </div>
     <div class="header-greeting" id="headerGreeting">
       <h1 id="homeHeadline">Welcome back</h1>
     </div>
@@ -1628,7 +1639,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
             <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Move to Know</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">Previous</button><button type="button" id="nextCardBtn">Skip</button></div>
-          <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
+          <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="swapCardBtn" title="Correct reversed languages" aria-label="Swap languages on this flashcard">⇄ Swap</button><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
         </div>
       </div>
       </section>
@@ -2001,8 +2012,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       });
       list.querySelectorAll(".lesson-item").forEach(function(item) {
         item.onclick = function() {
-          currentLessonId = item.dataset.id;
-          document.querySelector('nav button[data-tab="reader"]')?.click();
+          navigate("reader","create",{lessonId:item.dataset.id});
         };
       });
     }
@@ -2644,7 +2654,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       if (!create) renderLessons();
     }
     libraryViewButtons.forEach((button, index) => {
-      button.addEventListener("click", () => setLibraryView(button.dataset.libraryView));
+      button.addEventListener("click", () => navigate("library",button.dataset.libraryView));
       button.addEventListener("keydown", event => {
         let next;
         if (event.key === "ArrowRight" || event.key === "ArrowLeft") next = 1-index;
@@ -2653,13 +2663,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         else return;
         event.preventDefault();
         const target = libraryViewButtons[next];
-        setLibraryView(target.dataset.libraryView);
-        target.focus();
+        if(navigate("library",target.dataset.libraryView))target.focus();
       });
     });
     document.getElementById("createLessonShortcut").addEventListener("click", () => {
-      setLibraryView("create");
-      document.getElementById("libraryCreateTab").focus();
+      if(navigate("library","create"))document.getElementById("libraryCreateTab").focus();
     });
 
     const mobileNavToggle=document.getElementById("mobileNavToggle");
@@ -2676,11 +2684,51 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     document.addEventListener("click",event=>{
       if(sidebarMenu.classList.contains("menu-open")&&!event.target.closest(".app-sidebar"))setMobileMenu(false);
     });
-    function navigate(tab, libraryView = "create") {
+    // Page history is tracked separately from the flashcard queue. Native browser
+    // history and the in-app arrows use the same entries, including Lessons subviews.
+    const pageHistoryToken=Date.now().toString(36)+Math.random().toString(36).slice(2);
+    let pageHistoryIndex=-1,pageHistoryMax=-1,pageHistoryRoute=null,pageHistoryRestoring=false;
+    const pageBack=document.getElementById("appBackBtn"),pageForward=document.getElementById("appForwardBtn");
+    function refreshPageHistoryButtons(){
+      pageBack.disabled=pageHistoryRestoring||pageHistoryIndex<=0;
+      pageForward.disabled=pageHistoryRestoring||pageHistoryIndex>=pageHistoryMax;
+    }
+    function rememberPageHistory(tab,libraryView){
+      const route={tab,libraryView:tab==="library"?(libraryView==="lessons"?"lessons":"create"):null,lessonId:tab==="reader"?currentLessonId:null};
+      if(pageHistoryRoute&&JSON.stringify(route)===JSON.stringify(pageHistoryRoute))return;
+      const first=pageHistoryIndex<0,next=pageHistoryIndex+1;
+      try{
+        const entry={lolaNavigation:pageHistoryToken,index:next,route};
+        if(first)window.history.replaceState(entry,"");else window.history.pushState(entry,"");
+        pageHistoryIndex=pageHistoryMax=next;pageHistoryRoute=route;
+      }catch(_){/* Browser restricts history; don't advertise unusable controls. */}
+      refreshPageHistoryButtons();
+    }
+    function goPageHistory(delta){
+      if(pageHistoryRestoring||vocabManagementPending||readerSaving)return;
+      if(pageHistoryIndex+delta<0||pageHistoryIndex+delta>pageHistoryMax)return;
+      // Popstate performs the same unsaved-editor check as sidebar navigation.
+      window.history.go(delta);
+    }
+    pageBack.onclick=()=>goPageHistory(-1);pageForward.onclick=()=>goPageHistory(1);
+    window.addEventListener("popstate",event=>{
+      const entry=event.state;
+      if(!entry||entry.lolaNavigation!==pageHistoryToken||!entry.route)return;
+      if(pageHistoryRestoring){pageHistoryRestoring=false;refreshPageHistoryButtons();return;}
+      const {tab,libraryView,lessonId}=entry.route;
+      if(navigate(tab,libraryView||"create",{fromHistory:true,lessonId})){
+        pageHistoryIndex=entry.index;pageHistoryRoute=entry.route;refreshPageHistoryButtons();
+      }else{
+        const delta=pageHistoryIndex-entry.index;
+        if(delta){pageHistoryRestoring=true;refreshPageHistoryButtons();window.history.go(delta);}
+      }
+    });
+    function navigate(tab, libraryView = "create", options={}) {
         const btn = tabButtons.find(b => b.dataset.tab === (tab === "vocab" ? "flashcards" : tab));
-        if (!btn || vocabManagementPending || (tab !== "reader" && !mayLeaveEditor())) return false;
+        if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
         setMobileMenu(false);
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
+        if(tab==="reader"&&options.lessonId&&state.lessons.some(l=>l.id===options.lessonId))currentLessonId=options.lessonId;
         if (tab !== "reader") readerNotice("");
         if (tab !== "reader") {
           stopReadAloud();
@@ -2700,7 +2748,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
         try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
-        window.scrollTo(0,0); if(tab==="reader"){ rememberLastLesson();restoreReadingPosition();startReadingClock(); } return true;
+        window.scrollTo(0,0); if(tab==="reader"){ rememberLastLesson();restoreReadingPosition();startReadingClock(); }
+        if(!options.fromHistory)rememberPageHistory(tab,libraryView);
+        return true;
     }
     const practiceViewButtons=Array.from(document.querySelectorAll("[data-practice-view]"));
     function syncPracticeView(view) {
@@ -3398,14 +3448,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       swapEl("saveLanguageSwap").textContent="Swap "+eligible.length+" "+(eligible.length===1?"entry":"entries");
       swapMessage(chosen.size+" selected · "+eligible.length+" ready to swap"+(chosen.size>eligible.length?" · "+(chosen.size-eligible.length)+" will be skipped to avoid duplicates or invalid pairs.":"."));
     }
-    function openSwapLanguages(reviewLatest=false){
+    function openSwapLanguages(reviewLatest=false,cardKey=null){
       if(vocabBusy()||vocabDialogPending||swapPending)return;
-      const keys=reviewLatest?latestImportKeys():[...vocabSelected];
+      const keys=cardKey!==null?[cardKey]:reviewLatest?latestImportKeys():[...vocabSelected];
       if(!keys.length)return;
       const records=keys.filter(k=>Object.hasOwn(state.vocab,k)).map(key=>({key,term:String(state.vocab[key].term||key),meaning:String(state.vocab[key].meaning||"").trim()}));
-      swapDraft={owner:currentUser?.uid||null,records,chosen:new Set(reviewLatest?[]:records.map(r=>r.key)),eligible:[]};
-      swapEl("swapLanguagesTitle").textContent=reviewLatest?"Review latest import":"Swap languages";
-      swapEl("swapLanguagesHelp").textContent=reviewLatest?"Tick only the rows where the languages were reversed. The checked rows show the corrected values; unchecked rows stay unchanged.":"Review each selected entry. Untick any that should stay unchanged. Checked rows show the corrected values.";
+      swapDraft={owner:currentUser?.uid||null,cardKey,records,chosen:new Set(reviewLatest?[]:records.map(r=>r.key)),eligible:[]};
+      swapEl("swapLanguagesTitle").textContent=cardKey!==null?"Swap flashcard languages":reviewLatest?"Review latest import":"Swap languages";
+      swapEl("swapLanguagesHelp").textContent=cardKey!==null?"Check the corrected word and translation, then confirm to save the change and continue practising.":reviewLatest?"Tick only the rows where the languages were reversed. The checked rows show the corrected values; unchecked rows stay unchanged.":"Review each selected entry. Untick any that should stay unchanged. Checked rows show the corrected values.";
       renderSwapPreview();swapEl("swapLanguagesDialog").showModal();
     }
     async function saveLanguageSwap(){
@@ -3416,6 +3466,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
       if(expected.some(r=>{const original=draft.records.find(x=>x.key===r.oldKey);return !original||original.term!==r.term||original.meaning!==r.meaning;})){
         swapMessage("A selected entry changed. Cancel and reopen the review.");return;
       }
+      const sessionBefore=draft.cardKey!==null&&flashSession?{...flashSession,cards:flashSession.cards.map(c=>({...c}))}:null;
       swapPending=true;vocabManagementPending=true;swapEl("cancelLanguageSwap").disabled=true;renderSwapPreview();
       try{
         let result;
@@ -3434,7 +3485,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
           result=applyLanguageSwap(state.vocab||{},expected);const next={...state,vocab:result.vocab};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
         }
         const affected=new Set(result.plan.map(r=>r.oldKey));
-        if(flashSession?.cards.some(c=>affected.has(c.key))){cancelFlashSpeech();flashSession=null;flashSummary="Vocabulary corrected. Start a new practice session.";}
+        if(sessionBefore){
+          cancelFlashSpeech();
+          const mapping=new Map(result.plan.map(r=>[r.oldKey,r.newKey]));
+          flashSession={...sessionBefore,cards:sessionBefore.cards.map(c=>mapping.has(c.key)?{...c,key:mapping.get(c.key),flipped:false}:c)};
+          flashRatingError="";
+        }else if(flashSession?.cards.some(c=>affected.has(c.key))){cancelFlashSpeech();flashSession=null;flashSummary="Vocabulary corrected. Start a new practice session.";}
         if(vocabUndo?.changes.some(c=>affected.has(c.key)))vocabUndo=null;
         vocabSelected.clear();vocabNotice=result.plan.length+" "+(result.plan.length===1?"entry corrected.":"entries corrected.")+(draft.chosen.size>result.plan.length?" Other entries were left unchanged.":"");vocabNoticeError=false;
         swapEl("swapLanguagesDialog").close("save");swapDraft=null;renderReader();renderDashboard();
@@ -3823,6 +3879,9 @@ function vocabBuckets(filter="all") {
       document.getElementById("endPracticeBtn").disabled = busy;
       const editButton = document.getElementById("editCardBtn"), deleteButton = document.getElementById("deleteCardBtn");
       editButton.disabled = deleteButton.disabled = busy;
+      const swapButton=document.getElementById("swapCardBtn");
+      swapButton.disabled=busy||!String(entry.meaning||"").trim();
+      swapButton.onclick=()=>openSwapLanguages(false,key);
       const addCategoryButton=document.getElementById("addCardCategoryBtn");addCategoryButton.disabled=busy;addCategoryButton.onclick=()=>openCategoryDialog(false,key);
       editButton.onclick = () => manageVocabEntry(key,false);
       deleteButton.onclick = () => manageVocabEntry(key,true);
