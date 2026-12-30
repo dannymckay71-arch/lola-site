@@ -4219,7 +4219,8 @@ function vocabBuckets(filter="all") {
     function englishVoiceId(v){return v.voiceURI||v.name;}
     function britishEnglishVoice(v){return /^en[-_]GB$/i.test(v?.lang||"");}
     function pickEnglishVoice(voices,preferredLang="en-GB",selection=""){
-      const english=(voices||[]).filter(britishEnglishVoice);
+      const british=(voices||[]).filter(britishEnglishVoice);
+      const english=british.length?british:(voices||[]).filter(v=>/^en(?:[-_]|$)/i.test(v?.lang||""));
       const explicit=selection&&english.find(v=>englishVoiceId(v)===selection);
       if(explicit)return explicit;
       const quality=v=>/neural|natural|premium|enhanced/i.test(englishVoiceName(v));
@@ -4238,11 +4239,11 @@ function vocabBuckets(filter="all") {
     const naturalVoiceNames={"natural:bf_emma":"Emma (natural British)","natural:bf_isabella":"Isabella (natural British)"};
     const usingNatural=()=>naturalVoiceOptIn&&Object.hasOwn(naturalVoiceNames,flashEnglishVoiceChoice);
     const naturalSupported=()=>typeof window.Worker==="function"&&typeof window.Audio==="function"&&typeof window.WebAssembly!=="undefined";
-    let naturalWorker=null,naturalAudio=null,naturalObjectUrl="",naturalId=0,naturalPending=0,naturalStatus="",naturalTimer=null,naturalLastKey="",naturalLastBlob=null,naturalRequestKey="";
+    let naturalWorker=null,naturalAudio=null,naturalObjectUrl="",naturalId=0,naturalPending=0,naturalStatus="",naturalTimer=null,naturalLastKey="",naturalLastBlob=null,naturalRequestKey="",naturalRequestText="";
     function setNaturalStatus(value){naturalStatus=value;document.getElementById("naturalVoiceStatus").textContent=value;}
     function persistEnglishVoice(){try{localStorage.setItem("lola_flash_english_voice",flashEnglishVoiceChoice);localStorage.setItem("lola_natural_voice_opt_in",naturalVoiceOptIn?"1":"0");localStorage.setItem("lola_natural_voice_dismissed",naturalVoiceDismissed?"1":"0");}catch(_){}}
     function clearNaturalPlayback(){
-      naturalId++;naturalPending=0;clearTimeout(naturalTimer);naturalTimer=null;
+      naturalId++;naturalPending=0;naturalRequestText="";clearTimeout(naturalTimer);naturalTimer=null;
       if(naturalAudio){naturalAudio.pause();naturalAudio.removeAttribute("src");naturalAudio=null;}
       if(naturalObjectUrl){URL.revokeObjectURL(naturalObjectUrl);naturalObjectUrl="";}
       naturalWorker?.postMessage({type:"cancel"});setNaturalStatus("");
@@ -4250,16 +4251,19 @@ function vocabBuckets(filter="all") {
     function naturalFailed(){
       clearTimeout(naturalTimer);naturalTimer=null;naturalPending=0;
       naturalWorker?.terminate();naturalWorker=null;
-      setNaturalStatus("Natural voice unavailable. Try Preview voice again on Wi-Fi, or select a device voice in Audio settings.");
+      const text=naturalRequestText;clearNaturalPlayback();
+      setNaturalStatus("Natural voice unavailable. Trying the device voice instead.");
+      if(text&&!flashMuted)speakDeviceEnglish(text);
     }
     function playNaturalBlob(blob,id){
       naturalObjectUrl=URL.createObjectURL(blob);naturalAudio=new window.Audio(naturalObjectUrl);
       naturalAudio.playbackRate=flashVoiceSpeed;naturalAudio.preservesPitch=true;
       naturalAudio.onended=()=>{if(id===naturalId)clearNaturalPlayback();};
-      naturalAudio.play().then(()=>{if(id===naturalId)setNaturalStatus("");}).catch(()=>{if(id===naturalId)setNaturalStatus("Tap Speak or Preview voice to replay the natural voice.");});
+      naturalAudio.play().then(()=>{if(id===naturalId)setNaturalStatus("");}).catch(()=>{if(id===naturalId)naturalFailed();});
     }
     function playNatural(text){
-      if(!naturalSupported()||text.length>800){setNaturalStatus("Natural voice unavailable for this device or long phrase. Select a device voice in Audio settings.");return;}
+      naturalRequestText=text;
+      if(!naturalSupported()||text.length>800){naturalFailed();return;}
       const id=++naturalId,key=JSON.stringify([flashEnglishVoiceChoice,text]);
       if(naturalLastBlob&&naturalLastKey===key){try{playNaturalBlob(naturalLastBlob,id);}catch{naturalFailed();}return;}
       naturalPending=id;naturalRequestKey=key;setNaturalStatus("Preparing natural voice… First use downloads the model.");
@@ -4286,7 +4290,7 @@ function vocabBuckets(filter="all") {
     function refreshEnglishVoiceOptions(){
       const panel=document.getElementById("flashEnglishVoicePanel"),select=document.getElementById("flashEnglishVoice");
       const voices=(window.speechSynthesis?.getVoices()||[]).filter(britishEnglishVoice),supported=naturalSupported();
-      panel.classList.toggle("hidden",languages.native!=="en"||(!("speechSynthesis" in window)&&!supported));
+      panel.classList.toggle("hidden",languages.native!=="en");
       const options=supported?Object.entries(naturalVoiceNames).map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join(""):"";
       const choices='<option value="">Device voice (British English)</option>'+options+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang)+'</option>').join("");
       if(select.innerHTML!==choices)select.innerHTML=choices;
@@ -4298,9 +4302,12 @@ function vocabBuckets(filter="all") {
     function speakEnglish(text){
       cancelFlashSpeech();
       if(usingNatural()){playNatural(text);return;}
-      if(!("speechSynthesis" in window))return;
+      speakDeviceEnglish(text);
+    }
+    function speakDeviceEnglish(text){
+      if(!("speechSynthesis" in window)){setNaturalStatus("No device speech available. Try another browser or enable a system voice.");return;}
       const voice=pickEnglishVoice(window.speechSynthesis.getVoices(),"en-GB",flashEnglishVoiceChoice),u=new SpeechSynthesisUtterance(text);
-      u.lang=voice?.lang||"en-GB";if(voice)u.voice=voice;u.rate=flashVoiceSpeed;window.speechSynthesis.speak(u);
+      u.lang=voice?.lang||"en-GB";if(voice)u.voice=voice;u.rate=flashVoiceSpeed;u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))setNaturalStatus("Device speech failed. Check that browser audio is enabled and try Preview voice again.");};window.speechSynthesis.resume();window.speechSynthesis.speak(u);
     }
     const naturalSample="A coffee, please. I would like to practise a little Spanish every day.";
     document.getElementById("enableNaturalVoice").onclick=()=>{if(flashMuted||!naturalSupported())return;flashEnglishVoiceChoice="natural:bf_emma";naturalVoiceOptIn=true;persistEnglishVoice();refreshEnglishVoiceOptions();speakEnglish(naturalSample);};
