@@ -1632,8 +1632,22 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 .diego-document{white-space:pre-wrap;line-height:1.65;padding:16px;margin:0;color:var(--text);font:inherit}
 .diego-preview iframe{display:block;width:100%;height:58vh;border:0}.diego-preview img{display:block;max-width:100%;height:auto}
 .diego-pages{font-size:.8rem;margin:10px 0;color:var(--muted)}.diego-pages button{min-height:34px;font-size:.8rem;padding:5px 9px}
-.diego-import-bar{margin-top:14px}.diego-import-bar #diegoRowControls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem}
+.diego-import-bar{margin-top:14px;align-items:flex-end}.diego-import-bar #diegoRowControls{display:grid;gap:8px;flex:1;min-width:0;font-size:.8rem}
+.diego-selection-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #diegoRowControls label{color:var(--muted);display:flex;gap:4px;align-items:center}#diegoRowControls input{width:72px;min-height:36px;padding:5px}
+#diegoRowControls #diegoColumns{width:160px;max-width:100%;padding:6px 8px;text-transform:uppercase}
+#diegoColumns::placeholder{text-transform:none}
+#diegoAllColumns{font-size:.78rem;padding:5px 9px;min-height:34px;white-space:nowrap}
+#diegoColumns[aria-invalid="true"]{border-color:#b42318}
+.diego-column-hint{font-size:.76rem;margin:0;line-height:1.35}
+.diego-column-hint.invalid{color:#b42318}
+.diego-grid thead th.diego-selectable-column{padding:0 10px 0 0}
+.diego-grid .diego-column-select{display:block;width:100%;min-width:0;min-height:25px;padding:3px 1px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;line-height:1.3;cursor:pointer}
+.diego-grid .diego-column-select:hover{background:#dbeafe;color:#1749a1}
+.diego-grid th.diego-column-selected{background:#2563eb;color:#fff}
+.diego-grid th.diego-column-selected .diego-column-select:hover{background:#1d4ed8;color:#fff}
+.diego-grid .diego-column-select:focus-visible{outline:2px solid #1649aa;outline-offset:-2px}
+@media(pointer:coarse){.diego-grid thead th.diego-selectable-column{padding-right:14px}}
 .diego-preview-note,.diego-private-note{font-size:.78rem;margin:12px 0 0}.diego-empty{padding:14px;margin:0}
 .diego-expanded{position:fixed;inset:12px;z-index:10000;display:flex;flex-direction:column;box-shadow:0 0 0 20px #202c40a6;max-height:calc(100dvh - 24px);overflow:auto}
 .diego-expanded .diego-preview{flex:1;min-height:120px;max-height:none}.diego-view-open{overflow:hidden}
@@ -1838,7 +1852,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
           <div class="diego-toolbar"><div id="diegoSheetTabs" role="tablist" aria-label="Worksheets"></div><div class="diego-view-controls"><button id="diegoResetLayout" type="button" class="hidden" disabled title="Restore the original row heights and column widths">Reset layout</button><label class="diego-zoom">Zoom <input id="diegoZoom" type="range" min="60" max="160" value="100" step="10"><output id="diegoZoomValue">100%</output></label></div></div>
           <div id="diegoPreview" class="diego-preview" tabindex="0" aria-label="Document preview"></div>
           <div class="diego-pages hidden" id="diegoTools"><button id="diegoPrev" type="button">Previous rows</button><span id="diegoPageInfo" aria-live="polite"></span><button id="diegoNext" type="button">Next rows</button></div>
-          <div class="diego-import-bar"><div id="diegoRowControls" class="hidden"><strong>Lesson rows</strong><label>From <input id="diegoRowStart" type="number" min="1" value="1"></label><label>To <input id="diegoRowEnd" type="number" min="1" value="1"></label></div><button class="primary" id="diegoImport" type="button" disabled>Create Lola lesson</button></div>
+          <div class="diego-import-bar"><div id="diegoRowControls" class="hidden"><div class="diego-selection-line"><strong>Lesson rows</strong><label>From <input id="diegoRowStart" type="number" min="1" value="1"></label><label>To <input id="diegoRowEnd" type="number" min="1" value="1"></label></div><div class="diego-selection-line"><label for="diegoColumns"><strong>Lesson columns</strong></label><input id="diegoColumns" type="text" placeholder="All columns" autocomplete="off" spellcheck="false" aria-describedby="diegoColumnHint"><button id="diegoAllColumns" type="button" disabled>All columns</button></div><p id="diegoColumnHint" class="muted diego-column-hint" aria-live="polite">Click column letters or enter A, C:E.</p></div><button class="primary" id="diegoImport" type="button" disabled>Create Lola lesson</button></div>
           <p class="muted diego-preview-note" id="diegoPreviewStatus" role="status"></p>
         </div>
       </div>
@@ -3115,7 +3129,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       if(driveController){driveController.show();return;}
       if(driveLoading)return;
       const section=document.getElementById("tab-diego");
-      driveLoading=import("./diego-drive.mjs").then(({mountDrive})=>{
+      driveLoading=import("./diego-drive.mjs?v=columns1").then(({mountDrive})=>{
         driveController=mountDrive(section,{zip:openImportZip,parse:importXml,readLessonFile,createLesson:createDiegoLesson});
         if(!section.classList.contains("hidden"))driveController.show();
       }).catch(()=>{document.getElementById("diegoStatus").textContent="The class library could not load. Open another tab and try again.";}).finally(()=>driveLoading=null);
