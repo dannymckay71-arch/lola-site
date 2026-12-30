@@ -1,4 +1,4 @@
-import {openWorkbook,columnName,sheetText} from "./diego-workbook.mjs";
+import {openWorkbook,columnName,sheetText,parseColumns,formatColumns} from "./diego-workbook.mjs?v=columns1";
 const CLIENT_ID="913283958466-ovvsps408aamp74ri9aiqekqe5u97a23.apps.googleusercontent.com";
 const SCOPE="https://www.googleapis.com/auth/drive.readonly";
 const FOLDER="application/vnd.google-apps.folder",SHEET="application/vnd.google-apps.spreadsheet",DOC="application/vnd.google-apps.document";
@@ -51,6 +51,40 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
   const connect=$("diegoConnect"),disconnect=$("diegoDisconnect"),status=$("diegoStatus"),workspace=$("diegoWorkspace"),filesEl=$("diegoFiles"),crumbs=$("diegoCrumbs"),search=$("diegoSearch"),viewer=$("diegoViewer"),fileTitle=$("diegoFileTitle"),view=$("diegoPreview"),sheetTabs=$("diegoSheetTabs"),tools=$("diegoTools"),original=$("diegoOriginal"),importBtn=$("diegoImport"),rowControls=$("diegoRowControls"),rangeStart=$("diegoRowStart"),rangeEnd=$("diegoRowEnd"),zoom=$("diegoZoom"),pageInfo=$("diegoPageInfo"),prev=$("diegoPrev"),next=$("diegoNext"),result=$("diegoPreviewStatus"),full=$("diegoExpand");
   let token=null,expires=0,expiryTimer=null,epoch=0,request=null,oauth=null,folders=[],entries=[],roots=[],file=null,workbook=null,sheet=null,sheetIndex=-1,page=0,docText="",blobURL=null,active=false,expanded=false,oauthRequest=0,ready=false;
   const sheetLayouts=new Map(),resetLayout=$("diegoResetLayout");
+  const columnInput=$("diegoColumns"),allColumns=$("diegoAllColumns"),columnHint=$("diegoColumnHint");
+  const columnButtons=new Map();
+  let sheetHasText=false;
+  const defaultColumnHint="Click column letters or enter A, C:E.";
+  function selectedColumns(){return parseColumns(columnInput?.value,sheet?.maxCol||1);}
+  function updateColumns(){
+    if(!columnInput||!sheet)return;
+    let selected=null,error="";
+    try{selected=selectedColumns();}catch(e){error=e.message;}
+    columnInput.setAttribute("aria-invalid",String(!!error));
+    columnHint.classList.toggle("invalid",!!error);
+    columnHint.textContent=error||(selected?selected.size+" of "+sheet.maxCol+" columns selected · click letters to change.":defaultColumnHint);
+    allColumns.disabled=!columnInput.value.trim();
+    for(const [col,{header,button}] of columnButtons){
+      const on=!!selected?.has(col);
+      header.classList.toggle("diego-column-selected",on);
+      button.setAttribute("aria-pressed",String(on));
+    }
+    importBtn.disabled=!!error||!sheetHasText;
+  }
+  function toggleColumn(col){
+    if(!columnInput||!sheet)return;
+    let selected;
+    try{selected=selectedColumns();}catch(_){selected=null;}
+    // Starting from the implicit "all" selection, click to keep just that column.
+    selected=selected||new Set();
+    if(selected.has(col))selected.delete(col);else selected.add(col);
+    columnInput.value=formatColumns(selected);
+    updateColumns();
+  }
+  if(columnInput){
+    columnInput.oninput=updateColumns;
+    allColumns.onclick=()=>{columnInput.value="";updateColumns();columnInput.focus();};
+  }
   let stopResize=null;
   const dimensions=()=>{
     if(!sheetLayouts.has(sheetIndex))sheetLayouts.set(sheetIndex,{columns:new Map(),rows:new Map()});
@@ -109,7 +143,8 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
   function startOperation(){request?.abort();request=new AbortController();return {id:++epoch,signal:request.signal};}
   const valid=op=>op.id===epoch&&!op.signal.aborted;
   function closePreview(){
-    cancelResize();sheetLayouts.clear();
+    cancelResize();sheetLayouts.clear();columnButtons.clear();sheetHasText=false;
+    if(columnInput){columnInput.value="";columnInput.setAttribute("aria-invalid","false");columnHint.textContent=defaultColumnHint;columnHint.classList.remove("invalid");allColumns.disabled=true;}
     if(resetLayout){hide(resetLayout,true);resetLayout.disabled=true;}
     if(expanded){expanded=false;viewer.classList.remove("diego-expanded");full.textContent="Expand";document.body.classList.remove("diego-view-open");}
     if(blobURL)URL.revokeObjectURL(blobURL);blobURL=null;file=null;workbook=null;sheet=null;sheetIndex=-1;docText="";
@@ -176,6 +211,7 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
     if(!sheet)return;
     cancelResize();
     const oldTop=view.scrollTop,oldLeft=view.scrollLeft;
+    columnButtons.clear();
     const start=page*100+1,end=Math.min(sheet.maxRow,start+99),layout=dimensions();
     const table=node("table","","diego-grid");table.setAttribute("aria-label",sheet.name+" spreadsheet");
     const cols=node("colgroup"),rowNumberCol=node("col"),colElements=new Map(),rowElements=new Map(),rowCells=new Map(),baseHeights=new Map();
@@ -203,9 +239,18 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
     }
     const head=node("thead"),hr=node("tr");hr.append(node("th","#"));
     for(let c=1;c<=sheet.maxCol;c++){
-      const th=node("th",columnName(c));th.scope="col";
+      const th=node("th",columnInput?"":columnName(c));th.scope="col";
       const handle=resizeHandle({axis:"column",label:"column "+columnName(c),getSize:()=>columnWidth(c),apply:width=>applyColumn(c,width),fit:()=>autoFit(c)});
-      handle.setAttribute("aria-valuenow",columnWidth(c));th.append(handle);hr.append(th);
+      handle.setAttribute("aria-valuenow",columnWidth(c));th.append(handle);
+      if(columnInput){
+        th.classList.add("diego-selectable-column");
+        const label=columnName(c),select=button(label,()=>toggleColumn(c),"diego-column-select");
+        select.title="Include column "+label+" in lesson";
+        select.setAttribute("aria-label","Select column "+label);
+        select.setAttribute("aria-pressed","false");
+        columnButtons.set(c,{header:th,button:select});th.append(select);
+      }
+      hr.append(th);
     }
     head.append(hr);table.append(head);
     const body=node("tbody");
@@ -250,7 +295,7 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
     table.append(body);view.replaceChildren(table);setZoom();
     if(layout.rows.size){measureRows();for(const record of allCells)capCell(record);}
     view.scrollTop=preserveScroll?oldTop:0;view.scrollLeft=preserveScroll?oldLeft:0;
-    pageInfo.textContent="Rows "+start+"–"+end+" of "+sheet.maxRow;prev.disabled=page===0;next.disabled=end>=sheet.maxRow;updateReset();
+    pageInfo.textContent="Rows "+start+"–"+end+" of "+sheet.maxRow;prev.disabled=page===0;next.disabled=end>=sheet.maxRow;updateReset();updateColumns();
   }
   async function selectSheet(index,opId=epoch){
     const current=workbook;if(!current)return;
@@ -260,8 +305,10 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
       const data=await current.sheet(index);
       if(opId!==epoch||current!==workbook||attempt!==sheetSelectCounter)return;
       sheet=data;sheetIndex=index;page=0;rangeStart.value=1;rangeEnd.value=sheet.maxRow;rangeStart.max=rangeEnd.max=sheet.maxRow;
+      if(columnInput)columnInput.value="";
+      sheetHasText=!!sheetText(sheet);
       for(const b of sheetTabs.querySelectorAll("button")){const active=+b.dataset.sheet===index;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));}
-      hide(tools,false);hide(rowControls,false);if(resetLayout)hide(resetLayout,false);importBtn.disabled=!sheetText(sheet);notice(sheet.truncated?"Preview limited to 10,000 rows and 200 columns. Open the original for the full file.":"Read-only preview; charts, images and advanced Excel formatting may differ. Open the original for exact formatting.");grid();
+      hide(tools,false);hide(rowControls,false);if(resetLayout)hide(resetLayout,false);importBtn.disabled=!sheetHasText;notice(sheet.truncated?"Preview limited to 10,000 rows and 200 columns. Open the original for the full file.":"Read-only preview; charts, images and advanced Excel formatting may differ. Open the original for exact formatting.");grid();
     }catch(e){if(opId===epoch&&attempt===sheetSelectCounter){sheet=null;view.replaceChildren(node("p",e.message,"diego-empty"));notice("Open the original in Google Drive.");}}
   }
   let sheetSelectCounter=0;
@@ -320,10 +367,10 @@ export function mountDrive(root,{zip,parse,readLessonFile,createLesson}){
   importBtn.onclick=()=>{
     if(!file)return;
     let content=docText,title=file.name.replace(/\.[^.]+$/,"");
-    if(sheet){const from=Number(rangeStart.value),to=Number(rangeEnd.value);if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>sheet.maxRow){notice("Enter a valid row range (1–"+sheet.maxRow+").");return;}content=sheetText(sheet,from,to);title+=" · "+sheet.name;}
+    if(sheet){const from=Number(rangeStart.value),to=Number(rangeEnd.value);if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from||to>sheet.maxRow){notice("Enter a valid row range (1–"+sheet.maxRow+").");return;}let columns;try{columns=selectedColumns();}catch(e){notice(e.message);columnInput?.focus();return;}content=sheetText(sheet,from,to,columns);title+=" · "+sheet.name;}
     else{const selection=window.getSelection();if(selection?.toString().trim()&&view.contains(selection.anchorNode)&&view.contains(selection.focusNode))content=selection.toString();}
     if(!content.trim()){notice("No readable text in this selection.");return;}
-    if(content.length>200000){notice("Select fewer rows or a smaller section (maximum 200,000 characters).");return;}
+    if(content.length>200000){notice("Select fewer rows or columns, or a smaller section (maximum 200,000 characters).");return;}
     createLesson({title,text:content.trim()});
   };
   return {show(){active=true;prepare();},hide(){active=false;cancelResize();if(expanded)full.click();if(!token&&ready){++oauthRequest;connect.disabled=false;}},reset(){clearSession();message("Connect your Google Drive to access your class files.");}};
