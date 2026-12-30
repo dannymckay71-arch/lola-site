@@ -1705,6 +1705,78 @@ body.reader-focus-mode #wordPopover{left:50%}
 .flash-context-actions{display:flex;justify-content:center;margin:6px 0}
 .flash-context-actions button{min-height:34px;font-size:.82rem}
 @media(max-width:480px){.reader-lesson-cycle{gap:6px}.reader-lesson-cycle button{flex:1 1 100%}body.reader-focus-mode #readerTitle{font-size:.95rem}body.reader-focus-mode #readerFocusBtn{font-size:.78rem;padding:7px 8px}}
+
+/* Final layout polish — shared page edges, quieter reading and thumb-friendly practice. */
+:root{--lola-page-width:1160px;--lola-panel-gap:16px;--lola-panel-padding:clamp(16px,2.3vw,24px)}
+#tab-home,#tab-library,#tab-progress,#tab-reader,#practiceWorkspace{width:100%;max-width:var(--lola-page-width);margin-inline:0 auto}
+#libraryCreatePanel,#libraryLessonsPanel,#tab-reader>.card,.flash-workspace{width:100%;max-width:none;margin-inline:0}
+#tab-library>.library-header,#tab-progress>.dash-heading,#practiceWorkspace>.practice-heading{padding-top:22px;padding-bottom:16px}
+#tab-library .library-header h1,#tab-progress .dash-heading h1,#practiceWorkspace .practice-heading h1,.diego-heading h1{font-size:clamp(1.55rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-.035em}
+#tab-library>.library-header h1,#practiceWorkspace>.practice-heading h1{margin:0 0 12px}
+#tab-home .reading-hero,#tab-home .dash-stats,#tab-home .dashboard-today{gap:var(--lola-panel-gap);margin-bottom:var(--lola-panel-gap)}
+#tab-home .dash-panel,#tab-progress .dash-panel,#libraryCreatePanel,#libraryLessonsPanel,#flashSetup,#flashSessionPanel,#flashResultsPanel,#tab-vocab>.card{padding-inline:var(--lola-panel-padding)}
+#tab-home .reading-hero{border-radius:14px}
+#tab-home .dash-count{color:var(--accent-dark);background:var(--warm-soft)}
+#tab-home .dash-link{color:var(--accent-dark)}
+.dash-meter>div,.goal-bar i{background:var(--accent)}
+.dash-goal:has(.dash-check.done) .goal-bar i,.dash-meter[aria-valuenow="3"]>div{background:var(--success)}
+.lola-topbar header,.lola-topbar:not(:has(.header-greeting:not(.hidden))) header{min-height:70px}
+#tab-reader>.card{padding-inline:var(--lola-panel-padding);background:var(--surface)}
+#tab-reader .reader-toolbar{background:var(--surface);padding-top:14px;padding-bottom:12px}
+#readerTitle{font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:700;min-width:0}
+#tab-reader .reader-toolbar-actions button:not(#readerFocusBtn),#tab-reader .reader-secondary button{background:transparent;border-color:transparent;color:var(--muted)}
+#tab-reader .reader-toolbar-actions button:not(#readerFocusBtn):hover:not(:disabled),#tab-reader .reader-secondary button:hover:not(:disabled){background:var(--neutral-soft);color:var(--text)}
+#readerFocusBtn{border-color:#b6cbee;color:var(--accent-dark);background:var(--warm-hover);font-weight:650}
+#readerFocusBtn:hover:not(:disabled){background:var(--warm-soft);border-color:var(--accent)}
+#tab-reader .reader-secondary,#readerNotice{max-width:var(--reader-width,760px);margin-inline:auto}
+#readerContent.reader-text{margin-top:22px}
+#readerLessonCycle{gap:10px;border-bottom:1px solid var(--border);padding-bottom:14px}
+#readerLessonCycle.hidden{display:none!important}
+#readerLessonCycle button:not(.primary){background:transparent}
+#flashSetup .practice-ready{background:#f4f7fc;border-color:var(--border)}
+#flashSetup #setupLastImportBtn,#flashSetup #importFlashBtn,.flash-result-actions button:not(.primary){background:var(--surface);color:var(--text);border-color:var(--border)}
+#flashSetup #setupLastImportBtn:hover:not(:disabled),#flashSetup #importFlashBtn:hover:not(:disabled),.flash-result-actions button:not(.primary):hover:not(:disabled){background:var(--warm-hover);border-color:#b6cbee}
+.flash-card-face{border-color:var(--border);box-shadow:0 4px 16px #202c400a}
+.flash-new .flash-navigation button:hover:not(:disabled){background:var(--neutral-soft);color:var(--text)}
+#mobileBottomNav{display:none}
+body.reader-focus-mode #tab-reader{max-width:none}
+body.reader-focus-mode #tab-reader>.card{padding:0}
+body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
+@media(max-width:850px){
+  :root{--lola-panel-gap:12px;--lola-panel-padding:14px}
+  #tab-library>.library-header,#tab-progress>.dash-heading,#practiceWorkspace>.practice-heading{padding-top:13px;padding-bottom:12px}
+  .lola-topbar header,.lola-topbar:not(:has(.header-greeting:not(.hidden))) header{min-height:58px}
+  #tab-reader .reader-toolbar{padding-top:10px;padding-bottom:8px}
+  #tab-reader .reader-toolbar-actions button,#tab-reader .reader-secondary button,#readerLessonCycle button,#wordPopover button{min-height:44px}
+  #tab-reader .reader-toolbar-actions{gap:4px}
+  #readerContent.reader-text{margin-top:15px}
+  #tab-reader .reader-secondary{margin-block:8px}
+  #readerLessonCycle{padding-bottom:10px;margin-bottom:10px}
+  #flashSessionPanel .flash-navigation button{min-height:44px}
+  #flashSessionPanel .flash-rating button{min-height:54px}
+  #tab-vocab #vocabBulkActions:has(button:not(:disabled)){gap:6px}
+  #tab-vocab #vocabBulkActions:not(:has(button:not(:disabled))){display:none}
+  #tab-vocab #vocabBulkBar{min-height:32px}
+  #tab-vocab .category-actions button,#tab-vocab #vocabBulkActions button{min-height:40px}
+  #practiceWorkspace:has(#tab-vocab:not(.hidden)){min-height:440px}
+  body:has(#tab-vocab:not(.hidden)){overflow-y:auto}
+}
+@media(max-width:850px) and (min-height:520px){
+  :root{--mobile-nav-height:calc(66px + env(safe-area-inset-bottom,0px))}
+  body:not(.reader-focus-mode){padding-bottom:calc(var(--mobile-nav-height) + 16px)!important}
+  #mobileBottomNav{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-height:var(--mobile-nav-height);padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -3px 16px #202c4010;box-sizing:border-box}
+  #mobileBottomNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;min-width:0;margin:0;padding:5px 2px;background:transparent;border:1px solid transparent;border-radius:10px;color:var(--muted);font-size:.72rem;font-weight:650;line-height:1.2}
+  #mobileBottomNav button .ui-icon{width:21px;height:21px;flex:none;stroke:currentColor}
+  #mobileBottomNav button.active{background:var(--warm-soft);border-color:#c9d8f5;color:var(--accent-dark)}
+  #mobileBottomNav button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+  body.reader-focus-mode #mobileBottomNav{display:none!important}
+  body:not(.reader-focus-mode) #wordPopover{bottom:calc(var(--mobile-nav-height) + 10px);max-height:calc(100dvh - var(--mobile-nav-height) - 24px)}
+  #practiceWorkspace:has(#tab-vocab:not(.hidden)){height:calc(100dvh - var(--topbar-height,110px) - var(--mobile-nav-height) - 12px)}
+}
+@media(max-width:850px) and (min-height:680px){
+  .flash-response-controls{position:sticky;bottom:var(--mobile-nav-height,0px);z-index:6;background:var(--surface);padding:1px 0 4px;box-shadow:0 -6px 12px var(--surface)}
+}
+@media(prefers-reduced-motion:reduce){#mobileBottomNav button{transition:none}}
 </style>
 </head>
 <body>
@@ -2030,11 +2102,13 @@ body.reader-focus-mode #wordPopover{left:50%}
             <span class="flash-card-face flash-card-back" id="flashBackFace" aria-hidden="true"><span class="flash-language" id="flashBackLang"></span><span class="term" id="flashBackText"></span><span class="flash-tap-hint">Tap to flip back</span></span>
           </span></button></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p><div id="flashExample" class="flash-example hidden"></div><div id="flashContextActions" class="flash-context-actions hidden"><button type="button" id="flashOpenSource">Open source passage ↗</button></div>
+          <div class="flash-response-controls">
           <div class="flash-rating" id="flashRating">
             <button type="button" id="retryFlashBtn" class="flash-recall-missed" aria-pressed="false"><strong>Don't Know</strong><span>Review again</span></button>
             <button type="button" id="correctFlashBtn" class="flash-recall-known" aria-pressed="false"><strong>Know</strong><span>Continue</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">← Previous</button><button type="button" id="nextCardBtn">Skip →</button></div>
+          </div>
           <p class="flash-shortcuts muted">Space: flip · 1: Don't Know · 2: Know · ← →: navigate</p>
         </div>
         <div id="flashResultsPanel" class="card flash-results hidden" aria-live="polite">
@@ -2046,6 +2120,12 @@ body.reader-focus-mode #wordPopover{left:50%}
       </section>
     </div>
   </main>
+  <nav id="mobileBottomNav" aria-label="Quick navigation">
+    <button type="button" id="mobileNavLessons" aria-label="Lessons"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v16H3zm7 0h4v16h-4zm6 1 3-1 3 15-3 1z"/></svg><span>Lessons</span></button>
+    <button type="button" id="mobileNavReader" aria-label="Reader"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1Z"/></svg><span>Reader</span></button>
+    <button type="button" id="mobileNavPractice" aria-label="Vocabulary and Practice"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="16" rx="2"/><path d="M17 15H7M4 8v11a2 2 0 0 0 2 2h11M10 8h8m-8 4h6"/></svg><span>Practice</span></button>
+    <button type="button" id="mobileNavProgress" aria-label="My Progress"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/></svg><span>Progress</span></button>
+  </nav>
 
   <div id="wordPopover" class="popover hidden" role="dialog" aria-labelledby="popTerm">
     <div class="reader-pop-heading">
@@ -3165,6 +3245,13 @@ body.reader-focus-mode #wordPopover{left:50%}
 
     // Tabs
     const tabButtons = Array.from(document.querySelectorAll(".lola-topbar button[data-tab]"));
+    const mobileTabButtons = [
+      ["library", document.getElementById("mobileNavLessons")],
+      ["reader", document.getElementById("mobileNavReader")],
+      ["flashcards", document.getElementById("mobileNavPractice")],
+      ["progress", document.getElementById("mobileNavProgress")]
+    ];
+    mobileTabButtons.forEach(([tab,button])=>button.addEventListener("click",()=>navigate(tab)));
     const tabSections = {
       home: document.getElementById("tab-home"),
       progress: document.getElementById("tab-progress"),
@@ -3314,6 +3401,11 @@ body.reader-focus-mode #wordPopover{left:50%}
           dismissWordPopover();
         }
         tabButtons.forEach(b => { b.classList.toggle("active", b === btn); if (b === btn) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+        mobileTabButtons.forEach(([view,button])=>{
+          const active=view===(tab==="vocab"?"flashcards":tab);
+          button.classList.toggle("active",active);
+          if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+        });
         document.getElementById("headerGreeting").classList.toggle("hidden", tab !== "home");
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
