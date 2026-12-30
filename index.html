@@ -4371,18 +4371,26 @@ function vocabBuckets(filter="all") {
     document.getElementById("flashVoiceSpeed").onchange=()=>{changeFlashVoiceSpeed();speakFlashFace();};
     let flashMuted=false;
     try{flashMuted=localStorage.getItem("lola_flash_muted")==="1";}catch(_){}
-    // Web Speech voices do not expose a gender property. Prefer recognisable female voice
-    // names, including British English variants, before falling back to a suitable available voice.
+    // Web Speech voices do not expose a gender property. Prefer Daniel when
+    // available; these names retain the prior scoring fallback on other devices.
     const englishFemaleNames=/\b(female|sonia|libby|maisie|hazel|serena|kate|moira|fiona|samantha|victoria|karen|tessa|kathy|susan|allison|zira|aria|jenny|michelle|emma|ashley|ava|ana|jane|nancy|sara|amy|joanna|kimberly|kendra|ivy|salli|nicole|natasha|clara|raveena|veena|sangeeta|aditi|niamh|eloise|daisy|abbi|bella|martha|joelle|olivia|ava|flo)\b/i;
     const englishMaleNames=/\b(male|daniel|oliver|arthur|alex|fred|tom|lee|gordon|george|david|mark|guy|ryan|thomas|james|jack|liam|sean|connor|christopher|andrew|brian|steffan|eric|roger|richard|william|ralph|reed|eddy|rocko|grandpa|matthew|joey|justin|russell)\b/i;
     function englishVoiceName(v){return String(v?.name||"")+" "+String(v?.voiceURI||"");}
     function englishVoiceId(v){return v.voiceURI||v.name;}
     function britishEnglishVoice(v){return /^en[-_]GB$/i.test(v?.lang||"");}
+    // Daniel is the British device voice confirmed to pronounce short flashcards
+    // correctly. Never override an explicit voice selection, and keep a fallback
+    // for browsers/devices that do not expose Daniel.
+    function recommendedEnglishVoice(voices){
+      const daniels=(voices||[]).filter(v=>britishEnglishVoice(v)&&/\bdaniel\b/i.test(englishVoiceName(v)));
+      return daniels.find(v=>/^daniel$/i.test(v.name||""))||daniels.find(v=>/enhanced|premium|natural/i.test(englishVoiceName(v)))||daniels[0]||null;
+    }
     function pickEnglishVoice(voices,preferredLang="en-GB",selection=""){
       const british=(voices||[]).filter(britishEnglishVoice);
       const english=british.length?british:(voices||[]).filter(v=>/^en(?:[-_]|$)/i.test(v?.lang||""));
       const explicit=selection&&english.find(v=>englishVoiceId(v)===selection);
       if(explicit)return explicit;
+      const recommended=recommendedEnglishVoice(british);if(recommended)return recommended;
       const quality=v=>/neural|natural|premium|enhanced/i.test(englishVoiceName(v));
       const female=v=>englishFemaleNames.test(englishVoiceName(v))&&!englishMaleNames.test(englishVoiceName(v));
       const score=v=>{
@@ -4469,14 +4477,14 @@ function vocabBuckets(filter="all") {
     }
     function refreshEnglishVoiceOptions(){
       const panel=document.getElementById("flashEnglishVoicePanel"),select=document.getElementById("flashEnglishVoice");
-      const voices=(window.speechSynthesis?.getVoices()||[]).filter(britishEnglishVoice),supported=naturalSupported();
+      const voices=(window.speechSynthesis?.getVoices()||[]).filter(britishEnglishVoice),supported=naturalSupported(),recommended=recommendedEnglishVoice(voices);
       panel.classList.toggle("hidden",languages.native!=="en");
       const options=supported?Object.entries(naturalVoiceNames).map(([k,label])=>'<option value="'+k+'">'+label+'</option>').join(""):"";
-      const choices='<option value="">Device voice (British English)</option>'+options+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang)+'</option>').join("");
+      const choices='<option value="">'+(recommended?'Automatic (Daniel — recommended)':'Device voice (British English)')+'</option>'+voices.map(v=>'<option value="'+esc(englishVoiceId(v))+'">'+esc(v.name+' · '+v.lang+(recommended&&englishVoiceId(v)===englishVoiceId(recommended)?' — recommended':''))+'</option>').join("")+options;
       if(select.innerHTML!==choices)select.innerHTML=choices;
       select.value=(supported&&usingNatural())||voices.some(v=>englishVoiceId(v)===flashEnglishVoiceChoice)?flashEnglishVoiceChoice:"";
-      document.getElementById("flashEnglishVoiceHint").textContent=supported?"Natural voices are free and run on this device. First use downloads around 100–150 MB.":voices.length?"":"No British voice detected.";
-      document.getElementById("naturalVoiceOffer").classList.toggle("hidden",languages.native!=="en"||!supported||naturalVoiceOptIn||naturalVoiceDismissed);
+      document.getElementById("flashEnglishVoiceHint").textContent=recommended&&!usingNatural()?"Daniel is recommended for clear British pronunciation.":supported?"Natural voices are free and run on this device. First use downloads around 100–150 MB.":voices.length?"":"No British voice detected.";
+      document.getElementById("naturalVoiceOffer").classList.toggle("hidden",languages.native!=="en"||!supported||naturalVoiceOptIn||naturalVoiceDismissed||!!recommended);
       document.getElementById("enableNaturalVoice").disabled=flashMuted;
     }
     function speakEnglish(text){
