@@ -2045,6 +2045,25 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
     const languages = Object.freeze({ interface: "en-GB", native: "en", target: "es", speech: "es-ES", targetLabel: "Spanish", nativeLabel: "English", flag: "🇪🇸" });
     let readerDraft = null, readerSaving = false, authReady = false, cloudReady = false;
     let currentLessonId = state.lessons[0]?.id || null;
+    // A successful creation is authoritative even if the Firestore listener is still catching up.
+    // Keep only the confirmed new lesson(s), never replace the rest of a newer cloud snapshot.
+    const pendingCreatedLessons=new Map();
+    let lastCloudLessonIds=new Set();
+    function reconcileCreatedLessons(lessons){
+      const received=Array.isArray(lessons)?lessons:[];
+      lastCloudLessonIds=new Set(received.map(l=>l.id));
+      for(const id of lastCloudLessonIds)pendingCreatedLessons.delete(id);
+      if(!pendingCreatedLessons.size)return received;
+      return [...pendingCreatedLessons.values()].reverse().concat(received);
+    }
+    function rememberCreatedLesson(lesson,owner){
+      if(owner&&(currentUser?.uid||null)===owner&&!lastCloudLessonIds.has(lesson.id)){
+        pendingCreatedLessons.set(lesson.id,lesson);
+      }
+      if(!state.lessons?.some(l=>l.id===lesson.id)){
+        state={...state,lessons:[lesson,...(state.lessons||[])]};
+      }
+    }
     let activeWord = null;
     let currentUser = null;
     let unsubCloud = null;
@@ -2319,7 +2338,13 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       if(owner){
         let source,committed;await runTransaction(db,async tx=>{const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud data is unavailable.");source=snap.data().lessons||[];committed=transform(source);tx.update(ref,{lessons:committed});});
         if((currentUser?.uid||null)!==owner)throw Error("Your account changed during saving.");
-        // A delayed snapshot must not hide a newly saved lesson; never overwrite a newer snapshot.
+        // Keep a confirmed new lesson's overlay consistent if it is edited or deleted
+        // before the listener delivers it. Do not restore a lesson deleted in a transaction.
+        for(const id of pendingCreatedLessons.keys()){
+          const updated=committed.find(l=>l.id===id);
+          if(updated)pendingCreatedLessons.set(id,updated);else pendingCreatedLessons.delete(id);
+        }
+        // Never replace the whole local list if a newer listener snapshot has already arrived.
         if(JSON.stringify(state.lessons||[])===JSON.stringify(source))state={...state,lessons:committed};
       }else{
         const next={...state,lessons:transform(state.lessons||[])};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
@@ -3117,7 +3142,7 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
         if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
         setMobileMenu(false);
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
-        if(tab==="reader"&&options.lessonId&&state.lessons.some(l=>l.id===options.lessonId))currentLessonId=options.lessonId;
+        if(tab==="reader"&&options.lessonId&&state.lessons.some(l=>l.id===options.lessonId)){currentLessonId=options.lessonId;restoreLessonPending=false;}
         if (tab !== "reader") readerNotice("");
         if(tab!=="flashcards"){cancelFlashSpeech();closeFlashAudioMenu();closeFlashManageMenu();}
         if (tab !== "reader") {
@@ -3276,10 +3301,15 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
       if(!text){status.textContent="Enter or import lesson content first.";return;}
       if(text.length>200000){status.textContent="Please split this into smaller lessons (up to 200,000 characters).";return;}
       const stamp=Date.now(),id="l_"+stamp,owner=currentUser?.uid||null,btn=document.getElementById("saveLessonBtn");lessonBusy=true;btn.disabled=true;status.textContent="Saving…";
-      try{await commitLessonChange(lessons=>{if(lessons.some(l=>l.id===id))throw Error("Please try saving again.");return [{id,title,text,createdAt:stamp},...lessons];},owner);
-        currentLessonId=id;clearLessonForm();status.textContent="";renderLessons();navigate("reader","create",{lessonId:id});
+      const created={id,title,text,createdAt:stamp};
+      try{await commitLessonChange(lessons=>{if(lessons.some(l=>l.id===id))throw Error("Please try saving again.");return [created,...lessons];},owner);
+        // The transaction succeeded, but a previous cloud snapshot or another device's
+        // change may mean the active list does not contain this lesson yet.
+        rememberCreatedLesson(created,owner);
+        clearLessonForm();status.textContent="";renderLessons();
+        if(!navigate("reader","create",{lessonId:id}))status.textContent="Lesson saved. Open it from My Lessons.";
       }catch(e){status.textContent=e.message||"Could not save. Your draft is still here.";}
-      finally{lessonBusy=false;btn.disabled=false;}
+      finally{lessonBusy=false;btn.disabled=false;document.getElementById("markReadBtn").disabled=!state.lessons?.some(l=>l.id===currentLessonId);}
     };
 
 
@@ -4649,7 +4679,7 @@ function vocabBuckets(filter="all") {
 
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
+      if(accountChanged){pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
       if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user; if(accountChanged)loadReaderPrefs();
       if(!user)restoreLastLesson();
@@ -4666,7 +4696,8 @@ function vocabBuckets(filter="all") {
           if (currentUser?.uid !== user.uid) return;
           cloudReady = true;
           if (snap.exists()) {
-            state = snap.data();
+            const cloudData=snap.data();
+            state={...cloudData,lessons:reconcileCreatedLessons(cloudData.lessons)};
             restoreLastLesson();
             localStorage.setItem("lola_state", JSON.stringify(state));
             renderLessons();
