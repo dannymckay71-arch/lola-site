@@ -1356,6 +1356,55 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .lola-history-controls button:not(:disabled):hover{background:var(--neutral-soft,#eee)}
 .lola-history-controls svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:650px){.lola-history-controls{gap:4px}.lola-history-controls button{width:34px;height:36px}.lola-history-controls svg{width:17px;height:17px}}
+/* Refined flashcard workspace — original Lola design. */
+.flash-workspace{max-width:820px}
+.flash-new h2{font-size:1.28rem;letter-spacing:-.025em;margin:0 0 4px}
+.flash-setup-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:8px}
+.flash-new fieldset{margin:0 0 20px}
+.flash-new legend{font-size:.92rem;margin-bottom:9px}
+.flash-new .smart-choice{margin-bottom:8px;padding:14px;min-height:68px}
+.flash-new .smart-choice small{font-size:.83rem}
+.flash-new .flash-choice:has(input:checked){border-color:var(--accent);background:#fbf0f1}
+.flash-mode-options,.flash-direction-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.flash-mode-options .flash-choice,.flash-direction-options .flash-choice{padding:10px;gap:7px;min-height:47px;font-size:.86rem}
+.flash-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.flash-new select{width:100%;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);font:inherit}
+.flash-start-row{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:17px}
+.flash-start-row p{margin:0;font-size:.9rem}.flash-start-row .flash-start{width:auto;min-width:180px;margin:0}
+.flash-resume{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#fff6dd;border:1px solid #e8d5a1;border-radius:12px;margin-bottom:18px}
+.flash-resume p{margin:4px 0 0;font-size:.83rem}.flash-resume>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
+.flash-session-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.flash-session-actions button{font-size:.83rem;padding:8px 10px}
+.flash-progress-track{height:6px;background:#e6e4e1;border-radius:8px;overflow:hidden;margin:2px 0 16px}
+#flashProgressFill{height:100%;width:0;background:var(--accent);transition:width .28s ease;border-radius:8px}
+.flash-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px;margin-bottom:9px}
+.flash-card-top>span{font-size:.84rem;overflow-wrap:anywhere}
+.flash-card-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.flash-card-tools>button,.flash-menu>summary{display:grid;place-items:center;width:39px;height:38px;padding:0;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);cursor:pointer;list-style:none}
+.flash-menu>summary::-webkit-details-marker{display:none}.flash-menu{position:relative}
+.flash-menu-body{position:absolute;right:0;top:44px;z-index:30;width:245px;max-width:calc(100vw - 52px);background:white;border:1px solid var(--border);border-radius:12px;padding:9px;box-shadow:0 8px 28px #2222;display:flex;flex-direction:column;gap:6px}
+.flash-menu-body.flash-management{margin:0;padding:9px;border:1px solid var(--border);align-items:stretch}
+.flash-menu-body button{width:100%;text-align:left;font-size:.85rem}
+.flash-menu-body .flash-speed{display:grid;grid-template-columns:1fr auto;gap:6px;margin:7px 0 2px;max-width:none}
+.flash-menu-body .flash-speed label{grid-column:1/-1}.flash-menu-body input{width:100%}
+.flash-turn-card{perspective:1300px;display:block;width:100%;padding:0;border:0;background:transparent!important;box-shadow:none!important;min-height:0;color:var(--text);text-align:center;cursor:pointer}
+.flash-turn-inner{display:grid;position:relative;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.65,.25,1)}
+.flash-turn-inner.is-flipped{transform:rotateY(180deg)}
+.flash-card-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:246px;padding:20px 24px 16px;border:1px solid #dcdad7;border-radius:17px;box-shadow:0 6px 20px #2424260b;background:#fff;overflow-wrap:anywhere}
+.flash-card-back{transform:rotateY(180deg);background:#fffcf3;border-color:#e4d7b4}
+.flash-card-face .flash-language{text-transform:uppercase;letter-spacing:.10em;font-size:.74rem;font-weight:650;color:#72716f;align-self:flex-start}
+.flash-card-face .term{font-size:clamp(1.65rem,4vw,2.65rem);font-weight:680;letter-spacing:-.035em;white-space:pre-wrap;line-height:1.22;max-width:100%;overflow-wrap:anywhere}
+.flash-tap-hint{font-size:.75rem;font-weight:450;color:#81807e}
+.flash-new .flash-face-tools{margin:17px 0 8px}.flash-new #flipFlashBtn{min-width:180px}
+.flash-new #flashFeedback{font-size:.88rem;text-align:center;margin:8px 0;min-height:0}
+.flash-new .flash-rating{margin-top:10px;gap:10px}.flash-new .flash-rating button{border-radius:11px;min-height:62px;padding:10px 12px}
+.flash-new .flash-navigation{margin-top:9px;justify-content:space-between}.flash-new .flash-navigation button{font-size:.85rem;min-height:36px;background:transparent;border-color:transparent}
+.flash-shortcuts{text-align:center;font-size:.71rem;margin:8px 0 0}
+.flash-results{text-align:center;padding:30px 20px}.flash-result-mark{margin:auto auto 12px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:#e2efe6;color:#24684e;font-size:1.9rem}
+.flash-results h2{margin:0 0 8px}.flash-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.flash-result-stats>div{border-radius:11px;border:1px solid var(--border);padding:13px 6px;background:#fff;display:grid;gap:4px}.flash-result-stats strong{font-size:1.8rem}.flash-result-stats>div:first-child strong{color:#22654b}.flash-result-stats>div:nth-child(2) strong{color:#885a16}.flash-result-stats span{font-size:.78rem;color:#676767}
+.flash-result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+@media(max-width:650px){.flash-settings-grid{grid-template-columns:1fr;gap:0}.flash-mode-options,.flash-direction-options{grid-template-columns:1fr}.flash-mode-options .flash-choice,.flash-direction-options .flash-choice{min-height:40px}.flash-start-row{align-items:stretch;flex-direction:column;gap:10px}.flash-start-row .flash-start{width:100%}.flash-card-face{min-height:205px;padding:16px}.flash-shortcuts{display:none}.flash-resume{align-items:flex-start;flex-direction:column}.flash-session-actions button{padding:6px 8px}.flash-new .flash-session-header h2{font-size:1.08rem}.flash-card-top{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.flash-turn-inner,#flashProgressFill{transition:none}}
 </style>
 </head>
 <body>
@@ -1591,55 +1640,58 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 
       <section id="tab-flashcards" class="hidden" role="tabpanel" aria-labelledby="practiceFlashTab">
       <div class="flash-workspace">
-        <div id="flashSetup" class="card flash-setup">
-          <div class="import-heading"><button type="button" id="importFlashBtn">Import words</button></div>
+        <div id="flashSetup" class="card flash-setup flash-new">
+          <div class="flash-setup-heading"><h2>Practice setup</h2><button type="button" id="importFlashBtn">Import words</button></div>
           <p id="flashSessionSummary" class="flash-summary hidden" role="status"></p>
-          <fieldset>
-            <legend>Vocabulary selection</legend>
-            <div class="flash-options">
-              <label class="flash-choice"><input name="flashMode" type="radio" value="learning" checked><span><strong>Don't Know</strong><small>Focus on unfamiliar words and phrases.</small></span><span id="flashLearningCount" class="flash-count"></span></label>
-              <label class="flash-choice"><input name="flashMode" type="radio" value="known"><span><strong>Know</strong><small>Revise previously learned vocabulary.</small></span><span id="flashKnownCount" class="flash-count"></span></label>
-              <label class="flash-choice"><input name="flashMode" type="radio" value="mixed"><span><strong>Mixed</strong><small>Combine both vocabulary lists.</small></span></label>
+          <div id="flashResumePanel" class="flash-resume hidden"><div><strong>Resume your practice</strong><p id="flashResumeText" class="muted"></p></div><div><button type="button" id="resumePracticeBtn" class="primary">Resume</button><button type="button" id="discardPracticeBtn">End session</button></div></div>
+          <fieldset class="flash-mode-field">
+            <legend>What would you like to practise?</legend>
+            <label class="flash-choice smart-choice"><input name="flashMode" type="radio" value="smart" checked><span><strong>Smart practice</strong><small>Prioritise unfamiliar words and reviews that are due.</small></span><span id="flashSmartCount" class="flash-count"></span></label>
+            <div class="flash-options flash-mode-options">
+              <label class="flash-choice"><input name="flashMode" type="radio" value="learning"><span><strong>Don't Know</strong></span><span id="flashLearningCount" class="flash-count"></span></label>
+              <label class="flash-choice"><input name="flashMode" type="radio" value="known"><span><strong>Know</strong></span><span id="flashKnownCount" class="flash-count"></span></label>
+              <label class="flash-choice"><input name="flashMode" type="radio" value="mixed"><span><strong>Mixed</strong></span></label>
             </div>
-            <div id="flashMixPanel" class="flash-mix hidden">
-              <label for="flashMix">Practice mix</label>
-              <div class="flash-mix-labels"><span id="flashMixLearning"></span><span id="flashMixKnown"></span></div>
-              <input type="range" min="10" max="90" step="10" value="70" id="flashMix">
-            </div>
+            <div id="flashMixPanel" class="flash-mix hidden"><label for="flashMix">Practice mix</label><div class="flash-mix-labels"><span id="flashMixLearning"></span><span id="flashMixKnown"></span></div><input type="range" min="10" max="90" step="10" value="70" id="flashMix"></div>
           </fieldset>
-          <fieldset><legend>Category</legend><select id="flashCategory" aria-label="Flashcard category"><option value="all">All categories</option><option value="none">Uncategorised</option></select></fieldset>
-          <fieldset>
-            <legend>Number of flashcards</legend>
-            <div class="flash-count-options">
-              <label><input type="radio" name="flashAmount" value="10"><span>10</span></label>
-              <label><input type="radio" name="flashAmount" value="20" checked><span>20</span></label>
-              <label><input type="radio" name="flashAmount" value="50"><span>50</span></label>
-              <label><input type="radio" name="flashAmount" value="all"><span>All</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Translation direction</legend>
-            <div class="flash-options">
-              <label class="flash-choice"><input type="radio" name="flashDirection" value="native-target" checked><span id="flashNativeTarget"></span></label>
-              <label class="flash-choice"><input type="radio" name="flashDirection" value="target-native"><span id="flashTargetNative"></span></label>
-              <label class="flash-choice"><input type="radio" name="flashDirection" value="both"><span>Both directions</span></label>
-            </div>
-          </fieldset>
-          <p id="flashAvailability" class="muted" aria-live="polite"></p>
-          <button id="startPracticeBtn" class="primary flash-start" type="button">Start practice</button>
+          <div class="flash-settings-grid">
+            <fieldset><legend>Category</legend><select id="flashCategory" aria-label="Flashcard category"><option value="all">All categories</option><option value="none">Uncategorised</option></select></fieldset>
+            <fieldset><legend>Session size</legend><div class="flash-count-options">
+              <label><input type="radio" name="flashAmount" value="10"><span>10</span></label><label><input type="radio" name="flashAmount" value="20" checked><span>20</span></label><label><input type="radio" name="flashAmount" value="50"><span>50</span></label><label><input type="radio" name="flashAmount" value="all"><span>All</span></label>
+            </div></fieldset>
+          </div>
+          <fieldset><legend>Translation direction</legend><div class="flash-options flash-direction-options">
+            <label class="flash-choice"><input type="radio" name="flashDirection" value="target-native"><span id="flashTargetNative"></span></label>
+            <label class="flash-choice"><input type="radio" name="flashDirection" value="native-target" checked><span id="flashNativeTarget"></span></label>
+            <label class="flash-choice"><input type="radio" name="flashDirection" value="both"><span>Both directions</span></label>
+          </div></fieldset>
+          <div class="flash-start-row"><p id="flashAvailability" class="muted" aria-live="polite"></p><button id="startPracticeBtn" class="primary flash-start" type="button">Start practice</button></div>
         </div>
-        <div id="flashSessionPanel" class="card flash-session hidden">
-          <div class="flash-session-header"><div><h1>Flashcard Practice</h1><p id="flashProgress" class="muted" aria-live="polite"></p></div><button type="button" id="endPracticeBtn">End session</button></div>
-          <div id="flashcardArea"></div>
-          <div class="flash-face-tools"><button type="button" id="flipFlashBtn">↻ Flip</button><button type="button" id="flashSpeakBtn" aria-label="Speak displayed side">🔊 Speak</button><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button></div>
-          <div class="flash-speed"><label for="flashVoiceSpeed">Voice speed</label><input id="flashVoiceSpeed" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="Normal speed"><output id="flashVoiceSpeedValue" for="flashVoiceSpeed">1×</output></div>
+        <div id="flashSessionPanel" class="card flash-session hidden flash-new">
+          <div class="flash-session-header"><div><h2>Flashcard Practice</h2><p id="flashProgress" class="muted" aria-live="polite"></p></div><div class="flash-session-actions"><button type="button" id="pausePracticeBtn" title="Save your place and resume later">Pause</button><button type="button" id="endPracticeBtn">End session</button></div></div>
+          <div class="flash-progress-track" role="progressbar" aria-label="Initial round progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="flashProgressTrack"><div id="flashProgressFill"></div></div>
+          <div class="flash-card-top"><span id="flashCardCategory" class="muted"></span><div class="flash-card-tools">
+            <button type="button" id="flashSpeakBtn" aria-label="Speak displayed side" title="Speak"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+            <details class="flash-menu" id="flashAudioMenu"><summary aria-label="Audio settings" title="Audio settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg></summary><div class="flash-menu-body"><button type="button" id="flashMuteBtn" aria-pressed="false">Mute</button><div class="flash-speed"><label for="flashVoiceSpeed">Voice speed</label><input id="flashVoiceSpeed" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-valuetext="Normal speed"><output id="flashVoiceSpeedValue" for="flashVoiceSpeed">1×</output></div></div></details>
+            <details class="flash-menu" id="flashManageMenu"><summary aria-label="Manage current flashcard" title="Manage card"><span aria-hidden="true">•••</span></summary><div class="flash-menu-body flash-management"><button type="button" id="editCardBtn">Edit</button><button type="button" id="swapCardBtn" title="Correct reversed languages" aria-label="Swap languages on this flashcard">⇄ Swap languages</button><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div></details>
+          </div></div>
+          <div id="flashcardArea"><button type="button" id="activeCard" class="flash-turn-card" aria-label="Flip flashcard" aria-pressed="false"><span id="flashCardInner" class="flash-turn-inner">
+            <span class="flash-card-face flash-card-front" id="flashFrontFace"><span class="flash-language" id="flashFrontLang"></span><span class="term" id="flashFrontText"></span><span class="flash-tap-hint">Tap to flip</span></span>
+            <span class="flash-card-face flash-card-back" id="flashBackFace" aria-hidden="true"><span class="flash-language" id="flashBackLang"></span><span class="term" id="flashBackText"></span><span class="flash-tap-hint">Tap to flip back</span></span>
+          </span></button></div>
+          <div class="flash-face-tools"><button type="button" id="flipFlashBtn" class="primary">↻ Flip card</button></div>
           <p id="flashFeedback" class="muted" aria-live="polite"></p>
           <div class="flash-rating hidden" id="flashRating">
-            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>Don't Know</strong><span>Repeat Later</span></button>
-            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Move to Know</span></button>
+            <button type="button" id="retryFlashBtn" class="flash-recall-missed"><strong>Don't Know</strong><span>Review again</span></button>
+            <button type="button" id="correctFlashBtn" class="flash-recall-known"><strong>Know</strong><span>Continue</span></button>
           </div>
-          <div class="flash-navigation"><button type="button" id="prevCardBtn">Previous</button><button type="button" id="nextCardBtn">Skip</button></div>
-          <div class="flash-management" aria-label="Manage current flashcard"><button type="button" id="addCardCategoryBtn">+ Category</button><button type="button" id="swapCardBtn" title="Correct reversed languages" aria-label="Swap languages on this flashcard">⇄ Swap</button><button type="button" id="editCardBtn">Edit</button><button type="button" id="deleteCardBtn" class="danger">Delete</button></div>
+          <div class="flash-navigation"><button type="button" id="prevCardBtn">← Previous</button><button type="button" id="nextCardBtn">Skip →</button></div>
+          <p class="flash-shortcuts muted">Space: flip · 1: Don't Know · 2: Know · ← →: navigate</p>
+        </div>
+        <div id="flashResultsPanel" class="card flash-results hidden" aria-live="polite">
+          <div class="flash-result-mark" aria-hidden="true">✓</div><h2 id="flashResultTitle">Practice complete</h2><p id="flashResultDetail" class="muted"></p>
+          <div class="flash-result-stats"><div><strong id="flashResultKnown">0</strong><span>Remembered</span></div><div><strong id="flashResultMissed">0</strong><span>To review</span></div><div><strong id="flashResultSkipped">0</strong><span>Skipped / unfinished</span></div></div>
+          <div class="flash-result-actions"><button type="button" class="primary" id="reviewMissedBtn">Practise difficult cards</button><button type="button" id="newPracticeBtn">New practice</button></div>
         </div>
       </div>
       </section>
@@ -1730,9 +1782,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
     let unsubCloud = null;
     let flashSession = null;
     let flashSummary = "";
+    let flashPaused=false,flashResults=null,flashLoadedProfile=null;
     let flashRatingPending = false;
     let flashRatingError = "";
-    const FLASH_DEFAULTS = {mode:"learning", ratio:70, amount:"20", direction:"native-target"};
+    const FLASH_DEFAULTS = {mode:"smart", ratio:70, amount:"20", direction:"native-target"};
     function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
     // Daily activity and preferences are scoped to the account and language pair.
     const defaultGoals=Object.freeze({read:10,cards:20,words:10}), maxGoals={read:120,cards:100,words:50};
@@ -2730,6 +2783,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
         if(tab==="reader"&&options.lessonId&&state.lessons.some(l=>l.id===options.lessonId))currentLessonId=options.lessonId;
         if (tab !== "reader") readerNotice("");
+        if(tab!=="flashcards")cancelFlashSpeech();
         if (tab !== "reader") {
           stopReadAloud();
           dismissWordPopover();
@@ -3490,7 +3544,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
           const mapping=new Map(result.plan.map(r=>[r.oldKey,r.newKey]));
           flashSession={...sessionBefore,cards:sessionBefore.cards.map(c=>mapping.has(c.key)?{...c,key:mapping.get(c.key),flipped:false}:c)};
           flashRatingError="";
-        }else if(flashSession?.cards.some(c=>affected.has(c.key))){cancelFlashSpeech();flashSession=null;flashSummary="Vocabulary corrected. Start a new practice session.";}
+        }else if(flashSession?.cards.some(c=>affected.has(c.key))){cancelFlashSpeech();flashSession=null;flashPaused=false;flashResults=null;saveFlashSession();flashSummary="Vocabulary corrected. Start a new practice session.";}
         if(vocabUndo?.changes.some(c=>affected.has(c.key)))vocabUndo=null;
         vocabSelected.clear();vocabNotice=result.plan.length+" "+(result.plan.length===1?"entry corrected.":"entries corrected.")+(draft.chosen.size>result.plan.length?" Other entries were left unchanged.":"");vocabNoticeError=false;
         swapEl("swapLanguagesDialog").close("save");swapDraft=null;renderReader();renderDashboard();
@@ -3653,7 +3707,7 @@ function vocabBuckets(filter="all") {
     }
     function validFlashPreferences(raw = {}) {
       return {
-        mode: ["learning","known","mixed"].includes(raw.mode) ? raw.mode : FLASH_DEFAULTS.mode,
+        mode: ["smart","learning","known","mixed"].includes(raw.mode) ? raw.mode : FLASH_DEFAULTS.mode,
         ratio: Math.max(10,Math.min(90,Math.round((Number(raw.ratio)||70)/10)*10)),
         amount: ["10","20","50","all"].includes(String(raw.amount)) ? String(raw.amount) : FLASH_DEFAULTS.amount,
         direction: ["native-target","target-native","both"].includes(raw.direction) ? raw.direction : FLASH_DEFAULTS.direction,
@@ -3687,6 +3741,7 @@ function vocabBuckets(filter="all") {
       const learning = counts.learning, known = counts.known;
       const total = p.mode === "learning" ? learning : p.mode === "known" ? known : learning + known;
       const n = p.amount === "all" ? total : Math.min(total, Number(p.amount));
+      if(p.mode==="smart")return {learning:Math.min(n,learning),known:Math.max(0,n-learning),total:n};
       if (p.mode === "learning") return {learning:n,known:0,total:n};
       if (p.mode === "known") return {learning:0,known:n,total:n};
       if (p.amount === "all") return {learning,known,total:n};
@@ -3703,33 +3758,74 @@ function vocabBuckets(filter="all") {
       }
       return copy;
     }
-    function makeFlashSession(p, buckets) {
-      const plan = flashPlan(p,{learning:buckets.learning.length,known:buckets.known.length});
-      const keys = shuffleCards([...shuffleCards(buckets.learning).slice(0,plan.learning),...shuffleCards(buckets.known).slice(0,plan.known)].map(([key]) => key));
-      const firstDirection = Math.random() < .5 ? "native-target" : "target-native";
-      const opposite = firstDirection === "native-target" ? "target-native" : "native-target";
-      return {cards:keys.map((key,index)=>({key,direction:p.direction==="both" ? (index%2===0?firstDirection:opposite) : p.direction, result:null})),index:0,initialCount:keys.length};
+    // Direction-aware review data. Legacy vocabulary is treated as not yet reviewed.
+    const FLASH_DAY=86400000, FLASH_DIRECTIONS=["target-native","native-target"];
+    function reviewFor(entry,direction){
+      const x=entry?.flashReview?.[direction]||{};
+      return {dueAt:Math.max(0,Number(x.dueAt)||0),lastAt:Math.max(0,Number(x.lastAt)||0),interval:Math.max(0,Number(x.interval)||0),streak:Math.max(0,Number(x.streak)||0),lastSuccessDay:typeof x.lastSuccessDay==="string"?x.lastSuccessDay:"",lapses:Math.max(0,Number(x.lapses)||0)};
     }
-    function refreshFlashSetup() {
-      fillCategoryFilter("flashCategory");const p = readFlashSettings(), buckets = vocabBuckets(p.category);
-      const counts = {learning:buckets.learning.length,known:buckets.known.length};
-      const plan = flashPlan(p,counts);
-      document.getElementById("flashLearningCount").textContent = counts.learning;
-      document.getElementById("flashKnownCount").textContent = counts.known;
-      document.getElementById("flashMixPanel").classList.toggle("hidden",p.mode !== "mixed" || p.amount === "all");
-      document.getElementById("flashMixLearning").textContent = p.ratio + "% Don't Know";
-      document.getElementById("flashMixKnown").textContent = (100-p.ratio) + "% Know";
-      document.getElementById("flashNativeTarget").textContent = languages.nativeLabel + " → " + languages.targetLabel;
-      document.getElementById("flashTargetNative").textContent = languages.targetLabel + " → " + languages.nativeLabel;
-      const ready = authReady && (!currentUser || cloudReady);
-      const preview = plan.total
-        ? plan.total + (plan.total===1?" flashcard":" flashcards") + (p.mode === "mixed" ? " · " + plan.learning + " Don't Know · " + plan.known + " Know" : "")
-        : "No words in this selection. Choose another list or save vocabulary in the Reader.";
-      document.getElementById("flashAvailability").textContent = ready ? preview : "Loading your vocabulary…";
-      document.getElementById("startPracticeBtn").disabled = !ready || !plan.total || flashRatingPending || vocabManagementPending;
-      const summary = document.getElementById("flashSessionSummary");
-      summary.textContent = flashSummary;
-      summary.classList.toggle("hidden",!flashSummary);
+    function scheduleRecall(entry,direction,result,now=Date.now()){
+      const old=reviewFor(entry,direction),day=localDay(new Date(now));
+      const success=result==="correct";
+      const newDay=success&&old.lastSuccessDay!==day;
+      const streak=success?(newDay?old.streak+1:Math.max(1,old.streak)):0;
+      const interval=success?(newDay?Math.min(90,old.interval>=1?Math.max(2,Math.round(old.interval*2)):1):Math.max(1,old.interval)):0;
+      const dueAt=success?(newDay||old.interval<1?now+interval*FLASH_DAY:(old.dueAt||now+FLASH_DAY)):now;
+      const updated={dueAt,lastAt:now,interval,streak,lastSuccessDay:success?day:"",lapses:old.lapses+(success?0:1)};
+      // Promote only after successful recall on two separate days; existing known words
+      // remain known until a missed recall. Manual vocabulary classification is unchanged.
+      const status=!success?"learning":entry.status==="known"||streak>=2?"known":"learning";
+      return {...withVocabStatus(entry,status,now),flashReview:{...(entry.flashReview||{}),[direction]:updated}};
+    }
+    function eligibleReviewDirections(entry,p,now=Date.now()){
+      const dirs=p.direction==="both"?FLASH_DIRECTIONS:[p.direction];
+      return p.mode==="smart"?dirs.filter(d=>reviewFor(entry,d).dueAt<=now):dirs;
+    }
+    function orderedFlashEntries(entries,p,now=Date.now()){
+      const available=entries.filter(([,entry])=>eligibleReviewDirections(entry,p,now).length);
+      // Stable priority among otherwise equal cards, with a shuffled tie breaker.
+      return shuffleCards(available).sort(([,a],[,b])=>{
+        const score=e=>{const dirs=eligibleReviewDirections(e,p,now);return Math.min(...dirs.map(d=>reviewFor(e,d).dueAt));};
+        const da=score(a),db=score(b),dueA=da<=now,dueB=db<=now;
+        return Number(dueB)-Number(dueA)||Number(b.status!=="known")-Number(a.status!=="known")||da-db;
+      });
+    }
+    function makeFlashSession(p,buckets){
+      const now=Date.now(),learning=orderedFlashEntries(buckets.learning,p,now),known=orderedFlashEntries(buckets.known,p,now);
+      const plan=flashPlan(p,{learning:learning.length,known:known.length});
+      const pairs=p.mode==="smart"?orderedFlashEntries([...learning,...known],p,now).slice(0,plan.total):shuffleCards([...learning.slice(0,plan.learning),...known.slice(0,plan.known)]);
+      const firstDirection=Math.random()<.5?"native-target":"target-native",opposite=firstDirection==="native-target"?"native-target":"target-native";
+      const cards=pairs.map(([key,entry],index)=>{
+        const dirs=eligibleReviewDirections(entry,p,now);
+        const preferred=index%2===0?firstDirection:opposite;
+        const direction=dirs.length===1?dirs[0]:[...dirs].sort((a,b)=>reviewFor(entry,a).dueAt-reviewFor(entry,b).dueAt||Number(b===preferred)-Number(a===preferred))[0];
+        return {key,direction,result:null,repeat:false,flipped:false};
+      });
+      return {cards,index:0,initialCount:cards.length};
+    }
+    function refreshFlashSetup(){
+      fillCategoryFilter("flashCategory");const p=readFlashSettings(),buckets=vocabBuckets(p.category);
+      const counts={learning:buckets.learning.length,known:buckets.known.length};
+      const smartPrefs={...p,mode:"smart"};
+      const due={learning:buckets.learning.filter(([,e])=>eligibleReviewDirections(e,smartPrefs).length).length,known:buckets.known.filter(([,e])=>eligibleReviewDirections(e,smartPrefs).length).length};
+      const plan=flashPlan(p,p.mode==="smart"?due:counts);
+      document.getElementById("flashSmartCount").textContent=due.learning+due.known;
+      document.getElementById("flashLearningCount").textContent=counts.learning;
+      document.getElementById("flashKnownCount").textContent=counts.known;
+      document.getElementById("flashMixPanel").classList.toggle("hidden",p.mode!=="mixed"||p.amount==="all");
+      document.getElementById("flashMixLearning").textContent=p.ratio+"% Don't Know";
+      document.getElementById("flashMixKnown").textContent=(100-p.ratio)+"% Know";
+      document.getElementById("flashNativeTarget").textContent=languages.nativeLabel+" → "+languages.targetLabel;
+      document.getElementById("flashTargetNative").textContent=languages.targetLabel+" → "+languages.nativeLabel;
+      const ready=authReady&&(!currentUser||cloudReady);
+      const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+(p.mode==="smart"?" ready to review":p.mode==="mixed"?" · "+plan.learning+" Don't Know · "+plan.known+" Know":""):p.mode==="smart"&&counts.learning+counts.known?"You're up to date. Select another practice mode to review more.":"No words in this selection. Choose another list or save vocabulary in the Reader.";
+      document.getElementById("flashAvailability").textContent=ready?preview:"Loading your vocabulary…";
+      document.getElementById("startPracticeBtn").disabled=!ready||!plan.total||flashRatingPending||vocabManagementPending||!!flashSession;
+      const summary=document.getElementById("flashSessionSummary");summary.textContent=flashSummary;summary.classList.toggle("hidden",!flashSummary);
+      document.getElementById("flashResumePanel").classList.toggle("hidden",!flashSession||!flashPaused);
+      document.getElementById("flashResumeText").textContent=flashSession?"Continue where you left off.":"";
+      document.getElementById("resumePracticeBtn").disabled=!ready||flashRatingPending||vocabManagementPending;
+      document.getElementById("discardPracticeBtn").disabled=!ready||flashRatingPending||vocabManagementPending;
     }
     function validFlashVoiceSpeed(value){
       const n=Number(value);return value===null||value===""||!Number.isFinite(n)?1:Math.max(.5,Math.min(1.5,Math.round(n*10)/10));
@@ -3758,9 +3854,9 @@ function vocabBuckets(filter="all") {
       speakBtn.disabled=!supported||flashMuted;updateFlashVoiceSpeed();
     }
     function speakFlashFace(){
-      if(flashMuted||!("speechSynthesis" in window)||!flashSession||document.getElementById("tab-flashcards").classList.contains("hidden"))return;
+      if(flashMuted||!("speechSynthesis" in window)||!flashSession||flashPaused||document.getElementById("tab-flashcards").classList.contains("hidden"))return;
       const item=flashSession.cards[flashSession.index],entry=state.vocab?.[item?.key];if(!entry)return;
-      const back=!!(item.flipped||item.result), target=(item.direction==="target-native")!==back;
+      const back=!!item.flipped, target=(item.direction==="target-native")!==back;
       const text=target?(entry.term||item.key):entry.meaning;if(!text)return;
       cancelFlashSpeech();
       const u=new SpeechSynthesisUtterance(text);
@@ -3768,142 +3864,175 @@ function vocabBuckets(filter="all") {
       const voice=target&&languages.target==="es"?pickSpanishVoice():window.speechSynthesis.getVoices().find(v=>v.lang===lang)||window.speechSynthesis.getVoices().find(v=>v.lang.split("-")[0]===lang.split("-")[0]);
       u.lang=voice?.lang||lang;if(voice)u.voice=voice;u.rate=flashVoiceSpeed;window.speechSynthesis.speak(u);
     }
-    document.getElementById("flipFlashBtn").onclick=()=>{if(!flashSession||flashRatingPending||vocabManagementPending)return;const item=flashSession.cards[flashSession.index];if(!item||item.result)return;item.flipped=!item.flipped;renderFlashcard();speakFlashFace();};
+    // Active sessions are kept per account/language on this device, not in a shared global slot.
+    function flashSessionKey(){return "lola_active_practice_v2:"+flashPreferenceKey();}
+    function saveFlashSession(){
+      if(!authReady||(currentUser&&!cloudReady))return;
+      try{localStorage.setItem(flashSessionKey(),JSON.stringify(flashSession?{...flashSession,paused:flashPaused}:null));}catch(_){}
+    }
+    function restoreFlashSession(){
+      if(!authReady||(currentUser&&!cloudReady))return;
+      const profile=flashSessionKey();if(flashLoadedProfile===profile)return;flashLoadedProfile=profile;
+      try{
+        const saved=JSON.parse(localStorage.getItem(profile)||"null");
+        if(!saved||!Array.isArray(saved.cards)||!saved.cards.length)return;
+        const originalIndex=Math.max(0,Math.min(saved.cards.length-1,Number(saved.index)||0));
+        const valid=c=>c&&typeof c.key==="string"&&Object.hasOwn(state.vocab||{},c.key)&&FLASH_DIRECTIONS.includes(c.direction);
+        const cards=saved.cards.filter(valid).map(c=>({key:c.key,direction:c.direction,result:["correct","retry","skipped"].includes(c.result)?c.result:null,repeat:!!c.repeat,flipped:!!c.flipped}));
+        if(!cards.length)return;
+        const index=Math.min(cards.length-1,saved.cards.slice(0,originalIndex).filter(valid).length);
+        flashSession={cards,index,initialCount:cards.filter(c=>!c.repeat).length};flashPaused=true;
+      }catch(_){}
+    }
+    function flipCurrentFlashcard(){
+      if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending)return;
+      const item=flashSession.cards[flashSession.index];if(!item)return;
+      item.flipped=!item.flipped;renderFlashcard();speakFlashFace();
+    }
+    document.getElementById("flipFlashBtn").onclick=flipCurrentFlashcard;
+    document.getElementById("activeCard").onclick=flipCurrentFlashcard;
     document.getElementById("flashSpeakBtn").onclick=speakFlashFace;
     document.getElementById("flashMuteBtn").onclick=()=>{flashMuted=!flashMuted;try{localStorage.setItem("lola_flash_muted",flashMuted?"1":"0");}catch(_){}if(flashMuted)cancelFlashSpeech();refreshFlashAudio();};
-    function finishFlashSession() {
-      if (flashRatingPending) return;
-      if (flashSession) {
-        const correct = flashSession.cards.filter(c=>c.result==="correct").length;
-        const retries = flashSession.cards.filter(c=>c.result==="retry").length;
-        flashSummary = "Session complete · " + correct + " correct · " + retries + " marked for retry";
-      }
-      cancelFlashSpeech(); flashSession = null; flashRatingError = ""; renderFlashcard();
+    function flashResultForSession(session){
+      const initial=session.cards.filter(c=>!c.repeat),latest=new Map();
+      for(const c of session.cards)if(c.result==="correct"||c.result==="retry")latest.set(c.key+"\u0000"+c.direction,c);
+      const key=c=>c.key+"\u0000"+c.direction;
+      const difficult=initial.filter(c=>latest.get(key(c))?.result==="retry");
+      return {total:initial.length,known:initial.filter(c=>latest.get(key(c))?.result==="correct").length,missed:difficult.length,skipped:initial.filter(c=>!latest.has(key(c))).length,firstPass:initial.filter(c=>c.result==="correct").length,difficult:difficult.map(c=>({key:c.key,direction:c.direction}))};
     }
-    function moveFlashCard(delta) {
-      if (!flashSession || flashRatingPending || vocabManagementPending) return;
-      const i = flashSession.index + delta;
-      if (i >= flashSession.cards.length) { finishFlashSession(); return; }
-      flashSession.index = Math.max(0,i); flashSession.cards[flashSession.index].flipped=false; flashRatingError = ""; renderFlashcard(); speakFlashFace();
+    function finishFlashSession(){
+      if(flashRatingPending||vocabManagementPending)return;
+      if(flashSession){flashResults=flashResultForSession(flashSession);flashSummary="";}
+      cancelFlashSpeech();flashSession=null;flashPaused=false;flashRatingError="";saveFlashSession();renderFlashcard();
     }
-    async function saveRecallStatus(key, nextStatus, owner) {
-      const latest = state.vocab?.[key];
-      if (!latest) throw Error("This word is no longer in your vocabulary.");
-      if (latest.status === nextStatus) return;
-      const stamp = Date.now();
-      if (owner) {
-        // Update only the vocabulary field of the latest cloud document, preserving other entries and dates.
-        let committedEntry;
-        await runTransaction(db, async tx => {
-          const ref = doc(db,"users",owner), snap = await tx.get(ref);
-          const vocab = snap.exists() ? snap.data().vocab : null;
-          if (!vocab?.[key]) throw Error("This word is no longer in your vocabulary.");
-          committedEntry = withVocabStatus(vocab[key],nextStatus,stamp);
-          if (vocab[key].status !== nextStatus) tx.update(ref,{vocab:{...vocab,[key]:committedEntry}});
+    function pauseFlashSession(){
+      if(!flashSession||flashRatingPending||vocabManagementPending)return;
+      flashPaused=true;cancelFlashSpeech();saveFlashSession();renderFlashcard();
+    }
+    function moveFlashCard(delta){
+      if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending)return;
+      const item=flashSession.cards[flashSession.index];
+      if(delta>0&&item&&!item.result)item.result="skipped";
+      const i=flashSession.index+delta;
+      if(i>=flashSession.cards.length){finishFlashSession();return;}
+      flashSession.index=Math.max(0,i);flashSession.cards[flashSession.index].flipped=false;flashRatingError="";renderFlashcard();speakFlashFace();
+    }
+    async function saveRecallReview(key,direction,result,owner){
+      const now=Date.now();let committed;
+      if(owner){
+        await runTransaction(db,async tx=>{
+          const ref=doc(db,"users",owner),snap=await tx.get(ref),vocab=snap.exists()?snap.data().vocab:null;
+          if(!vocab?.[key])throw Error("This word is no longer in your vocabulary.");
+          committed=scheduleRecall(vocab[key],direction,result,now);
+          tx.update(ref,{vocab:{...vocab,[key]:committed}});
         });
-        if ((currentUser?.uid || null) !== owner) return;
-        const local = state.vocab?.[key];
-        if (local && committedEntry) {
-          const nextEntry = {...local,status:committedEntry.status};
-          if (committedEntry.listAddedAt != null) nextEntry.listAddedAt = committedEntry.listAddedAt;
-          if (committedEntry.createdAt != null) nextEntry.createdAt = committedEntry.createdAt;
-          state = {...state,vocab:{...state.vocab,[key]:nextEntry}};
-        }
-        try { localStorage.setItem("lola_state",JSON.stringify(state)); } catch (_) {}
-      } else {
-        const next = {...state,vocab:{...state.vocab,[key]:withVocabStatus(latest,nextStatus,stamp)}};
-        localStorage.setItem("lola_state",JSON.stringify(next));
-        state = next;
+        if((currentUser?.uid||null)!==owner)return;
+        const local=state.vocab?.[key];
+        if(local&&committed){const nextEntry={...local,status:committed.status,flashReview:committed.flashReview};if(committed.listAddedAt!=null)nextEntry.listAddedAt=committed.listAddedAt;if(committed.createdAt!=null)nextEntry.createdAt=committed.createdAt;state={...state,vocab:{...state.vocab,[key]:nextEntry}};}
+        try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+      }else{
+        const latest=state.vocab?.[key];if(!latest)throw Error("This word is no longer in your vocabulary.");
+        committed=scheduleRecall(latest,direction,result,now);
+        const next={...state,vocab:{...state.vocab,[key]:committed}};
+        localStorage.setItem("lola_state",JSON.stringify(next));state=next;
       }
     }
-    async function rateFlashCard(result) {
-      if (!flashSession || flashRatingPending || vocabManagementPending || !["retry","correct"].includes(result)) return;
-      const session = flashSession, item = session.cards[session.index], owner = currentUser?.uid || null;
-      if (!item || item.result || !state.vocab?.[item.key]) return;
-      flashRatingPending = true; flashRatingError = ""; renderFlashcard();
-      let saved = false;
-      try {
-        await saveRecallStatus(item.key, result === "correct" ? "known" : "learning", owner);
-        if (flashSession !== session || (currentUser?.uid || null) !== owner) return;
-        item.result = result;
+    async function rateFlashCard(result){
+      if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending||!["retry","correct"].includes(result))return;
+      const session=flashSession,item=session.cards[session.index],owner=currentUser?.uid||null;
+      if(!item||!item.flipped||(item.result&&item.result!=="skipped")||!state.vocab?.[item.key])return;
+      flashRatingPending=true;flashRatingError="";renderFlashcard();let saved=false;
+      try{
+        await saveRecallReview(item.key,item.direction,result,owner);
+        if(flashSession!==session||(currentUser?.uid||null)!==owner)return;
+        item.result=result;
         recordActivity("cards",state.vocab[item.key]?.activityKey||item.key,owner);
-        if (result === "retry" && state.vocab?.[item.key]) session.cards.push({key:item.key,direction:item.direction,result:null});
-        renderReader(); renderVocab(); saved = true;
-      } catch (error) {
-        if (flashSession === session) flashRatingError = "Could not save your answer. Please try again.";
-        console.warn("Flashcard response not saved",error);
-      } finally {
-        flashRatingPending = false;
-        if (saved && flashSession === session) {
-          if (result === "correct") moveFlashCard(1);
-          else {renderFlashcard(); speakFlashFace();} // Reveal the answer after a missed recall.
-          document.getElementById("activeCard")?.focus();
-        } else renderFlashcard();
-      }
+        // Only one additional attempt per initial card; the session cannot grow forever.
+        if(result==="retry"&&!item.repeat&&state.vocab?.[item.key]&&!session.cards.some(c=>c.repeat&&c.key===item.key&&c.direction===item.direction))session.cards.push({key:item.key,direction:item.direction,result:null,repeat:true,flipped:false});
+        renderReader();renderVocab();renderDashboard();saved=true;
+      }catch(error){if(flashSession===session)flashRatingError="Could not save your answer. Please try again.";console.warn("Flashcard response not saved",error);}
+      finally{flashRatingPending=false;if(saved&&flashSession===session){moveFlashCard(1);document.getElementById("activeCard")?.focus();}else renderFlashcard();}
     }
-    function renderFlashcard() {
-      const setup = document.getElementById("flashSetup");
-      const panel = document.getElementById("flashSessionPanel");
-      if (!setup || !panel) return;
-      if (flashSession) {
-        const current = flashSession.cards[flashSession.index];
-        const oldIndex = flashSession.index;
-        const before = flashSession.cards.slice(0,oldIndex).filter(item=>state.vocab?.[item.key]).length;
-        flashSession.cards = flashSession.cards.filter(item=>state.vocab?.[item.key]);
-        const newIndex = flashSession.cards.indexOf(current);
-        flashSession.index = newIndex >= 0 ? newIndex : Math.min(before,flashSession.cards.length-1);
-        if (!flashSession.cards.length) { if (flashRatingPending) return; finishFlashSession(); return; }
+    function renderFlashcard(){
+      const setup=document.getElementById("flashSetup"),panel=document.getElementById("flashSessionPanel"),results=document.getElementById("flashResultsPanel");
+      if(!setup||!panel||!results)return;
+      if(flashSession){
+        const session=flashSession,current=session.cards[session.index],before=session.cards.slice(0,session.index).filter(c=>state.vocab?.[c.key]).length;
+        session.cards=session.cards.filter(c=>Object.hasOwn(state.vocab||{},c.key));
+        const idx=session.cards.indexOf(current);session.index=idx>=0?idx:Math.max(0,Math.min(before,session.cards.length-1));
+        session.initialCount=session.cards.filter(c=>!c.repeat).length;
+        if(!session.cards.length&&!flashRatingPending&&!vocabManagementPending){finishFlashSession();return;}
       }
-      setup.classList.toggle("hidden", !!flashSession);
-      panel.classList.toggle("hidden", !flashSession);
-      if (!flashSession) { refreshFlashSetup(); return; }
-      const item = flashSession.cards[flashSession.index], key = item.key, entry = state.vocab[key];
-      const nativeFirst = item.direction === "native-target";
-      const term = entry.term || key, meaning = entry.meaning || "(No translation saved)";
-      const front = nativeFirst ? meaning : term, back = nativeFirst ? term : meaning;
-      const frontLang = nativeFirst ? languages.nativeLabel : languages.targetLabel, backLang = nativeFirst ? languages.targetLabel : languages.nativeLabel;
-      document.getElementById("flashProgress").textContent = "Card " + (flashSession.index+1) + " of " + flashSession.cards.length;
-      const area = document.getElementById("flashcardArea");
-      // Optional flip reveals the other side without rating the card.
-      area.innerHTML = '<div class="flashcard" id="activeCard" tabindex="-1" role="group" aria-label="Flashcard"><span class="flash-language">' + esc(item.flipped&&!item.result?backLang:frontLang) + '</span><span class="term">' + esc(item.flipped&&!item.result?back:front) + '</span>' + (item.result ? '<div class="flash-answer"><span class="flash-language">'+esc(backLang)+'</span><span class="term">'+esc(back)+'</span></div>' : '') + '</div>';
-      document.getElementById("flashFeedback").textContent = flashRatingError || (vocabManagementPending ? "Saving vocabulary changes…" : flashRatingPending ? "Saving your answer…" : item.result ? (item.result === "correct" ? "Marked as Know." : "Added to Don't Know. This card will come back later.") : "Do you know the translation?");
-      document.getElementById("flashRating").classList.toggle("hidden",!!item.result);
-      const busy = flashRatingPending || vocabManagementPending;
-      document.getElementById("flipFlashBtn").disabled = busy || !!item.result;
-      document.getElementById("flipFlashBtn").textContent = item.flipped ? "↻ Flip back" : "↻ Flip";
+      const active=!!flashSession&&!flashPaused;
+      setup.classList.toggle("hidden",active||!!flashResults);panel.classList.toggle("hidden",!active);results.classList.toggle("hidden",!flashResults||active);
+      if(!active){
+        if(flashResults){
+          const r=flashResults;document.getElementById("flashResultKnown").textContent=r.known;document.getElementById("flashResultMissed").textContent=r.missed;document.getElementById("flashResultSkipped").textContent=r.skipped;
+          document.getElementById("flashResultTitle").textContent=r.skipped?"Practice summary":"Practice complete";
+          document.getElementById("flashResultDetail").textContent=r.firstPass+" of "+r.total+" remembered on the first attempt.";
+          document.getElementById("reviewMissedBtn").classList.toggle("hidden",!r.difficult.some(c=>state.vocab?.[c.key]));
+        }else refreshFlashSetup();
+        saveFlashSession();return;
+      }
+      const item=flashSession.cards[flashSession.index];if(!item)return;
+      const key=item.key,entry=state.vocab[key],nativeFirst=item.direction==="native-target",term=entry.term||key,meaning=entry.meaning||"(No translation saved)";
+      const front=nativeFirst?meaning:term,back=nativeFirst?term:meaning,frontLang=nativeFirst?languages.nativeLabel:languages.targetLabel,backLang=nativeFirst?languages.targetLabel:languages.nativeLabel;
+      const initial=flashSession.cards.filter(c=>!c.repeat),review=flashSession.cards.filter(c=>c.repeat),completed=initial.filter(c=>c.result).length,percent=initial.length?Math.round(completed/initial.length*100):100;
+      document.getElementById("flashProgress").textContent=item.repeat?"Review · "+(review.indexOf(item)+1)+" of "+review.length:"Card "+(initial.indexOf(item)+1)+" of "+initial.length;
+      const fill=document.getElementById("flashProgressFill");fill.style.width=percent+"%";document.getElementById("flashProgressTrack").setAttribute("aria-valuenow",String(percent));
+      document.getElementById("flashCardCategory").textContent=categoryList(entry.categories).join(" · ");
+      const card=document.getElementById("activeCard"),inner=document.getElementById("flashCardInner");
+      const changed=card.dataset.cardKey!==key||card.dataset.cardDirection!==item.direction||card.dataset.cardIndex!==String(flashSession.index);
+      if(changed){inner.style.transition="none";card.dataset.cardKey=key;card.dataset.cardDirection=item.direction;card.dataset.cardIndex=String(flashSession.index);}
+      document.getElementById("flashFrontLang").textContent=frontLang;document.getElementById("flashBackLang").textContent=backLang;
+      document.getElementById("flashFrontText").textContent=front;document.getElementById("flashBackText").textContent=back;
+      inner.classList.toggle("is-flipped",!!item.flipped);
+      if(changed){void inner.offsetWidth;inner.style.transition="";}
+      document.getElementById("flashFrontFace").setAttribute("aria-hidden",String(!!item.flipped));document.getElementById("flashBackFace").setAttribute("aria-hidden",String(!item.flipped));
+      card.setAttribute("aria-label",(item.flipped?backLang+": "+back:frontLang+": "+front)+". Flip flashcard");card.setAttribute("aria-pressed",String(!!item.flipped));
+      const rated=item.result==="retry"||item.result==="correct",busy=flashRatingPending||vocabManagementPending;
+      document.getElementById("flashFeedback").textContent=flashRatingError||(busy?"Saving…":rated?(item.result==="correct"?"Remembered.":"Added for review."):"");
+      document.getElementById("flashRating").classList.toggle("hidden",!item.flipped||rated);
+      document.getElementById("flipFlashBtn").classList.toggle("hidden",!!item.flipped&&!rated);
+      document.getElementById("flipFlashBtn").disabled=busy;card.disabled=busy;document.getElementById("flipFlashBtn").textContent=item.flipped?"↻ Flip back":"↻ Flip card";
       refreshFlashAudio();
-      document.getElementById("retryFlashBtn").disabled = busy || !!item.result;
-      document.getElementById("correctFlashBtn").disabled = busy || !!item.result;
-      document.getElementById("prevCardBtn").disabled = busy || flashSession.index === 0;
-      document.getElementById("nextCardBtn").disabled = busy;
-      document.getElementById("endPracticeBtn").disabled = busy;
-      const editButton = document.getElementById("editCardBtn"), deleteButton = document.getElementById("deleteCardBtn");
-      editButton.disabled = deleteButton.disabled = busy;
-      const swapButton=document.getElementById("swapCardBtn");
-      swapButton.disabled=busy||!String(entry.meaning||"").trim();
-      swapButton.onclick=()=>openSwapLanguages(false,key);
-      const addCategoryButton=document.getElementById("addCardCategoryBtn");addCategoryButton.disabled=busy;addCategoryButton.onclick=()=>openCategoryDialog(false,key);
-      editButton.onclick = () => manageVocabEntry(key,false);
-      deleteButton.onclick = () => manageVocabEntry(key,true);
-      const last = flashSession.index === flashSession.cards.length-1;
-      document.getElementById("nextCardBtn").textContent = last ? (item.result ? "Finish" : "Skip & finish") : (item.result === "retry" ? "Continue" : item.result ? "Next" : "Skip");
+      document.getElementById("retryFlashBtn").disabled=busy||rated||!item.flipped;document.getElementById("correctFlashBtn").disabled=busy||rated||!item.flipped;
+      document.getElementById("prevCardBtn").disabled=busy||flashSession.index===0;document.getElementById("nextCardBtn").disabled=busy;
+      document.getElementById("pausePracticeBtn").disabled=document.getElementById("endPracticeBtn").disabled=busy;
+      const edit=document.getElementById("editCardBtn"),del=document.getElementById("deleteCardBtn"),swap=document.getElementById("swapCardBtn"),add=document.getElementById("addCardCategoryBtn");
+      edit.disabled=del.disabled=add.disabled=busy;swap.disabled=busy||!String(entry.meaning||"").trim();
+      const manage=fn=>()=>{document.getElementById("flashManageMenu").open=false;fn();};
+      edit.onclick=manage(()=>manageVocabEntry(key,false));del.onclick=manage(()=>manageVocabEntry(key,true));swap.onclick=manage(()=>openSwapLanguages(false,key));add.onclick=manage(()=>openCategoryDialog(false,key));
+      const last=flashSession.index===flashSession.cards.length-1;document.getElementById("nextCardBtn").textContent=last?(rated?"Finish →":"Skip & finish →"):(rated?"Next →":"Skip →");
+      saveFlashSession();
     }
-    document.querySelectorAll('#flashSetup input').forEach(input => {
-      input.addEventListener("change", () => { persistFlashSettings(); refreshFlashSetup(); });
-      if (input.id === "flashMix") input.addEventListener("input", refreshFlashSetup);
-    });
-    document.getElementById("startPracticeBtn").onclick = () => {
-      if (!authReady || (currentUser && !cloudReady) || flashRatingPending || vocabManagementPending) return;
-      const p = readFlashSettings();
-      const next = makeFlashSession(p,vocabBuckets(p.category));
-      if (!next.cards.length) { refreshFlashSetup(); return; }
-      persistFlashSettings(); flashSummary = ""; flashRatingError = ""; flashSession = next; renderFlashcard(); speakFlashFace();
+    document.querySelectorAll("#flashSetup input").forEach(input=>{input.addEventListener("change",()=>{persistFlashSettings();refreshFlashSetup();});if(input.id==="flashMix")input.addEventListener("input",refreshFlashSetup);});
+    document.getElementById("startPracticeBtn").onclick=()=>{
+      if(!authReady||(currentUser&&!cloudReady)||flashRatingPending||vocabManagementPending||flashSession)return;
+      const p=readFlashSettings(),next=makeFlashSession(p,vocabBuckets(p.category));if(!next.cards.length){refreshFlashSetup();return;}
+      persistFlashSettings();flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;renderFlashcard();speakFlashFace();
     };
-    document.getElementById("endPracticeBtn").onclick = finishFlashSession;
-    document.getElementById("prevCardBtn").onclick = () => moveFlashCard(-1);
-    document.getElementById("nextCardBtn").onclick = () => moveFlashCard(1);
-    document.getElementById("retryFlashBtn").onclick = () => rateFlashCard("retry");
-    document.getElementById("correctFlashBtn").onclick = () => rateFlashCard("correct");
+    document.getElementById("resumePracticeBtn").onclick=()=>{if(!flashSession||flashRatingPending||vocabManagementPending||!authReady||(currentUser&&!cloudReady))return;flashPaused=false;renderFlashcard();speakFlashFace();};
+    document.getElementById("discardPracticeBtn").onclick=finishFlashSession;
+    document.getElementById("pausePracticeBtn").onclick=pauseFlashSession;
+    document.getElementById("endPracticeBtn").onclick=finishFlashSession;
+    document.getElementById("prevCardBtn").onclick=()=>moveFlashCard(-1);document.getElementById("nextCardBtn").onclick=()=>moveFlashCard(1);
+    document.getElementById("retryFlashBtn").onclick=()=>rateFlashCard("retry");document.getElementById("correctFlashBtn").onclick=()=>rateFlashCard("correct");
+    document.getElementById("newPracticeBtn").onclick=()=>{flashResults=null;renderFlashcard();};
+    document.getElementById("reviewMissedBtn").onclick=()=>{
+      if(!flashResults||vocabManagementPending)return;
+      const cards=flashResults.difficult.filter(c=>Object.hasOwn(state.vocab||{},c.key)).map(c=>({...c,result:null,repeat:false,flipped:false}));
+      if(!cards.length)return;flashResults=null;flashPaused=false;flashSession={cards,index:0,initialCount:cards.length};renderFlashcard();speakFlashFace();
+    };
+    document.addEventListener("keydown",event=>{
+      if(!flashSession||flashPaused||flashRatingPending||vocabManagementPending||document.getElementById("tab-flashcards").classList.contains("hidden")||document.querySelector("dialog[open]")?.open||event.ctrlKey||event.metaKey||event.altKey||event.repeat)return;
+      const target=event.target;if(target?.closest?.("input,textarea,select,summary,[contenteditable=true]"))return;
+      if(event.key===" "&&(!target?.closest?.("button")||target.id==="activeCard")){event.preventDefault();flipCurrentFlashcard();}
+      else if(event.key==="1"){event.preventDefault();rateFlashCard("retry");}
+      else if(event.key==="2"){event.preventDefault();rateFlashCard("correct");}
+      else if(event.key==="ArrowLeft"){event.preventDefault();moveFlashCard(-1);}
+      else if(event.key==="ArrowRight"){event.preventDefault();moveFlashCard(1);}
+    });
 
         // Auth & Sync
     const signInBtn = document.getElementById("signInBtn");
@@ -3918,7 +4047,7 @@ function vocabBuckets(filter="all") {
       if(accountChanged){ captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","importWordsDialog","categoryDialog","swapLanguagesDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(!user)restoreLastLesson();
-      if (accountChanged) { swapDraft=null;catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashSummary = ""; flashRatingError = ""; loadFlashSettings(); }
+      if (accountChanged) { swapDraft=null;catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
       renderReader(); renderVocab(); renderFlashcard(); renderDashboard();startReadingClock();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
@@ -3937,10 +4066,10 @@ function vocabBuckets(filter="all") {
             renderLessons();
             renderReader();
             renderVocab(); renderDashboard(); refreshReadingTimer(); flushReadingQueue();
-            if (typeof renderFlashcard === "function") renderFlashcard();
+            restoreFlashSession();if (typeof renderFlashcard === "function") renderFlashcard();
           } else {
             restoreLastLesson();
-            saveState().then(()=>flushReadingQueue()); renderReader(); renderVocab(); renderFlashcard(); renderDashboard();
+            saveState().then(()=>flushReadingQueue()); restoreFlashSession();renderReader(); renderVocab(); renderFlashcard(); renderDashboard();
           }
         });
       } else {
