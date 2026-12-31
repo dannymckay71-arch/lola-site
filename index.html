@@ -1778,6 +1778,79 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   .flash-response-controls{position:sticky;bottom:var(--mobile-nav-height,0px);z-index:6;background:var(--surface);padding:1px 0 4px;box-shadow:0 -6px 12px var(--surface)}
 }
 @media(prefers-reduced-motion:reduce){#mobileBottomNav button{transition:none}}
+/* Context Review: matches the existing Ibiza Contemporary practice workspace. */
+.practice-tabs{max-width:660px;width:100%}
+.context-workspace{padding:var(--lola-panel-padding,24px);display:grid;gap:18px}
+.context-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.context-heading h2{margin:0 0 5px;font-size:1.35rem}
+.context-heading p{margin:0}
+.context-count{color:var(--muted);font-size:.82rem;font-weight:600;padding:8px 12px;background:var(--neutral-soft);border-radius:8px;white-space:nowrap}
+.context-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.context-kinds button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 15px;min-height:76px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px}
+.context-kinds button strong{font-size:.95rem;color:inherit}
+.context-kinds button small{color:var(--muted);font-size:.79rem;line-height:1.3;font-weight:400}
+.context-kinds button.active{background:var(--warm-soft);border-color:var(--accent);color:var(--accent-dark);box-shadow:inset 0 0 0 1px var(--accent)}
+.context-filter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:end}
+.context-filter:has(.context-search.hidden){grid-template-columns:minmax(0,1fr)}
+.context-search{min-width:0}
+.context-search>div{display:flex;gap:7px}
+.context-search label,.context-choose label{display:block;margin:0 0 6px;color:var(--text);font-size:.86rem;font-weight:650}
+.context-search input,.context-choose select{min-width:0;width:100%;font-size:1rem;min-height:44px;box-sizing:border-box}
+.context-search button{flex-shrink:0;min-height:44px;white-space:nowrap}
+.context-choose{min-width:0}.context-choose select{max-width:100%}
+.context-verb-controls{display:grid;gap:10px}
+.context-verb-controls .context-choose{width:min(100%,385px)}
+.context-forms{display:flex;flex-wrap:wrap;gap:7px}
+.context-form{display:grid;gap:3px;min-width:88px;min-height:50px;text-align:left;padding:8px 12px;border-radius:9px;background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.context-form small{font-size:.72rem;color:var(--muted);font-weight:400}
+.context-form.active{background:var(--warm-soft);color:var(--accent-dark);border-color:var(--accent)}
+.context-type-note,#contextMessage{font-size:.8rem;line-height:1.4;margin:0}
+#contextMessage:empty{display:none}
+.context-review-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:15px;border-top:1px solid var(--border)}
+.context-review-header h3{font-size:1rem;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.context-view{display:flex;gap:3px;background:var(--neutral-soft);border-radius:9px;padding:3px}
+.context-view button{font-size:.82rem;padding:8px 12px;min-height:38px;background:transparent;border:1px solid transparent;color:var(--muted)}
+.context-view button.active{color:var(--accent-dark);background:var(--surface);border-color:#c3d2e8}
+.context-results{display:grid;gap:10px;min-width:0}
+.context-passage{border:1px solid var(--border);background:#fafcff;border-radius:12px;padding:16px 18px;min-width:0;display:grid;gap:10px}
+.context-passage h4{margin:0;font-size:.85rem;color:var(--muted)}
+.context-passage-text{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,2.2vw,1.32rem);line-height:1.75;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.context-passage mark{color:inherit;border-radius:3px;padding:1px 2px}
+.context-focus{background:#dcefe4}.context-trigger{background:#FFE8A5}
+.context-blank{font-weight:650;color:var(--accent-dark);letter-spacing:2px}
+.context-passage-footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:.78rem}
+.context-passage-footer button{font-size:.79rem;text-align:left;min-height:36px;border:1px solid transparent;color:var(--accent-dark);background:transparent;padding:4px 6px}
+.context-passage-footer button:hover:not(:disabled){background:var(--warm-soft);border-color:var(--border)}
+.context-source{max-width:100%;overflow-wrap:anywhere}
+.context-translation{color:var(--muted);font-size:.9rem;margin:0;padding-top:10px;border-top:1px solid var(--border)}
+.context-empty{text-align:center;padding:32px 12px;border:1px dashed var(--border);border-radius:12px;background:#fafcff}
+.context-empty strong{font-size:1.05rem}.context-empty p{color:var(--muted);margin:6px 0 15px}
+.context-contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.context-contrast{display:flex;flex-direction:column;gap:10px;min-width:0}
+.context-contrast h3{font-size:.94rem;margin:0;color:var(--text)}
+.context-review-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.context-review-controls>div{display:flex;gap:8px;flex-wrap:wrap}
+.context-review-controls button{min-height:44px}
+.context-more{font-size:.82rem;margin:0}
+#popInContext{display:inline-flex;align-items:center;gap:6px;background:transparent;border-color:var(--border);color:var(--accent-dark);font-size:.83rem;min-height:36px}
+#popInContext svg{width:16px;height:16px;flex:none}
+@media(max-width:650px){
+  .practice-tabs button{min-width:0;padding:6px 5px;line-height:1.25;font-size:.8rem}
+  .context-workspace{gap:13px;padding:14px}
+  .context-kinds{gap:5px}
+  .context-kinds button{padding:9px 6px;min-height:64px;align-items:center;text-align:center}
+  .context-kinds button strong{font-size:.81rem}
+  .context-kinds button small{display:none}
+  .context-filter{grid-template-columns:1fr;gap:10px}
+  .context-search button{font-size:.83rem;padding:7px 10px}
+  .context-form{min-width:75px;padding:8px}
+  .context-view{width:100%}.context-view button{flex:1;min-height:44px}
+  .context-passage{padding:13px 12px}
+  .context-contrast-grid{grid-template-columns:1fr}
+  .context-passage-footer button,#popInContext{min-height:44px}
+  .context-review-controls>div{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .context-review-controls button{font-size:.8rem;padding:6px}
+}
 </style>
 </head>
 <body>
@@ -1880,12 +1953,13 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       <h2 id="learningGuideTitle">The Lola method</h2>
       <button type="button" id="closeLearningGuide" aria-label="Close learning guide" autofocus>×</button>
     </div>
-    <div class="philosophy-intro"><h3>Read. Recognise. Remember.</h3><p>Lola is built around regular reading. Meeting the same words, phrases and grammar in meaningful contexts helps them become familiar over time. Flashcards reinforce what you discover; consistency matters more than finishing a lesson.</p></div>
+    <div class="philosophy-intro"><h3>Read. Recognise. Remember.</h3><p>Lola is built around regular reading. Meeting the same words, phrases and grammar in meaningful contexts helps them become familiar over time. Flashcards reinforce vocabulary, and Context Review brings together real patterns from your lessons. Consistency matters more than finishing a lesson.</p></div>
     <ol class="journey-steps philosophy-flow" aria-label="The Lola learning cycle">
           <li><button type="button" data-journey-go="library"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span><strong>Read</strong><span>Choose a lesson or import something you want to read.</span></button></li>
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8-7 7-8-8zM6 10l-3 3v5h5l3-3M3 21h12"/></svg></span><strong>Recognise words and phrases</strong><span>Notice vocabulary and grammar in context.</span></button></li>
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><strong>Save unfamiliar vocabulary</strong><span>Tap a word or select a phrase and mark it Don’t Know.</span></button></li>
           <li><button type="button" data-journey-go="flashcards"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span><strong>Practise and reinforce</strong><span>Review your saved words with flashcards.</span></button></li>
+          <li><button type="button" data-journey-go="context"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14M9 5v7m6 0v7"/><circle cx="9" cy="5" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/></svg></span><strong>Recognise patterns</strong><span>Compare and predict forms using real passages from your own lessons.</span></button></li>
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H5l3-3M5 7l3 3M4 17h15l-3-3M19 17l-3 3M20 7v4M4 17v-4"/></svg></span><strong>Read again tomorrow</strong><span>Build a daily habit, even if you only read a little.</span></button></li>
     </ol>
     <div class="philosophy-footer"><p>Small steps, repeated daily, add up.</p><button type="button" data-journey-go="progress">View My Progress <span aria-hidden="true">↗</span></button></div>
@@ -2033,8 +2107,30 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         <div class="practice-tabs" role="tablist" aria-label="Vocabulary and practice views">
           <button type="button" id="practiceFlashTab" role="tab" aria-selected="true" aria-controls="tab-flashcards" data-practice-view="flashcards" class="active">Practise flashcards</button>
           <button type="button" id="practiceVocabTab" role="tab" aria-selected="false" aria-controls="tab-vocab" data-practice-view="vocab" tabindex="-1">Manage vocabulary</button>
+          <button type="button" id="practiceContextTab" role="tab" aria-selected="false" aria-controls="tab-context" data-practice-view="context" tabindex="-1">Context Review</button>
         </div>
       </div>
+      <section id="tab-context" class="hidden" role="tabpanel" aria-labelledby="practiceContextTab">
+        <div class="card context-workspace">
+          <div class="context-heading"><div><h2>Context Review</h2><p class="muted">Recognise how your target language works in your own lessons.</p></div><span id="contextLibraryCount" class="context-count"></span></div>
+          <div class="context-kinds" role="group" aria-label="Choose what to recognise">
+            <button type="button" id="contextVerbs" aria-pressed="true" class="active"><strong>Verb forms</strong><small>Different forms of a verb</small></button>
+            <button type="button" id="contextPatterns" aria-pressed="false"><strong>Language patterns</strong><small>Similar sentence structures</small></button>
+            <button type="button" id="contextExpressions" aria-pressed="false"><strong>Common expressions</strong><small>Words used together</small></button>
+          </div>
+          <div class="context-filter">
+            <form id="contextSearchForm" class="context-search"><label for="contextSearch">Find in your lessons</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
+            <div class="context-choose"><label for="contextTopic" id="contextTopicLabel">Verb</label><select id="contextTopic"><option value="">Choose a verb</option></select></div>
+          </div>
+          <p id="contextMessage" class="muted" role="status"></p>
+          <div id="contextVerbControls" class="context-verb-controls"><div class="context-choose"><label for="contextTense">Verb tense or form</label><select id="contextTense"></select></div><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div>
+          <p id="contextTypeNote" class="muted context-type-note"></p>
+          <div class="context-review-header"><h3 id="contextSummary" aria-live="polite"></h3><div class="context-view" role="group" aria-label="Review activity"><button type="button" id="contextCompare" class="active" aria-pressed="true">Compare</button><button type="button" id="contextPredict" aria-pressed="false">Predict</button><button type="button" id="contextContrast" aria-pressed="false">Contrast</button></div></div>
+          <div id="contextPredictScopeWrap" class="context-choose hidden"><label for="contextPredictScope">Predict using</label><select id="contextPredictScope"><option value="tense">Mixed forms in this tense</option><option value="all">All encountered tenses</option></select></div>
+          <div id="contextResults" class="context-results"></div>
+          <div id="contextReviewControls" class="context-review-controls hidden"><span id="contextReviewPosition" class="muted" aria-live="polite"></span><div><button type="button" id="contextPrevious">Previous</button><button type="button" id="contextReveal" class="primary">Reveal original</button><button type="button" id="contextNext">Next passage</button></div></div>
+        </div>
+      </section>
       <section id="tab-vocab" class="hidden" role="tabpanel" aria-labelledby="practiceVocabTab">
       <div class="card">
         <div class="import-heading"><h2>Saved Words & Phrases</h2><div class="category-actions"><button type="button" id="manageCategoriesBtn">Categories</button><button type="button" id="importVocabBtn">Import words</button><button type="button" id="findReversedCardsBtn">Find reversed cards</button><button type="button" id="reviewLatestImportBtn" class="hidden">Review latest import</button></div></div>
@@ -2142,6 +2238,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         <legend>Vocabulary status</legend>
         <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Don't Know">Don't Know</button><button type="button" id="popQuickKnown" title="Save to Know">Know</button></div>
       </fieldset>
+      <button id="popInContext" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1Z"/></svg>Words in Context</button>
       <div id="popCategoryFields" class="hidden"><div class="category-picker"><label for="popCategories">Categories (optional)</label><input id="popCategories" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="popCategorySelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div></div><fieldset id="popEditStatus" class="hidden">
         <legend>Vocabulary status</legend>
         <div class="pop-status-options">
@@ -2853,13 +2950,14 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function setReaderPopupSaving(saving){
       readerWordSaving=saving;
-      for(const id of ["popMeaning","popStatusLearning","popStatusKnown","popQuickLearning","popQuickKnown","popEditBtn","speakWordBtn","closePopBtn","popCancelBtn","saveWordBtn","popCategories","popCategorySelect"])document.getElementById(id).disabled=saving;
+      for(const id of ["popMeaning","popStatusLearning","popStatusKnown","popQuickLearning","popQuickKnown","popEditBtn","speakWordBtn","closePopBtn","popCancelBtn","saveWordBtn","popCategories","popCategorySelect","popInContext"])document.getElementById(id).disabled=saving;
       document.getElementById("saveWordBtn").textContent=saving?"Saving…":"Save";
     }
     function setReaderWordEditing(editing,selectedStatus=null){
       readerWordEditing=editing;
       const draft=readerWordDraft,meaning=document.getElementById("popMeaning");
       document.getElementById("popEditBtn").classList.toggle("hidden",editing);
+      document.getElementById("popInContext").classList.toggle("hidden",editing);
       document.getElementById("popQuickStatus").classList.toggle("hidden",editing);
       document.getElementById("popEditStatus").classList.toggle("hidden",!editing);
       document.getElementById("popCategoryFields").classList.toggle("hidden",!editing);
@@ -3260,6 +3358,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       diego: document.getElementById("tab-diego"),
       reader: document.getElementById("tab-reader"),
       vocab: document.getElementById("tab-vocab"),
+      context: document.getElementById("tab-context"),
       flashcards: document.getElementById("tab-flashcards")
     };
 
@@ -3310,7 +3409,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     // Standard browser history: each logical page has a hash URL and a state
     // entry. No custom navigation arrows. Lesson IDs stay in history.state,
     // not the URL; back/forward can still restore the exact Reader lesson.
-    const pageTabs=new Set(["home","library","reader","flashcards","vocab","progress","diego"]);
+    const pageTabs=new Set(["home","library","reader","flashcards","vocab","context","progress","diego"]);
     function cleanPageRoute(route){
       if(!route||!pageTabs.has(route.tab))return null;
       return {tab:route.tab,libraryView:route.tab==="library"?(route.libraryView==="lessons"?"lessons":"create"):null,lessonId:route.tab==="reader"&&typeof route.lessonId==="string"?route.lessonId:null};
@@ -3320,10 +3419,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       return route&&typeof entry.lolaNavigation==="string"&&Number.isSafeInteger(entry.index)&&entry.index>=0?{lolaNavigation:entry.lolaNavigation,index:entry.index,route}:null;
     }
     function pageHash(route){
-      return {home:"#home",library:route.libraryView==="lessons"?"#lessons/my":"#lessons/create",reader:"#reader",flashcards:"#practice",vocab:"#vocabulary",progress:"#progress",diego:"#diego"}[route.tab];
+      return {home:"#home",library:route.libraryView==="lessons"?"#lessons/my":"#lessons/create",reader:"#reader",flashcards:"#practice",vocab:"#vocabulary",context:"#context",progress:"#progress",diego:"#diego"}[route.tab];
     }
     function routeFromHash(hash=window.location?.hash){
-      const tab={"#home":"home","#lessons/create":"library","#lessons/my":"library","#reader":"reader","#practice":"flashcards","#vocabulary":"vocab","#progress":"progress","#diego":"diego"}[hash];
+      const tab={"#home":"home","#lessons/create":"library","#lessons/my":"library","#reader":"reader","#practice":"flashcards","#vocabulary":"vocab","#context":"context","#progress":"progress","#diego":"diego"}[hash];
       return tab?cleanPageRoute({tab,libraryView:hash==="#lessons/my"?"lessons":"create"}):null;
     }
     // Adopt the active entry after refresh so earlier entries still work.
@@ -3384,7 +3483,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       document.getElementById("lessonBody").focus();
     }
     function navigate(tab, libraryView = "create", options={}) {
-        const btn = tabButtons.find(b => b.dataset.tab === (tab === "vocab" ? "flashcards" : tab));
+        const btn = tabButtons.find(b => b.dataset.tab === (["vocab","context"].includes(tab) ? "flashcards" : tab));
         if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
         setMobileMenu(false);
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
@@ -3403,7 +3502,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         }
         tabButtons.forEach(b => { b.classList.toggle("active", b === btn); if (b === btn) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
         mobileTabButtons.forEach(([view,button])=>{
-          const active=view===(tab==="vocab"?"flashcards":tab);
+          const active=view===(["vocab","context"].includes(tab)?"flashcards":tab);
           button.classList.toggle("active",active);
           if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
         });
@@ -3411,7 +3510,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
-        const inPractice=tab==="vocab"||tab==="flashcards";
+        const inPractice=["vocab","flashcards","context"].includes(tab);
         document.getElementById("practiceWorkspace").classList.toggle("hidden",!inPractice);
         if(inPractice) syncPracticeView(tab);
         if (tab === "home" || tab === "progress") renderDashboard();
@@ -3420,6 +3519,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
+        if(tab==="context")renderContextReview();
         try { localStorage.setItem("lola_active_tab", tab); } catch (_) {}
         window.scrollTo(0,0); if(tab==="reader"){
           rememberLastLesson();
@@ -3432,6 +3532,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         return true;
     }
     const practiceViewButtons=Array.from(document.querySelectorAll("[data-practice-view]"));
+    const contextTabButton=document.getElementById("practiceContextTab");
+    if(!practiceViewButtons.includes(contextTabButton)){contextTabButton.dataset.practiceView="context";practiceViewButtons.push(contextTabButton);}
     function syncPracticeView(view) {
       practiceViewButtons.forEach(button=>{
         const active=button.dataset.practiceView===view;
@@ -3442,7 +3544,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       button.addEventListener("click",()=>navigate(button.dataset.practiceView));
       button.addEventListener("keydown",event=>{
         let next;
-        if(event.key==="ArrowRight"||event.key==="ArrowLeft")next=1-index;
+        if(event.key==="ArrowRight")next=(index+1)%practiceViewButtons.length;
+        else if(event.key==="ArrowLeft")next=(index+practiceViewButtons.length-1)%practiceViewButtons.length;
         else if(event.key==="Home")next=0;
         else if(event.key==="End")next=practiceViewButtons.length-1;
         else return;
@@ -3450,6 +3553,551 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         if(navigate(target.dataset.practiceView))target.focus();
       });
     });
+    // Context Review: local, deterministic Spanish morphology + source-only concordance.
+    // A match identifies a spelling or construction, not a guaranteed grammatical analysis.
+    const contextTenses=[
+      ["present","Present"],["preterite","Preterite"],["imperfect","Imperfect"],["future","Future"],
+      ["conditional","Conditional"],["subjPresent","Present subjunctive"],["subjPast","Imperfect subjunctive"],
+      ["subjFuture","Future subjunctive"],["imperative","Imperative"],["perfect","Present perfect"],
+      ["pluperfect","Pluperfect"],["preAnterior","Preterite anterior"],["futurePerfect","Future perfect"],
+      ["conditionalPerfect","Conditional perfect"],["subjPerfect","Perfect subjunctive"],
+      ["subjPluperfect","Pluperfect subjunctive"],["subjFuturePerfect","Future perfect subjunctive"],
+      ["nonfinite","Infinitive, gerund & participle"]
+    ];
+    const contextNorm=s=>String(s??"").normalize("NFC").toLocaleLowerCase("es");
+    const contextUnique=arr=>[...new Set(arr.filter(Boolean))];
+    const contextWords=s=>[...String(s??"").matchAll(/[\p{L}\p{M}\p{N}]+(?:['’\u2010\u2011-][\p{L}\p{M}\p{N}]+)*/gu)].map(m=>({word:contextNorm(m[0]),offset:m.index,end:m.index+m[0].length}));
+    // This initial vocabulary deliberately avoids guessing unknown verbs from endings.
+    const contextRegularVerbs=new Set(("hablar amar bailar cantar caminar comprar trabajar estudiar escuchar mirar esperar necesitar preguntar contestar llamar llegar entrar regresar viajar visitar preparar cocinar cenar desayunar cuidar ganar perder? ayudar usar buscar tocar pagar tomar llevar dejar pasar quedar aceptar terminar acabar cambiar mandar enviar? olvidar recordar? encontrar? jugar? esperar enseñar aprender beber comer correr vender responder comprender prometer temer deber meter romper? vivir escribir? recibir abrir? subir compartir permitir decidir asistir existir unir cumplir discutir describir? imprimir? sufrir partir añadir admitir cubrir? descubrir? reducir? unir retirar aceptar acompañar acost? adaptar admirar afirmar alojar alquilar ampliar? analizar anunciar aplicar apoyar aprobar? aprovechar arreglar aumentar avanzar bajar bañar borrar brindar celebrar cerrar? cobrar colaborar comenzar? comentar comparar completar comunicar confirmar considerar consultar continuar? controlar convencer? conversar copiar cortar crear criticar cruzar decorar dedicar dejar demostrar? descansar desear dibujar disfrutar diseñar doblar dudar durar eliminar emplear empujar encantar enseñar entender? entregar escapar escuchar establecer? estudiar evitar examinar explicar expresar faltar firmar formar funcionar gastar guardar gustar imaginar importar indicar informar intentar invitar lavar levantar limpiar llenar lograr luchar marcar matar mejorar mezclar montar mostrar? nadar negar? notar numerar observar ocupar ocupar olvidar organizar parar participar pasear pintar planear practicar preguntar presentar prestar probar? publicar quedar quitar realizar recordar? recomendar? recuperar reparar repetir? respetar respirar resultar reunir? revisar rezar robar saludar saltar salvar secar señalar separar significar solucionar sumar superar tardar tirar tolerar traducir? tratar usar utilizar valorar variar? vender verificar viajar vigilar votar volver? abordar aceptar acusar añadir aplicar asegurar asociar atacar aumentar colaborar condenar conformar conectar consultar declarar definir depender detectar determinar dividir editar efectuar eliminar establecer? exigir? formar generar garantizar gestionar identificar impedir? incluir? incorporar indicar influir? insistir integrar interpretar investigar justificar limitar manejar mantener? mencionar modificar negociar negociar observar obtener? ocurrir ofrecer? operar optar ordenar originar permitir plantear proteger? publicar reaccionar realizar reclamar reconocer? reducir? referir? registrar regular relacionar renunciar representar resolver? reforzar? restringir? resultar seleccionar solicitar sufrir superar suspender transformar transmitir transportar unir utilizar verificar").split(/\s+/).filter(v=>v&&!v.includes("?")));
+    // Explicit irregular paradigms for common verbs. Lists contain six persons, with vos added separately.
+    const contextIrregular={
+      ser:{p:"soy eres es somos sois son",vos:"sos",pre:"fui fuiste fue fuimos fuisteis fueron",imp:"era eras era éramos erais eran",sub:"sea seas sea seamos seáis sean",tu:"sé",vosImp:"sé",ger:"siendo"},
+      ir:{p:"voy vas va vamos vais van",vos:"vas",pre:"fui fuiste fue fuimos fuisteis fueron",imp:"iba ibas iba íbamos ibais iban",sub:"vaya vayas vaya vayamos vayáis vayan",ger:"yendo",tu:"ve",vosImp:"ve"},
+      haber:{p:"he has ha hemos habéis han",vos:"has",extraPresent:"hay",past:"hub",future:"habr",sub:"haya hayas haya hayamos hayáis hayan",tu:"he",vosImp:"",noImperative:true},
+      estar:{p:"estoy estás está estamos estáis están",past:"estuv",sub:"esté estés esté estemos estéis estén",tu:"está"},
+      dar:{p:"doy das da damos dais dan",pre:"di diste dio dimos disteis dieron",sub:"dé des dé demos deis den",tu:"da",vos:"das",vosImp:"da"},
+      saber:{p:"sé sabes sabe sabemos sabéis saben",past:"sup",future:"sabr",sub:"sepa sepas sepa sepamos sepáis sepan"},
+      ver:{p:"veo ves ve vemos veis ven",pre:"vi viste vio vimos visteis vieron",imp:"veía veías veía veíamos veíais veían",sub:"vea veas vea veamos veáis vean",part:"visto",vos:"ves",vosImp:"ve"},
+      tener:{p:"tengo tienes tiene tenemos tenéis tienen",past:"tuv",future:"tendr",sub:"tenga tengas tenga tengamos tengáis tengan",tu:"ten"},
+      venir:{p:"vengo vienes viene venimos venís vienen",past:"vin",future:"vendr",sub:"venga vengas venga vengamos vengáis vengan",ger:"viniendo",tu:"ven"},
+      decir:{p:"digo dices dice decimos decís dicen",past:"dij",future:"dir",sub:"diga digas diga digamos digáis digan",ger:"diciendo",part:"dicho",tu:"di"},
+      hacer:{p:"hago haces hace hacemos hacéis hacen",pre:"hice hiciste hizo hicimos hicisteis hicieron",future:"har",sub:"haga hagas haga hagamos hagáis hagan",part:"hecho",tu:"haz"},
+      poder:{p:"puedo puedes puede podemos podéis pueden",past:"pud",future:"podr",sub:"pueda puedas pueda podamos podáis puedan",ger:"pudiendo"},
+      poner:{p:"pongo pones pone ponemos ponéis ponen",past:"pus",future:"pondr",sub:"ponga pongas ponga pongamos pongáis pongan",part:"puesto",tu:"pon"},
+      querer:{p:"quiero quieres quiere queremos queréis quieren",past:"quis",future:"querr",sub:"quiera quieras quiera queramos queráis quieran"},
+      traer:{p:"traigo traes trae traemos traéis traen",past:"traj",sub:"traiga traigas traiga traigamos traigáis traigan",ger:"trayendo"},
+      salir:{p:"salgo sales sale salimos salís salen",future:"saldr",sub:"salga salgas salga salgamos salgáis salgan",tu:"sal"},
+      valer:{p:"valgo vales vale valemos valéis valen",future:"valdr",sub:"valga valgas valga valgamos valgáis valgan"},
+      caber:{p:"quepo cabes cabe cabemos cabéis caben",past:"cup",future:"cabr",sub:"quepa quepas quepa quepamos quepáis quepan"},
+      caer:{p:"caigo caes cae caemos caéis caen",pre:"caí caíste cayó caímos caísteis cayeron",sub:"caiga caigas caiga caigamos caigáis caigan",ger:"cayendo"},
+      andar:{past:"anduv"},
+      oír:{p:"oigo oyes oye oímos oís oyen",vos:"oís",pre:"oí oíste oyó oímos oísteis oyeron",imp:"oía oías oía oíamos oíais oían",sub:"oiga oigas oiga oigamos oigáis oigan",ger:"oyendo",part:"oído",future:"oir",tu:"oye",vosImp:"oí"},
+      leer:{pre:"leí leíste leyó leímos leísteis leyeron",ger:"leyendo",part:"leído"},
+      creer:{pre:"creí creíste creyó creímos creísteis creyeron",ger:"creyendo",part:"creído"},
+      poseer:{pre:"poseí poseíste poseyó poseímos poseísteis poseyeron",ger:"poseyendo",part:"poseído"},
+      construir:{uir:true},incluir:{uir:true},influir:{uir:true},huir:{uir:true},destruir:{uir:true},concluir:{uir:true},distribuir:{uir:true},contribuir:{uir:true},constituir:{uir:true},sustituir:{uir:true},
+      conducir:{zco:true,past:"conduj"},traducir:{zco:true,past:"traduj"},producir:{zco:true,past:"produj"},reducir:{zco:true,past:"reduj"},introducir:{zco:true,past:"introduj"},
+      romper:{part:"roto"},escribir:{part:"escrito"},describir:{part:"descrito"},abrir:{part:"abierto"},cubrir:{part:"cubierto"},descubrir:{part:"descubierto"},morir:{change:"o:ue",pastChange:"o:u",part:"muerto"},dormir:{change:"o:ue",pastChange:"o:u"},
+      volver:{change:"o:ue",part:"vuelto"},resolver:{change:"o:ue",part:"resuelto"},devolver:{change:"o:ue",part:"devuelto"},envolver:{change:"o:ue",part:"envuelto"},
+      freír:{p:"frío fríes fríe freímos freís fríen",vos:"freís",pre:"freí freíste frió freímos freísteis frieron",imp:"freía freías freía freíamos freíais freían",sub:"fría frías fría friamos friáis frían",ger:"friendo",part:"frito",future:"freir",tu:"fríe",vosImp:"freí"},
+      reír:{p:"río ríes ríe reímos reís ríen",vos:"reís",pre:"reí reíste rio reímos reísteis rieron",imp:"reía reías reía reíamos reíais reían",sub:"ría rías ría riamos riáis rían",ger:"riendo",part:"reído",future:"reir",tu:"ríe",vosImp:"reí"},
+      prever:{p:"preveo prevés prevé prevemos prevéis prevén",pre:"preví previste previó previmos previsteis previeron",imp:"preveía preveías preveía preveíamos preveíais preveían",sub:"prevea preveas prevea preveamos preveáis prevean",part:"previsto"},
+      soler:{change:"o:ue"},jugar:{change:"u:ue"},
+      continuar:{p:"continúo continúas continúa continuamos continuáis continúan",sub:"continúe continúes continúe continuemos continuéis continúen"},
+      enviar:{p:"envío envías envía enviamos enviáis envían",sub:"envíe envíes envíe enviemos enviéis envíen"},
+      reunir:{p:"reúno reúnes reúne reunimos reunís reúnen",sub:"reúna reúnas reúna reunamos reunáis reúnan"}
+    };
+    for(const verb of "pensar cerrar comenzar empezar recomendar negar despertar sentar calentar gobernar atravesar confesar regar temblar acertar defender encender perder entender atender tender extender querer nevar helar".split(" "))if(!contextIrregular[verb])contextIrregular[verb]={change:"e:ie"};
+    for(const verb of "contar encontrar recordar mostrar demostrar aprobar probar acostar costar sonar soñar mover envolver devolver resolver volver morder almorzar colgar rogar volar acordar llover doler".split(" "))if(!contextIrregular[verb])contextIrregular[verb]={change:"o:ue"};
+    for(const verb of "sentir preferir mentir hervir divertir advertir arrepentir convertir consentir sugerir referir".split(" "))contextIrregular[verb]={change:"e:ie",pastChange:"e:i"};
+    for(const verb of "pedir servir repetir vestir seguir conseguir perseguir medir elegir corregir competir despedir impedir rendir sonreír".split(" "))if(verb!=="sonreír")contextIrregular[verb]={change:"e:i",pastChange:"e:i"};
+    for(const verb of "conocer parecer aparecer desaparecer reconocer nacer crecer ofrecer merecer agradecer establecer pertenecer obedecer permanecer favorecer enriquecer".split(" "))contextIrregular[verb]={zco:true};
+    for(const verb of "convencer vencer ejercer".split(" "))contextIrregular[verb]={z:true};
+    for(const verb of "dirigir exigir proteger recoger escoger coger fingir surgir".split(" "))contextIrregular[verb]={};
+    // Prefix families preserve the irregular bases instead of inventing a regular form.
+    for(const [verb,base,prefix] of [
+      ["mantener","tener","man"],["obtener","tener","ob"],["contener","tener","con"],["detener","tener","de"],["retener","tener","re"],["sostener","tener","sos"],
+      ["intervenir","venir","inter"],["prevenir","venir","pre"],["convenir","venir","con"],
+      ["deshacer","hacer","des"],["rehacer","hacer","re"],
+      ["componer","poner","com"],["suponer","poner","su"],["proponer","poner","pro"],["disponer","poner","dis"],["imponer","poner","im"],["exponer","poner","ex"],["oponer","poner","o"],["reponer","poner","re"],
+      ["atraer","traer","a"],["extraer","traer","ex"],["contraer","traer","con"]
+    ]){
+      const def=contextIrregular[base],copy={...def};
+      for(const k of ["p","pre","imp","sub"])if(def[k])copy[k]=def[k].split(" ").map(x=>prefix+x).join(" ");
+      for(const k of ["past","future","part","ger"])if(def[k])copy[k]=prefix+def[k];
+      // Prefixed tener/venir imperatives take written accents, unlike ten/ven.
+      if(def.tu)copy.tu=prefix+({tener:"tén",venir:"vén"}[base]||def.tu);
+      // Prefixed strong present forms require the final written accent (mantienes still unchanged).
+      if(base==="tener"||base==="venir"){
+        const p=copy.p.split(" ");p[2]=prefix+(base==="tener"?"tiene":"viene");copy.p=p.join(" ");
+      }
+      contextIrregular[verb]=copy;
+    }
+    const contextVerbNames=[...new Set([...contextRegularVerbs,...Object.keys(contextIrregular)])].sort((a,b)=>a.localeCompare(b,"es"));
+    const contextVerbSet=new Set(contextVerbNames);
+    const contextParadigms=new Map();
+    function contextStemChange(stem,change){if(!change)return stem;const [from,to]=change.split(":");const i=stem.lastIndexOf(from);return i<0?stem:stem.slice(0,i)+to+stem.slice(i+1);}
+    function contextAccentLastVowel(word){const i=Math.max(...["a","e","i","o","u"].map(v=>word.lastIndexOf(v)));return i<0?word:word.slice(0,i)+({a:"á",e:"é",i:"í",o:"ó",u:"ú"})[word[i]]+word.slice(i+1);}
+    function contextConjugate(verb){
+      if(contextParadigms.has(verb))return contextParadigms.get(verb);
+      if(!contextVerbSet.has(verb))return null;
+      const d=contextIrregular[verb]||{},stem=verb.slice(0,-2),kind=verb.slice(-2).replace("í","i"),ar=kind==="ar",ir=kind==="ir";
+      const split=s=>s.split(" "),regular=(root,end)=>end.map(x=>root+x),change=contextStemChange(stem,d.change),pastChange=contextStemChange(stem,d.pastChange);
+      const beforeE=s=>ar?(s.endsWith("c")?s.slice(0,-1)+"qu":s.endsWith("g")?s+"u":s.endsWith("z")?s.slice(0,-1)+"c":s):s;
+      const beforeA=s=>d.zco?s.slice(0,-1)+"zc":d.z?s.slice(0,-1)+"z":s.endsWith("gu")?s.slice(0,-1):s.endsWith("g")?s.slice(0,-1)+"j":s;
+      let present=d.p?split(d.p):(ar?["o","as","a","amos","áis","an"]:ir?["o","es","e","imos","ís","en"]:["o","es","e","emos","éis","en"]).map((e,i)=>{
+        let s=[0,1,2,5].includes(i)?change:stem;
+        if(d.uir&&[0,1,2,5].includes(i))s+="y";
+        if(i===0&&!ar)s=beforeA(s);
+        return s+e;
+      });
+      const vos=d.vos||stem+(ar?"ás":ir?"ís":"és");
+      let pre=d.pre?split(d.pre):d.past?regular(d.past,["e","iste","o","imos","isteis",d.past.endsWith("j")?"eron":"ieron"]):ar?regular(stem,["é","aste","ó","amos","asteis","aron"]):regular(stem,["í","iste","ió","imos","isteis","ieron"]);
+      if(!d.pre&&!d.past){
+        if(ar)pre[0]=beforeE(stem)+"é";
+        else if(d.uir){pre[2]=stem+"yó";pre[5]=stem+"yeron";}
+        else if(d.pastChange){pre[2]=pastChange+"ió";pre[5]=pastChange+"ieron";}
+      }
+      const imperfect=d.imp?split(d.imp):regular(stem,ar?["aba","abas","aba","ábamos","abais","aban"]:["ía","ías","ía","íamos","íais","ían"]);
+      const future=d.future||verb;
+      let sub=d.sub?split(d.sub):(ar?["e","es","e","emos","éis","en"]:["a","as","a","amos","áis","an"]).map((e,i)=>{
+        let s=[0,1,2,5].includes(i)?change:(d.pastChange?pastChange:stem);
+        if(d.uir)s+="y";
+        return (ar?beforeE(s):beforeA(s))+e;
+      });
+      const base=pre[5].slice(0,-3),pastSub=(end)=>[base+end,base+end+"s",base+end,contextAccentLastVowel(base)+end+"mos",base+end+"is",base+end+"n"];
+      const ger=d.ger||(d.uir?stem+"yendo":(d.pastChange?pastChange:stem)+(ar?"ando":"iendo"));
+      const part=d.part||stem+(ar?"ado":"ido");
+      const vosImp=d.vosImp||stem+(ar?"á":ir?"í":"é");
+      const makeAux=(s,part)=>split(s).map(x=>x+" "+part);
+      const compoundPast=[...makeAux("hubiera hubieras hubiéramos hubierais hubieran",part),...makeAux("hubiese hubieses hubiésemos hubieseis hubiesen",part)];
+      // Each array contains only distinct surface forms. Ambiguous person/tense is not inferred.
+      const result={
+        present:contextUnique([...present,vos,d.extraPresent]),preterite:contextUnique(pre),imperfect:contextUnique(imperfect),
+        future:regular(future,["é","ás","á","emos","éis","án"]),conditional:regular(future,["ía","ías","ía","íamos","íais","ían"]),
+        subjPresent:contextUnique(sub),subjPast:contextUnique([...pastSub("ra"),...pastSub("se")]),subjFuture:contextUnique(pastSub("re")),
+        imperative:d.noImperative?[]:contextUnique([d.tu||present[2],vosImp,sub[2],sub[3],verb.slice(0,-1)+"d",sub[5]]),
+        perfect:makeAux("he has ha hemos habéis han",part),pluperfect:makeAux("había habías habíamos habíais habían",part),
+        preAnterior:makeAux("hube hubiste hubo hubimos hubisteis hubieron",part),
+        futurePerfect:makeAux("habré habrás habrá habremos habréis habrán",part),conditionalPerfect:makeAux("habría habrías habríamos habríais habrían",part),
+        subjPerfect:makeAux("haya hayas hayamos hayáis hayan",part),subjPluperfect:compoundPast,
+        subjFuturePerfect:makeAux("hubiere hubieres hubiéremos hubiereis hubieren",part),
+        nonfinite:contextUnique([verb,ger,part,"haber "+part,"habiendo "+part])
+      };
+      contextParadigms.set(verb,result);return result;
+    }
+    let contextReverse=null;
+    function contextVerbIndex(){
+      if(contextReverse)return contextReverse;
+      contextReverse=new Map();
+      for(const verb of contextVerbNames){
+        const paradigm=contextConjugate(verb);
+        for(const [tense,forms] of Object.entries(paradigm))for(const form of forms){
+          if(!contextReverse.has(form))contextReverse.set(form,[]);
+          contextReverse.get(form).push({verb,tense});
+        }
+      }
+      return contextReverse;
+    }
+    const contextPatternCatalog=[
+      {id:"hopes",label:"Expressing hopes",phrases:["espero que","esperamos que","espera que","esperan que","esperaba que","esperábamos que","ojalá que","ojalá"],focus:"subj"},
+      {id:"desires",label:"Expressing wishes",phrases:["quiero que","queremos que","quiere que","quieren que","me gustaría que","nos gustaría que","quería que","queríamos que","deseo que","deseamos que"],focus:"subj"},
+      {id:"doubt",label:"Expressing doubt",phrases:["no creo que","no creemos que","no cree que","no creen que","no creía que","no creíamos que","dudo que","dudamos que","dudaba que","es posible que","puede que","es probable que"],focus:"subj"},
+      {id:"opinion",label:"Beliefs and opinions",phrases:["creo que","creemos que","cree que","pienso que","pensamos que","no creo que","no creemos que","no cree que","no pienso que","no pensamos que"],contrast:[["Affirmative opinion",["creo que","creemos que","cree que","pienso que","pensamos que"]],["Negated opinion",["no creo que","no creemos que","no cree que","no pienso que","no pensamos que"]]],focus:"verb"},
+      {id:"importance",label:"Expressing importance or necessity",phrases:["es importante que","es necesario que","es fundamental que","es mejor que","hace falta que","necesito que","necesitamos que","necesitaba que"],focus:"subj"},
+      {id:"emotion",label:"Expressing reactions",phrases:["me alegro de que","nos alegramos de que","me alegra que","me sorprende que","me preocupa que","es una pena que","siento que","me molesta que"],focus:"subj"},
+      {id:"request",label:"Requests and recommendations",phrases:["te recomiendo que","le recomiendo que","te pido que","le pido que","te sugiero que","recomiendo que","pide que","propone que"],focus:"subj"},
+      {id:"purpose",label:"Expressing purpose",phrases:["para que","a fin de que"],focus:"subj"},
+      {id:"time",label:"Future or recurring situations",phrases:["cuando","en cuanto","tan pronto como","hasta que","antes de que","después de que"],focus:"verb",contrastByMood:true},
+      {id:"concession",label:"Expressing contrast with aunque",phrases:["aunque","a pesar de que"],focus:"verb",contrastByMood:true},
+      {id:"hypothetical",label:"Hypothetical situations",phrases:["si"],focus:"subjPast",requireFocus:true},
+      {id:"condition",label:"Conditions and exceptions",phrases:["a menos que","con tal de que","siempre que","en caso de que","a condición de que"],focus:"subj"},
+      {id:"recent",label:"Something that just happened",phrases:["acabo de","acabas de","acaba de","acabamos de","acaban de"],focus:"infinitive"},
+      {id:"habit",label:"Past and present habits",phrases:["solía","solías","solíamos","solían","suelo","suele","suelen"],focus:"infinitive"},
+      {id:"futurePlan",label:"Plans and intentions",phrases:["voy a","vas a","va a","vamos a","van a","iba a","iban a"],focus:"infinitive"},
+      {id:"obligation",label:"Obligation and necessity",phrases:["tengo que","tienes que","tiene que","tenemos que","tienen que","hay que","tenía que"],focus:"infinitive"},
+      {id:"duration",label:"How long something lasts",phrases:["desde hace","llevo","llevas","lleva","llevamos","llevan","hace tiempo que","desde que"]},
+      {id:"unintentional",label:"Unintentional events",phrases:["se me olvidó","se te olvidó","se le olvidó","se me cayó","se te cayó","se nos olvidó","se me perdió","se le perdió"]},
+      {id:"contrast",label:"Contrasting ideas",phrases:["sin embargo","no obstante","en cambio","por el contrario","a pesar de"]},
+      {id:"cause",label:"Cause and consequence",phrases:["debido a","a causa de","puesto que","ya que","por eso","por lo tanto","así que"]}
+    ];
+    const contextCommonExpressions=["a lo mejor","tal vez","quizá","quizás","merece la pena","vale la pena","de vez en cuando","por lo menos","al menos","de repente","en realidad","por supuesto","desde luego","en cuanto a","a la vez","en lugar de","a menudo","al final","en el fondo","por cierto","es decir","o sea","por ejemplo","en resumen","a pesar de","sin embargo","no obstante","en cambio","por eso","por lo tanto","por si acaso","me cae bien","me da igual","me gustaría","me apetece","tengo ganas de","darse cuenta de","me di cuenta de","tener en cuenta","echar de menos","hacer falta","a ver si","más o menos","cuanto antes","dentro de poco","hace poco","a tiempo","en seguida","en serio","menos mal","qué pena","qué va","de acuerdo","claro que sí","por favor","buenos días","buenas tardes","buenas noches","hasta luego"];
+    // Build source passages with original offsets. No vocabulary examples or generated content.
+    function contextBuildCorpus(lessons){
+      const passages=[],index=new Map(),sourceLessons=[];
+      let segmenter;try{segmenter=new Intl.Segmenter(languages.target,{granularity:"sentence"});}catch(_){}
+      for(const lesson of lessons||[]){
+        const text=String(lesson?.text??"");if(!lesson?.id||!text.trim()||(lesson.id==="welcome"&&text.startsWith("Hola, bienvenido a Lola. Haz clic")))continue;
+        sourceLessons.push(lesson.id);
+        for(const line of text.matchAll(/[^\r\n]+/g)){
+          const units=segmenter?[...segmenter.segment(line[0])].map(s=>({text:s.segment,start:s.index})):[...line[0].matchAll(/[^.!?]+[.!?]*|[.!?]+/g)].map(m=>({text:m[0],start:m.index}));
+          for(const unit of units){
+            const leading=unit.text.length-unit.text.trimStart().length,raw=unit.text.trim();if(!raw)continue;
+            const tokens=contextWords(raw);if(!tokens.length)continue;
+            const p={lessonId:lesson.id,title:lesson.title||"Untitled lesson",start:line.index+unit.start+leading,text:raw,tokens};
+            const n=passages.length;passages.push(p);
+            for(const word of new Set(tokens.map(t=>t.word))){if(!index.has(word))index.set(word,[]);index.get(word).push(n);}
+          }
+        }
+      }
+      return {passages,index,lessonCount:sourceLessons.length,phraseCache:new Map()};
+    }
+    function contextFind(corpus,phrase){
+      const words=contextWords(phrase).map(t=>t.word),key=words.join(" ");
+      if(!key)return [];
+      if(corpus.phraseCache.has(key))return corpus.phraseCache.get(key);
+      const results=[];
+      for(const n of corpus.index.get(words[0])||[]){
+        const p=corpus.passages[n],tokens=p.tokens;
+        for(let i=0;i<=tokens.length-words.length;i++){
+          if(!words.every((w,j)=>tokens[i+j].word===w&&(j===0||/^\s+$/u.test(p.text.slice(tokens[i+j-1].end,tokens[i+j].offset)))))continue;
+          results.push({p,start:tokens[i].offset,end:tokens[i+words.length-1].end,first:i,last:i+words.length-1,phrase:key});
+          break; // One distinct passage per spelling, even if repeated in that passage.
+        }
+      }
+      corpus.phraseCache.set(key,results);return results;
+    }
+    function contextDistinct(matches){
+      const seen=new Set(),out=[];
+      for(const m of matches){const k=contextNorm(m.p.text).replace(/\s+/g," ");if(!seen.has(k)){seen.add(k);out.push(m);}}
+      return out;
+    }
+    function contextNearbyVerb(match,focus){
+      if(!focus)return null;
+      const reverse=contextVerbIndex(),{p,last}=match;
+      const ambiguous=new Set(["como","sobre","bajo","para","entre","vino","canto","trabajo","estado","pasa","parte","que","si","no","de","a","la","el","y","o","se","me","te","le"]);
+      for(let i=last+1;i<Math.min(last+9,p.tokens.length);i++){
+        const t=p.tokens[i];
+        if(/[;:.!?¿¡]/u.test(p.text.slice(p.tokens[i-1].end,t.offset)))break;
+        if(ambiguous.has(t.word))continue;
+        const possible=reverse.get(t.word)||[];
+        const matches=possible.filter(x=>focus==="subjPast"?x.tense==="subjPast":focus==="subj"?["subjPresent","subjPast","subjFuture"].includes(x.tense):focus==="infinitive"?x.verb===t.word&&x.tense==="nonfinite":!["nonfinite","imperative"].includes(x.tense));
+        if(matches.length)return {start:t.offset,end:t.end,tense:matches[0].tense,possible};
+      }
+      return null;
+    }
+    function contextPatternMatches(corpus,pattern,phrases=pattern.phrases){
+      const out=[];
+      for(const phrase of [...phrases].sort((a,b)=>b.length-a.length))for(const m of contextFind(corpus,phrase)){
+        // Avoid the affirmative subphrase of a negated construction.
+        const previous=m.p.tokens[m.first-1]?.word;
+        if(!phrase.startsWith("no ")&&previous==="no"&&/^(creo|creemos|cree|pienso|pensamos) que$/.test(phrase))continue;
+        const focus=contextNearbyVerb(m,pattern.focus);
+        if(pattern.requireFocus&&!focus)continue;
+        out.push({...m,focus});
+      }
+      return contextDistinct(out);
+    }
+
+    // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
+    const ctx=id=>document.getElementById(id);
+    let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare";
+    let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
+    let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense";
+    const contextVisible=()=>!ctx("tab-context").classList.contains("hidden");
+    const contextEs=()=>languages.target.toLowerCase().split("-")[0]==="es";
+    const contextReady=()=>authReady&&(!currentUser||cloudReady);
+    function resetContextReview(){
+      contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
+      contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
+      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
+      ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextTense").innerHTML="";
+      ctx("contextForms").innerHTML="";ctx("contextResults").innerHTML="";ctx("contextSummary").textContent="";
+      ctx("contextMessage").textContent="";ctx("contextLibraryCount").textContent="";
+    }
+    function getContextCorpus(){
+      const account=(currentUser?.uid||"local")+":"+languages.target,lessons=state.lessons||[];
+      const same=contextCorpus&&contextAccount===account&&contextCorpusSources?.length===lessons.length&&lessons.every((l,i)=>{
+        const former=contextCorpusSources[i];return former.id===l.id&&former.text===l.text&&former.title===l.title;
+      });
+      if(!same){
+        contextCorpus=contextBuildCorpus(lessons);
+        contextCorpusSources=lessons.map(l=>({id:l.id,text:l.text,title:l.title}));
+        contextAccount=account;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      }
+      return contextCorpus;
+    }
+    function contextVerbChoices(corpus){
+      const reverse=contextVerbIndex(),counts=new Map();
+      for(const [word,passages] of corpus.index){
+        for(const verb of new Set((reverse.get(word)||[]).map(x=>x.verb)))counts.set(verb,(counts.get(verb)||0)+passages.length);
+      }
+      return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"es")).map(([id])=>({id,label:id}));
+    }
+    function contextPhraseChoices(corpus){
+      const saved=Object.values(state.vocab||{}).map(v=>contextWords(v?.term).map(t=>t.word).join(" ")).filter(s=>s.includes(" "));
+      const phrases=contextUnique([...(contextEs()?contextCommonExpressions:[]),...saved]);
+      return phrases.map(id=>({id,label:id,count:contextDistinct(contextFind(corpus,id)).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,languages.target));
+    }
+    function contextCatalogFor(corpus){
+      if(contextKind==="verbs")return contextVerbChoices(corpus);
+      if(contextKind==="patterns")return contextPatternCatalog.map(p=>({id:p.id,label:p.label,count:contextPatternMatches(corpus,p).length})).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label));
+      return contextPhraseChoices(corpus);
+    }
+    function contextOption(id,label){return '<option value="'+esc(id)+'">'+esc(label)+'</option>';}
+    function updateContextCatalog(corpus){
+      contextCatalog=contextCatalogFor(corpus);
+      if(contextTopic&&!contextCatalog.some(x=>x.id===contextTopic)){
+        const label=contextKind==="patterns"?contextPatternCatalog.find(p=>p.id===contextTopic)?.label:contextTopic;
+        if(label)contextCatalog.unshift({id:contextTopic,label});
+      }
+      if(!contextTopic&&contextCatalog.length)contextTopic=contextCatalog[0].id;
+      ctx("contextTopic").innerHTML=contextOption("","Choose "+(contextKind==="verbs"?"a verb":contextKind==="patterns"?"a pattern":"an expression"))+
+        contextCatalog.map(x=>contextOption(x.id,x.label+(x.count===undefined?"":" ("+x.count+")"))).join("");
+      ctx("contextTopic").value=contextTopic;
+      if(contextKind==="verbs"){
+        ctx("contextSuggestions").innerHTML=contextVerbNames.map(v=>contextOption(v,v)).join("");
+        ctx("contextSearch").placeholder="e.g. hablar, hablo, hablaron";
+      }else if(contextKind==="expressions"){
+        ctx("contextSuggestions").innerHTML=contextCatalog.map(x=>contextOption(x.id,x.label)).join("");
+        ctx("contextSearch").placeholder="e.g. me gustaría, tal vez";
+      }else ctx("contextSuggestions").innerHTML="";
+    }
+    function contextFormCount(corpus,form){return contextDistinct(contextFind(corpus,form)).length;}
+    function contextTenseChoice(corpus,verb,hint=""){
+      const paradigm=contextConjugate(verb);if(!paradigm)return "present";
+      if(hint){
+        const preferred=contextTenses.find(([k])=>paradigm[k]?.includes(hint));if(preferred)return preferred[0];
+      }
+      return contextTenses.find(([k])=>paradigm[k]?.some(f=>contextFormCount(corpus,f)>0))?.[0]||"present";
+    }
+    function contextPickTopic(id,hint=""){
+      contextTopic=id;contextForm="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      if(contextKind==="verbs"&&contextVerbSet.has(id)){
+        const corpus=getContextCorpus(),paradigm=contextConjugate(id);
+        contextTense=contextTenseChoice(corpus,id,hint);
+        contextForm=paradigm[contextTense]?.includes(hint)?hint:"";
+      }
+    }
+    function contextSetKind(kind){
+      if(!["verbs","patterns","expressions"].includes(kind)||(!contextEs()&&kind!=="expressions"))return;
+      contextKind=kind;contextTopic="";contextForm="";contextView="compare";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      ctx("contextSearch").value="";ctx("contextMessage").textContent="";
+      renderContextReview();
+    }
+    function contextSearchTerm(term,fromReader=false){
+      if(!contextReady())return;
+      const normalized=contextWords(term).map(x=>x.word).join(" ");
+      if(!normalized)return;
+      const corpus=getContextCorpus();
+      if(fromReader&&contextEs()&&contextPatternCatalog.some(p=>p.phrases.includes(normalized))){
+        contextKind="patterns";contextPickTopic(contextPatternCatalog.find(p=>p.phrases.includes(normalized)).id);
+      }else if((contextKind==="verbs"||fromReader)&&contextEs()){
+        const reverse=contextVerbIndex(),candidates=contextVerbSet.has(normalized)?[normalized]:contextUnique((reverse.get(normalized)||[]).map(v=>v.verb));
+        if(candidates.length){
+          contextKind="verbs";const matched=candidates[0];contextPickTopic(matched,normalized===matched&&!fromReader?"":normalized);
+          ctx("contextMessage").textContent=candidates.length>1?"This spelling can belong to "+candidates.join(", ")+". Select the verb you intended.":"";
+          // Keep all possible verbs available even if only a shared form was found.
+          contextCatalog=candidates.map(id=>({id,label:id}));
+        }else{
+          contextKind="expressions";contextPickTopic(normalized);
+          ctx("contextMessage").textContent="No supported verb family found for this spelling. Showing exact matches instead.";
+        }
+      }else {contextKind="expressions";contextPickTopic(normalized);}
+      ctx("contextSearch").value=normalized;contextView="compare";
+      renderContextReview();
+      if(contextKind==="verbs"){
+        const candidates=contextVerbSet.has(normalized)?[normalized]:contextUnique((contextVerbIndex().get(normalized)||[]).map(x=>x.verb));
+        const extras=candidates.filter(id=>!contextCatalog.some(x=>x.id===id));
+        if(extras.length){ctx("contextTopic").innerHTML+=extras.map(id=>contextOption(id,id)).join("");ctx("contextTopic").value=contextTopic;}
+      }
+    }
+    function contextSelectExamples(corpus){
+      if(contextKind==="verbs"){
+        const paradigm=contextConjugate(contextTopic);
+        if(!paradigm){ctx("contextTense").innerHTML="";ctx("contextForms").innerHTML="";return {label:"Verb forms",matches:[],contrast:[]};}
+        if(!paradigm[contextTense]?.length)contextTense=contextTenseChoice(corpus,contextTopic);
+        ctx("contextTense").innerHTML=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>{
+          const count=contextDistinct(paradigm[k].flatMap(f=>contextFind(corpus,f))).length;
+          return contextOption(k,label+" ("+count+")");
+        }).join("");ctx("contextTense").value=contextTense;
+        const forms=paradigm[contextTense]||[];
+        if(!forms.includes(contextForm))contextForm=forms.find(f=>contextFormCount(corpus,f)>0)||forms[0]||"";
+        ctx("contextForms").innerHTML=forms.map((form,i)=>{
+          const count=contextFormCount(corpus,form);return '<button type="button" class="context-form'+(form===contextForm?' active':'')+'" aria-pressed="'+(form===contextForm)+'" data-context-form="'+i+'"><strong>'+esc(form)+'</strong><small>'+count+' '+(count===1?'passage':'passages')+'</small></button>';
+        }).join("");
+        const matches=contextDistinct(contextFind(corpus,contextForm));
+        const contrasts=[];
+        const alternatives=[...forms.filter(f=>f!==contextForm),...Object.entries(paradigm).filter(([k])=>k!==contextTense).flatMap(([,fs])=>fs.filter(f=>f!==contextForm))];
+        for(const f of contextUnique(alternatives)){
+          const other=contextDistinct(contextFind(corpus,f));
+          if(other.length){contrasts.push({label:f,matches:other});break;}
+        }
+        return {label:contextForm||contextTopic,matches,contrast:matches.length?[{label:contextForm,matches},...contrasts]:[]};
+      }
+      if(contextKind==="patterns"){
+        const pattern=contextPatternCatalog.find(p=>p.id===contextTopic);
+        if(!pattern)return {label:"Language patterns",matches:[],contrast:[]};
+        const matches=contextPatternMatches(corpus,pattern);
+        let contrast=[];
+        if(pattern.contrast)contrast=pattern.contrast.map(([label,phrases])=>({label,matches:contextPatternMatches(corpus,pattern,phrases)})).filter(x=>x.matches.length);
+        else if(pattern.contrastByMood){
+          const mood=m=>{const candidates=m.focus?.possible||[],k=new Set(candidates.map(x=>x.tense.startsWith("subj")?"Possible subjunctive":"Possible indicative"));return k.size===1?[...k][0]:"";};
+          contrast=["Possible indicative","Possible subjunctive"].map(label=>({label,matches:matches.filter(m=>mood(m)===label)})).filter(x=>x.matches.length);
+        }
+        if(contrast.length<2){
+          // Compare two actually found trigger phrases within the same pattern.
+          contrast=pattern.phrases.map(p=>({label:p,matches:matches.filter(m=>m.phrase===p)})).filter(x=>x.matches.length).slice(0,2);
+        }
+        return {label:pattern.label,matches,contrast};
+      }
+      return {label:contextTopic||"Common expressions",matches:contextDistinct(contextFind(corpus,contextTopic)),contrast:[]};
+    }
+    function contextClip(match){
+      // A long, punctuation-free source line is displayed as a verbatim excerpt.
+      const p=match.p,focus=match.focus||match,start=Math.max(0,Math.min(match.start,focus.start)-200),end=Math.min(p.text.length,Math.max(match.end,focus.end)+230);
+      let a=start,b=end;
+      if(a>0){const cut=p.text.indexOf(" ",a);if(cut>=a&&cut<match.start)a=cut+1;}
+      if(b<p.text.length){const cut=p.text.lastIndexOf(" ",b);if(cut>Math.max(match.end,focus.end))b=cut;}
+      return {a,b,prefix:a?"… ":"",suffix:b<p.text.length?" …":""};
+    }
+    function contextMarkup(match,hide=false){
+      const {p}=match,{a,b,prefix,suffix}=contextClip(match),target=match.focus||match;
+      const spans=[{start:match.start,end:match.end,type:match.focus?"trigger":"focus"}];
+      if(match.focus)spans.push({start:target.start,end:target.end,type:"focus"});
+      spans.sort((x,y)=>x.start-y.start);
+      let html=esc(prefix),pos=a;
+      for(const span of spans){
+        if(span.start<pos||span.end>b)continue;
+        html+=esc(p.text.slice(pos,span.start));
+        const blank=hide&&span.start===target.start&&span.end===target.end;
+        html+=blank?'<span class="context-blank" aria-label="Missing word">______</span>':'<mark class="context-'+span.type+'">'+esc(p.text.slice(span.start,span.end))+'</mark>';
+        pos=span.end;
+      }
+      return html+esc(p.text.slice(pos,b))+esc(suffix);
+    }
+    let contextDisplayed=[];
+    function contextRenderPassage(match,{hide=false,translation=false,heading=""}={}){
+      const idx=contextDisplayed.push(match)-1;
+      return '<article class="context-passage">'+(heading?'<h4>'+esc(heading)+'</h4>':'')+
+        '<p lang="'+esc(languages.target)+'" class="context-passage-text">'+contextMarkup(match,hide)+'</p>'+
+        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(match.p.title)+'</button>':'<span class="muted">'+esc(match.p.title)+'</span>')+
+        (!hide&&translation?'<button type="button" class="context-translate" data-context-translate="'+idx+'">Translate</button>':'')+'</div>'+
+        (!hide&&translation?'<p class="context-translation hidden" data-context-translation-out="'+idx+'" role="status"></p>':'')+'</article>';
+    }
+    function contextPredictMatches(){
+      if(contextKind!=="verbs")return contextSelection?.matches||[];
+      const corpus=getContextCorpus(),paradigm=contextConjugate(contextTopic);
+      if(!paradigm)return [];
+      const key="predict:"+contextTopic+":"+(contextPredictScope==="all"?"all":contextTense);
+      if(!corpus.reviewCache)corpus.reviewCache=new Map();
+      if(!corpus.reviewCache.has(key)){
+        const forms=contextUnique(contextPredictScope==="all"?Object.values(paradigm).flat():paradigm[contextTense]||[]).sort((a,b)=>b.length-a.length);
+        corpus.reviewCache.set(key,contextDistinct(forms.flatMap(f=>contextFind(corpus,f))));
+      }
+      return corpus.reviewCache.get(key);
+    }
+    function contextRenderResults(){
+      const selection=contextSelection,compareItems=selection?.matches||[],predictItems=contextPredictMatches();
+      if(contextView==="predict"&&!predictItems.length)contextView="compare";
+      const items=contextView==="predict"?predictItems:compareItems;
+      contextRenderVersion++;contextDisplayed=[];
+      const count=items.length;
+      const label=contextKind==="verbs"&&contextView==="predict"?contextTopic+" · "+(contextPredictScope==="all"?"All tenses":contextTenses.find(([k])=>k===contextTense)?.[1]||"Mixed forms"):selection?.label||"";
+      ctx("contextSummary").textContent=label+" · "+count+" "+(count===1?"distinct passage":"distinct passages")+" in your lessons";
+      ctx("contextForms").classList.toggle("hidden",contextView==="predict");
+      ctx("contextPredictScopeWrap").classList.toggle("hidden",contextView!=="predict"||contextKind!=="verbs");
+      const compare=ctx("contextCompare"),predict=ctx("contextPredict"),contrast=ctx("contextContrast");
+      const canContrast=selection?.contrast?.length>=2;
+      compare.disabled=false;predict.disabled=!predictItems.length;contrast.disabled=!canContrast;
+      if((!canContrast&&contextView==="contrast")||(!count&&contextView==="predict"))contextView="compare";
+      for(const [view,button] of [["compare",compare],["predict",predict],["contrast",contrast]]){
+        button.classList.toggle("active",contextView===view);button.setAttribute("aria-pressed",String(contextView===view));
+      }
+      ctx("contextReviewControls").classList.add("hidden");
+      if(!count){
+        ctx("contextResults").innerHTML='<div class="context-empty"><strong>No matching passages yet.</strong><p>Keep reading! New examples appear when you add or edit lessons.</p><button type="button" data-context-go-lessons>Go to Lessons</button></div>';
+        return;
+      }
+      if(contextView==="compare"){
+        ctx("contextResults").innerHTML=items.slice(0,5).map(m=>contextRenderPassage(m,{translation:true})).join("")+
+          (count>5?'<p class="muted context-more">Showing 5 examples. Predict reviews more passages from your lessons.</p>':"");
+      }else if(contextView==="contrast"){
+        ctx("contextResults").innerHTML='<div class="context-contrast-grid">'+selection.contrast.slice(0,2).map(g=>'<section class="context-contrast"><h3>'+esc(g.label)+'</h3>'+g.matches.slice(0,3).map(m=>contextRenderPassage(m,{translation:true})).join("")+'</section>').join("")+'</div>';
+      }else{
+        if(contextReviewItems!==items||!contextReviewOrder.length){
+          contextReviewItems=items;contextReviewOrder=items.map((_,i)=>i);
+          for(let i=contextReviewOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[contextReviewOrder[i],contextReviewOrder[j]]=[contextReviewOrder[j],contextReviewOrder[i]];}
+          contextReviewPosition=0;contextRevealed=false;
+        }
+        const index=contextReviewOrder[contextReviewPosition],m=items[index];
+        ctx("contextReviewControls").classList.remove("hidden");
+        ctx("contextReviewPosition").textContent="Passage "+(contextReviewPosition+1)+" of "+count;
+        ctx("contextReveal").textContent=contextRevealed?"Hide word again":"Reveal original";
+        ctx("contextNext").textContent=contextReviewPosition===count-1?"Review again":"Next passage";
+        ctx("contextPrevious").disabled=contextReviewPosition===0;
+        ctx("contextResults").innerHTML=contextRenderPassage(m,{hide:!contextRevealed,translation:contextRevealed});
+      }
+    }
+    function renderContextReview(){
+      if(!contextVisible())return;
+      if(!contextReady()){
+        ctx("contextResults").innerHTML='<div class="context-empty">Waiting for your lessons to load…</div>';
+        ctx("contextLibraryCount").textContent="";ctx("contextSummary").textContent="";ctx("contextReviewControls").classList.add("hidden");return;
+      }
+      if(!contextEs())contextKind="expressions";
+      const corpus=getContextCorpus();
+      ctx("contextLibraryCount").textContent=corpus.lessonCount+" "+(corpus.lessonCount===1?"lesson":"lessons")+" available";
+      for(const [kind,id] of [["verbs","contextVerbs"],["patterns","contextPatterns"],["expressions","contextExpressions"]]){
+        const button=ctx(id);button.disabled=!contextEs()&&kind!=="expressions";button.classList.toggle("active",contextKind===kind);button.setAttribute("aria-pressed",String(contextKind===kind));
+      }
+      ctx("contextTypeNote").textContent=contextKind==="verbs"?"Possible verb forms matched by spelling. Accents matter; the same form can have more than one meaning or tense.":contextKind==="patterns"?"Find recurring phrases and nearby possible verb forms. Notice the contrast without a grammar lesson.":"Search for any phrase or explore recurring expressions found in your lessons.";
+      ctx("contextSearchForm").classList.toggle("hidden",contextKind==="patterns");
+      ctx("contextVerbControls").classList.toggle("hidden",contextKind!=="verbs");
+      ctx("contextTopicLabel").textContent=contextKind==="verbs"?"Verb":contextKind==="patterns"?"Pattern":"Expression";
+      // Preserve the active review when a cloud snapshot changes only unrelated progress or vocabulary.
+      const previous=contextSelection;
+      updateContextCatalog(corpus);
+      const proposed=contextSelectExamples(corpus);
+      const stable=previous&&previous.label===proposed.label&&previous.matches.length===proposed.matches.length&&previous.matches.every((m,i)=>m.p===proposed.matches[i].p&&m.start===proposed.matches[i].start&&m.end===proposed.matches[i].end);
+      contextSelection=stable?{...proposed,matches:previous.matches}:proposed;
+      contextRenderResults();
+    }
+    ctx("contextVerbs").onclick=()=>contextSetKind("verbs");
+    ctx("contextPatterns").onclick=()=>contextSetKind("patterns");
+    ctx("contextExpressions").onclick=()=>contextSetKind("expressions");
+    ctx("contextSearchForm").addEventListener("submit",event=>{event.preventDefault();ctx("contextMessage").textContent="";contextSearchTerm(ctx("contextSearch").value);});
+    ctx("contextTopic").onchange=()=>{if(!ctx("contextTopic").value)return;ctx("contextMessage").textContent="";contextPickTopic(ctx("contextTopic").value);renderContextReview();};
+    ctx("contextTense").onchange=()=>{contextTense=ctx("contextTense").value;contextForm="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();};
+    ctx("contextForms").addEventListener("click",event=>{
+      const button=event.target.closest("[data-context-form]");if(!button)return;
+      const form=contextConjugate(contextTopic)?.[contextTense]?.[Number(button.dataset.contextForm)];if(!form)return;
+      contextForm=form;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();
+    });
+    for(const [view,id] of [["compare","contextCompare"],["predict","contextPredict"],["contrast","contextContrast"]])ctx(id).onclick=()=>{
+      contextView=view;contextRenderResults();
+    };
+    ctx("contextPredictScope").onchange=()=>{contextPredictScope=ctx("contextPredictScope").value==="all"?"all":"tense";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderResults();};
+    ctx("contextReveal").onclick=()=>{contextRevealed=!contextRevealed;contextRenderResults();};
+    ctx("contextPrevious").onclick=()=>{contextReviewPosition=Math.max(0,contextReviewPosition-1);contextRevealed=false;contextRenderResults();};
+    ctx("contextNext").onclick=()=>{
+      if(contextReviewPosition+1>=contextReviewOrder.length){contextReviewOrder=[];contextReviewPosition=0;}
+      else contextReviewPosition++;
+      contextRevealed=false;contextRenderResults();
+    };
+    ctx("contextResults").addEventListener("click",async event=>{
+      const button=event.target.closest("button");if(!button||!contextReady())return;
+      if(button.hasAttribute("data-context-go-lessons")){navigate("library","create");return;}
+      if(button.hasAttribute("data-context-source")){
+        const m=contextDisplayed[Number(button.dataset.contextSource)];if(!m)return;
+        const lesson=state.lessons.find(l=>l.id===m.p.lessonId);
+        if(!lesson||String(lesson.text).slice(m.p.start,m.p.start+m.p.text.length)!==m.p.text){renderContextReview();return;}
+        navigate("reader","create",{lessonId:lesson.id,readerSource:{offset:m.p.start+m.start}});return;
+      }
+      if(button.hasAttribute("data-context-translate")){
+        const i=Number(button.dataset.contextTranslate),m=contextDisplayed[i],out=ctx("contextResults").querySelector('[data-context-translation-out="'+i+'"]'),version=contextRenderVersion,owner=currentUser?.uid||null;
+        if(!m||!out)return;button.disabled=true;out.classList.remove("hidden");out.textContent="Translating…";
+        try{const result=await translateTerm(m.p.text);if(version===contextRenderVersion&&(currentUser?.uid||null)===owner)out.textContent=result.meaning||"Translation unavailable.";}
+        catch(_){if(version===contextRenderVersion)out.textContent="Translation unavailable.";}
+        finally{if(version===contextRenderVersion)button.disabled=false;}
+      }
+    });
+    ctx("popInContext").onclick=()=>{
+      if(!readerWordDraft||readerWordEditing||readerWordSaving||!contextReady())return;
+      const term=readerWordDraft.term;
+      if(navigate("context"))contextSearchTerm(term,true);
+    };
+
     const journeyGuide=document.getElementById("learningJourney");
     const guideHelp=document.getElementById("openLearningGuide");
     guideHelp.addEventListener("click",()=>{setMobileMenu(false);if(!journeyGuide.open)journeyGuide.showModal();});
@@ -5423,11 +6071,11 @@ function vocabBuckets(filter="all") {
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
       if(accountChanged){if(authReady)pendingHistoryReader=null;pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
-      if(accountChanged){ cloudGreetingName="";greetingNameSession++;captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","greetingNameDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
+      if(accountChanged){ resetContextReview();cloudGreetingName="";greetingNameSession++;captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","greetingNameDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user; if(accountChanged)loadReaderPrefs();
       if(!user)restoreLastLesson();
       if (accountChanged) { setReaderFocus(false,false);readerPracticeReturn=null;lessonCoverageCache.clear();lessonCoverageSignature="";lessonAction=null;swapDraft=null;catEl("vocabCategoryFilter").value="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
-      renderReader(); renderVocab(); renderFlashcard(); renderDashboard();startReadingClock();
+      renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();startReadingClock();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
         signInBtn.classList.add("hidden");
@@ -5447,10 +6095,10 @@ function vocabBuckets(filter="all") {
             renderLessons();
             renderReader();
             renderVocab(); renderDashboard(); refreshReadingTimer(); flushReadingQueue();
-            restoreFlashSession();if (typeof renderFlashcard === "function") renderFlashcard();
+            restoreFlashSession();if (typeof renderFlashcard === "function") renderFlashcard();renderContextReview();
           } else {
             restoreLastLesson();
-            saveState().then(()=>flushReadingQueue()); restoreFlashSession();renderReader(); renderVocab(); renderFlashcard(); renderDashboard();
+            saveState().then(()=>flushReadingQueue()); restoreFlashSession();renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();
           }
         });
       } else {
