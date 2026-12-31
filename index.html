@@ -1792,6 +1792,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 .context-kinds button.active{background:var(--warm-soft);border-color:var(--accent);color:var(--accent-dark);box-shadow:inset 0 0 0 1px var(--accent)}
 .context-filter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:end}
 .context-filter:has(.context-search.hidden),.context-filter:has(.context-topic.hidden){grid-template-columns:minmax(0,1fr);max-width:680px}
+.context-filter.context-expression-filter{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);max-width:760px}
+.context-expression-filter .context-search{grid-column:1/-1}
 .context-search{min-width:0}
 .context-search>div{display:flex;gap:7px}
 .context-search label,.context-choose label{display:block;margin:0 0 6px;color:var(--text);font-size:.86rem;font-weight:650}
@@ -1841,7 +1843,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   .context-kinds button{padding:9px 6px;min-height:64px;align-items:center;text-align:center}
   .context-kinds button strong{font-size:.81rem}
   .context-kinds button small{display:none}
-  .context-filter{grid-template-columns:1fr;gap:10px}
+  .context-filter,.context-filter.context-expression-filter{grid-template-columns:1fr;gap:10px}
   .context-search button{font-size:.83rem;padding:7px 10px}
   .context-form{min-width:75px;padding:8px}
   .context-view{width:100%}.context-view button{flex:1;min-height:44px}
@@ -2118,9 +2120,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
             <button type="button" id="contextPatterns" aria-pressed="false"><strong>Language patterns</strong><small>Similar sentence structures</small></button>
             <button type="button" id="contextExpressions" aria-pressed="false"><strong>Common expressions</strong><small>Words used together</small></button>
           </div>
-          <div class="context-filter">
+          <div id="contextFilter" class="context-filter">
+            <div id="contextCategoryWrap" class="context-choose hidden"><label for="contextCategory">Category</label><select id="contextCategory"><option value="">Choose a category</option></select></div>
+            <div id="contextTopicWrap" class="context-choose context-topic hidden"><label for="contextTopic" id="contextTopicLabel">Expression</label><select id="contextTopic"><option value="">Choose an expression</option></select></div>
             <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Choose or search for a verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
-            <div id="contextTopicWrap" class="context-choose context-topic hidden"><label for="contextTopic" id="contextTopicLabel">Expression</label><select id="contextTopic"><option value="">Choose a verb</option></select></div>
           </div>
           <p id="contextMessage" class="muted" role="status"></p>
           <div id="contextVerbControls" class="context-verb-controls"><div class="context-choose"><label for="contextTense">Verb tense or form</label><select id="contextTense"></select></div><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div>
@@ -3721,7 +3724,20 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       {id:"contrast",label:"Contrasting ideas",phrases:["sin embargo","no obstante","en cambio","por el contrario","a pesar de"]},
       {id:"cause",label:"Cause and consequence",phrases:["debido a","a causa de","puesto que","ya que","por eso","por lo tanto","así que"]}
     ];
-    const contextCommonExpressions=["a lo mejor","tal vez","quizá","quizás","merece la pena","vale la pena","de vez en cuando","por lo menos","al menos","de repente","en realidad","por supuesto","desde luego","en cuanto a","a la vez","en lugar de","a menudo","al final","en el fondo","por cierto","es decir","o sea","por ejemplo","en resumen","a pesar de","sin embargo","no obstante","en cambio","por eso","por lo tanto","por si acaso","me cae bien","me da igual","me gustaría","me apetece","tengo ganas de","darse cuenta de","me di cuenta de","tener en cuenta","echar de menos","hacer falta","a ver si","más o menos","cuanto antes","dentro de poco","hace poco","a tiempo","en seguida","en serio","menos mal","qué pena","qué va","de acuerdo","claro que sí","por favor","buenos días","buenas tardes","buenas noches","hasta luego"];
+    // Functional groupings, not grammatical classifications. Only encountered source expressions are listed.
+    const contextExpressionCategories=[
+      {id:"opinions",label:"Opinions and agreement",phrases:["en mi opinión","desde luego","de acuerdo","por supuesto","claro que sí","qué va","en el fondo"]},
+      {id:"uncertainty",label:"Doubt and uncertainty",phrases:["tal vez","a lo mejor","quizá","quizás","por si acaso","a ver si","más o menos"]},
+      {id:"time",label:"Time and frequency",phrases:["de vez en cuando","hace poco","a menudo","de repente","a la vez","al final","cuanto antes","dentro de poco","a tiempo","en seguida"]},
+      {id:"contrast",label:"Contrast",phrases:["sin embargo","en cambio","a pesar de","no obstante","en lugar de","por el contrario"]},
+      {id:"cause",label:"Cause and consequence",phrases:["por eso","por lo tanto","ya que","debido a","a causa de","puesto que","así que"]},
+      {id:"feelings",label:"Preferences and feelings",phrases:["me gustaría","me da igual","tengo ganas de","merece la pena","vale la pena","me cae bien","me apetece","echar de menos","hacer falta","menos mal","qué pena"]},
+      {id:"conversation",label:"Everyday conversation",phrases:["por cierto","o sea","por favor","buenos días","buenas tardes","buenas noches","hasta luego","en serio"]},
+      {id:"clarification",label:"Emphasis and clarification",phrases:["en realidad","es decir","por ejemplo","en resumen","por lo menos","al menos","en cuanto a","darse cuenta de","me di cuenta de","tener en cuenta"]},
+      {id:"other",label:"Other saved expressions",phrases:[]}
+    ];
+    const contextCommonExpressions=contextExpressionCategories.flatMap(c=>c.phrases);
+    const contextExpressionGroup=new Map(contextExpressionCategories.flatMap(c=>c.phrases.map(phrase=>[phrase,c.id])));
     // Build source passages with original offsets. No vocabulary examples or generated content.
     function contextBuildCorpus(lessons){
       const passages=[],index=new Map(),sourceLessons=[];
@@ -3792,6 +3808,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
     const ctx=id=>document.getElementById(id);
     let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
+    let contextExpressionCategory="",contextExpressionSearch=false;
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
     let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense";
     const contextVisible=()=>!ctx("tab-context").classList.contains("hidden");
@@ -3800,8 +3817,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     function resetContextReview(){
       contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
-      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
-      ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextTense").innerHTML="";
+      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
+      ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextCategory").innerHTML="";ctx("contextTense").innerHTML="";
       ctx("contextForms").innerHTML="";ctx("contextResults").innerHTML="";ctx("contextSummary").textContent="";
       ctx("contextMessage").textContent="";ctx("contextLibraryCount").textContent="";
     }
@@ -3827,7 +3844,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     function contextPhraseChoices(corpus){
       const saved=Object.values(state.vocab||{}).map(v=>contextWords(v?.term).map(t=>t.word).join(" ")).filter(s=>s.includes(" "));
       const phrases=contextUnique([...(contextEs()?contextCommonExpressions:[]),...saved]);
-      return phrases.map(id=>({id,label:id,count:contextDistinct(contextFind(corpus,id)).length})).filter(x=>x.count).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label,languages.target));
+      return phrases.map(id=>({id,label:id,category:contextEs()?(contextExpressionGroup.get(id)||"other"):"other",count:contextDistinct(contextFind(corpus,id)).length})).filter(x=>x.count).sort((a,b)=>a.label.localeCompare(b.label,languages.target));
     }
     function contextCatalogFor(corpus){
       if(contextKind==="verbs")return contextVerbChoices(corpus);
@@ -3835,8 +3852,36 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       return contextPhraseChoices(corpus);
     }
     function contextOption(id,label){return '<option value="'+esc(id)+'">'+esc(label)+'</option>';}
+    function updateContextExpressionCatalog(){
+      const populated=contextExpressionCategories.filter(category=>contextCatalog.some(x=>x.category===category.id));
+      const selected=contextCatalog.find(x=>x.id===contextTopic);
+      if(contextExpressionSearch){
+        // An arbitrary search is independent of the categorised vocabulary and never invents a picklist entry.
+        contextExpressionCategory=selected?.category||"";
+      }else{
+        if(!populated.some(c=>c.id===contextExpressionCategory))contextExpressionCategory=selected?.category||populated[0]?.id||"";
+        const choices=contextCatalog.filter(x=>x.category===contextExpressionCategory);
+        if(!choices.some(x=>x.id===contextTopic))contextPickTopic(choices[0]?.id||"");
+      }
+      const choices=contextCatalog.filter(x=>x.category===contextExpressionCategory);
+      const category=ctx("contextCategory"),expression=ctx("contextTopic");
+      category.innerHTML='<option value="" disabled>'+(populated.length?"Choose a category":"No categories yet")+'</option>'+
+        populated.map(c=>contextOption(c.id,c.label)).join("");
+      category.value=contextExpressionCategory;category.disabled=!populated.length;
+      expression.innerHTML='<option value="" disabled>'+(choices.length?"Choose an expression":populated.length?"Choose a category first":"No expressions yet")+'</option>'+
+        choices.map(x=>contextOption(x.id,x.label+" ("+x.count+")")).join("");
+      expression.value=choices.some(x=>x.id===contextTopic)?contextTopic:"";
+      expression.disabled=!choices.length;
+    }
     function updateContextCatalog(corpus){
       contextCatalog=contextCatalogFor(corpus);
+      if(contextKind==="expressions"){
+        updateContextExpressionCatalog();
+        ctx("contextSuggestions").innerHTML="";
+        ctx("contextSearch").removeAttribute("list");
+        ctx("contextSearch").placeholder="e.g. me gustaría, tal vez";
+        return;
+      }
       if(contextTopic&&!contextCatalog.some(x=>x.id===contextTopic)){
         const label=contextKind==="patterns"?contextPatternCatalog.find(p=>p.id===contextTopic)?.label:contextTopic;
         if(label)contextCatalog.unshift({id:contextTopic,label});
@@ -3846,18 +3891,16 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         if(contextKind==="verbs")ctx("contextSearch").value=contextTopic;
       }
       if(contextKind!=="verbs"){
-        ctx("contextTopic").innerHTML=contextOption("","Choose "+(contextKind==="patterns"?"a pattern":"an expression"))+
+        ctx("contextTopic").innerHTML=contextOption("","Choose a pattern")+
           contextCatalog.map(x=>contextOption(x.id,x.label+(x.count===undefined?"":" ("+x.count+")"))).join("");
-        ctx("contextTopic").value=contextTopic;
+        ctx("contextTopic").value=contextTopic;ctx("contextTopic").disabled=false;
       }else ctx("contextTopic").innerHTML="";
       if(contextKind==="verbs"){
         // One searchable control, with all supported infinitives in Spanish alphabetical order.
         const suggestions=contextVerbNames;
+        ctx("contextSearch").setAttribute("list","contextSuggestions");
         ctx("contextSuggestions").innerHTML=suggestions.map(v=>contextOption(v,v)).join("");
         ctx("contextSearch").placeholder="e.g. hablar, hablo, hablaron";
-      }else if(contextKind==="expressions"){
-        ctx("contextSuggestions").innerHTML=contextCatalog.map(x=>contextOption(x.id,x.label)).join("");
-        ctx("contextSearch").placeholder="e.g. me gustaría, tal vez";
       }else ctx("contextSuggestions").innerHTML="";
     }
     function contextFormCount(corpus,form){return contextDistinct(contextFind(corpus,form)).length;}
@@ -3878,7 +3921,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextSetKind(kind){
       if(!["verbs","patterns","expressions"].includes(kind)||(!contextEs()&&kind!=="expressions"))return;
-      contextKind=kind;contextTopic="";contextForm="";contextView="compare";contextAmbiguous=null;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextKind=kind;contextTopic="";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       ctx("contextSearch").value="";ctx("contextMessage").textContent="";
       renderContextReview();
     }
@@ -3905,6 +3948,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
           ctx("contextMessage").textContent="No supported verb family found for this spelling. Showing exact matches instead.";
         }
       }else {contextKind="expressions";contextPickTopic(normalized);}
+      contextExpressionSearch=contextKind==="expressions";contextExpressionCategory="";
       ctx("contextSearch").value=searchValue;contextView="compare";
       renderContextReview();
     }
@@ -4057,8 +4101,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       ctx("contextTypeNote").textContent=contextKind==="verbs"?"Possible verb forms matched by spelling. Accents matter; the same form can have more than one meaning or tense.":contextKind==="patterns"?"Find recurring phrases and nearby possible verb forms. Notice the contrast without a grammar lesson.":"Search for any phrase or explore recurring expressions found in your lessons.";
       ctx("contextSearchForm").classList.toggle("hidden",contextKind==="patterns");
       ctx("contextTopicWrap").classList.toggle("hidden",contextKind==="verbs");
+      ctx("contextCategoryWrap").classList.toggle("hidden",contextKind!=="expressions");
+      ctx("contextFilter").classList.toggle("context-expression-filter",contextKind==="expressions");
       ctx("contextVerbControls").classList.toggle("hidden",contextKind!=="verbs");
-      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Choose or search for a verb":"Find in your lessons";
+      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Choose or search for a verb":"Or search your lessons";
       ctx("contextTopicLabel").textContent=contextKind==="patterns"?"Pattern":"Expression";
       // Preserve the active review when a cloud snapshot changes only unrelated progress or vocabulary.
       const previous=contextSelection;
@@ -4072,7 +4118,18 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     ctx("contextPatterns").onclick=()=>contextSetKind("patterns");
     ctx("contextExpressions").onclick=()=>contextSetKind("expressions");
     ctx("contextSearchForm").addEventListener("submit",event=>{event.preventDefault();ctx("contextMessage").textContent="";contextSearchTerm(ctx("contextSearch").value);});
-    ctx("contextTopic").onchange=()=>{if(!ctx("contextTopic").value)return;ctx("contextMessage").textContent="";contextPickTopic(ctx("contextTopic").value);renderContextReview();};
+    ctx("contextCategory").onchange=()=>{
+      if(contextKind!=="expressions"||!ctx("contextCategory").value)return;
+      contextExpressionCategory=ctx("contextCategory").value;contextExpressionSearch=false;contextPickTopic("");
+      ctx("contextSearch").value="";ctx("contextMessage").textContent="";contextView="compare";renderContextReview();
+    };
+    ctx("contextTopic").onchange=()=>{
+      if(!ctx("contextTopic").value)return;
+      if(contextKind==="expressions"){
+        contextExpressionSearch=false;ctx("contextSearch").value="";contextView="compare";
+      }
+      ctx("contextMessage").textContent="";contextPickTopic(ctx("contextTopic").value);renderContextReview();
+    };
     ctx("contextTense").onchange=()=>{contextTense=ctx("contextTense").value;contextForm="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();};
     ctx("contextForms").addEventListener("click",event=>{
       const button=event.target.closest("[data-context-form]");if(!button)return;
