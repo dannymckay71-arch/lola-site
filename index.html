@@ -3994,13 +3994,13 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       return {label:contextTopic||"Common expressions",matches:contextDistinct(contextFind(corpus,contextTopic)),contrast:[]};
     }
     function contextClip(match){
-      // Keep a verbatim eight-word window around the match. A longer expression or
+      // Keep a verbatim fifteen-word window around the match. A longer expression or
       // a distant pattern trigger and verb may need extra words to preserve both.
       const {p}=match,tokens=p.tokens,focus=match.focus;
       const focusIndex=focus?tokens.findIndex(t=>t.offset<=focus.start&&t.end>=focus.end):-1;
       const first=focusIndex<0?match.first:Math.min(match.first,focusIndex);
       const last=focusIndex<0?match.last:Math.max(match.last,focusIndex);
-      const budget=Math.max(8,last-first+1),spare=budget-(last-first+1);
+      const budget=Math.max(15,last-first+1),spare=budget-(last-first+1);
       let from=Math.max(0,first-Math.floor(spare*0.4));
       let to=Math.min(tokens.length-1,from+budget-1);
       from=Math.max(0,to-budget+1);
