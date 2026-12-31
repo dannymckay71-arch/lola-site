@@ -1791,58 +1791,66 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   .flash-response-controls{position:sticky;bottom:var(--mobile-nav-height,0px);z-index:6;background:var(--surface);padding:1px 0 4px;box-shadow:0 -6px 12px var(--surface)}
 }
 @media(prefers-reduced-motion:reduce){#mobileBottomNav button{transition:none}}
-/* Context Review: matches the existing Ibiza Contemporary practice workspace. */
+/* Context Review: compact controls and reading-led results, using the existing Lola palette. */
 .practice-tabs{max-width:660px;width:100%}
-.context-workspace{padding:var(--lola-panel-padding,24px);display:grid;gap:18px}
-.context-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.context-heading h2{margin:0 0 5px;font-size:1.35rem}
-.context-heading p{margin:0}
-.context-source-settings{display:grid;gap:6px;width:min(100%,300px)}
-.context-source-settings .context-count{font-weight:500;background:transparent;padding:0;white-space:normal}
-.context-count{color:var(--muted);font-size:.82rem;font-weight:600;padding:8px 12px;background:var(--neutral-soft);border-radius:8px;white-space:nowrap}
-.context-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.context-kinds button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 15px;min-height:76px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px}
-.context-kinds button strong{font-size:.95rem;color:inherit}
-.context-kinds button small{color:var(--muted);font-size:.79rem;line-height:1.3;font-weight:400}
-.context-kinds button.active{background:var(--warm-soft);border-color:var(--accent);color:var(--accent-dark);box-shadow:inset 0 0 0 1px var(--accent)}
-.context-filter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:end}
-.context-filter:has(.context-search.hidden),.context-filter:has(.context-topic.hidden){grid-template-columns:minmax(0,1fr);max-width:680px}
-.context-filter.context-expression-filter{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);max-width:760px}
-.context-expression-filter .context-search{grid-column:1/-1}
-.context-search{min-width:0}
-.context-search>div{display:flex;gap:7px}
-.context-search label,.context-choose label{display:block;margin:0 0 6px;color:var(--text);font-size:.86rem;font-weight:650}
-.context-search input,.context-choose select{min-width:0;width:100%;font-size:1rem;min-height:44px;box-sizing:border-box;border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--surface);color:var(--text)}
-.context-search button{flex-shrink:0;min-height:44px;white-space:nowrap}
-.context-choose{min-width:0}.context-choose select{max-width:100%}
-.context-verb-controls{display:grid;gap:10px}
-.context-verb-controls .context-choose{width:min(100%,385px)}
-.context-forms{display:flex;flex-wrap:wrap;gap:7px}
-.context-form{display:grid;gap:3px;min-width:88px;min-height:50px;text-align:left;padding:8px 12px;border-radius:9px;background:var(--surface);color:var(--text);border:1px solid var(--border)}
-.context-form small{font-size:.72rem;color:var(--muted);font-weight:400}
+.context-workspace{padding:var(--lola-panel-padding,24px);display:grid;gap:14px;min-width:0}
+.context-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.context-heading h2{margin:0;font-size:1.35rem}
+.context-source-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+.context-source-settings .context-count{color:var(--muted);font-size:.74rem;white-space:normal}
+.context-source-settings select{width:auto;max-width:100%;min-width:150px}
+.context-source-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.context-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--neutral-soft);border-radius:11px}
+.context-kinds button{font-size:.86rem;font-weight:650;line-height:1.3;min-width:0;min-height:44px;text-align:center;padding:9px 8px;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:8px}
+.context-kinds button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.context-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;min-width:0}
+.context-filter.context-verb-filter:has(.context-tense-wrap:not(.hidden)){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) auto}
+.context-filter.context-expression-filter{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto}
+.context-expression-filter .context-topic{grid-column:2/-1}
+.context-expression-filter .context-search{grid-column:1/-2}
+.context-search,.context-choose{min-width:0}
+.context-search>div{display:flex;gap:6px;min-width:0}
+.context-search label,.context-choose label{display:block;margin:0 0 5px;color:var(--muted);font-size:.8rem;font-weight:650}
+.context-search input,.context-choose select{min-width:0;width:100%;font-size:.93rem;min-height:44px;box-sizing:border-box;border:1px solid var(--border);border-radius:9px;padding:9px 10px;background:var(--surface);color:var(--text)}
+.context-source-settings select{width:auto}
+.context-search input::-webkit-search-cancel-button{display:none}
+.context-search button{flex-shrink:0;min-height:44px;white-space:nowrap;font-size:.86rem;padding:8px 12px}
+.context-choose select{max-width:100%}
+.context-clear{align-self:end;display:grid;place-items:center;width:44px;height:44px;padding:0;min-width:44px;background:var(--surface);border:1px solid var(--border);border-radius:9px;color:var(--muted)}
+.context-clear svg{width:20px;height:20px}
+.context-clear:disabled{visibility:hidden}
+.context-verb-controls{min-width:0}
+.context-verb-controls:has(.context-forms.hidden){display:none}
+.context-forms{display:flex;flex-wrap:wrap;gap:6px}
+.context-form{display:inline-flex;align-items:center;gap:8px;min-height:38px;min-width:0;text-align:left;padding:7px 10px;border-radius:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);font-size:.86rem;line-height:1.25}
+.context-form small{font-size:.75rem;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.context-form.no-examples{color:var(--muted)}
 .context-form.active{background:var(--warm-soft);color:var(--accent-dark);border-color:var(--accent)}
-.context-type-note,#contextMessage{font-size:.8rem;line-height:1.4;margin:0}
+.context-form.active small{color:inherit}
+#contextMessage{font-size:.82rem;line-height:1.4;margin:0;color:var(--muted)}
 #contextMessage:empty{display:none}
-.context-review-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:15px;border-top:1px solid var(--border)}
+.context-idle{color:var(--muted);font-size:.87rem;margin:8px 0 4px;line-height:1.5}
+.context-review-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:13px;border-top:1px solid var(--border)}
 .context-review-header h3{font-size:1rem;line-height:1.3;margin:0;overflow-wrap:anywhere}
-.context-review-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-.context-clear{font-size:.82rem;min-height:38px;padding:8px 12px;white-space:nowrap}
-.context-view{display:flex;gap:3px;background:var(--neutral-soft);border-radius:9px;padding:3px}
-.context-view button{font-size:.82rem;padding:8px 12px;min-height:38px;background:transparent;border:1px solid transparent;color:var(--muted)}
-.context-view button.active{color:var(--accent-dark);background:var(--surface);border-color:#c3d2e8}
+.context-view{display:flex;gap:3px;background:var(--neutral-soft);border-radius:9px;padding:3px;max-width:100%}
+.context-view button{font-size:.82rem;font-weight:600;line-height:1.25;padding:7px 11px;min-height:38px;min-width:0;background:transparent;border:1px solid transparent;color:var(--muted)}
+.context-view button.active{color:var(--accent-dark);background:var(--surface);border-color:var(--border)}
+.context-view button:disabled{opacity:.45}
+#contextPredictScopeWrap{width:min(100%,330px)}
 .context-results{display:grid;gap:10px;min-width:0}
-.context-passage{border:1px solid var(--border);background:#fafcff;border-radius:12px;padding:16px 18px;min-width:0;display:grid;gap:10px}
+.context-results:empty{display:none}
+.context-passage{border:1px solid var(--border);background:var(--surface);border-radius:11px;padding:16px 18px;min-width:0;display:grid;gap:7px}
 .context-passage h4{margin:0;font-size:.85rem;color:var(--muted)}
-.context-passage-text{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,2.2vw,1.32rem);line-height:1.75;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.context-passage-text{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.1rem,2.2vw,1.38rem);line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .context-passage mark{color:inherit;border-radius:3px;padding:1px 2px}
 .context-focus{background:#dcefe4}.context-trigger{background:#FFE8A5}
 .context-blank{font-weight:650;color:var(--accent-dark);letter-spacing:2px}
-.context-passage-footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:.78rem}
-.context-passage-footer button{font-size:.79rem;text-align:left;min-height:36px;border:1px solid transparent;color:var(--accent-dark);background:transparent;padding:4px 6px}
+.context-passage-footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem}
+.context-passage-footer button{font-size:.77rem;text-align:left;min-height:30px;border:1px solid transparent;color:var(--accent-dark);background:transparent;padding:3px 5px}
 .context-passage-footer button:hover:not(:disabled){background:var(--warm-soft);border-color:var(--border)}
 .context-source{max-width:100%;overflow-wrap:anywhere}
-.context-translation{color:var(--muted);font-size:.95rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
-.context-empty{text-align:center;padding:32px 12px;border:1px dashed var(--border);border-radius:12px;background:#fafcff}
+.context-translation{color:var(--muted);font-size:.92rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.context-empty{text-align:center;padding:24px 12px;border:1px dashed var(--border);border-radius:12px;background:var(--surface)}
 .context-empty strong{font-size:1.05rem}.context-empty p{color:var(--muted);margin:6px 0 15px}
 .context-contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .context-contrast{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -1850,21 +1858,28 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 .context-review-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .context-review-controls>div{display:flex;gap:8px;flex-wrap:wrap}
 .context-review-controls button{min-height:44px}
-.context-more{font-size:.82rem;margin:0}
+.context-more{font-size:.82rem;color:var(--muted);margin:0}
+.context-help{margin:14px 0;padding:12px 14px;border:1px solid var(--border);border-radius:9px}
+.context-help summary{font-weight:650;cursor:pointer;color:var(--text)}
+.context-help p,.context-help ul{font-size:.86rem;line-height:1.55;color:var(--muted);margin:8px 0}
+.context-help ul{padding-left:20px}
 #popInContext{display:inline-flex;align-items:center;gap:6px;background:transparent;border-color:var(--border);color:var(--accent-dark);font-size:.83rem;min-height:36px}
 #popInContext svg{width:16px;height:16px;flex:none}
 @media(max-width:650px){
   .practice-tabs button{min-width:0;padding:6px 5px;line-height:1.25;font-size:.8rem}
-  .context-workspace{gap:13px;padding:14px}
-  .context-kinds{gap:5px}
-  .context-kinds button{padding:9px 6px;min-height:64px;align-items:center;text-align:center}
-  .context-kinds button strong{font-size:.81rem}
-  .context-kinds button small{display:none}
-  .context-filter,.context-filter.context-expression-filter{grid-template-columns:1fr;gap:10px}
-  .context-search button{font-size:.83rem;padding:7px 10px}
-  .context-form{min-width:75px;padding:8px}
-  .context-view{width:100%}.context-view button{flex:1;min-height:44px}
-  .context-clear{min-height:44px}
+  .context-workspace{gap:12px;padding:14px}
+  .context-heading h2{font-size:1.2rem}
+  .context-source-settings{gap:5px}
+  .context-source-settings .context-count{flex-basis:100%;font-size:.72rem}
+  .context-source-settings select{min-width:120px}
+  .context-kinds{gap:3px;padding:3px}
+  .context-kinds button{font-size:.78rem;padding:7px 5px;min-height:44px}
+  .context-filter,.context-filter.context-expression-filter,.context-filter.context-verb-filter:has(.context-tense-wrap:not(.hidden)){grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .context-filter.context-verb-filter:has(.context-tense-wrap:not(.hidden)) .context-search,.context-expression-filter .context-choose,.context-expression-filter .context-topic{grid-column:1/-1}
+  .context-expression-filter .context-search{grid-column:1}
+  .context-search button{font-size:.8rem;padding:7px 10px}
+  .context-form{min-height:40px;padding:8px}
+  .context-view{width:100%}.context-view button{flex:1;min-height:44px;padding:6px;font-size:.78rem}
   .context-passage{padding:13px 12px}
   .context-contrast-grid{grid-template-columns:1fr}
   .context-passage-footer button,#popInContext{min-height:44px}
@@ -2045,9 +2060,15 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8-7 7-8-8zM6 10l-3 3v5h5l3-3M3 21h12"/></svg></span><strong>Recognise words and phrases</strong><span>Notice vocabulary and grammar in context.</span></button></li>
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><strong>Save unfamiliar vocabulary</strong><span>Tap a word or select a phrase and mark it Don’t Know.</span></button></li>
           <li><button type="button" data-journey-go="flashcards"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg></span><strong>Practise and reinforce</strong><span>Review your saved words with flashcards.</span></button></li>
-          <li><button type="button" data-journey-go="context"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14M9 5v7m6 0v7"/><circle cx="9" cy="5" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/></svg></span><strong>Recognise patterns</strong><span>Compare and predict forms using real passages from your own lessons.</span></button></li>
+          <li><button type="button" data-journey-go="context"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14M9 5v7m6 0v7"/><circle cx="9" cy="5" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/></svg></span><strong>Recognise patterns</strong><span>Explore real examples from your lessons and flashcards.</span></button></li>
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H5l3-3M5 7l3 3M4 17h15l-3-3M19 17l-3 3M20 7v4M4 17v-4"/></svg></span><strong>Read again tomorrow</strong><span>Build a daily habit, even if you only read a little.</span></button></li>
     </ol>
+    <details class="context-help"><summary>Using Context Review</summary>
+      <p>Choose a source and explore verb forms, language patterns or common expressions from your own learning material. Lola never invents examples.</p>
+      <ul><li><strong>Examples:</strong> Read up to five distinct passages and their translations.</li><li><strong>Fill the gap:</strong> Try the missing word or phrase, then reveal the original and translation.</li><li><strong>Side by side:</strong> Compare different forms or patterns when both appear in your material.</li></ul>
+      <p>Verb forms are matched by spelling; a form can have more than one meaning or tense. Language patterns and recurring expressions are recognition suggestions, not verified grammatical analysis.</p>
+      <p>Counts represent distinct passages. Choose a form with zero examples or search another term to see what you could look out for when reading. The clear icon resets the current examples without deleting your learning material.</p>
+    </details>
     <div class="philosophy-footer"><p>Small steps, repeated daily, add up.</p><button type="button" data-journey-go="progress">View My Progress <span aria-hidden="true">↗</span></button></div>
   </dialog>
   <dialog id="greetingNameDialog" aria-labelledby="greetingNameTitle">
@@ -2198,22 +2219,24 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       </div>
       <section id="tab-context" class="hidden" role="tabpanel" aria-labelledby="practiceContextTab">
         <div class="card context-workspace">
-          <div class="context-heading"><div><h2>Context Review</h2><p class="muted">Recognise how your target language works in your own learning material.</p></div><div class="context-source-settings context-choose"><label for="contextSourceFilter">Source</label><select id="contextSourceFilter"><option value="all" selected>All sources</option><option value="lessons">My lessons</option><option value="flashcards">My flashcards</option></select><span id="contextLibraryCount" class="context-count"></span></div></div>
+          <div class="context-heading"><h2>Context Review</h2><div class="context-source-settings context-choose"><label class="context-source-label" for="contextSourceFilter">Source</label><select id="contextSourceFilter"><option value="all" selected>All sources</option><option value="lessons">My lessons</option><option value="flashcards">My flashcards</option></select><span id="contextLibraryCount" class="context-count"></span></div></div>
           <div class="context-kinds" role="group" aria-label="Choose what to recognise">
-            <button type="button" id="contextVerbs" aria-pressed="true" class="active"><strong>Verb forms</strong><small>Different forms of a verb</small></button>
-            <button type="button" id="contextPatterns" aria-pressed="false"><strong>Language patterns</strong><small>Similar sentence structures</small></button>
-            <button type="button" id="contextExpressions" aria-pressed="false"><strong>Common expressions</strong><small>Words used together</small></button>
+            <button type="button" id="contextVerbs" aria-pressed="true" class="active">Verb forms</button>
+            <button type="button" id="contextPatterns" aria-pressed="false">Language patterns</button>
+            <button type="button" id="contextExpressions" aria-pressed="false">Common expressions</button>
           </div>
-          <div id="contextFilter" class="context-filter">
+          <div id="contextFilter" class="context-filter context-verb-filter">
             <div id="contextCategoryWrap" class="context-choose hidden"><label for="contextCategory">Category</label><select id="contextCategory"><option value="">Choose a category</option></select></div>
             <div id="contextTopicWrap" class="context-choose context-topic hidden"><label for="contextTopic" id="contextTopicLabel">Expression</label><select id="contextTopic"><option value="">Choose an expression</option></select></div>
-            <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Choose or search for a verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
+            <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
+            <div id="contextTenseWrap" class="context-choose context-tense-wrap hidden"><label for="contextTense">Tense or form</label><select id="contextTense"></select></div>
+            <button type="button" id="contextClear" class="context-clear" title="Clear examples" aria-label="Clear examples" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <p id="contextMessage" class="muted" role="status"></p>
-          <div id="contextVerbControls" class="context-verb-controls"><div class="context-choose"><label for="contextTense">Verb tense or form</label><select id="contextTense"></select></div><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div>
-          <p id="contextTypeNote" class="muted context-type-note"></p>
-          <div class="context-review-header"><div class="context-review-title"><h3 id="contextSummary" aria-live="polite"></h3><button type="button" id="contextClear" class="context-clear" disabled>Clear examples</button></div><div class="context-view" role="group" aria-label="Review activity"><button type="button" id="contextCompare" class="active" aria-pressed="true">Compare</button><button type="button" id="contextPredict" aria-pressed="false">Predict</button><button type="button" id="contextContrast" aria-pressed="false">Contrast</button></div></div>
-          <div id="contextPredictScopeWrap" class="context-choose hidden"><label for="contextPredictScope">Predict using</label><select id="contextPredictScope"><option value="tense">Mixed forms in this tense</option><option value="all">All encountered tenses</option></select></div>
+          <div id="contextVerbControls" class="context-verb-controls hidden"><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div>
+          <p id="contextIdle" class="context-idle">Choose a verb to find examples.</p>
+          <div id="contextReviewHeader" class="context-review-header hidden"><h3 id="contextSummary" aria-live="polite"></h3><div class="context-view" role="group" aria-label="Review activity"><button type="button" id="contextCompare" class="active" aria-pressed="true">Examples</button><button type="button" id="contextPredict" aria-pressed="false">Fill the gap</button><button type="button" id="contextContrast" aria-pressed="false">Side by side</button></div></div>
+          <div id="contextPredictScopeWrap" class="context-choose hidden"><label for="contextPredictScope">Fill the gap using</label><select id="contextPredictScope"><option value="tense">Mixed forms in this tense</option><option value="all">All encountered tenses</option></select></div>
           <div id="contextResults" class="context-results"></div>
           <div id="contextReviewControls" class="context-review-controls hidden"><span id="contextReviewPosition" class="muted" aria-live="polite"></span><div><button type="button" id="contextPrevious">Previous</button><button type="button" id="contextReveal" class="primary">Reveal original</button><button type="button" id="contextNext">Next passage</button></div></div>
         </div>
@@ -3919,7 +3942,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
     const ctx=id=>document.getElementById(id);
     let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
-    let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all",contextCleared=false;
+    let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all",contextCleared=true;
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
     let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense";
     // Translate only displayed, revealed excerpts. Share in-flight work and
@@ -3933,7 +3956,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       contextTranslationGeneration++;contextTranslationResults.clear();contextTranslationQueue.clear();
       contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
-      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";contextCleared=false;ctx("contextClear").disabled=true;ctx("contextSourceFilter").value="all";contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
+      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";contextCleared=true;ctx("contextClear").disabled=true;ctx("contextSourceFilter").value="all";contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
       ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextCategory").innerHTML="";ctx("contextTense").innerHTML="";
       ctx("contextForms").innerHTML="";ctx("contextResults").innerHTML="";ctx("contextSummary").textContent="";
       ctx("contextMessage").textContent="";ctx("contextLibraryCount").textContent="";
@@ -4176,7 +4199,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         // An arbitrary search is independent of the categorised vocabulary and never invents a picklist entry.
         contextExpressionCategory=selected?.category||"";
       }else{
-        if(!populated.some(c=>c.id===contextExpressionCategory))contextExpressionCategory=selected?.category||populated[0]?.id||"";
+        if(!populated.some(c=>c.id===contextExpressionCategory))contextExpressionCategory=selected?.category||(contextCleared?"":populated[0]?.id||"");
         const choices=contextCatalog.filter(x=>x.category===contextExpressionCategory);
         if(!contextCleared&&!choices.some(x=>x.id===contextTopic))contextPickTopic(choices[0]?.id||"");
       }
@@ -4239,7 +4262,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextSetKind(kind){
       if(!["verbs","patterns","expressions"].includes(kind)||(!contextEs()&&kind!=="expressions"))return;
-      contextKind=kind;contextTopic="";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextKind=kind;contextCleared=true;contextTopic="";contextForm="";contextSelection=null;contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       ctx("contextSearch").value="";ctx("contextMessage").textContent="";
       renderContextReview();
     }
@@ -4282,7 +4305,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         const forms=paradigm[contextTense]||[];
         if(!forms.includes(contextForm))contextForm=forms.find(f=>contextFormCount(corpus,f)>0)||forms[0]||"";
         ctx("contextForms").innerHTML=forms.map((form,i)=>{
-          const count=contextFormCount(corpus,form);return '<button type="button" class="context-form'+(form===contextForm?' active':'')+'" aria-pressed="'+(form===contextForm)+'" data-context-form="'+i+'"><strong>'+esc(form)+'</strong><small>'+count+' '+(count===1?'passage':'passages')+'</small></button>';
+          const count=contextFormCount(corpus,form);return '<button type="button" class="context-form'+(form===contextForm?' active':'')+(count?'':' no-examples')+'" aria-label="'+esc(form)+' · '+count+' '+(count===1?'example':'examples')+'" aria-pressed="'+(form===contextForm)+'" data-context-form="'+i+'"><strong>'+esc(form)+'</strong><small aria-hidden="true">'+count+'</small></button>';
         }).join("");
         const matches=contextDistinct(contextFind(corpus,contextForm));
         const contrasts=[];
@@ -4446,7 +4469,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(contextCleared){
         contextRenderVersion++;contextDisplayed=[];contextTranslationQueue.clear();
         ctx("contextSummary").textContent="Examples cleared";
-        ctx("contextClear").disabled=true;
+        ctx("contextReviewHeader").classList.add("hidden");
+        ctx("contextIdle").classList.remove("hidden");
+        ctx("contextIdle").textContent=contextKind==="verbs"?"Choose a verb to find examples.":contextKind==="patterns"?"Choose a pattern to find examples.":"Choose an expression or search for a phrase.";
+        ctx("contextClear").disabled=!ctx("contextSearch").value.trim();
         ctx("contextForms").classList.remove("hidden");
         ctx("contextPredictScopeWrap").classList.add("hidden");
         ctx("contextReviewControls").classList.add("hidden");
@@ -4456,14 +4482,17 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         ctx("contextResults").innerHTML="";
         return;
       }
-      ctx("contextClear").disabled=!contextTopic;
+      ctx("contextClear").disabled=!contextTopic&&!ctx("contextSearch").value.trim();
+      ctx("contextReviewHeader").classList.remove("hidden");
+      ctx("contextIdle").classList.add("hidden");
       const selection=contextSelection,compareItems=selection?.matches||[],predictItems=contextPredictMatches();
       if(contextView==="predict"&&!predictItems.length)contextView="compare";
       const items=contextView==="predict"?predictItems:compareItems;
       contextRenderVersion++;contextDisplayed=[];contextTranslationQueue.clear();
       const count=items.length;
       const label=contextKind==="verbs"&&contextView==="predict"?contextTopic+" · "+(contextPredictScope==="all"?"All tenses":contextTenses.find(([k])=>k===contextTense)?.[1]||"Mixed forms"):selection?.label||"";
-      ctx("contextSummary").textContent=label+" · "+count+" "+(count===1?"distinct passage":"distinct passages")+" in "+contextSourceDescription();
+      const visibleCount=contextView==="contrast"&&selection?.contrast?.length>=2?contextDistinct(selection.contrast.slice(0,2).flatMap(g=>g.matches.slice(0,3))).length:count;
+      ctx("contextSummary").textContent=label+" · "+visibleCount+" "+(visibleCount===1?"example":"examples");
       ctx("contextForms").classList.toggle("hidden",contextView==="predict");
       ctx("contextPredictScopeWrap").classList.toggle("hidden",contextView!=="predict"||contextKind!=="verbs");
       const compare=ctx("contextCompare"),predict=ctx("contextPredict"),contrast=ctx("contextContrast");
@@ -4481,7 +4510,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }
       if(contextView==="compare"){
         ctx("contextResults").innerHTML=items.slice(0,5).map(m=>contextRenderPassage(m,{translation:true})).join("")+
-          (count>5?'<p class="muted context-more">Showing 5 examples. Predict reviews passages with surrounding context.</p>':"");
+          (count>5?'<p class="muted context-more">Showing 5 examples. Fill the gap uses passages with surrounding context.</p>':"");
       }else if(contextView==="contrast"){
         ctx("contextResults").innerHTML='<div class="context-contrast-grid">'+selection.contrast.slice(0,2).map(g=>'<section class="context-contrast"><h3>'+esc(g.label)+'</h3>'+g.matches.slice(0,3).map(m=>contextRenderPassage(m,{translation:true})).join("")+'</section>').join("")+'</div>';
       }else{
@@ -4504,7 +4533,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(!contextVisible())return;
       if(!contextReady()){
         ctx("contextResults").innerHTML='<div class="context-empty">Waiting for your learning material to load…</div>';
-        ctx("contextLibraryCount").textContent="";ctx("contextSummary").textContent="";ctx("contextClear").disabled=true;ctx("contextReviewControls").classList.add("hidden");return;
+        ctx("contextLibraryCount").textContent="";ctx("contextSummary").textContent="";ctx("contextReviewHeader").classList.add("hidden");ctx("contextIdle").classList.add("hidden");ctx("contextClear").disabled=true;ctx("contextReviewControls").classList.add("hidden");return;
       }
       if(!contextEs())contextKind="expressions";
       const corpus=getContextCorpus();
@@ -4516,13 +4545,14 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       for(const [kind,id] of [["verbs","contextVerbs"],["patterns","contextPatterns"],["expressions","contextExpressions"]]){
         const button=ctx(id);button.disabled=!contextEs()&&kind!=="expressions";button.classList.toggle("active",contextKind===kind);button.setAttribute("aria-pressed",String(contextKind===kind));
       }
-      ctx("contextTypeNote").textContent=contextKind==="verbs"?"Possible verb forms matched by spelling. Accents matter; the same form can have more than one meaning or tense.":contextKind==="patterns"?"Find recurring phrases and nearby possible verb forms. Notice the contrast without a grammar lesson.":"Expressions are recognised in the selected sources. Recurring combinations are suggestions, not verified idioms.";
       ctx("contextSearchForm").classList.toggle("hidden",contextKind==="patterns");
       ctx("contextTopicWrap").classList.toggle("hidden",contextKind==="verbs");
       ctx("contextCategoryWrap").classList.toggle("hidden",contextKind!=="expressions");
       ctx("contextFilter").classList.toggle("context-expression-filter",contextKind==="expressions");
+      ctx("contextFilter").classList.toggle("context-verb-filter",contextKind==="verbs");
+      ctx("contextTenseWrap").classList.toggle("hidden",contextKind!=="verbs"||contextCleared);
       ctx("contextVerbControls").classList.toggle("hidden",contextKind!=="verbs"||contextCleared);
-      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Choose or search for a verb":"Or search the selected sources";
+      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Verb":"Search for a phrase";
       ctx("contextTopicLabel").textContent=contextKind==="patterns"?"Pattern":"Expression";
       // Preserve the active review when a cloud snapshot changes only unrelated progress or vocabulary.
       const previous=contextSelection;
@@ -4543,10 +4573,11 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     ctx("contextVerbs").onclick=()=>contextSetKind("verbs");
     ctx("contextPatterns").onclick=()=>contextSetKind("patterns");
     ctx("contextExpressions").onclick=()=>contextSetKind("expressions");
+    ctx("contextSearch").oninput=()=>{ctx("contextClear").disabled=!contextTopic&&!ctx("contextSearch").value.trim();};
     ctx("contextSearchForm").addEventListener("submit",event=>{event.preventDefault();ctx("contextMessage").textContent="";contextSearchTerm(ctx("contextSearch").value);});
     ctx("contextCategory").onchange=()=>{
       if(contextKind!=="expressions"||!ctx("contextCategory").value)return;
-      contextExpressionCategory=ctx("contextCategory").value;contextExpressionSearch=false;contextPickTopic("");
+      contextExpressionCategory=ctx("contextCategory").value;contextExpressionSearch=false;contextCleared=true;contextPickTopic("");
       ctx("contextSearch").value="";ctx("contextMessage").textContent="";contextView="compare";renderContextReview();
     };
     ctx("contextTopic").onchange=()=>{
