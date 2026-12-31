@@ -1859,6 +1859,9 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 .context-review-controls>div{display:flex;gap:8px;flex-wrap:wrap}
 .context-review-controls button{min-height:44px}
 .context-more{font-size:.82rem;color:var(--muted);margin:0}
+.context-example-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;padding:6px 0}
+.context-example-pagination button{min-height:44px}
+.context-example-pagination button:not(:disabled){color:var(--accent-dark);border-color:var(--border)}
 .context-help{margin:14px 0;padding:12px 14px;border:1px solid var(--border);border-radius:9px}
 .context-help summary{font-weight:650;cursor:pointer;color:var(--text)}
 .context-help p,.context-help ul{font-size:.86rem;line-height:1.55;color:var(--muted);margin:8px 0}
@@ -2300,6 +2303,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           <div id="contextReviewHeader" class="context-review-header hidden"><h3 id="contextSummary" aria-live="polite"></h3><div class="context-view" role="group" aria-label="Review activity"><button type="button" id="contextCompare" class="active" aria-pressed="true">Examples</button><button type="button" id="contextPredict" aria-pressed="false">Fill the gap</button><button type="button" id="contextContrast" aria-pressed="false">Side by side</button></div></div>
           <div id="contextPredictScopeWrap" class="context-choose hidden"><label for="contextPredictScope">Fill the gap using</label><select id="contextPredictScope"><option value="tense">Mixed forms in this tense</option><option value="all">All encountered tenses</option></select></div>
           <div id="contextResults" class="context-results"></div>
+          <div id="contextExamplePagination" class="context-example-pagination hidden"><p id="contextExampleCount" class="context-more" role="status"></p><button type="button" id="contextLoadMore" aria-controls="contextResults">Load more examples</button></div>
           <div id="contextReviewControls" class="context-review-controls hidden"><span id="contextReviewPosition" class="muted" aria-live="polite"></span><div><button type="button" id="contextPrevious">Previous</button><button type="button" id="contextReveal" class="primary">Reveal original</button><button type="button" id="contextNext">Next passage</button></div></div>
         </div>
       </section>
@@ -4019,6 +4023,50 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
     let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all",contextCleared=true;
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
+    const contextExampleBatchSize=10;
+    let contextExampleItems=null,contextOrderedExamples=[],contextExampleLimit=contextExampleBatchSize;
+    function contextResetExamplePagination(){
+      contextExampleItems=null;contextOrderedExamples=[];contextExampleLimit=contextExampleBatchSize;
+      ctx("contextExamplePagination").classList.add("hidden");
+      ctx("contextExampleCount").textContent="";
+    }
+    function contextOrderExamples(matches){
+      // Keep all distinct matches. Interleave lessons and the flashcard collection
+      // so a large lesson cannot crowd out examples from other sources.
+      const sources=new Map();
+      for(const m of matches){
+        const key=m.p.source==="flashcard"?"flashcards":"lesson:"+m.p.lessonId;
+        if(!sources.has(key))sources.set(key,[]);
+        sources.get(key).push(m);
+      }
+      let groups=[...sources.values()].map(items=>({items,index:0})),ordered=[];
+      while(groups.length){
+        const remaining=[];
+        for(const g of groups){ordered.push(g.items[g.index++]);if(g.index<g.items.length)remaining.push(g);}
+        groups=remaining;
+      }
+      return ordered;
+    }
+    function contextUpdateExamplePagination(){
+      const total=contextOrderedExamples.length,shown=Math.min(contextExampleLimit,total);
+      ctx("contextExamplePagination").classList.toggle("hidden",!total);
+      ctx("contextExampleCount").textContent="Showing "+shown+" of "+total+" "+(total===1?"example":"examples");
+      const more=ctx("contextLoadMore");
+      more.classList.toggle("hidden",shown>=total);
+      more.disabled=shown>=total;
+    }
+    function contextLoadMoreExamples(){
+      if(!contextVisible()||!contextReady()||contextCleared||contextView!=="compare"||contextExampleItems!==contextSelection?.matches)return;
+      const start=Math.min(contextExampleLimit,contextOrderedExamples.length),end=Math.min(start+contextExampleBatchSize,contextOrderedExamples.length);
+      if(start>=end)return;
+      contextExampleLimit=end;
+      const results=ctx("contextResults");
+      results.insertAdjacentHTML("beforeend",contextOrderedExamples.slice(start,end).map(m=>contextRenderPassage(m,{translation:true})).join(""));
+      contextUpdateExamplePagination();
+      const article=results.querySelector('[data-context-source="'+start+'"]')?.closest(".context-passage");
+      if(article){article.setAttribute("tabindex","-1");article.focus({preventScroll:true});}
+      contextPumpTranslations();
+    }
     let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense",contextExpressionPredictScope="category";
     // Translate only displayed, revealed excerpts. Share in-flight work and
     // discard queued work when the user changes a filter or leaves the review.
@@ -4029,7 +4077,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     const contextReady=()=>authReady&&(!currentUser||cloudReady);
     function resetContextReview(){
       contextTranslationGeneration++;contextTranslationResults.clear();contextTranslationQueue.clear();
-      contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
+      contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;contextResetExamplePagination();
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
       contextTopic="";contextTense="present";contextForm="";contextShowAllTenses=false;contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";contextCleared=true;ctx("contextClear").disabled=true;ctx("contextSourceFilter").value="all";contextPredictScope="tense";contextExpressionPredictScope="category";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
       ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextCategory").innerHTML="";ctx("contextTense").innerHTML="";
@@ -4562,7 +4610,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       // vocabulary are retained and the user can choose another topic.
       contextCleared=true;contextTopic="";contextTense="present";contextForm="";contextShowAllTenses=false;contextView="compare";
       contextAmbiguous=null;contextExpressionSearch=false;contextPredictScope="tense";contextExpressionPredictScope="category";
-      contextSelection=null;contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextSelection=null;contextResetExamplePagination();contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       contextDisplayed=[];contextTranslationQueue.clear();contextRenderVersion++;
       ctx("contextSearch").value="";ctx("contextMessage").textContent="";ctx("contextTense").innerHTML="";ctx("contextForms").innerHTML="";
       ctx("contextPredictScope").value="tense";
@@ -4571,7 +4619,9 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       if(!next.disabled)next.focus({preventScroll:true});
     }
     function contextRenderResults(){
+      ctx("contextExamplePagination").classList.add("hidden");
       if(contextCleared){
+        contextResetExamplePagination();
         contextRenderVersion++;contextDisplayed=[];contextTranslationQueue.clear();
         ctx("contextSummary").textContent="Examples cleared";
         ctx("contextReviewHeader").classList.add("hidden");
@@ -4625,8 +4675,11 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         return;
       }
       if(contextView==="compare"){
-        ctx("contextResults").innerHTML=items.slice(0,5).map(m=>contextRenderPassage(m,{translation:true})).join("")+
-          (count>5?'<p class="muted context-more">Showing 5 examples. Fill the gap uses passages with surrounding context.</p>':"");
+        if(contextExampleItems!==compareItems){
+          contextExampleItems=compareItems;contextOrderedExamples=contextOrderExamples(compareItems);contextExampleLimit=contextExampleBatchSize;
+        }
+        ctx("contextResults").innerHTML=contextOrderedExamples.slice(0,contextExampleLimit).map(m=>contextRenderPassage(m,{translation:true})).join("");
+        contextUpdateExamplePagination();
       }else if(contextView==="contrast"){
         ctx("contextResults").innerHTML='<div class="context-contrast-grid">'+selection.contrast.slice(0,2).map(g=>'<section class="context-contrast"><h3>'+esc(g.label)+'</h3>'+g.matches.slice(0,3).map(m=>contextRenderPassage(m,{translation:true})).join("")+'</section>').join("")+'</div>';
       }else{
@@ -4655,6 +4708,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     function renderContextReview(){
       if(!contextVisible())return;
       if(!contextReady()){
+        contextResetExamplePagination();
         ctx("contextResults").innerHTML='<div class="context-empty">Waiting for your learning material to load…</div>';
         ctx("contextLibraryCount").textContent="";ctx("contextSummary").textContent="";ctx("contextReviewHeader").classList.add("hidden");ctx("contextIdle").classList.add("hidden");ctx("contextClear").disabled=true;ctx("contextReviewControls").classList.add("hidden");return;
       }
@@ -4693,6 +4747,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       ctx("contextMessage").textContent="";renderContextReview();
     };
     ctx("contextClear").onclick=contextClearExamples;
+    ctx("contextLoadMore").onclick=contextLoadMoreExamples;
     ctx("contextVerbs").onclick=()=>contextSetKind("verbs");
     ctx("contextPatterns").onclick=()=>contextSetKind("patterns");
     ctx("contextExpressions").onclick=()=>contextSetKind("expressions");
