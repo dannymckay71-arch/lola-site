@@ -3851,8 +3851,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         ctx("contextTopic").value=contextTopic;
       }else ctx("contextTopic").innerHTML="";
       if(contextKind==="verbs"){
-        // One searchable control: put ambiguous choices and verbs found in lessons first.
-        const suggestions=contextUnique([...(contextAmbiguous?.candidates||[]),...contextCatalog.map(x=>x.id),...contextVerbNames]);
+        // One searchable control, with all supported infinitives in Spanish alphabetical order.
+        const suggestions=contextVerbNames;
         ctx("contextSuggestions").innerHTML=suggestions.map(v=>contextOption(v,v)).join("");
         ctx("contextSearch").placeholder="e.g. hablar, hablo, hablaron";
       }else if(contextKind==="expressions"){
