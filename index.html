@@ -1561,9 +1561,6 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 @media(max-width:650px){#tab-home .dash-stat:nth-child(1)::after{display:none}#tab-home .dashboard-today .dash-panel-heading{min-height:30px}}
 
 
-#swapScanOptions{margin:10px 0 12px;color:var(--muted);font-size:.88rem}
-#swapScanOptions label{display:flex;align-items:center;gap:8px;cursor:pointer}
-#swapScanOptions input{accent-color:var(--accent);width:17px;height:17px}
 #flashAudioDone{margin-top:6px;text-align:center;font-weight:600}
 
 .flash-english-voice{display:grid;gap:6px;margin-top:8px}
@@ -1939,7 +1936,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   <dialog id="swapLanguagesDialog" aria-labelledby="swapLanguagesTitle">
     <h2 id="swapLanguagesTitle">Review latest import</h2>
     <p class="muted" id="swapLanguagesHelp"></p>
-    <p id="swapLanguagesStatus" role="status"></p><div id="swapScanOptions" class="hidden"><label><input id="swapShowUncertain" type="checkbox"> <span id="swapUncertainLabel">Show uncertain pairs</span></label></div>
+    <p id="swapLanguagesStatus" role="status"></p>
     <div id="swapMergeOptions" class="swap-merge-options hidden"><label><input id="swapMergeExisting" type="checkbox"> Merge with existing Spanish entries</label><small>The correct Spanish entry is kept. Different English translations and categories are combined, and the reversed duplicate is removed.</small></div>
     <div id="swapLanguagesPreview" tabindex="0" role="region" aria-label="Vocabulary correction preview"></div>
     <div class="dialog-actions"><button type="button" id="cancelLanguageSwap">Cancel</button><button type="button" class="primary" id="saveLanguageSwap" disabled>Swap 0 entries</button></div>
@@ -2152,7 +2149,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       </section>
       <section id="tab-vocab" class="hidden" role="tabpanel" aria-labelledby="practiceVocabTab">
       <div class="card">
-        <div class="import-heading"><h2>Saved Words & Phrases</h2><div class="category-actions"><button type="button" id="manageCategoriesBtn">Categories</button><button type="button" id="importVocabBtn">Import words</button><button type="button" id="findReversedCardsBtn">Find reversed cards</button><button type="button" id="reviewLatestImportBtn" class="hidden">Review latest import</button></div></div>
+        <div class="import-heading"><h2>Saved Words & Phrases</h2><div class="category-actions"><button type="button" id="manageCategoriesBtn">Categories</button><button type="button" id="importVocabBtn">Import words</button><button type="button" id="reviewLatestImportBtn" class="hidden">Review latest import</button></div></div>
         <div id="vocabSubtabs" class="vocab-subtabs"><button type="button" class="vocab-subtab active" data-vocab-tab="known">Know (0)</button><button type="button" class="vocab-subtab" data-vocab-tab="learning">Don't Know (0)</button></div>
         <div class="vocab-filters"><input type="search" id="vocabSearch" placeholder="Search words or translations" aria-label="Search vocabulary"><select id="vocabSort" aria-label="Sort vocabulary"><option value="recent">Most recent</option><option value="az">A–Z</option><option value="za">Z–A</option></select><button type="button" id="vocabExport">Export CSV</button></div><div class="category-filter"><label for="vocabCategoryFilter">Category</label><select id="vocabCategoryFilter"><option value="all">All categories</option><option value="none">Uncategorised</option></select></div><div id="vocabBulkBar">
           <div id="vocabBulkSummary"><span id="vocabSelectionCount" aria-live="polite">0 selected</span><span id="vocabMoveNotice" role="status"></span><button type="button" id="vocabUndoBtn" class="hidden">Undo</button></div>
@@ -4725,7 +4722,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       document.getElementById("vocabBulkCategory").disabled = busy || !count;document.getElementById("manageCategoriesBtn").disabled=busy;
       document.getElementById("vocabBulkSwap").disabled=busy||!count;
       const latest=latestImportKeys(),review=document.getElementById("reviewLatestImportBtn");
-      review.classList.toggle("hidden",!latest.length);review.disabled=busy;document.getElementById("findReversedCardsBtn").disabled=busy||!Object.keys(state.vocab||{}).length;review.textContent="Review latest import ("+latest.length+")";
+      review.classList.toggle("hidden",!latest.length);review.disabled=busy;review.textContent="Review latest import ("+latest.length+")";
       list.querySelectorAll("[data-vocab-category]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Use Assign categories for multiple words":"Add category";});
       list.querySelectorAll("[data-vocab-edit]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Select only one word to edit":"Edit";});
       list.querySelectorAll("[data-vocab-delete]").forEach(btn=>{btn.disabled=busy||count>1;btn.title=count>1?"Use Delete selected to remove multiple words":"Delete";});
@@ -5422,80 +5419,11 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }
       return {vocab:next,plan};
     }
-    // Conservative, entirely local Spanish/English orientation check. Shared spellings
-    // and mixed-language text never become an automatic selection.
-    const orientationEnglish=new Set(("the this these those that there their what where when which would could should can cannot please thanks thank hello goodbye welcome morning afternoon evening night today tomorrow yesterday want need have has had does did doing don't can't won't isn't aren't i'm we're you're it's my your our out from with without into about before after between how much many little some any very too enough more less other here again open closed right left straight street road station train bus ticket airport flight hotel room bed breakfast lunch dinner food meal dish dishes drink drinks water sparkling still bottle glass wine beer coffee tea milk sugar salt pepper bread butter cheese fish fried chicken beef pork meat steak lamb eggs egg boiled cooked well done rare medium vegetables vegetable salad soup rice potatoes chips fries onion onions garlic tomato tomatoes mushrooms fruit apple orange lemon ice cream dessert cake sweet sour spicy hot cold warm bill check menu waiter waitress table order tip receipt cash card change pay payment price money expensive cheap restaurant booking reservation available full empty hungry thirsty bathroom toilet bathroom excuse help sorry speak learn read reading word phrase sentence beautiful growing increase growth bridge plant humanity disclosures statements say said know knew known unknown think thought believe understand forgot forget remember return go going come coming take give get make made bring buy bought sell sold work house home time year day week month days hours minutes").split(" "));
-    const orientationSpanish=new Set(("el la los las un una unos unas del al por para porque que quien quienes cuando donde cómo cuánto cuántos cual cuales este esta estos estas ese esa esos esas aquel aquellas hay tengo tienes tiene tenemos tienen quiero quiere queremos quisiera gustaría necesito necesita puedes puede podría muchas muchos muy más menos aquí allí allá antes después entre desde hasta hacia sobre según sin con gracias hola adiós buenos buenas días tardes noches hoy mañana ayer favor perdón disculpe escucha habla hablar leer lectura palabra palabras frase frases oración comida comer desayuno almuerzo cena cenar bebida bebidas beber agua botella vaso copa vino cerveza caña café té leche azúcar sal pimienta pan mantequilla queso pescado frito frita fritos fritas pollo carne ternera cerdo filete bistec cordero huevo huevos cocido cocida hervido hervida hecho hecha crudo cruda verduras ensalada sopa arroz patata patatas papas cebolla ajo tomate patatas champiñones fruta manzana naranja limón helado postre tarta dulce picante caliente frío fría cuenta carta menú camarero camarera mesa pedir pedido propina recibo efectivo tarjeta cambio pagar precio dinero caro barata barato restaurante reserva reservado disponible lleno vacía vacío hambre sed baño servicio aseo ayuda buscar encontrar saber sabemos sé conoce conozco desconocido decir dijo dice creo pensar entender olvidar recordar volver regresar ir voy vamos venir viene tomar dar hacer hice traer comprar vender trabajo trabajar casa hogar tiempo año años día semana mes meses horas minutos calle carretera estación tren autobús billete aeropuerto vuelo habitación cama desayuno derecha izquierda recto abierto cerrada cerrado puente planta humanidad declaraciones creciente diseñar preocupación paisaje merece pena salida caminar llueve aunque tal vez").split(" "));
-    // Ambiguous shared forms must not count as evidence in either language.
-    for(const w of [...orientationEnglish])if(orientationSpanish.has(w)) {orientationEnglish.delete(w);orientationSpanish.delete(w);}
-    function orientationEvidence(text){
-      const clean=String(text||"").toLocaleLowerCase().normalize("NFC"),tokens=clean.match(/[\p{L}]+(?:['’][\p{L}]+)?/gu)||[];
-      let en=0,es=0;
-      for(let word of tokens){word=word.replace(/’/g,"'");if(orientationEnglish.has(word))en++;if(orientationSpanish.has(word)||/[ñáéíóúü]/u.test(word))es++;}
-      if(/[¿¡]/u.test(clean))es++;
-      // These strings can occur in either language, even accented loanwords.
-      if(tokens.length===1&&["café","menu","menú","bar","hotel","restaurant","animal","hotel","radio","taxi","pan","sal","solo","no","a","me","pie","red","sin","con","can","del"].includes(tokens[0]))return "unknown";
-      if(en&&es)return "mixed";
-      return en?"en":es?"es":"unknown";
-    }
-    function classifyOrientation(term,meaning){
-      if(languages.target!=="es"||languages.native!=="en")return "uncertain";
-      const a=orientationEvidence(term),b=orientationEvidence(meaning);
-      return a==="en"&&b==="es"?"reversed":a==="es"&&b==="en"?"correct":"uncertain";
-    }
-    async function scanVocabularyOrientation(){
-      if(vocabBusy()||vocabDialogPending||swapPending||swapDraft)return;
-      const records=Object.entries(state.vocab||{}).map(([key,v])=>({key,term:String(v.term||key),meaning:String(v.meaning||"").trim()})).filter(r=>r.meaning&&r.term!==r.meaning);
-      const draft={owner:currentUser?.uid||null,cardKey:null,records:[],chosen:new Set(),eligible:[],scan:true,scanned:records.length,scanning:true};
-      swapDraft=draft;
-      swapEl("swapLanguagesTitle").textContent="Find reversed cards";
-      swapEl("swapLanguagesHelp").textContent="Review the suggestions before swapping. The checked rows show Spanish first; uncertain pairs stay unchanged unless you select them.";
-      swapEl("swapScanOptions").classList.remove("hidden");swapEl("swapShowUncertain").checked=false;swapEl("swapMergeOptions").classList.add("hidden");swapEl("swapMergeExisting").checked=false;
-      swapEl("swapLanguagesPreview").innerHTML="";swapEl("saveLanguageSwap").disabled=true;swapEl("saveLanguageSwap").textContent="Scanning…";
-      swapMessage("Checking "+records.length+" word and phrase pairs…");
-      swapEl("swapLanguagesDialog").showModal();
-      // Use the installed browser detector if already available; never upload vocabulary.
-      let detector=null;
-      try{if(window.LanguageDetector&&await window.LanguageDetector.availability()==="available")detector=await window.LanguageDetector.create();}catch(_){}
-      const cache=new Map();
-      async function detect(text){
-        const lexical=orientationEvidence(text);if(lexical!=="unknown")return lexical;
-        if(!detector||text.length<7||/^(?:restaurant|chocolate|hospital|general|natural|normal|original|capital|central|animal|hotel|radio|taxi|menu|menú|café)$/iu.test(text.trim()))return "unknown";
-        if(cache.has(text))return cache.get(text);
-        let result="unknown";try{const [first,second]=await detector.detect(text);if(first&&first.confidence>=.94&&first.confidence-(second?.confidence||0)>=.8&&["es","en"].includes(first.detectedLanguage))result=first.detectedLanguage;}catch(_){}
-        cache.set(text,result);return result;
-      }
-      const results=[];
-      try{
-        for(let i=0;i<records.length;i+=12){
-          if(swapDraft!==draft||draft.owner!==(currentUser?.uid||null))return;
-          const group=await Promise.all(records.slice(i,i+12).map(async r=>{
-            let orientation=classifyOrientation(r.term,r.meaning);
-            if(orientation==="uncertain"&&detector&&languages.target==="es"&&languages.native==="en"){
-              const [a,b]=await Promise.all([detect(r.term),detect(r.meaning)]);orientation=a==="en"&&b==="es"?"reversed":a==="es"&&b==="en"?"correct":"uncertain";
-            }
-            return {...r,orientation};
-          }));
-          results.push(...group);
-          if(swapDraft!==draft)return;
-          swapMessage("Checking "+Math.min(i+12,records.length)+" of "+records.length+" pairs…");
-        }
-      }finally{try{detector?.destroy?.();}catch(_){}}
-      if(swapDraft!==draft||draft.owner!==(currentUser?.uid||null))return;
-      draft.scanning=false;
-      draft.records=results.filter(r=>r.orientation!=="correct").sort((a,b)=>Number(b.orientation==="reversed")-Number(a.orientation==="reversed"));
-      draft.chosen=new Set(draft.records.filter(r=>r.orientation==="reversed").map(r=>r.key));
-      draft.likely=draft.chosen.size;draft.uncertain=draft.records.length-draft.likely;
-      swapEl("swapShowUncertain").checked=!draft.likely;
-      swapEl("swapUncertainLabel").textContent="Show uncertain pairs ("+draft.uncertain+")";
-      renderSwapPreview();
-    }
-
     let swapDraft=null,swapPending=false;
     const swapEl=id=>document.getElementById(id);
     function swapMessage(message=""){swapEl("swapLanguagesStatus").textContent=message;}
     function renderSwapPreview(){
-      if(!swapDraft||swapDraft.scanning)return;
+      if(!swapDraft)return;
       const {records,chosen}=swapDraft;
       const possible=planLanguageSwap(state.vocab,[...chosen],true),mergeCandidates=possible.filter(r=>r.mergeKey).length;
       swapEl("swapMergeOptions").classList.toggle("hidden",!mergeCandidates);
@@ -5504,10 +5432,9 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       const eligible=plan.filter(r=>!r.issue),merges=eligible.filter(r=>r.mergeKey).length;
       swapDraft.eligible=eligible;
       const table=swapEl("swapLanguagesPreview");
-      const visibleRecords=swapDraft.scan&&!swapEl("swapShowUncertain").checked?records.filter(r=>r.orientation==="reversed"||chosen.has(r.key)):records;
-      const body=visibleRecords.map(({key,term,meaning,orientation})=>{
+      const body=records.map(({key,term,meaning})=>{
         const selected=chosen.has(key),row=byKey.get(key),preview=selected&&row&&(!row.issue||row.mergeCandidate);
-        const label=!selected?(swapDraft.scan?(orientation==="reversed"?"Likely reversed":"Uncertain"):"Unchanged"):row?.mergeKey?"Will merge duplicate":row?.mergeCandidate?"Corrected word already exists — merge available":row?.issue||"Will swap";
+        const label=!selected?"Unchanged":row?.mergeKey?"Will merge duplicate":row?.mergeCandidate?"Corrected word already exists — merge available":row?.issue||"Will swap";
         return '<tr><td><input type="checkbox" data-swap-key="'+esc(key)+'" aria-label="Swap '+esc(term)+' and '+esc(meaning)+'" '+(selected?'checked':'')+(swapPending?' disabled':'')+'></td><td>'+esc(preview?(row.mergeTerm||meaning):term)+'</td><td>'+esc(preview?(row.mergedMeaning||term):meaning)+'</td><td>'+esc(label)+'</td></tr>';
       }).join("");
       // Retain keyboard focus and scroll position when re-rendering a checkbox.
@@ -5520,7 +5447,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       });
       swapEl("saveLanguageSwap").disabled=swapPending||!eligible.length;
       swapEl("saveLanguageSwap").textContent=merges===1&&eligible.length===1?"Merge duplicate":merges===eligible.length&&merges?"Merge "+merges+" duplicates":merges?"Correct "+eligible.length+" entries":"Swap "+eligible.length+" "+(eligible.length===1?"entry":"entries");
-      swapMessage((swapDraft.scan?swapDraft.likely+" likely reversed · "+swapDraft.uncertain+" uncertain · ":"")+chosen.size+" selected · "+(eligible.length-merges)+" to swap"+(merges?" · "+merges+" to merge":"")+(chosen.size>eligible.length?" · "+(chosen.size-eligible.length)+" will be left unchanged.":"."));
+      swapMessage(chosen.size+" selected · "+(eligible.length-merges)+" to swap"+(merges?" · "+merges+" to merge":"")+(chosen.size>eligible.length?" · "+(chosen.size-eligible.length)+" will be left unchanged.":"."));
     }
     function openSwapLanguages(reviewLatest=false,cardKey=null){
       if(vocabBusy()||vocabDialogPending||swapPending)return;
@@ -5530,7 +5457,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       swapDraft={owner:currentUser?.uid||null,cardKey,records,chosen:new Set(reviewLatest?[]:records.map(r=>r.key)),eligible:[]};
       swapEl("swapLanguagesTitle").textContent=cardKey!==null?"Swap flashcard languages":reviewLatest?"Review latest import":"Swap languages";
       swapEl("swapLanguagesHelp").textContent=cardKey!==null?"Check the corrected word and translation, then confirm to save the change and continue practising.":reviewLatest?"Tick only the rows where the languages were reversed. The checked rows show the corrected values; unchecked rows stay unchanged.":"Review each selected entry. Untick any that should stay unchanged. Checked rows show the corrected values.";
-      swapEl("swapScanOptions").classList.add("hidden");swapEl("swapMergeExisting").checked=cardKey!==null;renderSwapPreview();swapEl("swapLanguagesDialog").showModal();
+      swapEl("swapMergeExisting").checked=cardKey!==null;renderSwapPreview();swapEl("swapLanguagesDialog").showModal();
     }
     async function saveLanguageSwap(){
       const draft=swapDraft;
@@ -5577,8 +5504,6 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }catch(e){if(swapDraft===draft)swapMessage(e?.message||"Could not correct the selected entries.");}
       finally{swapPending=false;vocabManagementPending=false;swapEl("cancelLanguageSwap").disabled=false;if(swapDraft===draft){const status=swapEl("swapLanguagesStatus").textContent;renderSwapPreview();swapMessage(status);}renderVocab();renderFlashcard();}
     }
-    swapEl("findReversedCardsBtn").onclick=scanVocabularyOrientation;
-    swapEl("swapShowUncertain").onchange=renderSwapPreview;
     swapEl("swapMergeExisting").onchange=renderSwapPreview;
     swapEl("reviewLatestImportBtn").onclick=()=>openSwapLanguages(true);
     swapEl("vocabBulkSwap").onclick=()=>openSwapLanguages(false);
