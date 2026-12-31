@@ -1791,11 +1791,11 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 .context-kinds button small{color:var(--muted);font-size:.79rem;line-height:1.3;font-weight:400}
 .context-kinds button.active{background:var(--warm-soft);border-color:var(--accent);color:var(--accent-dark);box-shadow:inset 0 0 0 1px var(--accent)}
 .context-filter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:end}
-.context-filter:has(.context-search.hidden){grid-template-columns:minmax(0,1fr)}
+.context-filter:has(.context-search.hidden),.context-filter:has(.context-topic.hidden){grid-template-columns:minmax(0,1fr);max-width:680px}
 .context-search{min-width:0}
 .context-search>div{display:flex;gap:7px}
 .context-search label,.context-choose label{display:block;margin:0 0 6px;color:var(--text);font-size:.86rem;font-weight:650}
-.context-search input,.context-choose select{min-width:0;width:100%;font-size:1rem;min-height:44px;box-sizing:border-box}
+.context-search input,.context-choose select{min-width:0;width:100%;font-size:1rem;min-height:44px;box-sizing:border-box;border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--surface);color:var(--text)}
 .context-search button{flex-shrink:0;min-height:44px;white-space:nowrap}
 .context-choose{min-width:0}.context-choose select{max-width:100%}
 .context-verb-controls{display:grid;gap:10px}
@@ -2119,8 +2119,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
             <button type="button" id="contextExpressions" aria-pressed="false"><strong>Common expressions</strong><small>Words used together</small></button>
           </div>
           <div class="context-filter">
-            <form id="contextSearchForm" class="context-search"><label for="contextSearch">Find in your lessons</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
-            <div class="context-choose"><label for="contextTopic" id="contextTopicLabel">Verb</label><select id="contextTopic"><option value="">Choose a verb</option></select></div>
+            <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Choose or search for a verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
+            <div id="contextTopicWrap" class="context-choose context-topic hidden"><label for="contextTopic" id="contextTopicLabel">Expression</label><select id="contextTopic"><option value="">Choose a verb</option></select></div>
           </div>
           <p id="contextMessage" class="muted" role="status"></p>
           <div id="contextVerbControls" class="context-verb-controls"><div class="context-choose"><label for="contextTense">Verb tense or form</label><select id="contextTense"></select></div><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div>
@@ -3791,7 +3791,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 
     // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
     const ctx=id=>document.getElementById(id);
-    let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare";
+    let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
     let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense";
     const contextVisible=()=>!ctx("tab-context").classList.contains("hidden");
@@ -3800,7 +3800,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     function resetContextReview(){
       contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
-      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
+      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
       ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextTense").innerHTML="";
       ctx("contextForms").innerHTML="";ctx("contextResults").innerHTML="";ctx("contextSummary").textContent="";
       ctx("contextMessage").textContent="";ctx("contextLibraryCount").textContent="";
@@ -3841,12 +3841,19 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         const label=contextKind==="patterns"?contextPatternCatalog.find(p=>p.id===contextTopic)?.label:contextTopic;
         if(label)contextCatalog.unshift({id:contextTopic,label});
       }
-      if(!contextTopic&&contextCatalog.length)contextTopic=contextCatalog[0].id;
-      ctx("contextTopic").innerHTML=contextOption("","Choose "+(contextKind==="verbs"?"a verb":contextKind==="patterns"?"a pattern":"an expression"))+
-        contextCatalog.map(x=>contextOption(x.id,x.label+(x.count===undefined?"":" ("+x.count+")"))).join("");
-      ctx("contextTopic").value=contextTopic;
+      if(!contextTopic&&contextCatalog.length){
+        contextTopic=contextCatalog[0].id;
+        if(contextKind==="verbs")ctx("contextSearch").value=contextTopic;
+      }
+      if(contextKind!=="verbs"){
+        ctx("contextTopic").innerHTML=contextOption("","Choose "+(contextKind==="patterns"?"a pattern":"an expression"))+
+          contextCatalog.map(x=>contextOption(x.id,x.label+(x.count===undefined?"":" ("+x.count+")"))).join("");
+        ctx("contextTopic").value=contextTopic;
+      }else ctx("contextTopic").innerHTML="";
       if(contextKind==="verbs"){
-        ctx("contextSuggestions").innerHTML=contextVerbNames.map(v=>contextOption(v,v)).join("");
+        // One searchable control: put ambiguous choices and verbs found in lessons first.
+        const suggestions=contextUnique([...(contextAmbiguous?.candidates||[]),...contextCatalog.map(x=>x.id),...contextVerbNames]);
+        ctx("contextSuggestions").innerHTML=suggestions.map(v=>contextOption(v,v)).join("");
         ctx("contextSearch").placeholder="e.g. hablar, hablo, hablaron";
       }else if(contextKind==="expressions"){
         ctx("contextSuggestions").innerHTML=contextCatalog.map(x=>contextOption(x.id,x.label)).join("");
@@ -3871,7 +3878,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextSetKind(kind){
       if(!["verbs","patterns","expressions"].includes(kind)||(!contextEs()&&kind!=="expressions"))return;
-      contextKind=kind;contextTopic="";contextForm="";contextView="compare";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextKind=kind;contextTopic="";contextForm="";contextView="compare";contextAmbiguous=null;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       ctx("contextSearch").value="";ctx("contextMessage").textContent="";
       renderContextReview();
     }
@@ -3879,28 +3886,27 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(!contextReady())return;
       const normalized=contextWords(term).map(x=>x.word).join(" ");
       if(!normalized)return;
-      const corpus=getContextCorpus();
+      const previousAmbiguous=contextAmbiguous;contextAmbiguous=null;
+      let searchValue=normalized;
       if(fromReader&&contextEs()&&contextPatternCatalog.some(p=>p.phrases.includes(normalized))){
         contextKind="patterns";contextPickTopic(contextPatternCatalog.find(p=>p.phrases.includes(normalized)).id);
       }else if((contextKind==="verbs"||fromReader)&&contextEs()){
         const reverse=contextVerbIndex(),candidates=contextVerbSet.has(normalized)?[normalized]:contextUnique((reverse.get(normalized)||[]).map(v=>v.verb));
         if(candidates.length){
-          contextKind="verbs";const matched=candidates[0];contextPickTopic(matched,normalized===matched&&!fromReader?"":normalized);
-          ctx("contextMessage").textContent=candidates.length>1?"This spelling can belong to "+candidates.join(", ")+". Select the verb you intended.":"";
-          // Keep all possible verbs available even if only a shared form was found.
-          contextCatalog=candidates.map(id=>({id,label:id}));
+          contextKind="verbs";const matched=candidates[0];
+          const hint=!fromReader&&previousAmbiguous?.candidates.includes(matched)&&normalized===matched?previousAmbiguous.form:normalized===matched&&!fromReader?"":normalized;
+          contextPickTopic(matched,hint);searchValue=matched;
+          if(candidates.length>1){
+            contextAmbiguous={form:normalized,candidates};
+            ctx("contextMessage").textContent="“"+normalized+"” can belong to "+candidates.join(" or ")+". Choose the intended verb in the same field.";
+          }else ctx("contextMessage").textContent="";
         }else{
           contextKind="expressions";contextPickTopic(normalized);
           ctx("contextMessage").textContent="No supported verb family found for this spelling. Showing exact matches instead.";
         }
       }else {contextKind="expressions";contextPickTopic(normalized);}
-      ctx("contextSearch").value=normalized;contextView="compare";
+      ctx("contextSearch").value=searchValue;contextView="compare";
       renderContextReview();
-      if(contextKind==="verbs"){
-        const candidates=contextVerbSet.has(normalized)?[normalized]:contextUnique((contextVerbIndex().get(normalized)||[]).map(x=>x.verb));
-        const extras=candidates.filter(id=>!contextCatalog.some(x=>x.id===id));
-        if(extras.length){ctx("contextTopic").innerHTML+=extras.map(id=>contextOption(id,id)).join("");ctx("contextTopic").value=contextTopic;}
-      }
     }
     function contextSelectExamples(corpus){
       if(contextKind==="verbs"){
@@ -3944,13 +3950,20 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       return {label:contextTopic||"Common expressions",matches:contextDistinct(contextFind(corpus,contextTopic)),contrast:[]};
     }
     function contextClip(match){
-      // A long, punctuation-free source line is displayed as a verbatim excerpt.
-      const p=match.p,focus=match.focus||match,start=Math.max(0,Math.min(match.start,focus.start)-200),end=Math.min(p.text.length,Math.max(match.end,focus.end)+230);
-      let a=start,b=end;
-      if(a>0){const cut=p.text.indexOf(" ",a);if(cut>=a&&cut<match.start)a=cut+1;}
-      if(b<p.text.length){const cut=p.text.lastIndexOf(" ",b);if(cut>Math.max(match.end,focus.end))b=cut;}
+      // Keep a verbatim eight-word window around the match. A longer expression or
+      // a distant pattern trigger and verb may need extra words to preserve both.
+      const {p}=match,tokens=p.tokens,focus=match.focus;
+      const focusIndex=focus?tokens.findIndex(t=>t.offset<=focus.start&&t.end>=focus.end):-1;
+      const first=focusIndex<0?match.first:Math.min(match.first,focusIndex);
+      const last=focusIndex<0?match.last:Math.max(match.last,focusIndex);
+      const budget=Math.max(8,last-first+1),spare=budget-(last-first+1);
+      let from=Math.max(0,first-Math.floor(spare*0.4));
+      let to=Math.min(tokens.length-1,from+budget-1);
+      from=Math.max(0,to-budget+1);
+      const a=from===0?0:tokens[from].offset,b=to===tokens.length-1?p.text.length:tokens[to].end;
       return {a,b,prefix:a?"… ":"",suffix:b<p.text.length?" …":""};
     }
+    function contextExcerptText(match){const {a,b}=contextClip(match);return match.p.text.slice(a,b);}
     function contextMarkup(match,hide=false){
       const {p}=match,{a,b,prefix,suffix}=contextClip(match),target=match.focus||match;
       const spans=[{start:match.start,end:match.end,type:match.focus?"trigger":"focus"}];
@@ -4043,8 +4056,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }
       ctx("contextTypeNote").textContent=contextKind==="verbs"?"Possible verb forms matched by spelling. Accents matter; the same form can have more than one meaning or tense.":contextKind==="patterns"?"Find recurring phrases and nearby possible verb forms. Notice the contrast without a grammar lesson.":"Search for any phrase or explore recurring expressions found in your lessons.";
       ctx("contextSearchForm").classList.toggle("hidden",contextKind==="patterns");
+      ctx("contextTopicWrap").classList.toggle("hidden",contextKind==="verbs");
       ctx("contextVerbControls").classList.toggle("hidden",contextKind!=="verbs");
-      ctx("contextTopicLabel").textContent=contextKind==="verbs"?"Verb":contextKind==="patterns"?"Pattern":"Expression";
+      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Choose or search for a verb":"Find in your lessons";
+      ctx("contextTopicLabel").textContent=contextKind==="patterns"?"Pattern":"Expression";
       // Preserve the active review when a cloud snapshot changes only unrelated progress or vocabulary.
       const previous=contextSelection;
       updateContextCatalog(corpus);
@@ -4087,7 +4102,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(button.hasAttribute("data-context-translate")){
         const i=Number(button.dataset.contextTranslate),m=contextDisplayed[i],out=ctx("contextResults").querySelector('[data-context-translation-out="'+i+'"]'),version=contextRenderVersion,owner=currentUser?.uid||null;
         if(!m||!out)return;button.disabled=true;out.classList.remove("hidden");out.textContent="Translating…";
-        try{const result=await translateTerm(m.p.text);if(version===contextRenderVersion&&(currentUser?.uid||null)===owner)out.textContent=result.meaning||"Translation unavailable.";}
+        try{const result=await translateTerm(contextExcerptText(m));if(version===contextRenderVersion&&(currentUser?.uid||null)===owner)out.textContent=result.meaning||"Translation unavailable.";}
         catch(_){if(version===contextRenderVersion)out.textContent="Translation unavailable.";}
         finally{if(version===contextRenderVersion)button.disabled=false;}
       }
