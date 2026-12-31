@@ -1898,6 +1898,15 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 #tab-vocab #vocabList .vocab-table th{background:#e5edf6}
 #importWordsDialog .import-heading{margin-bottom:6px}
 #reviewLatestImportBtn{min-height:36px;font-size:.85rem}
+#importWordsDialog.import-complete{width:min(480px,calc(100% - 28px));padding:26px}
+#importWordsDialog.import-complete .import-heading{margin:0 0 8px}
+#importWordsDialog.import-complete #importWordsStatus{color:var(--muted);margin:4px 0 16px}
+#importReviewPrompt{margin:10px 0 0}
+#importReviewPrompt p{margin:0 0 8px}
+#importReviewPrompt .import-review-question{font-size:1.08rem;font-weight:650;line-height:1.45}
+#importReviewSessionNote{font-size:.88rem;color:var(--muted)}
+#importWordsDialog.import-complete .dialog-actions{margin-top:20px}
+@media(max-width:500px){#importWordsDialog.import-complete{padding:20px}#importWordsDialog.import-complete .dialog-actions button{flex:1 1 auto;min-height:44px}}
 @media(max-width:700px){
  #tab-vocab .vocab-heading{gap:6px;margin-bottom:8px}
  #tab-vocab .vocab-totals{gap:6px;margin-bottom:8px}
@@ -1962,7 +1971,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   <dialog id="lessonActionDialog" aria-labelledby="lessonActionTitle"><h2 id="lessonActionTitle"></h2><p id="lessonActionMessage"></p><label id="lessonRenameLabel" for="lessonRenameInput">Lesson title</label><input id="lessonRenameInput" type="text"><p id="lessonActionStatus" role="status"></p><div class="dialog-actions"><button type="button" id="lessonActionCancel">Cancel</button><button type="button" class="primary" id="lessonActionConfirm">Save</button></div></dialog>
   <dialog id="importWordsDialog" aria-labelledby="importWordsTitle">
     <div class="import-heading"><h2 id="importWordsTitle">Import words &amp; phrases</h2><button type="button" id="reviewLatestImportBtn" class="hidden">Review latest import</button></div>
-    <p class="muted" id="importWordsHelp"></p>
+    <div id="importWordsFields"><p class="muted" id="importWordsHelp"></p>
     <div id="importFileFields"><label for="importWordsFile">Choose a file</label><input type="file" id="importWordsFile" accept=".csv,.tsv,.xlsx,.docx,.pdf">
     <label for="importWordsPaste">Or paste two or three columns</label><textarea id="importWordsPaste" placeholder="hola,hello&#10;gracias,thank you"></textarea>
     <button type="button" id="previewWordsBtn">Preview import</button>
@@ -1975,8 +1984,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     </fieldset><label for="importWordsList">Add new words to</label><select id="importWordsList"><option value="learning">Don't Know</option><option value="known">Know</option></select>
     <div class="category-picker"><label for="importCategory">Categories for all imported words (optional)</label><input id="importCategory" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="importCategorySelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div><label><input type="checkbox" id="importWordsUpdate"> Update translations and add categories for existing words instead of skipping them</label>
     <div id="diegoFlashSuggestions" class="hidden"><button type="button" id="diegoSuggestBtn">Suggest missing translations</button><small class="muted">Only selected terms with missing translations are sent to the existing translation service if device translation is unavailable. Review suggestions before importing (up to 25 at a time).</small></div>
+    </div>
     <p id="importWordsStatus" role="status"></p><div id="importWordsPreview" class="import-preview hidden"></div>
-    <div class="dialog-actions"><button type="button" id="cancelImportWordsBtn">Cancel</button><button type="button" class="primary" id="saveImportWordsBtn" disabled>Import words</button></div>
+    <div id="importReviewPrompt" class="hidden"><p class="import-review-question" id="importReviewQuestion"></p><p id="importReviewSessionNote" class="muted hidden"></p></div>
+    <div class="dialog-actions"><button type="button" id="cancelImportWordsBtn">Cancel</button><button type="button" class="primary" id="saveImportWordsBtn" disabled>Import words</button><button type="button" class="primary hidden" id="practiceImportedWordsBtn" disabled>Practise now</button></div>
   </dialog>
   <dialog id="categoryDialog" aria-labelledby="categoryDialogTitle">
     <h2 id="categoryDialogTitle">Manage categories</h2>
@@ -4798,7 +4809,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       document.getElementById("vocabSort").disabled=busy;
       document.getElementById("vocabSearch").disabled=busy;
       const latest=latestImportKeys(),review=document.getElementById("reviewLatestImportBtn");
-      review.classList.toggle("hidden",!latest.length||!!diegoImportSource);
+      review.classList.toggle("hidden",!latest.length||!!diegoImportSource||!!importCompletion);
       review.disabled=busy||importSaving;
       review.textContent="Review latest import ("+latest.length+")";
       const notice = document.getElementById("vocabMoveNotice");
@@ -5074,7 +5085,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     catEl("flashCategory").onchange=()=>{persistFlashSettings();refreshFlashSetup();};
 
     const importEl=id=>document.getElementById(id);
-    let importRows=[],importVersion=0,importOwner=null,importSaving=false,diegoImportSource=null,diegoImportDraft=null,diegoSuggestionRun=null;
+    let importRows=[],importVersion=0,importOwner=null,importSaving=false,diegoImportSource=null,diegoImportDraft=null,diegoSuggestionRun=null,importCompletion=null;
     function parseDelimitedWords(text){
       text=String(text).replace(/^\uFEFF/,"");
       const first=text.split(/\r?\n/).find(l=>l.trim())||"";
@@ -5212,9 +5223,49 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       importEl("saveImportWordsBtn").textContent="Import "+count+" "+(count===1?"word":"words");
       return duplicates;
     }
+    function resetImportCompletion(){
+      importCompletion=null;
+      importEl("importWordsDialog").classList.remove("import-complete");
+      importEl("importWordsFields").classList.remove("hidden");
+      importEl("importReviewPrompt").classList.add("hidden");
+      importEl("practiceImportedWordsBtn").classList.add("hidden");
+      importEl("practiceImportedWordsBtn").disabled=true;
+      importEl("saveImportWordsBtn").classList.remove("hidden");
+    }
+    function importCompletionBuckets(completion){
+      const keys=new Set(completion?.keys||[]),all=vocabBuckets("all");
+      return {known:all.known.filter(([key])=>keys.has(key)),learning:all.learning.filter(([key])=>keys.has(key))};
+    }
+    function refreshImportReviewPrompt(){
+      const offer=importCompletion;
+      if(!offer||!importEl("importWordsDialog").open||offer.owner!==(currentUser?.uid||null))return;
+      const buckets=importCompletionBuckets(offer),count=buckets.known.length+buckets.learning.length;
+      const button=importEl("practiceImportedWordsBtn"),note=importEl("importReviewSessionNote");
+      offer.sessionAtPrompt=flashSession;
+      importEl("importReviewPrompt").classList.toggle("hidden",!count);
+      importEl("importReviewQuestion").textContent=count===1?"Would you like to practise this imported flashcard now?":"Would you like to practise the "+count+" imported flashcards now?";
+      note.classList.toggle("hidden",!flashSession||!count);
+      note.textContent="You have an unfinished practice session. Starting these cards will end that session; your completed answers are saved.";
+      button.classList.toggle("hidden",!count);
+      button.disabled=!count||vocabBusy()||importSaving;
+      button.textContent=flashSession?"End session & practise":"Practise now";
+      importEl("cancelImportWordsBtn").textContent=count?"Not now":"Close";
+    }
+    function showImportCompletion(offer){
+      importCompletion=offer;
+      importEl("importWordsTitle").textContent="Import complete";
+      importEl("importWordsDialog").classList.add("import-complete");
+      importEl("importWordsFields").classList.add("hidden");
+      importEl("reviewLatestImportBtn").classList.add("hidden");
+      importEl("saveImportWordsBtn").classList.add("hidden");
+      importEl("saveImportWordsBtn").disabled=true;
+      refreshImportReviewPrompt();
+      // Focus the non-destructive option; Enter never starts a session accidentally.
+      importEl("cancelImportWordsBtn").focus();
+    }
     function openWordsImport(){
       if(vocabBusy()||importEl("importWordsDialog").open)return false;
-      clearDiegoImport();importEl("importWordsTitle").textContent="Import words & phrases";
+      resetImportCompletion();clearDiegoImport();importEl("importWordsTitle").textContent="Import words & phrases";
       importVersion++;importOwner=currentUser?.uid||null;importRows=[];importEl("importWordsFile").value="";importEl("importWordsPaste").value="";importEl("importWordsList").value="learning";importEl("importWordsUpdate").checked=false;importEl("importReverseColumns").checked=false;importEl("importReverseLabel").textContent="My file has "+languages.nativeLabel+" first";setCategoryInput("importCategory","importCategorySelect",[]);
       importEl("importWordsHelp").textContent="Use two or three columns: "+languages.targetLabel+" first, "+languages.nativeLabel+" second, optional categories third (separate with semicolons). CSV, Excel (.xlsx), Word (.docx) tables and text-based PDFs. Review the preview before saving.";
       importEl("importWordsStatus").textContent="";importEl("cancelImportWordsBtn").textContent="Cancel";showImportPreview();updateVocabControls();importEl("importWordsDialog").showModal();return true;
@@ -5364,12 +5415,12 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     importEl("diegoFlashPreview").onclick=previewDiegoFlashcards;
     importEl("diegoSuggestBtn").onclick=suggestDiegoTranslations;
     for(const id of ["diegoFlashFrom","diegoFlashTo","diegoFlashTarget","diegoFlashNative"])importEl(id).onchange=()=>{resetDiegoPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
-    importEl("importWordsDialog").addEventListener("close",()=>{if(!importEl("importWordsDialog").open){clearDiegoImport();importRows=[];importEl("importWordsPreview").replaceChildren();importEl("diegoFlashSource").textContent="";}});
+    importEl("importWordsDialog").addEventListener("close",()=>{if(!importEl("importWordsDialog").open){resetImportCompletion();clearDiegoImport();importRows=[];importEl("importWordsPreview").replaceChildren();importEl("diegoFlashSource").textContent="";}});
     async function saveImportedWords(){
       if(diegoImportDraft!==null){refreshDiegoPreview();if(diegoSuggestionRun||importEl("saveImportWordsBtn").disabled)return;}
-      if(importSaving||vocabBusy()||!importRows.length||importOwner!==(currentUser?.uid||null))return;
+      if(importCompletion||importSaving||vocabBusy()||!importRows.length||importOwner!==(currentUser?.uid||null))return;
       const owner=importOwner,rows=importRows.map(row=>({...row,categories:mergeCategories(row.categories,catEl("importCategory").value)})),target=importEl("importWordsList").value==="known"?"known":"learning",update=importEl("importWordsUpdate").checked,stamp=Date.now();
-      importSaving=true;vocabManagementPending=true;let importError="";
+      importSaving=true;vocabManagementPending=true;let importError="",completion=null;const version=importVersion;
       const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","importReverseColumns","importCategory","importCategorySelect","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn","diegoFlashMapping","diegoSuggestBtn"];ids.forEach(id=>importEl(id).disabled=true);if(diegoImportDraft!==null)refreshDiegoPreview();
       try{
         let result,batchStamp=stamp;
@@ -5391,15 +5442,22 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
           const next={...state,vocab:result.vocab,vocabCategories:categoryNames(result.vocab),...(changed()?{lastImportAt:batchStamp}:{})};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
         }
         const message=result.added.length+" added · "+result.updated.length+" updated · "+result.skipped.length+" skipped.";
+        completion={owner,keys:[...new Set([...result.added,...result.updated])],sessionAtPrompt:null};
         if(diegoImportSource){diegoImportSource=null;diegoImportDraft=null;importEl("diegoFlashMapping").classList.add("hidden");importEl("diegoFlashSuggestions").classList.add("hidden");}
         importRows=[];importEl("cancelImportWordsBtn").textContent="Close";importEl("importWordsStatus").textContent=message;vocabNotice=message;vocabNoticeError=false;flashSummary=message;
         if(result.added.length)await updateProgress(owner,h=>result.added.reduce((history,k)=>addActivity(history,localDay(),"words",k),h));
         renderReader();renderDashboard();
       }catch(e){if((currentUser?.uid||null)===owner)importError=e?.message||"Import failed. Please try again.";}
-      finally{importSaving=false;vocabManagementPending=false;ids.forEach(id=>importEl(id).disabled=false);showImportPreview();if(importError&&(currentUser?.uid||null)===owner)importEl("importWordsStatus").textContent=importError;renderVocab();renderFlashcard();}
+      finally{
+        importSaving=false;vocabManagementPending=false;ids.forEach(id=>importEl(id).disabled=false);showImportPreview();
+        if(importError&&(currentUser?.uid||null)===owner)importEl("importWordsStatus").textContent=importError;
+        if(completion&&!importError&&version===importVersion&&owner===(currentUser?.uid||null)&&importEl("importWordsDialog").open)showImportCompletion(completion);
+        renderVocab();renderFlashcard();
+      }
     }
     importEl("importVocabBtn").onclick=openWordsImport;importEl("importFlashBtn").onclick=openWordsImport;
     importEl("previewWordsBtn").onclick=previewWordsImport;importEl("saveImportWordsBtn").onclick=saveImportedWords;
+    importEl("practiceImportedWordsBtn").onclick=practiceCompletedImport;
     importEl("importWordsUpdate").onchange=showImportPreview;catEl("importCategory").oninput=showImportPreview;const addImportCategory=catEl("importCategorySelect").onchange;catEl("importCategorySelect").onchange=()=>{addImportCategory();showImportPreview();};
     for(const id of ["importWordsPaste","importWordsFile","importReverseColumns"])importEl(id).onchange=()=>{importVersion++;importRows=[];showImportPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
     importEl("cancelImportWordsBtn").onclick=()=>{if(!importSaving){importVersion++;importEl("importWordsDialog").close();}};
@@ -5579,7 +5637,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     swapEl("swapMergeExisting").onchange=renderSwapPreview;
     swapEl("reviewLatestImportBtn").onclick=()=>{
-      if(vocabBusy()||importSaving||!latestImportKeys().length)return;
+      if(importCompletion||vocabBusy()||importSaving||!latestImportKeys().length)return;
       if(importRows.length||importEl("importWordsPaste").value.trim()||importEl("importWordsFile").files?.length){
         if(importRows.length||importEl("cancelImportWordsBtn").textContent!=="Close"){importEl("importWordsStatus").textContent="Finish or cancel this import before reviewing the last import.";return;}
       }
@@ -6238,7 +6296,7 @@ function vocabBuckets(filter="all") {
     function renderFlashcard(){
       const setup=document.getElementById("flashSetup"),panel=document.getElementById("flashSessionPanel"),results=document.getElementById("flashResultsPanel");
       if(!setup||!panel||!results)return;
-      refreshReaderLessonCycle();
+      refreshImportReviewPrompt();refreshReaderLessonCycle();
       if(flashSession){
         const session=flashSession,current=session.cards[session.index],before=session.cards.slice(0,session.index).filter(c=>state.vocab?.[c.key]).length;
         session.cards=session.cards.filter(c=>Object.hasOwn(state.vocab||{},c.key));
@@ -6329,16 +6387,35 @@ function vocabBuckets(filter="all") {
       const id=flashResults?.lessonId;
       if(id&&state.lessons.some(l=>l.id===id))navigate("reader","create",{lessonId:id,startAtBeginning:true});
     };
-    function startLatestImportPractice(){
-      if(flashSession||flashRatingPending||vocabBusy())return;
-      // Include every word in the last batch, across statuses and categories,
-      // without applying smart due dates, ratios or a normal session-size limit.
+    function planImportedPractice(buckets){
+      // All imported cards across statuses and categories; no due-date or size limit.
       const p={...readFlashSettings(),mode:"mixed",amount:"all",category:"all"};
-      const next=makeFlashSession(p,latestImportBuckets());
-      if(!next.cards.length){updateLastImportPracticeButton();return;}
+      return makeFlashSession(p,buckets);
+    }
+    function beginImportedPractice(next){
       document.getElementById("practiceCustomise").open=false;
       flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;
       renderFlashcard();speakFlashFace();document.getElementById("activeCard")?.focus();
+    }
+    function startLatestImportPractice(){
+      if(flashSession||flashRatingPending||vocabBusy())return;
+      const next=planImportedPractice(latestImportBuckets());
+      if(!next.cards.length){updateLastImportPracticeButton();return;}
+      beginImportedPractice(next);
+    }
+    function practiceCompletedImport(){
+      const offer=importCompletion;
+      if(!offer||vocabBusy()||importSaving||offer.owner!==(currentUser?.uid||null)||!importEl("importWordsDialog").open)return;
+      // If a different session appeared after the prompt, ask via the updated label
+      // rather than silently ending it.
+      if(flashSession&&flashSession!==offer.sessionAtPrompt){refreshImportReviewPrompt();return;}
+      const next=planImportedPractice(importCompletionBuckets(offer));
+      if(!next.cards.length){refreshImportReviewPrompt();return;}
+      if(!navigate("flashcards"))return;
+      // Only the explicitly labelled "End session & practise" action ends a session.
+      if(flashSession)finishFlashSession();
+      importVersion++;importEl("importWordsDialog").close();
+      beginImportedPractice(next);
     }
     document.getElementById("practiceLastImportBtn").onclick=startLatestImportPractice;
     document.getElementById("setupLastImportBtn").onclick=startLatestImportPractice;
@@ -6369,7 +6446,7 @@ function vocabBuckets(filter="all") {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
       if(accountChanged){if(authReady)pendingHistoryReader=null;pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
       if(accountChanged){ resetContextReview();cloudGreetingName="";greetingNameSession++;captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","greetingNameDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
-      currentUser = user; authReady = true; cloudReady = !user; if(accountChanged)loadReaderPrefs();
+      currentUser = user; authReady = true; cloudReady = !user; if(accountChanged){resetImportCompletion();loadReaderPrefs();}
       if(!user)restoreLastLesson();
       if (accountChanged) { setReaderFocus(false,false);readerPracticeReturn=null;lessonCoverageCache.clear();lessonCoverageSignature="";lessonAction=null;swapDraft=null;catEl("vocabCategoryFilter").value="all";activeVocabTab="all";vocabCategorySelection="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
       renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();startReadingClock();
