@@ -1444,7 +1444,7 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 .progress-metrics strong{font-size:1.6rem;line-height:1.05}.progress-metrics small{color:var(--muted)}
 .reading-chart{height:160px;display:flex;gap:5px;align-items:stretch;overflow:auto}
 .read-chart-col{flex:1 0 15px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px}
-.read-chart-track{width:75%;max-width:50px;height:125px;display:flex;align-items:flex-end;background:#f0f3f8;border-radius:5px;overflow:hidden}
+.read-chart-track{width:75%;max-width:50px;height:125px;display:flex;align-items:flex-end;background:transparent;border-bottom:1px solid var(--border);border-radius:0;overflow:hidden}
 .read-chart-track span{width:100%;background:#2563eb;border-radius:5px}.read-chart-col small{font-size:.62rem;white-space:nowrap;color:var(--muted)}
 .lesson-filters,.vocab-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
 .lesson-filters input,.vocab-filters input{flex:1;min-width:145px}
@@ -1970,6 +1970,41 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 #vocabRowMenu #vocabRowDelete{color:#a12624}
 @media(max-width:700px){#tab-vocab #vocabList .vocab-table{min-width:500px}#tab-vocab #vocabList .vocab-table th:nth-child(2){width:30%}#tab-vocab #vocabList .vocab-table th:nth-child(5){width:94px}#tab-vocab .vocab-heading .category-actions{justify-content:flex-start}}
 
+
+/* Final consistency pass: preserve the Ocean Blue theme and existing workflow. */
+.reading-timer{background:var(--neutral-soft);color:var(--muted)}.reading-timer.goal-met{background:var(--success-soft);color:#176648}
+.header-page-title{min-width:0;flex:1}
+.header-page-title h1{margin:0;font-size:clamp(1.55rem,2.6vw,2rem);line-height:1.2;font-weight:700;letter-spacing:-.035em;color:var(--text)}
+#homeReadingLink{cursor:pointer;border-radius:8px;outline-offset:6px}
+#homeReadingLink:hover .reading-link-arrow{transform:translate(2px,-2px)}
+.reading-link-arrow{display:inline-block;margin-left:5px;font-size:.9em;color:var(--accent);transition:transform .15s}
+#homeReadingLink:focus-visible{outline:2px solid var(--accent)}
+.lesson-dates{display:block;color:var(--muted);font-size:.72rem;line-height:1.4;margin:2px 0 4px}
+#libraryCreatePanel>h2,#libraryLessonsPanel>.library-panel-heading>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#libraryLessonsPanel>.library-panel-heading{justify-content:flex-end;padding-top:7px;padding-bottom:7px}
+.reader-meta-row{max-width:var(--reader-width,760px);margin:6px auto 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;border-bottom:1px solid var(--border);padding-bottom:10px}
+#tab-reader .reader-meta-row .reader-secondary,#tab-reader .reader-meta-row .reader-lesson-cycle{margin:0;max-width:none;gap:8px}
+.reader-meta-row .reader-secondary{flex:1 1 260px}
+.reader-meta-row .reader-lesson-cycle{flex:1 1 280px;justify-content:flex-end;border-bottom:0!important;padding-bottom:0!important}
+body.reader-focus-mode .reader-meta-row{display:none!important}
+#flashSessionPanel>.flash-session-header{padding-block:9px;margin-bottom:8px}
+#flashProgress{margin-bottom:0}
+#tab-vocab .vocab-total{cursor:pointer;transition:box-shadow .15s}
+#tab-vocab .vocab-total:hover{box-shadow:0 0 0 2px currentColor inset}
+#tab-vocab .vocab-total[aria-pressed="true"]{box-shadow:0 0 0 2px currentColor inset}
+#vocabRowMenu.anchored{inset:0 auto auto 0;margin:0;width:min(290px,calc(100vw - 16px));max-height:calc(100vh - 16px);padding:12px}
+#vocabRowMenu.anchored::backdrop{background:transparent}
+.context-tense-wrap{position:relative}.context-tense-wrap>label{padding-right:92px}.context-all-tenses{position:absolute;right:0;top:-4px;border:0;background:transparent;color:var(--accent);padding:3px 0;font-size:.76rem;min-height:24px;text-align:right}
+.context-all-tenses:hover{text-decoration:underline}
+@media(min-width:851px){
+ #tab-library>.library-header h1,#practiceWorkspace>.practice-heading h1,#tab-progress>.dash-heading h1,.diego-heading h1{display:none}
+ #tab-library>.library-header,#practiceWorkspace>.practice-heading{padding-top:14px;padding-bottom:14px}
+ .library-tabs,.practice-tabs{width:min(100%,460px)}
+ #manageHeading{align-items:flex-start}
+}
+@media(max-width:850px){.header-page-title{display:none}}
+@media(max-width:600px){.reader-meta-row .reader-lesson-cycle{justify-content:flex-start}.reader-meta-row{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -1996,6 +2031,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       <h1 id="homeHeadline">Welcome back</h1>
       <button type="button" id="editGreetingName" aria-label="Edit greeting name" title="Change your preferred name" aria-haspopup="dialog" aria-controls="greetingNameDialog" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8-7 8-8-8zM6 10l-3 3v5h5l3-3M3 21h12"/></svg></button>
     </div>
+    <div id="headerPageTitle" class="header-page-title hidden"><h1 id="headerPageTitleText"></h1></div>
     <div class="auth-bar">
       <span id="syncStatus"><span class="status-dot" id="syncDot"></span> <span id="syncText">Local Mode</span></span>
       <div class="account-actions">
@@ -2112,7 +2148,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   </dialog>
   <main>
     <section id="tab-home">
-      <div class="reading-hero"><div><h2>Reading today</h2><p><strong id="homeReadMinutes">0</strong><span id="homeReadTarget"> / 10 min</span></p><div class="reading-hero-track" role="progressbar" id="homeReadProgress" aria-label="Reading goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="homeReadFill"></span></div></div><div class="hero-streak"><span>Daily streak</span><strong id="dashStreak">—</strong><small>days in a row</small></div></div>
+      <div class="reading-hero"><div id="homeReadingLink" role="button" tabindex="0" aria-label="Reading today — open Reader" title="Open Reader"><h2>Reading today <span aria-hidden="true" class="reading-link-arrow">↗</span></h2><p><strong id="homeReadMinutes">0</strong><span id="homeReadTarget"> / 10 min</span></p><div class="reading-hero-track" role="progressbar" id="homeReadProgress" aria-label="Reading goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="homeReadFill"></span></div></div><div class="hero-streak"><span>Daily streak</span><strong id="dashStreak">—</strong><small>days in a row</small></div></div>
       <div class="dash-stats" aria-label="Learning overview">
         
         <button type="button" class="dash-stat" data-dash-vocab="known"><span>Know</span><strong id="dashKnown">—</strong></button>
@@ -2135,7 +2171,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     <section id="tab-progress" class="hidden">
       <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your learning activity and consistency</p></div><button type="button" data-go="home" class="dash-link">← Dashboard</button></div>
       <div class="dash-panel progress-overview"><div class="dash-panel-heading"><h2>Reading activity</h2><select id="progressPeriod" aria-label="Progress period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div class="progress-metrics"><div><small>Reading</small><strong id="progressReadTotal">0 min</strong></div><div><small>Flashcards</small><strong id="progressCardTotal">0</strong></div><div><small>New vocabulary</small><strong id="progressWordTotal">0</strong></div></div><div id="progressReadChart" class="reading-chart" role="region" aria-label="Daily reading minutes"></div></div><div class="dash-panel"><div class="dash-panel-heading"><h2>Activity history</h2><span id="progressDayCount" class="muted"></span></div><div id="progressDays" class="dash-history"></div><div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div></div>
-      <div class="dash-panel"><h2>Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Reading time is estimated from active Reader use. Earlier lesson completions remain in your activity history.</p></div>
+      <div class="dash-panel"><h2 id="progressTotalsHeading">Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Reading time is estimated from active Reader use. Earlier lesson completions remain in your activity history.</p></div>
     </section>
     <section id="tab-library" class="hidden">
       <div class="library-header">
@@ -2218,7 +2254,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
             <button type="button" id="readerFocusBtn" aria-pressed="false" title="Hide navigation for distraction-free reading"><span id="readerFocusLabel">Focus mode</span></button>
           </div>
         </div>
-        <div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><div class="reader-lesson-cycle hidden" id="readerLessonCycle"><button type="button" id="readerLessonPractice" class="primary">Practise lesson vocabulary</button><button type="button" id="readerBackToPractice" class="hidden">← Back to flashcards</button><span id="readerCoverage" class="reader-coverage"></span><small id="readerPracticeHint" class="muted hidden">Finish or end your other session in Vocabulary &amp; Practice first.</small></div><p id="readerNotice" class="hidden" role="status"></p>
+        <div class="reader-meta-row"><div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><div class="reader-lesson-cycle hidden" id="readerLessonCycle"><button type="button" id="readerLessonPractice" class="primary">Practise lesson vocabulary</button><button type="button" id="readerBackToPractice" class="hidden">← Back to flashcards</button><span id="readerCoverage" class="reader-coverage"></span><small id="readerPracticeHint" class="muted hidden">Finish or end your other session in Practice first.</small></div></div><p id="readerNotice" class="hidden" role="status"></p>
         <div id="readerContent" class="reader-text"></div>
         <form id="readerEditor" class="hidden">
           <label for="editLessonTitle">Lesson title</label>
@@ -2255,7 +2291,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
             <div id="contextCategoryWrap" class="context-choose hidden"><label for="contextCategory">Category</label><select id="contextCategory"><option value="">Choose a category</option></select></div>
             <div id="contextTopicWrap" class="context-choose context-topic hidden"><label for="contextTopic" id="contextTopicLabel">Expression</label><select id="contextTopic"><option value="">Choose an expression</option></select></div>
             <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
-            <div id="contextTenseWrap" class="context-choose context-tense-wrap hidden"><label for="contextTense">Tense or form</label><select id="contextTense"></select></div>
+            <div id="contextTenseWrap" class="context-choose context-tense-wrap hidden"><label for="contextTense">Tense or form</label><button type="button" id="contextAllTenses" class="context-all-tenses hidden" aria-pressed="false" aria-label="Show all tenses">Show all</button><select id="contextTense"></select></div>
             <button type="button" id="contextClear" class="context-clear" title="Clear examples" aria-label="Clear examples" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <p id="contextMessage" class="muted" role="status"></p>
@@ -2272,9 +2308,9 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         <div class="import-heading vocab-heading"><h2>Saved words &amp; phrases</h2><div class="category-actions">
           <button type="button" id="vocabAddBtn" class="primary"><span aria-hidden="true">+</span> Add flashcard</button>
           <button type="button" class="import-words-action" id="importVocabBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Import words</button>
-          <button type="button" class="vocab-icon-btn" id="vocabExport" title="Export CSV" aria-label="Export vocabulary as CSV"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+          <button type="button" class="vocab-icon-btn" id="vocabExport" title="Export CSV" aria-label="Export vocabulary as CSV"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg></button>
         </div></div>
-        <div class="vocab-totals" aria-label="Vocabulary totals"><div class="vocab-total known"><span>Know</span><strong id="vocabKnownTotal">0</strong></div><div class="vocab-total learning"><span>Don't Know</span><strong id="vocabLearningTotal">0</strong></div></div>
+        <div class="vocab-totals" aria-label="Vocabulary totals"><button type="button" id="vocabKnownFilter" class="vocab-total known" aria-pressed="false" title="Filter to Know"><span>Know</span><strong id="vocabKnownTotal">0</strong></button><button type="button" id="vocabLearningFilter" class="vocab-total learning" aria-pressed="false" title="Filter to Don’t Know"><span>Don't Know</span><strong id="vocabLearningTotal">0</strong></button></div>
         <div class="vocab-filters"><input type="search" id="vocabSearch" placeholder="Search words or translations" aria-label="Search vocabulary">
           <select id="vocabStatusFilter" aria-label="Vocabulary status"><option value="all">All words</option><option value="known">Know</option><option value="learning">Don't Know</option></select>
           <select id="vocabCategoryFilter" aria-label="Category"><option value="all">All categories</option><option value="none">Uncategorised</option><option value="manage">Manage categories…</option></select>
@@ -2593,7 +2629,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(!readerVisible()){el.textContent="";return;}
       const minutes=readingToday(), target=getGoals().read;
       el.textContent="Reading today: "+formatMinutes(minutes)+" / "+target+" min"+(minutes>=target?" ✓":"");
-      const active=readerActive();el.classList.toggle("paused",!active);if(readerVisible()&&!active&&!readerDraft)el.textContent+=" · Paused";
+      const active=readerActive();el.classList.toggle("goal-met",minutes>=target);el.classList.toggle("paused",!active);if(readerVisible()&&!active&&!readerDraft)el.textContent+=" · Paused";
     }
     function formatMinutes(minutes){return String(Math.floor(minutes));}
     function lastLessonKey(){return "lola_last_lesson:"+(currentUser?.uid||"local")+":"+progressProfile;}
@@ -2745,23 +2781,27 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }).join("");
       document.getElementById("dashWeekCount").textContent=ready?week.filter(d=>localDay(d)<=today&&hasActivity(localDay(d)===today?todayRecord:history[localDay(d)])).length+" active days":"";
       document.getElementById("dashStatus").textContent=progressError;
-      const days=Array.from({length:30},(_,i)=>dayOffset(now,i-29));
+      const period=Number(document.getElementById("progressPeriod").value)===30?30:7;
+      const days=Array.from({length:period},(_,i)=>dayOffset(now,i-period+1));
+      document.getElementById("progressTotalsHeading").textContent="Last "+period+" days";
       document.getElementById("progressDays").innerHTML=days.map(d=>{
         const k=localDay(d), record=k===today?todayRecord:history[k], c=dashboardDayClass(record), label=d.toLocaleDateString(languages.interface,{day:"numeric",month:"short"});
         return '<span class="dash-dot '+c+(k===today?' today':'')+'" title="'+esc(label+": "+completedGoals(record)+" of 3 goals")+'">'+esc(label)+'</span>';
       }).join("");
       document.getElementById("progressDayCount").textContent=days.filter(d=>hasActivity(localDay(d)===today?todayRecord:history[localDay(d)])).length+" active days";
       const totals={read:0,cards:0,words:0}, targets={read:0,cards:0,words:0};
-      days.slice(-7).forEach(d=>{const k=localDay(d), rec=k===today?todayRecord:history[k], c=activityCounts(rec), g=k===today?goals:dayGoals(rec);Object.keys(totals).forEach(key=>{totals[key]+=c[key];targets[key]+=g[key];});});
+      days.forEach(d=>{const k=localDay(d), rec=k===today?todayRecord:history[k], c=activityCounts(rec), g=k===today?goals:dayGoals(rec);Object.keys(totals).forEach(key=>{totals[key]+=c[key];targets[key]+=g[key];});});
       document.getElementById("progressTotals").innerHTML=dashboardGoalRows(totals,targets,false);
-      const period=Number(document.getElementById("progressPeriod").value)===30?30:7, series=days.slice(-period).map(d=>{const k=localDay(d);return {day:d,counts:activityCounts(k===today?todayRecord:history[k])};});
-      const max=Math.max(1,...series.map(x=>Number(formatMinutes(x.counts.read))));
+      const series=days.map(d=>{const k=localDay(d);return {day:d,counts:activityCounts(k===today?todayRecord:history[k])};});
+      const max=Math.max(1,...series.map(x=>x.counts.read));
       document.getElementById("progressReadTotal").textContent=formatMinutes(series.reduce((a,x)=>a+x.counts.read,0))+" min";
       document.getElementById("progressCardTotal").textContent=series.reduce((a,x)=>a+x.counts.cards,0);
       document.getElementById("progressWordTotal").textContent=series.reduce((a,x)=>a+x.counts.words,0);
-      document.getElementById("progressReadChart").innerHTML=series.map(x=>{const name=x.day.toLocaleDateString(languages.interface,{day:"numeric",month:"short"}), mins=formatMinutes(x.counts.read);return '<div class="read-chart-col" title="'+esc(name+": "+mins+" min")+'" aria-label="'+esc(name+": "+mins+" min")+'">'+(period===7?'<b>'+mins+' min</b>':'')+'<div class="read-chart-track"><span style="height:'+Math.max(0,Number(mins)/max*100)+'%"></span></div><small>'+esc(period===7?name:x.day.getDate())+'</small></div>';}).join("");
+      document.getElementById("progressReadChart").innerHTML=series.map(x=>{const name=x.day.toLocaleDateString(languages.interface,{day:"numeric",month:"short"}), mins=x.counts.read>0&&x.counts.read<1?"<1":formatMinutes(x.counts.read);return '<div class="read-chart-col" title="'+esc(name+": "+mins+" min")+'" aria-label="'+esc(name+": "+mins+" min")+'">'+(period===7?'<b>'+esc(mins)+' min</b>':'')+'<div class="read-chart-track"><span style="height:'+Math.max(0,x.counts.read/max*100)+'%"></span></div><small>'+esc(period===7?name:x.day.getDate())+'</small></div>';}).join("");
     }
     document.getElementById("progressPeriod").onchange=renderDashboard;
+    document.getElementById("homeReadingLink").onclick=()=>navigate("reader");
+    document.getElementById("homeReadingLink").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();navigate("reader");}};
     document.querySelectorAll("[data-dash-vocab]").forEach(btn=>btn.onclick=()=>{openManageFlashcards(btn.dataset.dashVocab);});
     let lessonSort = {key:"date", dir:-1};
     function lessonStamp(l) {
@@ -2783,9 +2823,9 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       const sortLabel=key=>lessonSort.key===key?(lessonSort.dir===1?" ▲":" ▼"):" ↕";
       const coverageFor=lessonCoverageForList(all,state.vocab||{});
       list.innerHTML='<div class="lesson-columns"><button type="button" data-sort="title">Title'+sortLabel("title")+'</button><button type="button" data-sort="date">Date Added'+sortLabel("date")+'</button></div>'+sorted.map(l=>{
-        const pos=getLessonPosition(l.id),meta=lessonDetails(l)+" · "+lessonPositionLabel(l)+" · Added "+lessonDate(lessonStamp(l))+(pos?.openedAt?" · Last read "+lessonDate(pos.openedAt):"");
+        const pos=getLessonPosition(l.id),meta="~"+Math.max(1,Math.ceil(lessonWordCount(l.text)/130))+" min read · "+lessonPositionLabel(l),dates="Added "+lessonDate(lessonStamp(l))+(pos?.openedAt?" · Last read "+lessonDate(pos.openedAt):"");
         const title=esc(l.title||"Untitled Lesson"),id=esc(l.id),favourite=l.favourite?"Remove favourite":"Add favourite";
-        return '<div class="lesson-item lola-lesson" data-id="'+id+'"><div class="lesson-info"><button type="button" class="lesson-title" data-open="'+id+'" title="Open lesson">'+title+'</button><span class="lesson-meta">'+esc(meta)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-actions">'+
+        return '<div class="lesson-item lola-lesson" data-id="'+id+'"><div class="lesson-info"><button type="button" class="lesson-title" data-open="'+id+'" title="Open lesson">'+title+'</button><span class="lesson-meta">'+esc(meta)+'</span><span class="lesson-dates">'+esc(dates)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-actions">'+
           '<button type="button" data-favourite="'+id+'" class="lesson-icon-action lesson-favourite" aria-label="'+favourite+': '+title+'" title="'+favourite+'" aria-pressed="'+!!l.favourite+'"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.26L12 17.35 6.38 20.3l1.07-6.26L2.9 9.6l6.3-.9z"/></svg></button>'+
           '<button type="button" data-edit="'+id+'" class="lesson-icon-action" aria-label="Rename lesson: '+title+'" title="Rename lesson" aria-haspopup="dialog" aria-controls="lessonActionDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M3 21l1-5L16 4a2.12 2.12 0 0 1 3 0l1 1a2.12 2.12 0 0 1 0 3L8 20z"/></svg></button>'+
           '<button type="button" data-del="'+id+'" class="lesson-icon-action lesson-delete-icon" aria-label="Delete lesson: '+title+'" title="Delete lesson" aria-haspopup="dialog" aria-controls="lessonActionDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>'+
@@ -3504,7 +3544,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       ["flashcards", document.getElementById("mobileNavPractice")],
       ["progress", document.getElementById("mobileNavProgress")]
     ];
-    mobileTabButtons.forEach(([tab,button])=>button.addEventListener("click",()=>navigate(tab)));
+    mobileTabButtons.forEach(([tab,button])=>button.addEventListener("click",()=>navigate(tab,tab==="library"?preferredLibraryView():"create")));
     const tabSections = {
       home: document.getElementById("tab-home"),
       progress: document.getElementById("tab-progress"),
@@ -3517,8 +3557,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     };
 
     const libraryViewButtons = Array.from(document.querySelectorAll("[data-library-view]"));
+    function preferredLibraryView(){try{return localStorage.getItem("lola_library_view")==="lessons"?"lessons":"create";}catch(_){return "create";}}
     function setLibraryView(view) {
       const create = view === "create";
+      try{localStorage.setItem("lola_library_view",create?"create":"lessons");}catch(_){}
       document.getElementById("libraryLessonsPanel").classList.toggle("hidden", create);
       document.getElementById("libraryCreatePanel").classList.toggle("hidden", !create);
       libraryViewButtons.forEach(button => {
@@ -3661,6 +3703,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
           if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
         });
         document.getElementById("headerGreeting").classList.toggle("hidden", tab !== "home");
+        document.getElementById("headerPageTitle").classList.toggle("hidden",tab==="home");
+        document.getElementById("headerPageTitleText").textContent=({library:"Lessons",reader:"Reader",flashcards:"Practice",context:"Practice",vocab:"Manage flashcards",progress:"My Progress",diego:"Diego’s Classes"})[tab]||"";
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
@@ -3971,6 +4015,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 
     // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
     const ctx=id=>document.getElementById(id);
+    let contextShowAllTenses=false;
     let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
     let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all",contextCleared=true;
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
@@ -3986,7 +4031,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       contextTranslationGeneration++;contextTranslationResults.clear();contextTranslationQueue.clear();
       contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
-      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";contextCleared=true;ctx("contextClear").disabled=true;ctx("contextSourceFilter").value="all";contextPredictScope="tense";contextExpressionPredictScope="category";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
+      contextTopic="";contextTense="present";contextForm="";contextShowAllTenses=false;contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";contextCleared=true;ctx("contextClear").disabled=true;ctx("contextSourceFilter").value="all";contextPredictScope="tense";contextExpressionPredictScope="category";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
       ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextCategory").innerHTML="";ctx("contextTense").innerHTML="";
       ctx("contextForms").innerHTML="";ctx("contextResults").innerHTML="";ctx("contextSummary").textContent="";
       ctx("contextMessage").textContent="";ctx("contextLibraryCount").textContent="";
@@ -4283,7 +4328,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextPickTopic(id,hint=""){
       if(id)contextCleared=false;
-      contextTopic=id;contextForm="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextTopic=id;contextForm="";contextShowAllTenses=false;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       if(contextKind==="verbs"&&contextVerbSet.has(id)){
         const corpus=getContextCorpus(),paradigm=contextConjugate(id);
         contextTense=contextTenseChoice(corpus,id,hint);
@@ -4292,7 +4337,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextSetKind(kind){
       if(!["verbs","patterns","expressions"].includes(kind)||(!contextEs()&&kind!=="expressions"))return;
-      contextKind=kind;contextCleared=true;contextTopic="";contextForm="";contextSelection=null;contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextKind=kind;contextCleared=true;contextTopic="";contextForm="";contextShowAllTenses=false;contextSelection=null;contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       ctx("contextSearch").value="";ctx("contextMessage").textContent="";
       renderContextReview();
     }
@@ -4328,23 +4373,35 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         const paradigm=contextConjugate(contextTopic);
         if(!paradigm){ctx("contextTense").innerHTML="";ctx("contextForms").innerHTML="";return {label:"Verb forms",matches:[],contrast:[]};}
         if(!paradigm[contextTense]?.length)contextTense=contextTenseChoice(corpus,contextTopic);
-        ctx("contextTense").innerHTML=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>{
-          const count=contextDistinct(paradigm[k].flatMap(f=>contextFind(corpus,f))).length;
-          return contextOption(k,label+" ("+count+")");
-        }).join("");ctx("contextTense").value=contextTense;
+        const tenses=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>({k,label,count:contextDistinct(paradigm[k].flatMap(f=>contextFind(corpus,f))).length}));
+        const hasExamples=tenses.some(t=>t.count>0),hasEmpty=tenses.some(t=>!t.count);
+        const toggle=ctx("contextAllTenses");
+        toggle.classList.toggle("hidden",!hasExamples||!hasEmpty);
+        toggle.setAttribute("aria-pressed",String(contextShowAllTenses));
+        toggle.textContent=contextShowAllTenses?"With examples":"Show all";
+        toggle.setAttribute("aria-label",contextShowAllTenses?"Show tenses with examples":"Show all tenses");
+        const available=tenses.filter(t=>contextShowAllTenses||!hasExamples||t.count||t.k===contextTense);
+        ctx("contextTense").innerHTML=available.map(t=>contextOption(t.k,t.label+" ("+t.count+")")).join("");
+        ctx("contextTense").value=contextTense;
         const forms=paradigm[contextTense]||[];
-        if(!forms.includes(contextForm))contextForm=forms.find(f=>contextFormCount(corpus,f)>0)||forms[0]||"";
-        ctx("contextForms").innerHTML=forms.map((form,i)=>{
-          const count=contextFormCount(corpus,form);return '<button type="button" class="context-form'+(form===contextForm?' active':'')+(count?'':' no-examples')+'" aria-label="'+esc(form)+' · '+count+' '+(count===1?'example':'examples')+'" aria-pressed="'+(form===contextForm)+'" data-context-form="'+i+'"><strong>'+esc(form)+'</strong><small aria-hidden="true">'+count+'</small></button>';
-        }).join("");
-        const matches=contextDistinct(contextFind(corpus,contextForm));
-        const contrasts=[];
-        const alternatives=[...forms.filter(f=>f!==contextForm),...Object.entries(paradigm).filter(([k])=>k!==contextTense).flatMap(([,fs])=>fs.filter(f=>f!==contextForm))];
-        for(const f of contextUnique(alternatives)){
+        if(!forms.includes(contextForm))contextForm="";
+        const groups=contextUnique(forms).map(form=>({label:form,matches:contextDistinct(contextFind(corpus,form))}));
+        // Interleave authentic passages across forms rather than filling the list with one form.
+        const interleaved=[];
+        for(let i=0;i<Math.max(0,...groups.map(g=>g.matches.length));i++)for(const g of groups)if(g.matches[i])interleaved.push(g.matches[i]);
+        const allMatches=contextDistinct(interleaved);
+        const formChip=(form,key,count,selected)=>'<button type="button" class="context-form'+(selected?' active':'')+(count?'':' no-examples')+'" aria-label="'+esc(form)+' · '+count+' '+(count===1?'example':'examples')+'" aria-pressed="'+selected+'" data-context-form="'+key+'"><strong>'+esc(form)+'</strong><small aria-hidden="true">'+count+'</small></button>';
+        ctx("contextForms").innerHTML=formChip("All forms","all",allMatches.length,!contextForm)+forms.map((form,i)=>formChip(form,i,contextFormCount(corpus,form),form===contextForm)).join("");
+        const matches=contextForm?contextDistinct(contextFind(corpus,contextForm)):allMatches;
+        const first=contextForm?{label:contextForm,matches}:groups.find(g=>g.matches.length);
+        const contrasts=first&&first.matches.length?[first]:[];
+        const alternatives=[...forms,...Object.entries(paradigm).filter(([k])=>k!==contextTense).flatMap(([,fs])=>fs)];
+        if(contrasts.length)for(const f of contextUnique(alternatives)){
+          if(f===first.label)continue;
           const other=contextDistinct(contextFind(corpus,f));
           if(other.length){contrasts.push({label:f,matches:other});break;}
         }
-        return {label:contextForm||contextTopic,matches,contrast:matches.length?[{label:contextForm,matches},...contrasts]:[]};
+        return {label:contextForm||contextTopic+" · "+(contextTenses.find(([k])=>k===contextTense)?.[1]||"All forms")+" · All forms",matches,contrast:contrasts};
       }
       if(contextKind==="patterns"){
         const pattern=contextPatternCatalog.find(p=>p.id===contextTopic);
@@ -4503,7 +4560,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(!contextReady())return;
       // Reset the current review only. The corpus, translations, lessons and
       // vocabulary are retained and the user can choose another topic.
-      contextCleared=true;contextTopic="";contextTense="present";contextForm="";contextView="compare";
+      contextCleared=true;contextTopic="";contextTense="present";contextForm="";contextShowAllTenses=false;contextView="compare";
       contextAmbiguous=null;contextExpressionSearch=false;contextPredictScope="tense";contextExpressionPredictScope="category";
       contextSelection=null;contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       contextDisplayed=[];contextTranslationQueue.clear();contextRenderVersion++;
@@ -4554,6 +4611,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }
       ctx("contextPredictScopeWrap").classList.toggle("hidden",contextView!=="predict"||(contextKind!=="verbs"&&!mixedExpressions.length));
       const compare=ctx("contextCompare"),predict=ctx("contextPredict"),contrast=ctx("contextContrast");
+      contrast.textContent=contextKind==="verbs"?"Compare forms":contextKind==="patterns"?"Compare patterns":"Compare expressions";
       const canContrast=selection?.contrast?.length>=2;
       compare.disabled=false;predict.disabled=!predictItems.length;contrast.disabled=!canContrast;
       if((!canContrast&&contextView==="contrast")||(!count&&contextView==="predict"))contextView="compare";
@@ -4586,9 +4644,9 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         }
         const index=contextReviewOrder[contextReviewPosition],m=items[index];
         ctx("contextReviewControls").classList.remove("hidden");
-        ctx("contextReviewPosition").textContent="Passage "+(contextReviewPosition+1)+" of "+count;
-        ctx("contextReveal").textContent=contextRevealed?"Hide word again":"Reveal original";
-        ctx("contextNext").textContent=contextReviewPosition===count-1?"Review again":"Next passage";
+        ctx("contextReviewPosition").textContent="Example "+(contextReviewPosition+1)+" of "+count;
+        ctx("contextReveal").textContent=contextRevealed?"Hide answer":"Reveal answer";
+        ctx("contextNext").textContent=contextReviewPosition===count-1?"Review again":"Next example";
         ctx("contextPrevious").disabled=contextReviewPosition===0;
         ctx("contextResults").innerHTML=contextRenderPassage(m,{hide:!contextRevealed,translation:contextRevealed});
       }
@@ -4652,10 +4710,11 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }
       ctx("contextMessage").textContent="";contextPickTopic(ctx("contextTopic").value);renderContextReview();
     };
+    ctx("contextAllTenses").onclick=()=>{contextShowAllTenses=!contextShowAllTenses;renderContextReview();};
     ctx("contextTense").onchange=()=>{contextTense=ctx("contextTense").value;contextForm="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();};
     ctx("contextForms").addEventListener("click",event=>{
       const button=event.target.closest("[data-context-form]");if(!button)return;
-      const form=contextConjugate(contextTopic)?.[contextTense]?.[Number(button.dataset.contextForm)];if(!form)return;
+      const form=button.dataset.contextForm==="all"?"":contextConjugate(contextTopic)?.[contextTense]?.[Number(button.dataset.contextForm)];if(form===undefined)return;
       contextForm=form;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();
     });
     for(const [view,id] of [["compare","contextCompare"],["predict","contextPredict"],["contrast","contextContrast"]])ctx(id).onclick=()=>{
@@ -4705,7 +4764,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       journeyGuide.close();
       navigate(btn.dataset.journeyGo);
     }));
-    tabButtons.forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.tab)));
+    tabButtons.forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.tab,btn.dataset.tab==="library"?preferredLibraryView():"create")));
     document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.go)));
 
 
@@ -4786,12 +4845,13 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       const sameLesson=!!flashSession&&flashSession.lessonId===id,otherSession=!!flashSession&&!sameLesson;
       container.classList.toggle("hidden",!id||!!readerDraft);
       back.classList.toggle("hidden",!returning);
-      button.classList.toggle("hidden",returning);
+      button.classList.toggle("hidden",returning||(!count&&!sameLesson));
       button.textContent=sameLesson?"Resume lesson practice":"Practise lesson vocabulary ("+count+")";
       button.title=sameLesson?"Continue the saved session for this lesson.":otherSession?"Finish or end your other session in Practice first.":count?"Practise only the saved vocabulary associated with this lesson.":"Save words or phrases in this lesson to practise them.";
       button.disabled=vocabBusy()||otherSession||(!count&&!sameLesson);
       const hint=document.getElementById("readerPracticeHint");
-      hint.classList.toggle("hidden",!otherSession||returning||!count);
+      hint.textContent=!count&&!sameLesson?"Save words or phrases as you read to practise this lesson’s vocabulary.":"Finish or end your other session in Practice first.";
+      hint.classList.toggle("hidden",returning||(!otherSession&&(count>0||sameLesson)));
       if(otherSession&&!returning&&count)button.setAttribute("aria-describedby","readerPracticeHint");else button.removeAttribute("aria-describedby");
     }
     function setReaderFocus(active,preserve=true){
@@ -5027,11 +5087,20 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       return true;
     }
     function vocabRowAvailable(key){return !vocabBusy()&&!vocabDialogPending&&vocabSelected.size<=1&&Object.hasOwn(state.vocab||{},key);}
-    function showVocabRowMenu(key){
+    function showVocabRowMenu(key,anchor=null){
       if(!vocabRowAvailable(key))return;
       vocabRowMenuKey=key;
       document.getElementById("vocabRowMenuTitle").textContent=state.vocab[key].term||key;
-      document.getElementById("vocabRowMenu").showModal();
+      const menu=document.getElementById("vocabRowMenu");
+      const anchored=!!anchor&&window.innerWidth>650;
+      menu.classList.toggle("anchored",anchored);
+      menu.style.left="";menu.style.top="";
+      menu.showModal();
+      if(anchored){
+        const a=anchor.getBoundingClientRect(),m=menu.getBoundingClientRect();
+        menu.style.left=Math.max(8,Math.min(window.innerWidth-m.width-8,a.right-m.width))+"px";
+        menu.style.top=Math.max(8,Math.min(window.innerHeight-m.height-8,a.bottom+6+m.height<=window.innerHeight?a.bottom+6:a.top-m.height-6))+"px";
+      }
     }
     function runVocabRowAction(action){
       const key=vocabRowMenuKey;
@@ -5074,6 +5143,9 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       list.querySelectorAll("[data-vocab-row-edit],[data-vocab-row-more]").forEach(button=>button.disabled=busy||count>1);
       if(busy||count>1)closeVocabRowMenu();
       document.getElementById("vocabStatusFilter").disabled=busy;
+      for(const [id,status] of [["vocabKnownFilter","known"],["vocabLearningFilter","learning"]]){
+        const filter=document.getElementById(id);filter.disabled=busy;filter.setAttribute("aria-pressed",String(activeVocabTab===status));
+      }
       document.getElementById("vocabCategoryFilter").disabled=busy;
       document.getElementById("vocabSort").disabled=busy;
       document.getElementById("vocabSearch").disabled=busy;
@@ -5126,7 +5198,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         updateVocabControls(items);
       });
       list.querySelectorAll("[data-vocab-row-edit]").forEach(button=>button.onclick=()=>{const key=button.dataset.vocabRowEdit;if(vocabRowAvailable(key))manageVocabEntry(key,false,true);});
-      list.querySelectorAll("[data-vocab-row-more]").forEach(button=>button.onclick=()=>showVocabRowMenu(button.dataset.vocabRowMore));
+      list.querySelectorAll("[data-vocab-row-more]").forEach(button=>button.onclick=()=>showVocabRowMenu(button.dataset.vocabRowMore,button));
       updateVocabControls(items);
     }
     // Capture only the fields a move changes. Undo restores the original list position
@@ -5348,6 +5420,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     document.getElementById("vocabSort").onchange=()=>{vocabSelected.clear();renderVocab();catEl("vocabList").scrollTop=0;};
     function vocabCsv(items){const cell=x=>'"'+String(x??"").replace(/^[=+@\-\t\r]/,m=>"'"+m).replace(/"/g,'""')+'"';return [[languages.targetLabel,languages.nativeLabel,"Status","Categories"],...items.map(([k,v])=>[v.term||k,v.meaning||"",vocabDestination(vocabBucket(v)),categoryList(v.categories).join("; ")])].map(row=>row.map(cell).join(",")).join("\r\n");}
     document.getElementById("vocabExport").onclick=()=>{const blob=new Blob(["\ufeff"+vocabCsv(visibleVocabItems())],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lola-vocabulary.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+    for(const [id,status] of [["vocabKnownFilter","known"],["vocabLearningFilter","learning"]])catEl(id).onclick=()=>{if(vocabBusy())return;catEl("vocabStatusFilter").value=activeVocabTab===status?"all":status;catEl("vocabStatusFilter").onchange();};
     catEl("vocabStatusFilter").onchange=()=>{activeVocabTab=catEl("vocabStatusFilter").value;vocabSelected.clear();renderVocab();catEl("vocabList").scrollTop=0;};
     catEl("vocabCategoryFilter").onchange=()=>{
       if(catEl("vocabCategoryFilter").value==="manage"){catEl("vocabCategoryFilter").value=vocabCategorySelection;openCategoryDialog(false);return;}
@@ -6245,7 +6318,7 @@ function vocabBuckets(filter="all") {
       updateLastImportPracticeButton();
       const summary=document.getElementById("flashSessionSummary");summary.textContent=flashSummary;summary.classList.toggle("hidden",!flashSummary);
       document.getElementById("flashResumePanel").classList.toggle("hidden",!flashSession||!flashPaused);
-      document.getElementById("flashResumeText").textContent=flashSession?"Continue where you left off.":"";
+      document.getElementById("flashResumeText").textContent=flashSession?"Card "+Math.min(flashSession.index+1,flashSession.cards.length)+" of "+flashSession.cards.length:"";
       document.getElementById("resumePracticeBtn").disabled=!ready||flashRatingPending||vocabManagementPending;
       document.getElementById("discardPracticeBtn").disabled=!ready||flashRatingPending||vocabManagementPending;
     }
