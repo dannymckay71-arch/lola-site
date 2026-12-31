@@ -1839,7 +1839,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 .context-passage-footer button{font-size:.79rem;text-align:left;min-height:36px;border:1px solid transparent;color:var(--accent-dark);background:transparent;padding:4px 6px}
 .context-passage-footer button:hover:not(:disabled){background:var(--warm-soft);border-color:var(--border)}
 .context-source{max-width:100%;overflow-wrap:anywhere}
-.context-translation{color:var(--muted);font-size:.9rem;margin:0;padding-top:10px;border-top:1px solid var(--border)}
+.context-translation{color:var(--muted);font-size:.95rem;line-height:1.5;margin:0;overflow-wrap:anywhere}
 .context-empty{text-align:center;padding:32px 12px;border:1px dashed var(--border);border-radius:12px;background:#fafcff}
 .context-empty strong{font-size:1.05rem}.context-empty p{color:var(--muted);margin:6px 0 15px}
 .context-contrast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -3919,10 +3919,15 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all";
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
     let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense";
+    // Translate only displayed, revealed excerpts. Share in-flight work and
+    // discard queued work when the user changes a filter or leaves the review.
+    const contextTranslationResults=new Map(),contextTranslationPending=new Set(),contextTranslationQueue=new Map();
+    let contextTranslationGeneration=0,contextTranslationActive=0;
     const contextVisible=()=>!ctx("tab-context").classList.contains("hidden");
     const contextEs=()=>languages.target.toLowerCase().split("-")[0]==="es";
     const contextReady=()=>authReady&&(!currentUser||cloudReady);
     function resetContextReview(){
+      contextTranslationGeneration++;contextTranslationResults.clear();contextTranslationQueue.clear();
       contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
       contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";ctx("contextSourceFilter").value="all";contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
@@ -4333,14 +4338,65 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       return html+esc(p.text.slice(pos,b))+esc(suffix);
     }
     let contextDisplayed=[];
+    function contextSavedTranslation(match,excerpt=contextExcerptText(match)){
+      const entry=match.p.source==="flashcard"?state.vocab?.[match.p.cardKey]:null;
+      return entry&&String(entry.term||match.p.cardKey).trim()===excerpt?String(entry.meaning||"").trim():"";
+    }
+    const contextTranslationKey=excerpt=>JSON.stringify([contextTranslationGeneration,currentUser?.uid||"local",languages.target,languages.native,excerpt]);
+    function contextTranslationText(match,enqueue=false){
+      const excerpt=contextExcerptText(match),saved=contextSavedTranslation(match,excerpt);
+      if(saved)return saved;
+      const key=contextTranslationKey(excerpt),cached=contextTranslationResults.get(key);
+      if(cached&&(!cached.retryAt||cached.retryAt>Date.now()))return cached.text;
+      if(enqueue&&!contextTranslationPending.has(key))contextTranslationQueue.set(key,{excerpt,generation:contextTranslationGeneration});
+      return "Translating…";
+    }
+    function contextTranslationOutput(i){return ctx("contextResults").querySelector('[data-context-translation-out="'+i+'"]');}
+    function contextHasTranslationOutput(key){
+      return contextDisplayed.some((match,i)=>contextTranslationKey(contextExcerptText(match))===key&&contextTranslationOutput(i));
+    }
+    function contextPaintTranslation(key,result){
+      if(!contextVisible()||!contextReady())return;
+      contextDisplayed.forEach((match,i)=>{
+        if(contextTranslationKey(contextExcerptText(match))!==key)return;
+        const out=contextTranslationOutput(i);
+        if(out)out.textContent=contextSavedTranslation(match)||result.text;
+      });
+    }
+    async function contextRunTranslation(key,job){
+      let result;
+      try{
+        const value=await translationTimeout(translateTerm(job.excerpt),45000);
+        if(!value?.meaning?.trim())throw Error("Translation unavailable");
+        result={text:value.meaning.trim()};
+      }catch(_){result={text:"Translation unavailable.",retryAt:Date.now()+30000};}
+      try{
+        if(job.generation===contextTranslationGeneration&&key===contextTranslationKey(job.excerpt)){
+          if(contextTranslationResults.size>=500)contextTranslationResults.delete(contextTranslationResults.keys().next().value);
+          contextTranslationResults.set(key,result);
+          contextPaintTranslation(key,result);
+        }
+      }finally{
+        contextTranslationPending.delete(key);contextTranslationActive--;contextPumpTranslations();
+      }
+    }
+    function contextPumpTranslations(){
+      if(!contextVisible()||!contextReady()){contextTranslationQueue.clear();return;}
+      while(contextTranslationActive<2&&contextTranslationQueue.size){
+        const [key,job]=contextTranslationQueue.entries().next().value;
+        contextTranslationQueue.delete(key);
+        if(contextTranslationPending.has(key)||job.generation!==contextTranslationGeneration||key!==contextTranslationKey(job.excerpt)||!contextHasTranslationOutput(key))continue;
+        contextTranslationPending.add(key);contextTranslationActive++;
+        void contextRunTranslation(key,job);
+      }
+    }
     function contextRenderPassage(match,{hide=false,translation=false,heading=""}={}){
       const idx=contextDisplayed.push(match)-1,isCard=match.p.source==="flashcard";
       const sourceLabel=isCard?"Flashcard"+(match.p.tokens.length===1?" · Single word":""):"Lesson · "+match.p.title;
       return '<article class="context-passage">'+(heading?'<h4>'+esc(heading)+'</h4>':'')+
         '<p lang="'+esc(languages.target)+'" class="context-passage-text">'+contextMarkup(match,hide)+'</p>'+
-        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(sourceLabel)+'</button>':'<span class="muted">'+esc(sourceLabel)+'</span>')+
-        (!hide&&translation?'<button type="button" class="context-translate" data-context-translate="'+idx+'">Translate</button>':'')+'</div>'+
-        (!hide&&translation?'<p class="context-translation hidden" data-context-translation-out="'+idx+'" role="status"></p>':'')+'</article>';
+        (!hide&&translation?'<p lang="'+esc(languages.native)+'" class="context-translation" data-context-translation-out="'+idx+'" role="status">'+esc(contextTranslationText(match,true))+'</p>':'')+
+        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(sourceLabel)+'</button>':'<span class="muted">'+esc(sourceLabel)+'</span>')+'</div></article>';
     }
     const contextPredictableCache=new WeakMap();
     function contextWithPredictableContent(matches){
@@ -4372,7 +4428,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       const selection=contextSelection,compareItems=selection?.matches||[],predictItems=contextPredictMatches();
       if(contextView==="predict"&&!predictItems.length)contextView="compare";
       const items=contextView==="predict"?predictItems:compareItems;
-      contextRenderVersion++;contextDisplayed=[];
+      contextRenderVersion++;contextDisplayed=[];contextTranslationQueue.clear();
       const count=items.length;
       const label=contextKind==="verbs"&&contextView==="predict"?contextTopic+" · "+(contextPredictScope==="all"?"All tenses":contextTenses.find(([k])=>k===contextTense)?.[1]||"Mixed forms"):selection?.label||"";
       ctx("contextSummary").textContent=label+" · "+count+" "+(count===1?"distinct passage":"distinct passages")+" in "+contextSourceDescription();
@@ -4410,6 +4466,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         ctx("contextPrevious").disabled=contextReviewPosition===0;
         ctx("contextResults").innerHTML=contextRenderPassage(m,{hide:!contextRevealed,translation:contextRevealed});
       }
+      contextPumpTranslations();
     }
     function renderContextReview(){
       if(!contextVisible())return;
@@ -4501,19 +4558,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         if(!lesson||String(lesson.text).slice(m.p.start,m.p.start+m.p.text.length)!==m.p.text){renderContextReview();return;}
         navigate("reader","create",{lessonId:lesson.id,readerSource:{offset:m.p.start+m.start}});return;
       }
-      if(button.hasAttribute("data-context-translate")){
-        const i=Number(button.dataset.contextTranslate),m=contextDisplayed[i],out=ctx("contextResults").querySelector('[data-context-translation-out="'+i+'"]'),version=contextRenderVersion,owner=currentUser?.uid||null;
-        if(!m||!out)return;button.disabled=true;out.classList.remove("hidden");out.textContent="Translating…";
-        try{
-          const excerpt=contextExcerptText(m),entry=m.p.source==="flashcard"?state.vocab?.[m.p.cardKey]:null;
-          // Use the user's saved translation when the displayed text is the complete card.
-          const saved=entry&&String(entry.term||m.p.cardKey).trim()===excerpt?String(entry.meaning||"").trim():"";
-          const result=saved?{meaning:saved}:await translateTerm(excerpt);
-          if(version===contextRenderVersion&&(currentUser?.uid||null)===owner)out.textContent=result.meaning||"Translation unavailable.";
-        }
-        catch(_){if(version===contextRenderVersion)out.textContent="Translation unavailable.";}
-        finally{if(version===contextRenderVersion)button.disabled=false;}
-      }
+
     });
     ctx("popInContext").onclick=()=>{
       if(!readerWordDraft||readerWordEditing||readerWordSaving||!contextReady())return;
