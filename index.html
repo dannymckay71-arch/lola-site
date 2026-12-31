@@ -1519,8 +1519,8 @@ h1,h2{letter-spacing:-.025em;color:var(--text)}
 #flashSetup{padding:26px;max-width:860px}
 #flashSetup .flash-setup-heading{margin:0 0 20px;align-items:center}
 #flashSetup .flash-setup-heading h2{font-size:1.32rem;margin:0}
-#flashSetup #importFlashBtn{display:flex;align-items:center;gap:8px;background:#fff;color:var(--muted);font-weight:600}
-#flashSetup #importFlashBtn svg{width:17px;height:17px}
+#practiceWorkspace .import-words-action{display:flex;align-items:center;gap:8px;background:#fff;color:var(--muted);font-weight:600}
+#practiceWorkspace .import-words-action svg{width:17px;height:17px}
 .practice-ready{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:start;gap:16px;padding:23px;border:1px solid #dce3ed;border-radius:14px;background:#f1f6ff}
 .practice-ready-icon{width:60px;height:60px;display:grid;place-items:center;background:#e5eefc;border-radius:13px;color:#202c40}
 .practice-ready-icon svg{width:44px;height:44px}
@@ -1748,8 +1748,8 @@ body.reader-focus-mode #wordPopover{left:50%}
 #readerLessonCycle.hidden{display:none!important}
 #readerLessonCycle button:not(.primary){background:transparent}
 #flashSetup .practice-ready{background:#f4f7fc;border-color:var(--border)}
-#flashSetup #setupLastImportBtn,#flashSetup #importFlashBtn,.flash-result-actions button:not(.primary){background:var(--surface);color:var(--text);border-color:var(--border)}
-#flashSetup #setupLastImportBtn:hover:not(:disabled),#flashSetup #importFlashBtn:hover:not(:disabled),.flash-result-actions button:not(.primary):hover:not(:disabled){background:var(--warm-hover);border-color:#b6cbee}
+#flashSetup #setupLastImportBtn,#practiceWorkspace .import-words-action,.flash-result-actions button:not(.primary){background:var(--surface);color:var(--text);border-color:var(--border)}
+#flashSetup #setupLastImportBtn:hover:not(:disabled),#practiceWorkspace .import-words-action:hover:not(:disabled),.flash-result-actions button:not(.primary):hover:not(:disabled){background:var(--warm-hover);border-color:#b6cbee}
 .flash-card-face{border-color:var(--border);box-shadow:0 4px 16px #202c400a}
 .flash-new .flash-navigation button:hover:not(:disabled){background:var(--neutral-soft);color:var(--text)}
 #mobileBottomNav{display:none}
@@ -2216,7 +2216,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       <section id="tab-vocab" class="hidden" role="tabpanel" aria-labelledby="practiceVocabTab">
       <div class="card">
         <div class="import-heading vocab-heading"><h2>Saved words &amp; phrases</h2><div class="category-actions">
-          <button type="button" class="primary" id="importVocabBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Import words</button>
+          <button type="button" class="import-words-action" id="importVocabBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Import words</button>
           <button type="button" class="vocab-icon-btn" id="vocabExport" title="Export CSV" aria-label="Export vocabulary as CSV"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
         </div></div>
         <div class="vocab-totals" aria-label="Vocabulary totals"><div class="vocab-total known"><span>Know</span><strong id="vocabKnownTotal">0</strong></div><div class="vocab-total learning"><span>Don't Know</span><strong id="vocabLearningTotal">0</strong></div></div>
@@ -2243,7 +2243,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       <section id="tab-flashcards" class="hidden" role="tabpanel" aria-labelledby="practiceFlashTab">
       <div class="flash-workspace">
         <div id="flashSetup" class="card flash-setup flash-new">
-          <div class="flash-setup-heading"><h2>Your next session</h2><button type="button" id="importFlashBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Import words</button></div>
+          <div class="flash-setup-heading"><h2>Your next session</h2><button type="button" class="import-words-action" id="importFlashBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Import words</button></div>
           <p id="flashSessionSummary" class="flash-summary hidden" role="status"></p>
           <div id="flashResumePanel" class="flash-resume hidden"><div><strong>Resume your practice</strong><p id="flashResumeText" class="muted"></p></div><div><button type="button" id="resumePracticeBtn" class="primary">Resume</button><button type="button" id="discardPracticeBtn">End session</button></div></div>
           <div id="flashNewSession">
