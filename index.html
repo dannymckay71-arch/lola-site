@@ -1706,6 +1706,22 @@ body.reader-focus-mode #wordPopover{left:50%}
 .flash-context-actions button{min-height:34px;font-size:.82rem}
 @media(max-width:480px){.reader-lesson-cycle{gap:6px}.reader-lesson-cycle button{flex:1 1 100%}body.reader-focus-mode #readerTitle{font-size:.95rem}body.reader-focus-mode #readerFocusBtn{font-size:.78rem;padding:7px 8px}}
 
+/* Compact lesson-row actions; the title and Open button both use the existing Reader route. */
+#lessonsList .lola-lesson{cursor:default}
+#lessonsList .lesson-title{display:block;width:fit-content;max-width:100%;min-height:0;padding:0;margin:0;border:0;border-radius:4px;background:transparent;color:var(--text);font-size:1.04rem;font-weight:700;line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#lessonsList .lesson-title:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+#lessonsList .lesson-title:focus-visible,#lessonsList .lesson-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#lessonsList .lesson-actions{gap:4px;align-items:center;flex-shrink:0}
+#lessonsList .lesson-actions .lesson-icon-action{display:grid;place-items:center;flex:none;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted)}
+#lessonsList .lesson-actions .lesson-icon-action .ui-icon{width:19px;height:19px}
+#lessonsList .lesson-actions .lesson-icon-action:hover{background:var(--neutral-soft);color:var(--text)}
+#lessonsList .lesson-actions .lesson-favourite[aria-pressed=true]{color:#87590F;background:#fff2cb}
+#lessonsList .lesson-favourite[aria-pressed=true] .ui-icon{fill:#f1b944}
+#lessonsList .lesson-actions .lesson-delete-icon{color:#b91c1c}
+#lessonsList .lesson-actions .lesson-delete-icon:hover{background:#fef2f2;color:#991b1b}
+#lessonsList .lesson-actions .lesson-open{min-height:40px;padding:7px 14px;margin-left:4px;font-weight:600}
+@media(max-width:850px){#lessonsList .lesson-actions{width:100%;justify-content:flex-end}#lessonsList .lesson-actions .lesson-icon-action{width:44px;height:44px;min-height:44px;min-width:44px}#lessonsList .lesson-actions .lesson-open{min-height:44px}}
+
 /* Final layout polish — shared page edges, quieter reading and thumb-friendly practice. */
 :root{--lola-page-width:1160px;--lola-panel-gap:16px;--lola-panel-padding:clamp(16px,2.3vw,24px)}
 #tab-home,#tab-library,#tab-progress,#tab-reader,#practiceWorkspace{width:100%;max-width:var(--lola-page-width);margin-inline:0 auto}
@@ -2638,7 +2654,12 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       const coverageFor=lessonCoverageForList(all,state.vocab||{});
       list.innerHTML='<div class="lesson-columns"><button type="button" data-sort="title">Title'+sortLabel("title")+'</button><button type="button" data-sort="date">Date Added'+sortLabel("date")+'</button></div>'+sorted.map(l=>{
         const pos=getLessonPosition(l.id),meta=lessonDetails(l)+" · "+lessonPositionLabel(l)+" · Added "+lessonDate(lessonStamp(l))+(pos?.openedAt?" · Last read "+lessonDate(pos.openedAt):"");
-        return '<div class="lesson-item lola-lesson" data-id="'+esc(l.id)+'"><div class="lesson-info"><strong class="lesson-title">'+esc(l.title||"Untitled Lesson")+'</strong><span class="lesson-meta">'+esc(meta)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-actions"><button type="button" data-favourite="'+esc(l.id)+'" class="lesson-favourite" aria-label="'+(l.favourite?"Remove favourite":"Add favourite")+'" aria-pressed="'+!!l.favourite+'">'+(l.favourite?"★":"☆")+'</button><button type="button" class="primary" data-open="'+esc(l.id)+'">Open</button><button type="button" data-edit="'+esc(l.id)+'">Rename</button><button type="button" class="danger" data-del="'+esc(l.id)+'">Delete</button></div></div>';
+        const title=esc(l.title||"Untitled Lesson"),id=esc(l.id),favourite=l.favourite?"Remove favourite":"Add favourite";
+        return '<div class="lesson-item lola-lesson" data-id="'+id+'"><div class="lesson-info"><button type="button" class="lesson-title" data-open="'+id+'" title="Open lesson">'+title+'</button><span class="lesson-meta">'+esc(meta)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-actions">'+
+          '<button type="button" data-favourite="'+id+'" class="lesson-icon-action lesson-favourite" aria-label="'+favourite+': '+title+'" title="'+favourite+'" aria-pressed="'+!!l.favourite+'"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.26L12 17.35 6.38 20.3l1.07-6.26L2.9 9.6l6.3-.9z"/></svg></button>'+
+          '<button type="button" data-edit="'+id+'" class="lesson-icon-action" aria-label="Rename lesson: '+title+'" title="Rename lesson" aria-haspopup="dialog" aria-controls="lessonActionDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8-7 7-8-8zM6 10l-3 3v5h5l3-3M3 21h12"/></svg></button>'+
+          '<button type="button" data-del="'+id+'" class="lesson-icon-action lesson-delete-icon" aria-label="Delete lesson: '+title+'" title="Delete lesson" aria-haspopup="dialog" aria-controls="lessonActionDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>'+
+          '<button type="button" class="primary lesson-open" data-open="'+id+'" aria-label="Open lesson: '+title+'">Open</button></div></div>';
       }).join("");
       list.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{const key=b.dataset.sort;lessonSort={key,dir:lessonSort.key===key?-lessonSort.dir:1};renderLessons();list.querySelector('[data-sort="'+key+'"]')?.focus();});
       list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>navigate("reader","create",{lessonId:b.dataset.open}));
