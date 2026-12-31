@@ -1797,6 +1797,8 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
 .context-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .context-heading h2{margin:0 0 5px;font-size:1.35rem}
 .context-heading p{margin:0}
+.context-source-settings{display:grid;gap:6px;width:min(100%,300px)}
+.context-source-settings .context-count{font-weight:500;background:transparent;padding:0;white-space:normal}
 .context-count{color:var(--muted);font-size:.82rem;font-weight:600;padding:8px 12px;background:var(--neutral-soft);border-radius:8px;white-space:nowrap}
 .context-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .context-kinds button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 15px;min-height:76px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px}
@@ -2034,7 +2036,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       <h2 id="learningGuideTitle">The Lola method</h2>
       <button type="button" id="closeLearningGuide" aria-label="Close learning guide" autofocus>×</button>
     </div>
-    <div class="philosophy-intro"><h3>Read. Recognise. Remember.</h3><p>Lola is built around regular reading. Meeting the same words, phrases and grammar in meaningful contexts helps them become familiar over time. Flashcards reinforce vocabulary, and Context Review brings together real patterns from your lessons. Consistency matters more than finishing a lesson.</p></div>
+    <div class="philosophy-intro"><h3>Read. Recognise. Remember.</h3><p>Lola is built around regular reading. Meeting the same words, phrases and grammar in meaningful contexts helps them become familiar over time. Flashcards reinforce vocabulary, and Context Review brings together real patterns from your lessons and saved flashcards. Consistency matters more than finishing a lesson.</p></div>
     <ol class="journey-steps philosophy-flow" aria-label="The Lola learning cycle">
           <li><button type="button" data-journey-go="library"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span><strong>Read</strong><span>Choose a lesson or import something you want to read.</span></button></li>
           <li><button type="button" data-journey-go="reader"><span class="journey-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8-7 7-8-8zM6 10l-3 3v5h5l3-3M3 21h12"/></svg></span><strong>Recognise words and phrases</strong><span>Notice vocabulary and grammar in context.</span></button></li>
@@ -2193,7 +2195,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       </div>
       <section id="tab-context" class="hidden" role="tabpanel" aria-labelledby="practiceContextTab">
         <div class="card context-workspace">
-          <div class="context-heading"><div><h2>Context Review</h2><p class="muted">Recognise how your target language works in your own lessons.</p></div><span id="contextLibraryCount" class="context-count"></span></div>
+          <div class="context-heading"><div><h2>Context Review</h2><p class="muted">Recognise how your target language works in your own learning material.</p></div><div class="context-source-settings context-choose"><label for="contextSourceFilter">Source</label><select id="contextSourceFilter"><option value="all" selected>All sources</option><option value="lessons">My lessons</option><option value="flashcards">My flashcards</option></select><span id="contextLibraryCount" class="context-count"></span></div></div>
           <div class="context-kinds" role="group" aria-label="Choose what to recognise">
             <button type="button" id="contextVerbs" aria-pressed="true" class="active"><strong>Verb forms</strong><small>Different forms of a verb</small></button>
             <button type="button" id="contextPatterns" aria-pressed="false"><strong>Language patterns</strong><small>Similar sentence structures</small></button>
@@ -3836,25 +3838,33 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     ];
     const contextCommonExpressions=contextExpressionCategories.flatMap(c=>c.phrases);
     const contextExpressionGroup=new Map(contextExpressionCategories.flatMap(c=>c.phrases.map(phrase=>[phrase,c.id])));
-    // Build source passages with original offsets. No vocabulary examples or generated content.
-    function contextBuildCorpus(lessons){
-      const passages=[],index=new Map(),sourceLessons=[];
+    // Build source passages with original offsets. Flashcards contribute only the
+    // saved target-language side; neither translations nor generated examples enter the corpus.
+    const contextPassageKey=text=>contextNorm(text).trim().replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu,"").replace(/\s+/g," ");
+    function contextBuildCorpus(lessons,flashcards=[]){
+      const passages=[],index=new Map(),sourceLessons=[],sourceCards=new Set(),seen=new Set();
       let segmenter;try{segmenter=new Intl.Segmenter(languages.target,{granularity:"sentence"});}catch(_){}
-      for(const lesson of lessons||[]){
-        const text=String(lesson?.text??"");if(!lesson?.id||!text.trim()||(lesson.id==="welcome"&&text.startsWith("Hola, bienvenido a Lola. Haz clic")))continue;
-        sourceLessons.push(lesson.id);
+      // Prefer a real lesson when its passage also appears verbatim on a flashcard.
+      const sources=[...(lessons||[]).map(l=>({id:l?.id,title:l?.title,text:l?.text,source:"lesson"})),...flashcards.map(c=>({id:c.key,text:c.term,source:"flashcard"}))];
+      for(const source of sources){
+        const text=String(source.text??""),isCard=source.source==="flashcard";
+        if(!source.id||!text.trim()||(!isCard&&source.id==="welcome"&&text.startsWith("Hola, bienvenido a Lola. Haz clic")))continue;
+        if(isCard){if(!contextWords(text).length)continue;sourceCards.add(source.id);}else sourceLessons.push(source.id);
         for(const line of text.matchAll(/[^\r\n]+/g)){
           const units=segmenter?[...segmenter.segment(line[0])].map(s=>({text:s.segment,start:s.index})):[...line[0].matchAll(/[^.!?]+[.!?]*|[.!?]+/g)].map(m=>({text:m[0],start:m.index}));
           for(const unit of units){
             const leading=unit.text.length-unit.text.trimStart().length,raw=unit.text.trim();if(!raw)continue;
             const tokens=contextWords(raw);if(!tokens.length)continue;
-            const p={lessonId:lesson.id,title:lesson.title||"Untitled lesson",start:line.index+unit.start+leading,text:raw,tokens};
+            const canonical=contextPassageKey(raw);
+            if(isCard&&seen.has(canonical))continue;
+            seen.add(canonical);
+            const p={source:source.source,...(isCard?{cardKey:source.id,title:"Flashcard"}:{lessonId:source.id,title:source.title||"Untitled lesson"}),start:line.index+unit.start+leading,text:raw,tokens};
             const n=passages.length;passages.push(p);
             for(const word of new Set(tokens.map(t=>t.word))){if(!index.has(word))index.set(word,[]);index.get(word).push(n);}
           }
         }
       }
-      return {passages,index,lessonCount:sourceLessons.length,phraseCache:new Map()};
+      return {passages,index,lessonCount:sourceLessons.length,cardCount:sourceCards.size,phraseCache:new Map()};
     }
     function contextFind(corpus,phrase){
       const words=contextWords(phrase).map(t=>t.word),key=words.join(" ");
@@ -3873,7 +3883,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextDistinct(matches){
       const seen=new Set(),out=[];
-      for(const m of matches){const k=contextNorm(m.p.text).replace(/\s+/g," ");if(!seen.has(k)){seen.add(k);out.push(m);}}
+      for(const m of matches){const k=contextPassageKey(m.p.text);if(!seen.has(k)){seen.add(k);out.push(m);}}
       return out;
     }
     function contextNearbyVerb(match,focus){
@@ -3897,7 +3907,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         const previous=m.p.tokens[m.first-1]?.word;
         if(!phrase.startsWith("no ")&&previous==="no"&&/^(creo|creemos|cree|pienso|pensamos) que$/.test(phrase))continue;
         const focus=contextNearbyVerb(m,pattern.focus);
-        if(pattern.requireFocus&&!focus)continue;
+        if((pattern.requireFocus||(m.p.source==="flashcard"&&pattern.focus))&&!focus)continue;
         out.push({...m,focus});
       }
       return contextDistinct(out);
@@ -3906,7 +3916,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
     const ctx=id=>document.getElementById(id);
     let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
-    let contextExpressionCategory="",contextExpressionSearch=false;
+    let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all";
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
     let contextReviewItems=[],contextReviewOrder=[],contextReviewPosition=0,contextRevealed=false,contextRenderVersion=0,contextPredictScope="tense";
     const contextVisible=()=>!ctx("tab-context").classList.contains("hidden");
@@ -3915,19 +3925,22 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     function resetContextReview(){
       contextCorpus=null;contextCorpusSources=null;contextAccount=null;contextCatalog=[];contextSelection=null;
       contextReviewItems=[];contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderVersion++;
-      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
+      contextTopic="";contextTense="present";contextForm="";contextView="compare";contextAmbiguous=null;contextExpressionCategory="";contextExpressionSearch=false;contextSourceFilter="all";ctx("contextSourceFilter").value="all";contextPredictScope="tense";ctx("contextPredictScope").value="tense";contextKind=contextEs()?"verbs":"expressions";
       ctx("contextSearch").value="";ctx("contextTopic").innerHTML="";ctx("contextCategory").innerHTML="";ctx("contextTense").innerHTML="";
       ctx("contextForms").innerHTML="";ctx("contextResults").innerHTML="";ctx("contextSummary").textContent="";
       ctx("contextMessage").textContent="";ctx("contextLibraryCount").textContent="";
     }
     function getContextCorpus(){
-      const account=(currentUser?.uid||"local")+":"+languages.target,lessons=state.lessons||[];
-      const same=contextCorpus&&contextAccount===account&&contextCorpusSources?.length===lessons.length&&lessons.every((l,i)=>{
-        const former=contextCorpusSources[i];return former.id===l.id&&former.text===l.text&&former.title===l.title;
-      });
+      const account=(currentUser?.uid||"local")+":"+languages.target;
+      const lessons=contextSourceFilter==="flashcards"?[]:state.lessons||[];
+      const cards=contextSourceFilter==="lessons"?[]:Object.entries(state.vocab||{}).filter(([key,v])=>v&&String(v.term||key).trim()).map(([key,v])=>({key,term:String(v.term||key)}));
+      const formerLessons=contextCorpusSources?.lessons,formerCards=contextCorpusSources?.cards;
+      const same=contextCorpus&&contextAccount===account&&contextCorpusSources?.filter===contextSourceFilter&&formerLessons?.length===lessons.length&&formerCards?.length===cards.length&&lessons.every((l,i)=>{
+        const former=formerLessons[i];return former.id===l.id&&former.text===l.text&&former.title===l.title;
+      })&&cards.every((c,i)=>formerCards[i].key===c.key&&formerCards[i].term===c.term);
       if(!same){
-        contextCorpus=contextBuildCorpus(lessons);
-        contextCorpusSources=lessons.map(l=>({id:l.id,text:l.text,title:l.title}));
+        contextCorpus=contextBuildCorpus(lessons,cards);
+        contextCorpusSources={filter:contextSourceFilter,lessons:lessons.map(l=>({id:l.id,text:l.text,title:l.title})),cards};
         contextAccount=account;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       }
       return contextCorpus;
@@ -4137,7 +4150,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     function contextPhraseChoices(corpus){
       const recognised=contextRecognisedExpressions(corpus),phrases=new Map(recognised);
-      const saved=Object.values(state.vocab||{}).map(v=>contextWords(v?.term).map(t=>t.word).join(" ")).filter(s=>s.includes(" "));
+      const saved=Object.values(state.vocab||{}).map(v=>contextWords(v?.term).map(t=>t.word)).filter(words=>words.length>=2&&words.length<=8).map(words=>words.join(" "));
       for(const phrase of saved)if(!phrases.has(phrase))phrases.set(phrase,"other");
       for(const item of contextRecurringExpressions(corpus))if(!phrases.has(item.id))phrases.set(item.id,"recurring");
       return [...phrases].map(([id,category])=>({id,label:id,category,count:contextDistinct(contextFind(corpus,id)).length})).filter(x=>x.count).sort((a,b)=>a.label.localeCompare(b.label,languages.target));
@@ -4321,25 +4334,40 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     }
     let contextDisplayed=[];
     function contextRenderPassage(match,{hide=false,translation=false,heading=""}={}){
-      const idx=contextDisplayed.push(match)-1;
+      const idx=contextDisplayed.push(match)-1,isCard=match.p.source==="flashcard";
+      const sourceLabel=isCard?"Flashcard"+(match.p.tokens.length===1?" · Single word":""):"Lesson · "+match.p.title;
       return '<article class="context-passage">'+(heading?'<h4>'+esc(heading)+'</h4>':'')+
         '<p lang="'+esc(languages.target)+'" class="context-passage-text">'+contextMarkup(match,hide)+'</p>'+
-        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(match.p.title)+'</button>':'<span class="muted">'+esc(match.p.title)+'</span>')+
+        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(sourceLabel)+'</button>':'<span class="muted">'+esc(sourceLabel)+'</span>')+
         (!hide&&translation?'<button type="button" class="context-translate" data-context-translate="'+idx+'">Translate</button>':'')+'</div>'+
         (!hide&&translation?'<p class="context-translation hidden" data-context-translation-out="'+idx+'" role="status"></p>':'')+'</article>';
     }
+    const contextPredictableCache=new WeakMap();
+    function contextWithPredictableContent(matches){
+      if(!contextPredictableCache.has(matches)){
+        // A blank standing alone, or a card whose entire phrase is hidden,
+        // provides no contextual cue. Keep such entries in Compare/Contrast.
+        const eligible=matches.filter(m=>{
+          const target=m.focus||m,{a,b}=contextClip(m);
+          return m.p.tokens.some(t=>t.offset>=a&&t.end<=b&&(t.end<=target.start||t.offset>=target.end));
+        });
+        contextPredictableCache.set(matches,eligible.length===matches.length?matches:eligible);
+      }
+      return contextPredictableCache.get(matches);
+    }
     function contextPredictMatches(){
-      if(contextKind!=="verbs")return contextSelection?.matches||[];
+      if(contextKind!=="verbs")return contextWithPredictableContent(contextSelection?.matches||[]);
       const corpus=getContextCorpus(),paradigm=contextConjugate(contextTopic);
       if(!paradigm)return [];
       const key="predict:"+contextTopic+":"+(contextPredictScope==="all"?"all":contextTense);
       if(!corpus.reviewCache)corpus.reviewCache=new Map();
       if(!corpus.reviewCache.has(key)){
         const forms=contextUnique(contextPredictScope==="all"?Object.values(paradigm).flat():paradigm[contextTense]||[]).sort((a,b)=>b.length-a.length);
-        corpus.reviewCache.set(key,contextDistinct(forms.flatMap(f=>contextFind(corpus,f))));
+        corpus.reviewCache.set(key,contextWithPredictableContent(contextDistinct(forms.flatMap(f=>contextFind(corpus,f)))));
       }
       return corpus.reviewCache.get(key);
     }
+    const contextSourceDescription=()=>contextSourceFilter==="lessons"?"your lessons":contextSourceFilter==="flashcards"?"your flashcards":"your learning material";
     function contextRenderResults(){
       const selection=contextSelection,compareItems=selection?.matches||[],predictItems=contextPredictMatches();
       if(contextView==="predict"&&!predictItems.length)contextView="compare";
@@ -4347,7 +4375,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       contextRenderVersion++;contextDisplayed=[];
       const count=items.length;
       const label=contextKind==="verbs"&&contextView==="predict"?contextTopic+" · "+(contextPredictScope==="all"?"All tenses":contextTenses.find(([k])=>k===contextTense)?.[1]||"Mixed forms"):selection?.label||"";
-      ctx("contextSummary").textContent=label+" · "+count+" "+(count===1?"distinct passage":"distinct passages")+" in your lessons";
+      ctx("contextSummary").textContent=label+" · "+count+" "+(count===1?"distinct passage":"distinct passages")+" in "+contextSourceDescription();
       ctx("contextForms").classList.toggle("hidden",contextView==="predict");
       ctx("contextPredictScopeWrap").classList.toggle("hidden",contextView!=="predict"||contextKind!=="verbs");
       const compare=ctx("contextCompare"),predict=ctx("contextPredict"),contrast=ctx("contextContrast");
@@ -4359,12 +4387,13 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       }
       ctx("contextReviewControls").classList.add("hidden");
       if(!count){
-        ctx("contextResults").innerHTML='<div class="context-empty"><strong>No matching passages yet.</strong><p>Keep reading! New examples appear when you add or edit lessons.</p><button type="button" data-context-go-lessons>Go to Lessons</button></div>';
+        const cardsOnly=contextSourceFilter==="flashcards";
+        ctx("contextResults").innerHTML='<div class="context-empty"><strong>No matching passages yet.</strong><p>'+(cardsOnly?"Examples appear as you save or import matching flashcards.":"Keep reading! New examples appear when you add or edit lessons"+(contextSourceFilter==="all"?" or save matching flashcards.":"."))+'</p><button type="button" '+(cardsOnly?'data-context-go-vocab>Go to My vocabulary':'data-context-go-lessons>Go to Lessons')+'</button></div>';
         return;
       }
       if(contextView==="compare"){
         ctx("contextResults").innerHTML=items.slice(0,5).map(m=>contextRenderPassage(m,{translation:true})).join("")+
-          (count>5?'<p class="muted context-more">Showing 5 examples. Predict reviews more passages from your lessons.</p>':"");
+          (count>5?'<p class="muted context-more">Showing 5 examples. Predict reviews passages with surrounding context.</p>':"");
       }else if(contextView==="contrast"){
         ctx("contextResults").innerHTML='<div class="context-contrast-grid">'+selection.contrast.slice(0,2).map(g=>'<section class="context-contrast"><h3>'+esc(g.label)+'</h3>'+g.matches.slice(0,3).map(m=>contextRenderPassage(m,{translation:true})).join("")+'</section>').join("")+'</div>';
       }else{
@@ -4385,22 +4414,26 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     function renderContextReview(){
       if(!contextVisible())return;
       if(!contextReady()){
-        ctx("contextResults").innerHTML='<div class="context-empty">Waiting for your lessons to load…</div>';
+        ctx("contextResults").innerHTML='<div class="context-empty">Waiting for your learning material to load…</div>';
         ctx("contextLibraryCount").textContent="";ctx("contextSummary").textContent="";ctx("contextReviewControls").classList.add("hidden");return;
       }
       if(!contextEs())contextKind="expressions";
       const corpus=getContextCorpus();
-      ctx("contextLibraryCount").textContent=corpus.lessonCount+" "+(corpus.lessonCount===1?"lesson":"lessons")+" available";
+      const counts=[];
+      if(contextSourceFilter!=="flashcards")counts.push(corpus.lessonCount+" "+(corpus.lessonCount===1?"lesson":"lessons"));
+      if(contextSourceFilter!=="lessons")counts.push(corpus.cardCount+" "+(corpus.cardCount===1?"flashcard":"flashcards"));
+      ctx("contextSourceFilter").value=contextSourceFilter;
+      ctx("contextLibraryCount").textContent=counts.join(" · ")+" available";
       for(const [kind,id] of [["verbs","contextVerbs"],["patterns","contextPatterns"],["expressions","contextExpressions"]]){
         const button=ctx(id);button.disabled=!contextEs()&&kind!=="expressions";button.classList.toggle("active",contextKind===kind);button.setAttribute("aria-pressed",String(contextKind===kind));
       }
-      ctx("contextTypeNote").textContent=contextKind==="verbs"?"Possible verb forms matched by spelling. Accents matter; the same form can have more than one meaning or tense.":contextKind==="patterns"?"Find recurring phrases and nearby possible verb forms. Notice the contrast without a grammar lesson.":"Expressions are recognised in your lessons. Recurring combinations are suggestions, not verified idioms.";
+      ctx("contextTypeNote").textContent=contextKind==="verbs"?"Possible verb forms matched by spelling. Accents matter; the same form can have more than one meaning or tense.":contextKind==="patterns"?"Find recurring phrases and nearby possible verb forms. Notice the contrast without a grammar lesson.":"Expressions are recognised in the selected sources. Recurring combinations are suggestions, not verified idioms.";
       ctx("contextSearchForm").classList.toggle("hidden",contextKind==="patterns");
       ctx("contextTopicWrap").classList.toggle("hidden",contextKind==="verbs");
       ctx("contextCategoryWrap").classList.toggle("hidden",contextKind!=="expressions");
       ctx("contextFilter").classList.toggle("context-expression-filter",contextKind==="expressions");
       ctx("contextVerbControls").classList.toggle("hidden",contextKind!=="verbs");
-      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Choose or search for a verb":"Or search your lessons";
+      ctx("contextSearchLabel").textContent=contextKind==="verbs"?"Choose or search for a verb":"Or search the selected sources";
       ctx("contextTopicLabel").textContent=contextKind==="patterns"?"Pattern":"Expression";
       // Preserve the active review when a cloud snapshot changes only unrelated progress or vocabulary.
       const previous=contextSelection;
@@ -4410,6 +4443,12 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       contextSelection=stable?{...proposed,matches:previous.matches}:proposed;
       contextRenderResults();
     }
+    ctx("contextSourceFilter").onchange=()=>{
+      const source=ctx("contextSourceFilter").value;
+      if(!["all","lessons","flashcards"].includes(source)||source===contextSourceFilter)return;
+      contextSourceFilter=source;contextView="compare";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      ctx("contextMessage").textContent="";renderContextReview();
+    };
     ctx("contextVerbs").onclick=()=>contextSetKind("verbs");
     ctx("contextPatterns").onclick=()=>contextSetKind("patterns");
     ctx("contextExpressions").onclick=()=>contextSetKind("expressions");
@@ -4446,8 +4485,18 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     ctx("contextResults").addEventListener("click",async event=>{
       const button=event.target.closest("button");if(!button||!contextReady())return;
       if(button.hasAttribute("data-context-go-lessons")){navigate("library","create");return;}
+      if(button.hasAttribute("data-context-go-vocab")){navigate("vocab");return;}
       if(button.hasAttribute("data-context-source")){
         const m=contextDisplayed[Number(button.dataset.contextSource)];if(!m)return;
+        if(m.p.source==="flashcard"){
+          const entry=state.vocab?.[m.p.cardKey],term=entry?String(entry.term||m.p.cardKey):"";
+          if(!entry||term.slice(m.p.start,m.p.start+m.p.text.length)!==m.p.text){renderContextReview();return;}
+          if(navigate("vocab")){
+            activeVocabTab="all";ctx("vocabCategoryFilter").value="all";ctx("vocabSearch").value=term;
+            vocabSelected.clear();renderVocab();ctx("vocabList").scrollTop=0;
+          }
+          return;
+        }
         const lesson=state.lessons.find(l=>l.id===m.p.lessonId);
         if(!lesson||String(lesson.text).slice(m.p.start,m.p.start+m.p.text.length)!==m.p.text){renderContextReview();return;}
         navigate("reader","create",{lessonId:lesson.id,readerSource:{offset:m.p.start+m.start}});return;
@@ -4455,7 +4504,13 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(button.hasAttribute("data-context-translate")){
         const i=Number(button.dataset.contextTranslate),m=contextDisplayed[i],out=ctx("contextResults").querySelector('[data-context-translation-out="'+i+'"]'),version=contextRenderVersion,owner=currentUser?.uid||null;
         if(!m||!out)return;button.disabled=true;out.classList.remove("hidden");out.textContent="Translating…";
-        try{const result=await translateTerm(contextExcerptText(m));if(version===contextRenderVersion&&(currentUser?.uid||null)===owner)out.textContent=result.meaning||"Translation unavailable.";}
+        try{
+          const excerpt=contextExcerptText(m),entry=m.p.source==="flashcard"?state.vocab?.[m.p.cardKey]:null;
+          // Use the user's saved translation when the displayed text is the complete card.
+          const saved=entry&&String(entry.term||m.p.cardKey).trim()===excerpt?String(entry.meaning||"").trim():"";
+          const result=saved?{meaning:saved}:await translateTerm(excerpt);
+          if(version===contextRenderVersion&&(currentUser?.uid||null)===owner)out.textContent=result.meaning||"Translation unavailable.";
+        }
         catch(_){if(version===contextRenderVersion)out.textContent="Translation unavailable.";}
         finally{if(version===contextRenderVersion)button.disabled=false;}
       }
