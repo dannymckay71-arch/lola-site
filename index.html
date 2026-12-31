@@ -1972,7 +1972,7 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
   <dialog id="importWordsDialog" aria-labelledby="importWordsTitle">
     <div class="import-heading"><h2 id="importWordsTitle">Import words &amp; phrases</h2><button type="button" id="reviewLatestImportBtn" class="hidden">Review latest import</button></div>
     <div id="importWordsFields"><p class="muted" id="importWordsHelp"></p>
-    <div id="importFileFields"><label for="importWordsFile">Choose a file</label><input type="file" id="importWordsFile" accept=".csv,.tsv,.xlsx,.docx,.pdf">
+    <div id="importFileFields"><label for="importWordsFile">Choose a file</label><input type="file" id="importWordsFile">
     <label for="importWordsPaste">Or paste two or three columns</label><textarea id="importWordsPaste" placeholder="hola,hello&#10;gracias,thank you"></textarea>
     <button type="button" id="previewWordsBtn">Preview import</button>
     <label for="importReverseColumns"><input type="checkbox" id="importReverseColumns"> <span id="importReverseLabel">My file has English first</span></label></div>
@@ -5267,8 +5267,16 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
       if(vocabBusy()||importEl("importWordsDialog").open)return false;
       resetImportCompletion();clearDiegoImport();importEl("importWordsTitle").textContent="Import words & phrases";
       importVersion++;importOwner=currentUser?.uid||null;importRows=[];importEl("importWordsFile").value="";importEl("importWordsPaste").value="";importEl("importWordsList").value="learning";importEl("importWordsUpdate").checked=false;importEl("importReverseColumns").checked=false;importEl("importReverseLabel").textContent="My file has "+languages.nativeLabel+" first";setCategoryInput("importCategory","importCategorySelect",[]);
-      importEl("importWordsHelp").textContent="Use two or three columns: "+languages.targetLabel+" first, "+languages.nativeLabel+" second, optional categories third (separate with semicolons). CSV, Excel (.xlsx), Word (.docx) tables and text-based PDFs. Review the preview before saving.";
+      importEl("importWordsHelp").textContent="Use two or three columns: "+languages.targetLabel+" first, "+languages.nativeLabel+" second, optional categories third (separate with semicolons). CSV, TSV, Excel (.xlsx), Word (.docx) tables and text-based PDFs. Review the preview before saving.";
       importEl("importWordsStatus").textContent="";importEl("cancelImportWordsBtn").textContent="Cancel";showImportPreview();updateVocabControls();importEl("importWordsDialog").showModal();return true;
+    }
+    // Leave the native file picker unfiltered: some macOS/browser combinations
+    // incorrectly disable supported spreadsheets. Validate before reading instead.
+    function validateVocabularyImportFile(file){
+      const ext=String(file.name||"").match(/\.([^.]+)$/)?.[1].toLowerCase();
+      if(!["csv","tsv","xlsx","docx","pdf"].includes(ext))throw Error("Choose a CSV, TSV, Excel (.xlsx), Word (.docx) or PDF file.");
+      if(file.size>10e6)throw Error("Choose a file no larger than 10 MB.");
+      return ext;
     }
     async function previewWordsImport(){
       const version=++importVersion,dialog=importEl("importWordsDialog"),status=importEl("importWordsStatus"),paste=importEl("importWordsPaste").value.trim(),file=importEl("importWordsFile").files?.[0];
@@ -5277,12 +5285,10 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
         let raw;
         if(paste)raw=parseDelimitedWords(paste);
         else if(file){
-          if(file.size>10e6)throw Error("Choose a file smaller than 10 MB.");
-          const ext=file.name.split(".").pop().toLowerCase();
+          const ext=validateVocabularyImportFile(file);
           if(["csv","tsv"].includes(ext))raw=parseDelimitedWords(await file.text());
           else if(["xlsx","docx"].includes(ext))raw=await readOfficeWords(new Uint8Array(await file.arrayBuffer()),ext);
           else if(ext==="pdf")raw=await readPdfWords(new Uint8Array(await file.arrayBuffer()));
-          else throw Error("Choose a CSV, TSV, XLSX, DOCX or PDF file.");
         }else throw Error("Choose a file or paste two columns first.");
         if(version!==importVersion||!dialog.open||importOwner!==(currentUser?.uid||null))return;
         const result=prepareImportRows(importEl("importReverseColumns").checked?raw.map(r=>[r[1],r[0],...r.slice(2)]):raw);importRows=result.rows;const duplicates=showImportPreview();
@@ -5459,7 +5465,18 @@ body.reader-focus-mode #tab-reader .reader-toolbar{padding:10px 0}
     importEl("previewWordsBtn").onclick=previewWordsImport;importEl("saveImportWordsBtn").onclick=saveImportedWords;
     importEl("practiceImportedWordsBtn").onclick=practiceCompletedImport;
     importEl("importWordsUpdate").onchange=showImportPreview;catEl("importCategory").oninput=showImportPreview;const addImportCategory=catEl("importCategorySelect").onchange;catEl("importCategorySelect").onchange=()=>{addImportCategory();showImportPreview();};
-    for(const id of ["importWordsPaste","importWordsFile","importReverseColumns"])importEl(id).onchange=()=>{importVersion++;importRows=[];showImportPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
+    function invalidateWordsImportPreview(){
+      importVersion++;importRows=[];showImportPreview();
+      importEl("importWordsStatus").textContent="Preview the new selection before importing.";
+    }
+    for(const id of ["importWordsPaste","importReverseColumns"])importEl(id).onchange=invalidateWordsImportPreview;
+    importEl("importWordsFile").onchange=()=>{
+      invalidateWordsImportPreview();
+      const input=importEl("importWordsFile"),file=input.files?.[0];
+      if(!file)return;
+      try{validateVocabularyImportFile(file);}
+      catch(e){input.value="";importEl("importWordsStatus").textContent=e.message;}
+    };
     importEl("cancelImportWordsBtn").onclick=()=>{if(!importSaving){importVersion++;importEl("importWordsDialog").close();}};
     importEl("importWordsDialog").addEventListener("cancel",e=>{if(importSaving)e.preventDefault();else importVersion++;});
 
