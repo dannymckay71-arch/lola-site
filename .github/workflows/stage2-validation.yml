@@ -1,0 +1,34 @@
+name: Stage 2 validation
+on:
+  push:
+    branches: [stage2-hybrid-context]
+    paths:
+      - 'hybrid/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'review-demo.html'
+      - '.github/workflows/stage2-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stage 1 recognition baseline
+        run: |
+          for app in index.html review-demo.html; do
+            node tests/context-recognition.test.mjs "$app"
+            node tests/context-recognition.test.mjs "$app" tests/context-challenge.json
+            node tests/context-independent.test.mjs "$app"
+          done
+      - name: Hybrid validation
+        run: |
+          node tests/hybrid/validator.test.mjs
+          node tests/hybrid/unimorph-tags.test.mjs
+          node tests/hybrid/offline-adjudication.mjs
+          node tests/hybrid/analysis-cache.test.mjs
