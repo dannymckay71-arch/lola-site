@@ -2040,6 +2040,14 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
  .context-source-settings .context-source-label{display:inline}
 }
 
+/* First-use guidance: quiet, temporary and confined to the relevant pages. */
+.onboarding-panel{margin-bottom:16px}
+.onboarding-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-left:22px;margin:16px 0;color:var(--ink,#202c40)}
+.onboarding-steps li{padding:0 8px 0 2px}.onboarding-steps li::marker{color:#2563eb;font-weight:700}
+.onboarding-steps strong,.onboarding-steps span{display:block}.onboarding-steps span{font-size:.9rem;color:#64748b;line-height:1.45;margin-top:4px}
+body.reader-focus-mode #readerFirstUse{display:none!important}
+.first-use-hint{font-size:.92rem;color:#506178;line-height:1.5;margin:9px 0 14px}
+@media(max-width:700px){.onboarding-steps{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
 <body>
@@ -2183,6 +2191,11 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
   </dialog>
   <main>
     <section id="tab-home">
+      <section id="onboardingPanel" class="dash-panel onboarding-panel hidden" aria-labelledby="onboardingTitle">
+        <div class="dash-panel-heading"><h2 id="onboardingTitle">Get started with Lola</h2><button id="onboardingDismiss" class="dash-link" type="button" aria-label="Dismiss getting started">Dismiss</button></div>
+        <ol class="onboarding-steps"><li><strong>Add something to read</strong><span>Import an article, paste text or choose a file.</span></li><li><strong>Read and recognise</strong><span>Tap a word or select a phrase to see its meaning and save it.</span></li><li><strong>Practise and read again</strong><span>Review flashcards and notice patterns in your own reading.</span></li></ol>
+        <button id="onboardingNext" type="button" class="primary">Add your first reading</button>
+      </section>
       <div class="reading-hero"><div id="homeReadingLink" role="button" tabindex="0" aria-label="Reading today — open Reader" title="Open Reader"><h2>Reading today <span aria-hidden="true" class="reading-link-arrow">↗</span></h2><p><strong id="homeReadMinutes">0</strong><span id="homeReadTarget"> / 10 min</span></p><div class="reading-hero-track" role="progressbar" id="homeReadProgress" aria-label="Reading goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="homeReadFill"></span></div></div><div class="hero-streak"><span>Daily streak</span><strong id="dashStreak">—</strong><small>days in a row</small></div></div>
       <div class="dash-stats" aria-label="Learning overview">
         
@@ -2290,7 +2303,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           </div>
         </div>
         <div class="reader-meta-row"><div class="reader-secondary" id="readerSecondary"><button type="button" id="readerChooseLesson">← My lessons</button><span id="readerPosition" class="muted"></span><button type="button" id="markReadBtn">Mark as read</button></div><div class="reader-lesson-cycle hidden" id="readerLessonCycle"><button type="button" id="readerLessonPractice" class="primary">Practise lesson vocabulary</button><button type="button" id="readerBackToPractice" class="hidden">← Back to flashcards</button><span id="readerCoverage" class="reader-coverage"></span><small id="readerPracticeHint" class="muted hidden">Finish or end your other session in Practice first.</small></div></div><p id="readerNotice" class="hidden" role="status"></p>
-        <div id="readerContent" class="reader-text"></div>
+        <p id="readerFirstUse" class="first-use-hint hidden">Read naturally. Tap a word or select a phrase when you need help, then choose I know it or I don’t know it.</p><div id="readerContent" class="reader-text"></div>
         <form id="readerEditor" class="hidden">
           <label for="editLessonTitle">Lesson title</label>
           <input type="text" id="editLessonTitle" required>
@@ -2317,6 +2330,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       <section id="tab-context" class="hidden" role="tabpanel" aria-labelledby="practiceContextTab">
         <div class="card context-workspace">
           <div class="context-heading"><h2 id="contextLanguageHeading">Spanish in context</h2><div class="context-source-settings context-choose"><label class="context-source-label" for="contextSourceFilter">Source</label><select id="contextSourceFilter"><option value="all" selected>All sources</option><option value="lessons">My lessons</option><option value="flashcards">My flashcards</option></select><span id="contextLibraryCount" class="context-count"></span></div></div>
+          <p id="contextFirstUse" class="first-use-hint hidden">Choose a verb, sentence pattern or expression to see real examples from your saved reading and flashcards. Notice what is familiar, then return to reading.</p>
           <div class="context-kinds" role="group" aria-label="Choose what to recognise">
             <button type="button" id="contextVerbs" aria-pressed="true" class="active">Verbs</button>
             <button type="button" id="contextPatterns" aria-pressed="false">Sentence patterns</button>
@@ -2782,6 +2796,29 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       }catch(_){if(greetingNameDialog.open&&session===greetingNameSession)document.getElementById("greetingNameStatus").textContent="Could not save your name. Try again.";}
       finally{setGreetingNameSaving(false);}
     };
+    function onboardingKey(suffix){return "lola_onboarding_v1:"+(currentUser?.uid||"guest")+":"+progressProfile+":"+suffix;}
+    function onboardingGet(suffix){try{return localStorage.getItem(onboardingKey(suffix))==="1";}catch(_){return false;}}
+    function onboardingSet(suffix){try{localStorage.setItem(onboardingKey(suffix),"1");}catch(_){}}
+    function onboardingStage(lessons,vocab){
+      const own=(lessons||[]).filter(l=>l.id!=="welcome").length,words=Object.keys(vocab||{}).length;
+      if(!own&&!words)return "add";
+      if(own===1&&!words)return "read";
+      return "";
+    }
+    function renderOnboarding(ready){
+      if(ready&&Object.keys(state.vocab||{}).length&&(state.lessons||[]).some(l=>l.id!=="welcome"))onboardingSet("completed");
+      const stage=ready&&!onboardingGet("completed")?onboardingStage(state.lessons,state.vocab):"";
+      if(stage&&!onboardingGet("dismissed"))onboardingSet("started");
+      const panel=document.getElementById("onboardingPanel");
+      panel.classList.toggle("hidden",!stage||onboardingGet("dismissed"));
+      document.getElementById("onboardingNext").textContent=stage==="read"?"Open your reading":"Add your first reading";
+    }
+    document.getElementById("onboardingDismiss").onclick=()=>{onboardingSet("dismissed");renderOnboarding(authReady&&(!currentUser||cloudReady));};
+    document.getElementById("onboardingNext").onclick=()=>{
+      if(onboardingStage(state.lessons,state.vocab)==="read"){
+        const lesson=state.lessons.find(l=>l.id!=="welcome");if(lesson)navigate("reader","create",{lessonId:lesson.id});
+      }else navigate("library","create");
+    };
     function renderDashboard() {
       const ready=authReady&&(!currentUser||cloudReady), history=ready?getProgress():{}, now=new Date(), today=localDay(now);
       const goals=getGoals(history), counts=activityCounts(history[today]);
@@ -2789,6 +2826,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       const todayRecord={...(history[today]||{}),readSeconds:Math.round(counts.read*60),targets:goals};
       const completed=completedGoals(todayRecord,goals,false);
       const entries=Object.values(state.vocab||{}), known=entries.filter(v=>v?.status==="known").length;
+      renderOnboarding(ready);
       renderGreetingName();
       document.getElementById("homeReadMinutes").textContent=ready?formatMinutes(counts.read):"—";
       document.getElementById("homeReadTarget").textContent=" / "+goals.read+" min";
@@ -2939,10 +2977,12 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       document.getElementById("readAloudBtn").disabled = !lesson;
       document.getElementById("readerFocusBtn").disabled = !lesson;
       refreshReadingTimer();
+      document.getElementById("readerFirstUse").classList.toggle("hidden",!lesson||!authReady||(!!currentUser&&!cloudReady)||!!Object.keys(state.vocab||{}).length||!onboardingGet("started")||onboardingGet("dismissed"));
       if (!lesson) {
         renderedLessonId=null;setReaderFocus(false,false);document.getElementById("readerLessonCycle").classList.add("hidden");
         t.textContent = "Select a lesson";document.getElementById("readerLessonInfo").textContent="";document.getElementById("readerPosition").textContent="";document.getElementById("markReadBtn").disabled=true;
-        c.innerHTML = '<p class="muted">No lesson available.</p>';
+        c.innerHTML = '<p class="muted">Choose or add something to read in My Reading.</p><button type="button" class="primary" id="readerAddReading">Add reading</button>';
+        document.getElementById("readerAddReading")?.addEventListener("click",()=>navigate("library","create"));
         return;
       }
       currentLessonId = lesson.id;
@@ -2951,6 +2991,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       t.textContent = lesson.title || "Untitled Lesson";
       const reading=readingTextAndCoverage(String(lesson.text||""),state.vocab||{});
       c.innerHTML = reading.html;
+
       document.getElementById("readerCoverage").innerHTML=coverageMarkup(reading.coverage);
       refreshReaderLessonCycle();
       document.getElementById("readerLessonInfo").textContent=lessonDetails(lesson);
@@ -4694,7 +4735,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         ctx("contextReviewHeader").classList.add("hidden");
         ctx("contextCompareWithWrap").classList.add("hidden");
         ctx("contextIdle").classList.remove("hidden");
-        ctx("contextIdle").textContent=contextKind==="verbs"?"Choose a verb to find examples.":contextKind==="patterns"?"Choose a pattern to find examples.":"Choose an expression or search for a phrase.";
+        ctx("contextIdle").textContent=!(state.lessons||[]).some(l=>l.id!=="welcome")&&!Object.keys(state.vocab||{}).length?"Add something to read or save vocabulary to build your own examples.":contextKind==="verbs"?"Choose a verb to find examples.":contextKind==="patterns"?"Choose a pattern to find examples.":"Choose an expression or search for a phrase.";
         ctx("contextClear").disabled=!ctx("contextSearch").value.trim();
         ctx("contextForms").classList.remove("hidden");
         ctx("contextPredictScopeWrap").classList.add("hidden");
@@ -4781,6 +4822,8 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     function renderContextReview(){
       ctx("contextLanguageHeading").textContent=languages.targetLabel+" in context";
       if(!contextVisible())return;
+      if(contextReady()&&!contextCleared&&contextTopic)onboardingSet("context-used");
+      ctx("contextFirstUse").classList.toggle("hidden",!contextReady()||!onboardingGet("started")||onboardingGet("dismissed")||onboardingGet("context-used"));
       if(!contextReady()){
         contextResetExamplePagination();
         ctx("contextResults").innerHTML='<div class="context-empty">Waiting for your learning material to load…</div>';
@@ -6359,7 +6402,7 @@ function vocabBuckets(filter="all") {
       fillCategoryFilter("flashCategory");catEl("flashCategory").value=p.category;
     }
     function practiceModeHint(mode) {
-      return mode==="smart"?"Cards due for scheduled review.":mode==="import"?"Words and phrases from your most recent import.":"";
+      return mode==="smart"?"Cards never reviewed or scheduled for review in the selected translation direction.":mode==="import"?"Words and phrases from your most recent import.":"";
     }
     function persistFlashSettings() {
       try { localStorage.setItem(flashPreferenceKey(), JSON.stringify(readFlashSettings())); } catch (_) {}
@@ -6462,7 +6505,7 @@ function vocabBuckets(filter="all") {
       const ready=authReady&&(!currentUser||cloudReady);
       const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+" ready to practise":p.mode==="smart"&&total?"You're up to date. Choose another list to practise.":p.mode==="import"?"No cards from your last import in this category.":total?"No cards match this selection.":p.category==="all"?"No flashcards yet. Save vocabulary in the Reader or import words.":"No cards in this category yet.";
       document.getElementById("flashAvailability").textContent=ready?preview:"Loading your vocabulary…";
-      document.getElementById("practiceModeHint").textContent=practiceModeHint(p.mode);
+      document.getElementById("practiceModeHint").textContent=practiceModeHint(p.mode)+(p.mode==="smart"&&total&&due.learning+due.known===total?" All cards in this selection are currently due.":"");
       document.getElementById("flashNewSession").classList.remove("hidden");
 
       document.getElementById("startPracticeBtn").disabled=!ready||!plan.total||flashRatingPending||vocabManagementPending||!!flashSession&&!flashPaused;
