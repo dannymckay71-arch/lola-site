@@ -1,0 +1,5156 @@
+[
+  {
+    "reviewer": "Gemini",
+    "id": 1,
+    "sentence": "Nosotros hablamos español todos los días en la oficina.",
+    "reviewer_focus": [
+      "hablamos"
+    ],
+    "reviewer_note": "regular -ar, present",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 2,
+    "sentence": "Ella comió una ensalada fresca antes de salir.",
+    "reviewer_focus": [
+      "comió"
+    ],
+    "reviewer_note": "regular -er, preterite",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 3,
+    "sentence": "Ellos vivían cerca de la estación central.",
+    "reviewer_focus": [
+      "vivían"
+    ],
+    "reviewer_note": "regular -ir, imperfect",
+    "checks": [
+      {
+        "verb": "vivir",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 4,
+    "sentence": "Hoy puedo ayudarte con la maleta.",
+    "reviewer_focus": [
+      "puedo"
+    ],
+    "reviewer_note": "stem-changing, poder",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 5,
+    "sentence": "No tengo tiempo para revisar ese documento ahora.",
+    "reviewer_focus": [
+      "tengo"
+    ],
+    "reviewer_note": "irregular yo, tener",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 6,
+    "sentence": "Mañana saldremos muy temprano rumbo a Sevilla.",
+    "reviewer_focus": [
+      "saldremos"
+    ],
+    "reviewer_note": "irregular future, salir",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": true,
+        "tense": "future"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 7,
+    "sentence": "Ayer hizo bastante frío en la sierra.",
+    "reviewer_focus": [
+      "hizo"
+    ],
+    "reviewer_note": "irregular preterite, hacer",
+    "checks": [
+      {
+        "verb": "hacer",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "freír",
+        "expected": false,
+        "form": "frío"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 8,
+    "sentence": "Él dice que llegará después de las ocho.",
+    "reviewer_focus": [
+      "dice"
+    ],
+    "reviewer_note": "irregular present, decir",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 9,
+    "sentence": "Nunca supieron la verdad sobre aquel viaje.",
+    "reviewer_focus": [
+      "supieron"
+    ],
+    "reviewer_note": "irregular preterite, saber",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 10,
+    "sentence": "Como no había tren, tomamos el autobús.",
+    "reviewer_focus": [
+      "Como"
+    ],
+    "reviewer_note": "conjunction \"since/as\", NOT verb comer",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 11,
+    "sentence": "Yo como fruta fresca todas las mañanas.",
+    "reviewer_focus": [
+      "como"
+    ],
+    "reviewer_note": "verb comer, 1sg present",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 12,
+    "sentence": "El vino tinto estaba demasiado frío.",
+    "reviewer_focus": [
+      "vino"
+    ],
+    "reviewer_note": "noun \"wine\", NOT verb venir",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": false
+      },
+      {
+        "verb": "freír",
+        "expected": false,
+        "form": "frío"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 13,
+    "sentence": "Mi primo vino ayer sin avisar.",
+    "reviewer_focus": [
+      "vino"
+    ],
+    "reviewer_note": "verb venir, 3sg preterite",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 14,
+    "sentence": "Me gusta la vela que pusiste en la mesa.",
+    "reviewer_focus": [
+      "vela"
+    ],
+    "reviewer_note": "noun \"candle\", NOT verb velar",
+    "checks": [
+      {
+        "verb": "velar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 15,
+    "sentence": "La cuenta del restaurante llegó con un error.",
+    "reviewer_focus": [
+      "cuenta"
+    ],
+    "reviewer_note": "noun \"bill\", NOT verb contar",
+    "checks": [
+      {
+        "verb": "contar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 16,
+    "sentence": "Ella cuenta historias divertidas de su infancia.",
+    "reviewer_focus": [
+      "cuenta"
+    ],
+    "reviewer_note": "verb contar, 3sg present",
+    "checks": [
+      {
+        "verb": "contar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 17,
+    "sentence": "Necesito una planta nueva para el balcón.",
+    "reviewer_focus": [
+      "planta"
+    ],
+    "reviewer_note": "noun \"plant/floor\", NOT verb plantar",
+    "checks": [
+      {
+        "verb": "plantar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 18,
+    "sentence": "El sobre azul está encima del escritorio.",
+    "reviewer_focus": [
+      "sobre"
+    ],
+    "reviewer_note": "noun \"envelope\", NOT preposition \"over\"",
+    "checks": [
+      {
+        "verb": "sobrar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 19,
+    "sentence": "Ayer fui al médico porque tenía fiebre.",
+    "reviewer_focus": [
+      "fui"
+    ],
+    "reviewer_note": "ir, 1sg preterite — NOT ser",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "ser",
+        "expected": false,
+        "tense": "preterite",
+        "form": "fui"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 20,
+    "sentence": "En aquel entonces fui demasiado impulsivo.",
+    "reviewer_focus": [
+      "fui"
+    ],
+    "reviewer_note": "ser, 1sg preterite — NOT ir",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "ir",
+        "expected": false,
+        "tense": "preterite",
+        "form": "fui"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 21,
+    "sentence": "Ellos fueron a Valencia el fin de semana.",
+    "reviewer_focus": [
+      "fueron"
+    ],
+    "reviewer_note": "ir, 3pl preterite — NOT ser",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "ser",
+        "expected": false,
+        "tense": "preterite",
+        "form": "fueron"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 22,
+    "sentence": "Esas fotos fueron tomadas en Oaxaca.",
+    "reviewer_focus": [
+      "fueron"
+    ],
+    "reviewer_note": "ser, 3pl preterite passive — NOT ir",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "ir",
+        "expected": false,
+        "tense": "preterite",
+        "form": "fueron"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 23,
+    "sentence": "Nosotros vimos una película increíble anoche.",
+    "reviewer_focus": [
+      "vimos"
+    ],
+    "reviewer_note": "ver, 1pl preterite",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 24,
+    "sentence": "Ve a la cocina y tráeme un vaso de agua.",
+    "reviewer_focus": [
+      "Ve"
+    ],
+    "reviewer_note": "ir imperative — NOT ver",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "imperative"
+      },
+      {
+        "verb": "ver",
+        "expected": false,
+        "tense": "imperative",
+        "form": "ve"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 25,
+    "sentence": "Ve esa película en cuanto tengas tiempo.",
+    "reviewer_focus": [
+      "Ve"
+    ],
+    "reviewer_note": "ver imperative — NOT ir",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": true,
+        "tense": "imperative"
+      },
+      {
+        "verb": "ir",
+        "expected": false,
+        "tense": "imperative",
+        "form": "ve"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 26,
+    "sentence": "¿Vaya usted a pensar que estoy bromeando!",
+    "reviewer_focus": [
+      "Vaya"
+    ],
+    "reviewer_note": "ir subjunctive/interjection",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": false,
+        "form": "vaya"
+      }
+    ],
+    "interpretation": "Conservative omission: no sufficient tense/mood evidence in supplied sentence"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 27,
+    "sentence": "Di la verdad antes de que sea tarde.",
+    "reviewer_focus": [
+      "Di"
+    ],
+    "reviewer_note": "decir imperative — NOT dar preterite",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "imperative"
+      },
+      {
+        "verb": "dar",
+        "expected": false,
+        "tense": "imperative",
+        "form": "di"
+      },
+      {
+        "verb": "tardar",
+        "expected": false,
+        "form": "tarde"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 28,
+    "sentence": "Siempre hablamos con calma cuando surge un problema.",
+    "reviewer_focus": [
+      "hablamos"
+    ],
+    "reviewer_note": "hablar: present",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 29,
+    "sentence": "Anoche hablamos durante casi tres horas.",
+    "reviewer_focus": [
+      "hablamos"
+    ],
+    "reviewer_note": "hablar: preterite — same spelling as present",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 30,
+    "sentence": "Todos los lunes trabajamos desde casa.",
+    "reviewer_focus": [
+      "trabajamos"
+    ],
+    "reviewer_note": "trabajar: present",
+    "checks": [
+      {
+        "verb": "trabajar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 31,
+    "sentence": "El verano pasado trabajamos en un proyecto distinto.",
+    "reviewer_focus": [
+      "trabajamos"
+    ],
+    "reviewer_note": "trabajar: preterite",
+    "checks": [
+      {
+        "verb": "trabajar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 32,
+    "sentence": "Cuando era niño, yo estaba muy delgado.",
+    "reviewer_focus": [
+      "estaba"
+    ],
+    "reviewer_note": "estar: 1sg imperfect",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 33,
+    "sentence": "Marta no estaba en su despacho a las cinco.",
+    "reviewer_focus": [
+      "estaba"
+    ],
+    "reviewer_note": "estar: 3sg imperfect",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 34,
+    "sentence": "Ojalá tuviera más paciencia en el tráfico.",
+    "reviewer_focus": [
+      "tuviera"
+    ],
+    "reviewer_note": "tener: 1sg imperfect subjunctive",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "subjPast"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 35,
+    "sentence": "Si Carlos tuviera el dinero, compraría el piso.",
+    "reviewer_focus": [
+      "tuviera"
+    ],
+    "reviewer_note": "tener: 3sg imperfect subjunctive",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "subjPast"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 36,
+    "sentence": "Yo cantaba en el coro del colegio; ella cantaba en casa.",
+    "reviewer_focus": [
+      "cantaba",
+      "cantaba"
+    ],
+    "reviewer_note": "1sg vs. 3sg imperfect",
+    "checks": [
+      {
+        "verb": "cantar",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 37,
+    "sentence": "Espero que llegues a tiempo para la cena.",
+    "reviewer_focus": [
+      "llegues"
+    ],
+    "reviewer_note": "llegar, present subjunctive",
+    "checks": [
+      {
+        "verb": "llegar",
+        "expected": true,
+        "tense": "subjPresent"
+      },
+      {
+        "verb": "cenar",
+        "expected": false,
+        "form": "cena"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 38,
+    "sentence": "Sé que llegas a las nueve todos los martes.",
+    "reviewer_focus": [
+      "llegas"
+    ],
+    "reviewer_note": "llegar, present indicative",
+    "checks": [
+      {
+        "verb": "llegar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 39,
+    "sentence": "Dudo que ellos tengan la respuesta correcta.",
+    "reviewer_focus": [
+      "tengan"
+    ],
+    "reviewer_note": "tener, present subjunctive",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 40,
+    "sentence": "Creo que ellos tienen razón en este asunto.",
+    "reviewer_focus": [
+      "tienen"
+    ],
+    "reviewer_note": "tener, present indicative",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 41,
+    "sentence": "No pienso que sea buena idea cancelar hoy.",
+    "reviewer_focus": [
+      "sea"
+    ],
+    "reviewer_note": "ser, present subjunctive",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 42,
+    "sentence": "Es obvio que es la mejor opción disponible.",
+    "reviewer_focus": [
+      "es"
+    ],
+    "reviewer_note": "ser, present indicative",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 43,
+    "sentence": "Cuando vayas a Madrid, avísame con tiempo.",
+    "reviewer_focus": [
+      "vayas"
+    ],
+    "reviewer_note": "ir, present subjunctive",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 44,
+    "sentence": "Busco un apartamento que tenga mucha luz natural.",
+    "reviewer_focus": [
+      "tenga"
+    ],
+    "reviewer_note": "tener, present subjunctive",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 45,
+    "sentence": "Aunque llueva, saldremos a caminar un rato.",
+    "reviewer_focus": [
+      "llueva"
+    ],
+    "reviewer_note": "llover, present subjunctive",
+    "checks": [
+      {
+        "verb": "llover",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 46,
+    "sentence": "Escucha bien antes de responder.",
+    "reviewer_focus": [
+      "Escucha"
+    ],
+    "reviewer_note": "tú affirmative, escuchar",
+    "checks": [
+      {
+        "verb": "escuchar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 47,
+    "sentence": "No escuches esos rumores sin confirmar.",
+    "reviewer_focus": [
+      "escuches"
+    ],
+    "reviewer_note": "tú negative, escuchar",
+    "checks": [
+      {
+        "verb": "escuchar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 48,
+    "sentence": "Haz la cama antes de bajar a desayunar.",
+    "reviewer_focus": [
+      "Haz"
+    ],
+    "reviewer_note": "tú irregular, hacer",
+    "checks": [
+      {
+        "verb": "hacer",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 49,
+    "sentence": "Ven aquí un momento, por favor.",
+    "reviewer_focus": [
+      "Ven"
+    ],
+    "reviewer_note": "tú irregular, venir",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 50,
+    "sentence": "Sal de casa con paraguas porque va a llover.",
+    "reviewer_focus": [
+      "Sal"
+    ],
+    "reviewer_note": "tú irregular, salir",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": true,
+        "tense": "imperative"
+      },
+      {
+        "pattern": "futurePlan",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 51,
+    "sentence": "Dígame cómo puedo llegar a la estación.",
+    "reviewer_focus": [
+      "Dígame"
+    ],
+    "reviewer_note": "usted + clitic, decir",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 52,
+    "sentence": "Siéntense todos, que ya empezamos.",
+    "reviewer_focus": [
+      "Siéntense"
+    ],
+    "reviewer_note": "ustedes + reflexive clitic, sentarse",
+    "checks": [
+      {
+        "verb": "sentar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 53,
+    "sentence": "No salgan todavía; faltan cinco minutos.",
+    "reviewer_focus": [
+      "salgan"
+    ],
+    "reviewer_note": "ustedes negative, salir",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 54,
+    "sentence": "Ponte el abrigo que refresca por la tarde.",
+    "reviewer_focus": [
+      "Ponte"
+    ],
+    "reviewer_note": "tú + reflexive clitic, ponerse",
+    "checks": [
+      {
+        "verb": "poner",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 55,
+    "sentence": "Me levanto a las seis y media entre semana.",
+    "reviewer_focus": [
+      "levanto"
+    ],
+    "reviewer_note": "levantarse, proclitic",
+    "checks": [
+      {
+        "verb": "levantar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 56,
+    "sentence": "Prefiero levantarme sin despertador los domingos.",
+    "reviewer_focus": [
+      "levantarme"
+    ],
+    "reviewer_note": "levantarse, attached infinitive",
+    "checks": [
+      {
+        "verb": "levantar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 57,
+    "sentence": "Está duchándose ahora mismo en el baño.",
+    "reviewer_focus": [
+      "duchándose"
+    ],
+    "reviewer_note": "ducharse, attached gerund",
+    "checks": [
+      {
+        "verb": "duchar",
+        "expected": true,
+        "tense": "gerund"
+      },
+      {
+        "verb": "bañar",
+        "expected": false,
+        "form": "baño"
+      },
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 58,
+    "sentence": "Ya me lo dijo ayer por teléfono.",
+    "reviewer_focus": [
+      "me lo dijo"
+    ],
+    "reviewer_note": "proclitic double pronoun",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 59,
+    "sentence": "Necesito dárselo antes del viernes.",
+    "reviewer_focus": [
+      "dárselo"
+    ],
+    "reviewer_note": "dar + indirect + direct attached",
+    "checks": [
+      {
+        "verb": "dar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 60,
+    "sentence": "Explícamelo otra vez con un ejemplo más simple.",
+    "reviewer_focus": [
+      "Explícamelo"
+    ],
+    "reviewer_note": "explicar + attached double pronoun",
+    "checks": [
+      {
+        "verb": "explicar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 61,
+    "sentence": "Ellos se acordaron de tu cumpleaños.",
+    "reviewer_focus": [
+      "se acordaron"
+    ],
+    "reviewer_note": "acordarse, reflexive",
+    "checks": [
+      {
+        "verb": "acordar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 62,
+    "sentence": "Nos vemos mañana en la cafetería de siempre.",
+    "reviewer_focus": [
+      "vemos"
+    ],
+    "reviewer_note": "verse, reciprocal",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 63,
+    "sentence": "Vámonos antes de que empiece el atasco.",
+    "reviewer_focus": [
+      "Vámonos"
+    ],
+    "reviewer_note": "irse, nosotros imperative + drop -s",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 64,
+    "sentence": "¿Dónde dejaste las llaves del coche?",
+    "reviewer_focus": [
+      "Dónde"
+    ],
+    "reviewer_note": "interrogative with accent",
+    "checks": [
+      {
+        "verb": "dejar",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "exact": "dónde",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 65,
+    "sentence": "No sé donde las puse esta mañana.",
+    "reviewer_focus": [
+      "donde"
+    ],
+    "reviewer_note": "note: intentional missing accent / learner typo test",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "present"
+      },
+      {
+        "exact": "donde",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 66,
+    "sentence": "Sí, claro que voy contigo; si llego tarde, empieza.",
+    "reviewer_focus": [
+      "Sí",
+      "si"
+    ],
+    "reviewer_note": "sí affirmative vs. si conditional",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "present"
+      },
+      {
+        "exact": "sí",
+        "expected": true
+      },
+      {
+        "exact": "si",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 67,
+    "sentence": "Él prefiere leer el periódico en papel.",
+    "reviewer_focus": [
+      "Él",
+      "el"
+    ],
+    "reviewer_note": "él pronoun vs. el article",
+    "checks": [
+      {
+        "verb": "preferir",
+        "expected": true,
+        "tense": "present"
+      },
+      {
+        "exact": "él",
+        "expected": true
+      },
+      {
+        "exact": "el",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 68,
+    "sentence": "Tú sabes que tu hermano ya está en casa.",
+    "reviewer_focus": [
+      "Tú",
+      "tu"
+    ],
+    "reviewer_note": "tú pronoun vs. tu possessive",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "present"
+      },
+      {
+        "exact": "tú",
+        "expected": true
+      },
+      {
+        "exact": "tu",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 69,
+    "sentence": "Qué sorpresa tan agradable encontrarte aquí!",
+    "reviewer_focus": [
+      "Qué"
+    ],
+    "reviewer_note": "note: missing opening ¡ punctuation test",
+    "checks": [
+      {
+        "exact": "qué",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 70,
+    "sentence": "Me gusta esta camisa; está recién planchada.",
+    "reviewer_focus": [
+      "esta",
+      "está"
+    ],
+    "reviewer_note": "esta demonstrative vs. está verb",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      },
+      {
+        "verb": "estar",
+        "expected": false,
+        "tense": "present",
+        "form": "esta"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 71,
+    "sentence": "¡Cuánto tiempo sin verte por el barrio!",
+    "reviewer_focus": [
+      "Cuánto"
+    ],
+    "reviewer_note": "exclamatory accent + inverted marks",
+    "checks": [
+      {
+        "exact": "cuánto",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 72,
+    "sentence": "Dijo: «No sé qué pasó, pero se arreglará.»",
+    "reviewer_focus": [
+      "sé",
+      "se"
+    ],
+    "reviewer_note": "guillemets + sé vs. se",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "present"
+      },
+      {
+        "exact": "se",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 73,
+    "sentence": "Aprender un idioma requiere constancia diaria.",
+    "reviewer_focus": [
+      "Aprender"
+    ],
+    "reviewer_note": "infinitive as subject",
+    "checks": [
+      {
+        "verb": "aprender",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 74,
+    "sentence": "Acabo de terminar el último capítulo.",
+    "reviewer_focus": [
+      "terminar"
+    ],
+    "reviewer_note": "periphrasis + infinitive",
+    "checks": [
+      {
+        "verb": "terminar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 75,
+    "sentence": "Sigue lloviendo sin parar desde el amanecer.",
+    "reviewer_focus": [
+      "lloviendo"
+    ],
+    "reviewer_note": "seguir + gerund",
+    "checks": [
+      {
+        "verb": "llover",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 76,
+    "sentence": "Estuvimos esperando media hora en la parada.",
+    "reviewer_focus": [
+      "esperando"
+    ],
+    "reviewer_note": "estar + gerund",
+    "checks": [
+      {
+        "verb": "esperar",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 77,
+    "sentence": "Hablando claro, no creo que lleguen a tiempo.",
+    "reviewer_focus": [
+      "Hablando"
+    ],
+    "reviewer_note": "gerund as discourse marker",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 78,
+    "sentence": "La puerta estaba abierta cuando llegamos.",
+    "reviewer_focus": [
+      "abierta"
+    ],
+    "reviewer_note": "irregular participle, abrir",
+    "checks": [
+      {
+        "verb": "abrir",
+        "expected": false,
+        "tense": "participle"
+      }
+    ],
+    "interpretation": "Adjectival participle omitted intentionally"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 79,
+    "sentence": "Tengo escrita la carta desde el lunes.",
+    "reviewer_focus": [
+      "escrita"
+    ],
+    "reviewer_note": "irregular participle agreeing in gender, escribir",
+    "checks": [
+      {
+        "verb": "escribir",
+        "expected": false,
+        "tense": "participle"
+      }
+    ],
+    "interpretation": "Adjectival participle omitted intentionally"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 80,
+    "sentence": "Han roto dos tazas al recoger la cocina.",
+    "reviewer_focus": [
+      "roto"
+    ],
+    "reviewer_note": "irregular participle, romper",
+    "checks": [
+      {
+        "verb": "romper",
+        "expected": true,
+        "tense": "perfect"
+      },
+      {
+        "verb": "romper",
+        "expected": true,
+        "tense": "participle"
+      },
+      {
+        "verb": "cocinar",
+        "expected": false,
+        "form": "cocina"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 81,
+    "sentence": "Dejé la ventana cerrada por el viento.",
+    "reviewer_focus": [
+      "cerrada"
+    ],
+    "reviewer_note": "regular participle as adjective, cerrar",
+    "checks": [
+      {
+        "verb": "cerrar",
+        "expected": false,
+        "tense": "participle"
+      }
+    ],
+    "interpretation": "Adjectival participle omitted intentionally"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 82,
+    "sentence": "Hoy he hablado con la profesora dos veces.",
+    "reviewer_focus": [
+      "he hablado"
+    ],
+    "reviewer_note": "present perfect, hablar",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 83,
+    "sentence": "Nunca había visto un atardecer así.",
+    "reviewer_focus": [
+      "había visto"
+    ],
+    "reviewer_note": "pluperfect, ver",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": true,
+        "tense": "pluperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 84,
+    "sentence": "Para mañana ya habremos terminado el informe.",
+    "reviewer_focus": [
+      "habremos terminado"
+    ],
+    "reviewer_note": "future perfect, terminar",
+    "checks": [
+      {
+        "verb": "terminar",
+        "expected": true,
+        "tense": "futurePerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 85,
+    "sentence": "No creo que hayan llegado todavía al aeropuerto.",
+    "reviewer_focus": [
+      "hayan llegado"
+    ],
+    "reviewer_note": "present perfect subjunctive, llegar",
+    "checks": [
+      {
+        "verb": "llegar",
+        "expected": true,
+        "tense": "subjPerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 86,
+    "sentence": "Si me hubieras avisado, habría ido contigo.",
+    "reviewer_focus": [
+      "hubieras avisado"
+    ],
+    "reviewer_note": "pluperfect subjunctive + conditional perfect",
+    "checks": [
+      {
+        "verb": "avisar",
+        "expected": true,
+        "tense": "subjPluperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 87,
+    "sentence": "Me alegra que hayas podido venir a la reunión.",
+    "reviewer_focus": [
+      "hayas podido"
+    ],
+    "reviewer_note": "present perfect subjunctive, poder",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": true,
+        "tense": "subjPerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 88,
+    "sentence": "¿Ya has hecho la compra de la semana?",
+    "reviewer_focus": [
+      "has hecho"
+    ],
+    "reviewer_note": "present perfect, hacer",
+    "checks": [
+      {
+        "verb": "hacer",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 89,
+    "sentence": "Dijo que habría preferido viajar en tren.",
+    "reviewer_focus": [
+      "habría preferido"
+    ],
+    "reviewer_note": "conditional perfect, preferir",
+    "checks": [
+      {
+        "verb": "preferir",
+        "expected": true,
+        "tense": "conditionalPerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 90,
+    "sentence": "Apenas hube salido, empezó a nevar.",
+    "reviewer_focus": [
+      "hube salido"
+    ],
+    "reviewer_note": "preterite anterior — literary edge case",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": true,
+        "tense": "preAnterior"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 91,
+    "sentence": "Hace falta revisar los datos una vez más.",
+    "reviewer_focus": [
+      "Hace falta"
+    ],
+    "reviewer_note": "idiomatic necessity",
+    "checks": [
+      {
+        "pattern": "obligation",
+        "expected": true
+      },
+      {
+        "verb": "unir",
+        "expected": false,
+        "form": "una"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 92,
+    "sentence": "Acabamos de volver del supermercado.",
+    "reviewer_focus": [
+      "Acabamos de"
+    ],
+    "reviewer_note": "recent past pattern",
+    "checks": [
+      {
+        "pattern": "recent",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 93,
+    "sentence": "Tiene que haber una explicación más sencilla.",
+    "reviewer_focus": [
+      "Tiene que"
+    ],
+    "reviewer_note": "obligation/probability",
+    "checks": [
+      {
+        "pattern": "obligation",
+        "expected": true
+      },
+      {
+        "verb": "unir",
+        "expected": false,
+        "form": "una"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 94,
+    "sentence": "Me da igual si vamos al cine o al parque.",
+    "reviewer_focus": [
+      "Me da igual"
+    ],
+    "reviewer_note": "idiomatic indifference",
+    "checks": [
+      {
+        "expression": "me da igual",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 95,
+    "sentence": "En cuanto termine esto, te llamo sin falta.",
+    "reviewer_focus": [
+      "En cuanto"
+    ],
+    "reviewer_note": "temporal clause + subjunctive",
+    "checks": [
+      {
+        "pattern": "time",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 96,
+    "sentence": "Llevo tres años viviendo en esta ciudad.",
+    "reviewer_focus": [
+      "Llevo",
+      "viviendo"
+    ],
+    "reviewer_note": "llevar + time + gerund",
+    "checks": [
+      {
+        "pattern": "duration",
+        "expected": true
+      },
+      {
+        "verb": "vivir",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 97,
+    "sentence": "Por si acaso, guarda una copia del archivo.",
+    "reviewer_focus": [
+      "Por si acaso"
+    ],
+    "reviewer_note": "fixed expression",
+    "checks": [
+      {
+        "expression": "por si acaso",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 98,
+    "sentence": "A pesar de la lluvia, el partido continuó.",
+    "reviewer_focus": [
+      "A pesar de"
+    ],
+    "reviewer_note": "concessive pattern",
+    "checks": [
+      {
+        "pattern": "contrast",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 99,
+    "sentence": "Echar de menos a la familia es muy normal.",
+    "reviewer_focus": [
+      "Echar de menos"
+    ],
+    "reviewer_note": "verbal idiom",
+    "checks": [
+      {
+        "expression": "echar de menos",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 100,
+    "sentence": "¿Cómo estás? ¿Todo bien por allá?",
+    "reviewer_focus": [
+      "estás"
+    ],
+    "reviewer_note": "everyday greeting",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 101,
+    "sentence": "Vos tenés razón, mañana lo arreglamos.",
+    "reviewer_focus": [
+      "Vos tenés"
+    ],
+    "reviewer_note": "Rioplatense voseo: tener",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 102,
+    "sentence": "¿Ahorita podés venir un segundo?",
+    "reviewer_focus": [
+      "¿Ahorita"
+    ],
+    "reviewer_note": "LatAm adverb + voseo: poder",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 103,
+    "sentence": "Platicamos el lunes en la oficina, ¿sale?",
+    "reviewer_focus": [
+      "Platicamos"
+    ],
+    "reviewer_note": "Mexican/Central Am. usage",
+    "checks": [
+      {
+        "verb": "platicar",
+        "expected": false
+      },
+      {
+        "exact": "platicamos",
+        "expected": true
+      }
+    ],
+    "interpretation": "Conservative omission: no sufficient tense/mood evidence in supplied sentence"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 104,
+    "sentence": "Necesito agarrar el bus antes de las seis.",
+    "reviewer_focus": [
+      "agarrar"
+    ],
+    "reviewer_note": "LatAm usage: agarrar",
+    "checks": [
+      {
+        "verb": "agarrar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 105,
+    "sentence": "Che, mirá qué buen café prepararon hoy.",
+    "reviewer_focus": [
+      "Che, mirá"
+    ],
+    "reviewer_note": "Rioplatense discourse marker + imperative",
+    "checks": [
+      {
+        "verb": "mirar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 106,
+    "sentence": "¿Me regalas un vaso de agua, por favor?",
+    "reviewer_focus": [
+      "Me regalas"
+    ],
+    "reviewer_note": "Andean/Colombian polite request",
+    "checks": [
+      {
+        "verb": "regalar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 107,
+    "sentence": "Ya voy, dame cinco minutos nomás.",
+    "reviewer_focus": [
+      "Ya voy"
+    ],
+    "reviewer_note": "conversational filler + LatAm nomás",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Gemini",
+    "id": 108,
+    "sentence": "No manches, se me olvidó completamente la cita.",
+    "reviewer_focus": [
+      "No manches"
+    ],
+    "reviewer_note": "Mexican colloquial expression",
+    "checks": [
+      {
+        "pattern": "unintentional",
+        "expected": true
+      },
+      {
+        "exact": "no manches",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition or exact phrase check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 1,
+    "sentence": "Nosotros caminamos hasta la oficina todos los lunes.",
+    "reviewer_focus": [
+      "+ caminar (present)"
+    ],
+    "reviewer_note": "Claude original: caminar, present / PASS",
+    "checks": [
+      {
+        "verb": "caminar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 2,
+    "sentence": "Mis abuelos viven en un pueblo pequeño.",
+    "reviewer_focus": [
+      "+ vivir (present)"
+    ],
+    "reviewer_note": "Claude original: vivir, present / PASS",
+    "checks": [
+      {
+        "verb": "vivir",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 3,
+    "sentence": "Anoche compré dos entradas para el concierto.",
+    "reviewer_focus": [
+      "+ comprar (preterite)"
+    ],
+    "reviewer_note": "Claude original: comprar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "comprar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 4,
+    "sentence": "De niño bebía leche con cada comida.",
+    "reviewer_focus": [
+      "+ beber (imperfect)"
+    ],
+    "reviewer_note": "Claude original: beber, imperfect / PASS",
+    "checks": [
+      {
+        "verb": "beber",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 5,
+    "sentence": "Te escribiré en cuanto aterrice.",
+    "reviewer_focus": [
+      "+ escribir (future)"
+    ],
+    "reviewer_note": "Claude original: escribir, future / PASS",
+    "checks": [
+      {
+        "verb": "escribir",
+        "expected": true,
+        "tense": "future"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 6,
+    "sentence": "Con otra música bailaríamos toda la noche.",
+    "reviewer_focus": [
+      "+ bailar (conditional)"
+    ],
+    "reviewer_note": "Claude original: bailar, conditional / PASS",
+    "checks": [
+      {
+        "verb": "bailar",
+        "expected": true,
+        "tense": "conditional"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 7,
+    "sentence": "Marta llamó a su jefe muy temprano.",
+    "reviewer_focus": [
+      "+ llamar (preterite)"
+    ],
+    "reviewer_note": "Claude original: llamar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "llamar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 8,
+    "sentence": "Abrieron la tienda a las nueve.",
+    "reviewer_focus": [
+      "+ abrir (preterite)"
+    ],
+    "reviewer_note": "Claude original: abrir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "abrir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 9,
+    "sentence": "¿Necesitas ayuda con las maletas?",
+    "reviewer_focus": [
+      "+ necesitar (present)"
+    ],
+    "reviewer_note": "Claude original: necesitar, present / PASS",
+    "checks": [
+      {
+        "verb": "necesitar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 10,
+    "sentence": "Mientras yo cocinaba, él ponía la mesa.",
+    "reviewer_focus": [
+      "+ cocinar (imperfect)"
+    ],
+    "reviewer_note": "Claude original: cocinar, imperfect; poner, imperfect / PASS",
+    "checks": [
+      {
+        "verb": "cocinar",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 11,
+    "sentence": "Tuvimos que cancelar la reserva.",
+    "reviewer_focus": [
+      "+ tener (preterite)"
+    ],
+    "reviewer_note": "Claude original: tener, preterite / PASS",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 12,
+    "sentence": "¿Qué hiciste el fin de semana?",
+    "reviewer_focus": [
+      "+ hacer (preterite)"
+    ],
+    "reviewer_note": "Claude original: hacer, preterite / PASS",
+    "checks": [
+      {
+        "verb": "hacer",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 13,
+    "sentence": "No pude dormir con tanto ruido.",
+    "reviewer_focus": [
+      "+ poder (preterite)"
+    ],
+    "reviewer_note": "Claude original: dormir, infinitive; poder, preterite / PASS",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 14,
+    "sentence": "Pusieron las sillas en el jardín.",
+    "reviewer_focus": [
+      "+ poner (preterite)"
+    ],
+    "reviewer_note": "Claude original: poner, preterite / PASS",
+    "checks": [
+      {
+        "verb": "poner",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 15,
+    "sentence": "No sé dónde dejé las gafas.",
+    "reviewer_focus": [
+      "+ saber (present)"
+    ],
+    "reviewer_note": "Claude original: dejar, preterite; saber, present / PASS",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 16,
+    "sentence": "Me dijo que llegaría tarde.",
+    "reviewer_focus": [
+      "+ decir (preterite)"
+    ],
+    "reviewer_note": "Claude original: decir, preterite; llegar, conditional / PASS",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 17,
+    "sentence": "Vendrán a cenar el viernes.",
+    "reviewer_focus": [
+      "+ venir (future)"
+    ],
+    "reviewer_note": "Claude original: cenar, infinitive; venir, future / PASS",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "future"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 18,
+    "sentence": "Quise llamarte, pero no tenía batería.",
+    "reviewer_focus": [
+      "+ querer (preterite)"
+    ],
+    "reviewer_note": "Claude original: llamar, infinitive; querer, preterite; tener, imperfect / PASS",
+    "checks": [
+      {
+        "verb": "querer",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 19,
+    "sentence": "Trajeron flores para la anfitriona.",
+    "reviewer_focus": [
+      "+ traer (preterite)"
+    ],
+    "reviewer_note": "Claude original: traer, preterite / PASS",
+    "checks": [
+      {
+        "verb": "traer",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 20,
+    "sentence": "Conduje toda la noche sin parar.",
+    "reviewer_focus": [
+      "+ conducir (preterite)"
+    ],
+    "reviewer_note": "Claude original: conducir, preterite; parar, infinitive / PASS",
+    "checks": [
+      {
+        "verb": "conducir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 21,
+    "sentence": "No quepo en este asiento.",
+    "reviewer_focus": [
+      "+ caber (present)"
+    ],
+    "reviewer_note": "Claude original: caber, present / PASS",
+    "checks": [
+      {
+        "verb": "caber",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 22,
+    "sentence": "El bebé durmió diez horas.",
+    "reviewer_focus": [
+      "+ dormir (preterite)"
+    ],
+    "reviewer_note": "Claude original: beber, imperative; dormir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "dormir",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "beber",
+        "expected": false,
+        "form": "bebé"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 23,
+    "sentence": "Pidieron la cuenta antes del postre.",
+    "reviewer_focus": [
+      "+ pedir (preterite)"
+    ],
+    "reviewer_note": "Claude original: pedir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "pedir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 24,
+    "sentence": "Los niños juegan en la plaza.",
+    "reviewer_focus": [
+      "+ jugar (present)"
+    ],
+    "reviewer_note": "Claude original: jugar, present / PASS",
+    "checks": [
+      {
+        "verb": "jugar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 25,
+    "sentence": "¿Oyes ese ruido?",
+    "reviewer_focus": [
+      "+ oír (present)"
+    ],
+    "reviewer_note": "Claude original: oír, present / PASS",
+    "checks": [
+      {
+        "verb": "oír",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 26,
+    "sentence": "El anciano se cayó en la escalera.",
+    "reviewer_focus": [
+      "+ caer (preterite)"
+    ],
+    "reviewer_note": "Claude original: caer, preterite / PASS",
+    "checks": [
+      {
+        "verb": "caer",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 27,
+    "sentence": "La respuesta no satisfizo a nadie.",
+    "reviewer_focus": [
+      "+ satisfacer (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "satisfacer",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 28,
+    "sentence": "Trabaja como enfermera en un hospital.",
+    "reviewer_focus": [
+      "- comer"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 29,
+    "sentence": "Estudio mucho para aprobar.",
+    "reviewer_focus": [
+      "- parar"
+    ],
+    "reviewer_note": "Claude original: aprobar, infinitive; estudiar, present / PASS",
+    "checks": [
+      {
+        "verb": "parar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 30,
+    "sentence": "De nada, fue un placer.",
+    "reviewer_focus": [
+      "- nadar"
+    ],
+    "reviewer_note": "Claude original: ser, preterite / PASS",
+    "checks": [
+      {
+        "verb": "nadar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 31,
+    "sentence": "Lleva un traje azul muy elegante.",
+    "reviewer_focus": [
+      "- traer"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "traer",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 32,
+    "sentence": "Hay mucha confianza entre nosotros.",
+    "reviewer_focus": [
+      "- entrar"
+    ],
+    "reviewer_note": "Claude original: haber, present / PASS",
+    "checks": [
+      {
+        "verb": "entrar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 33,
+    "sentence": "Volvemos a casa temprano.",
+    "reviewer_focus": [
+      "- casar"
+    ],
+    "reviewer_note": "Claude original: volver, present / PASS",
+    "checks": [
+      {
+        "verb": "casar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 34,
+    "sentence": "El libro está sobre la mesa.",
+    "reviewer_focus": [
+      "- sobrar"
+    ],
+    "reviewer_note": "Claude original: estar, present / PASS",
+    "checks": [
+      {
+        "verb": "sobrar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 35,
+    "sentence": "Tiene una venda en el brazo.",
+    "reviewer_focus": [
+      "- vender"
+    ],
+    "reviewer_note": "Claude original: tener, present / PASS",
+    "checks": [
+      {
+        "verb": "vender",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 36,
+    "sentence": "La tubería es de cobre.",
+    "reviewer_focus": [
+      "- cobrar"
+    ],
+    "reviewer_note": "Claude original: ser, present / PASS",
+    "checks": [
+      {
+        "verb": "cobrar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 37,
+    "sentence": "Vivimos en el piso bajo.",
+    "reviewer_focus": [
+      "- bajar"
+    ],
+    "reviewer_note": "Claude original: bajar, present / FP",
+    "checks": [
+      {
+        "verb": "bajar",
+        "expected": false
+      },
+      {
+        "verb": "bajar",
+        "expected": false,
+        "form": "bajo"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 38,
+    "sentence": "Lava las tazas después de la cena.",
+    "reviewer_focus": [
+      "- cenar"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "cenar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 39,
+    "sentence": "La llama de la vela tiembla.",
+    "reviewer_focus": [
+      "- llamar"
+    ],
+    "reviewer_note": "Claude original: temblar, present / PASS",
+    "checks": [
+      {
+        "verb": "llamar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 40,
+    "sentence": "Ese vestido rojo te queda genial.",
+    "reviewer_focus": [
+      "- vestir"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "vestir",
+        "expected": false
+      },
+      {
+        "verb": "quedar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 41,
+    "sentence": "Quiero un helado de fresa.",
+    "reviewer_focus": [
+      "- helar"
+    ],
+    "reviewer_note": "Claude original: querer, present / PASS",
+    "checks": [
+      {
+        "verb": "helar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 42,
+    "sentence": "Lo siento muchísimo.",
+    "reviewer_focus": [
+      "- sentar"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "sentar",
+        "expected": false
+      },
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 43,
+    "sentence": "El río está muy crecido este año.",
+    "reviewer_focus": [
+      "- reír"
+    ],
+    "reviewer_note": "Claude original: reír, present / FP",
+    "checks": [
+      {
+        "verb": "reír",
+        "expected": false
+      },
+      {
+        "verb": "reír",
+        "expected": false,
+        "form": "río"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 44,
+    "sentence": "No creo que sea verdad.",
+    "reviewer_focus": [
+      "- crear"
+    ],
+    "reviewer_note": "Claude original: Beliefs and opinions; Expressing doubt; ser, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "crear",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 45,
+    "sentence": "Yo creo en las segundas oportunidades.",
+    "reviewer_focus": [
+      "+ creer (present)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "creer",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 46,
+    "sentence": "La marcha fue pacífica.",
+    "reviewer_focus": [
+      "- marchar"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "marchar",
+        "expected": false
+      },
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 47,
+    "sentence": "La bola cayó por el balcón.",
+    "reviewer_focus": [
+      "- volar"
+    ],
+    "reviewer_note": "Claude original: caer, preterite / PASS",
+    "checks": [
+      {
+        "verb": "volar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 48,
+    "sentence": "Apoyó la escalera contra la pared.",
+    "reviewer_focus": [
+      "- parecer"
+    ],
+    "reviewer_note": "Claude original: apoyar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "parecer",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 49,
+    "sentence": "El partido perdió el poder en mayo.",
+    "reviewer_focus": [
+      "- poder"
+    ],
+    "reviewer_note": "Claude original: perder, preterite / PASS",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 50,
+    "sentence": "Ellos pueden quedarse con nosotros.",
+    "reviewer_focus": [
+      "+ poder (present)"
+    ],
+    "reviewer_note": "Claude original: poder, present; quedar, infinitive / PASS",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 51,
+    "sentence": "Haz los deberes antes de salir.",
+    "reviewer_focus": [
+      "- deber"
+    ],
+    "reviewer_note": "Claude original: hacer, imperative; salir, infinitive / PASS",
+    "checks": [
+      {
+        "verb": "deber",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 52,
+    "sentence": "Es un ser muy curioso.",
+    "reviewer_focus": [
+      "- ser"
+    ],
+    "reviewer_note": "Claude original: ser, present / PASS",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": false,
+        "form": "ser"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 53,
+    "sentence": "Vamos a ir en verano.",
+    "reviewer_focus": [
+      "- ver"
+    ],
+    "reviewer_note": "Claude original: Plans and intentions; ir, infinitive; ir, present / PASS",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 54,
+    "sentence": "Compré una camiseta morada.",
+    "reviewer_focus": [
+      "- morar"
+    ],
+    "reviewer_note": "Claude original: comprar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "morar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 55,
+    "sentence": "A pesar de la lluvia, salimos.",
+    "reviewer_focus": [
+      "- pesar"
+    ],
+    "reviewer_note": "Claude original: Contrasting ideas / PASS",
+    "checks": [
+      {
+        "verb": "pesar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 56,
+    "sentence": "Ayer fuimos a la playa en autobús.",
+    "reviewer_focus": [
+      "+ ir (preterite)"
+    ],
+    "reviewer_note": "Claude original: ir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 57,
+    "sentence": "El domingo fui al cine con Laura.",
+    "reviewer_focus": [
+      "- ser"
+    ],
+    "reviewer_note": "Claude original: ir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 58,
+    "sentence": "La boda fue preciosa.",
+    "reviewer_focus": [
+      "+ ser (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 59,
+    "sentence": "Mi abuela fue una mujer muy valiente.",
+    "reviewer_focus": [
+      "- ir"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": false
+      },
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 60,
+    "sentence": "Se fueron sin despedirse.",
+    "reviewer_focus": [
+      "+ ir (preterite)"
+    ],
+    "reviewer_note": "Claude original: despedir, infinitive / FN",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 61,
+    "sentence": "¿Fuiste a la reunión?",
+    "reviewer_focus": [
+      "- ser"
+    ],
+    "reviewer_note": "Claude original: ir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 62,
+    "sentence": "¿Quién fue el ganador?",
+    "reviewer_focus": [
+      "+ ser (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 63,
+    "sentence": "Mi primo vino desde Bogotá.",
+    "reviewer_focus": [
+      "+ venir (preterite)"
+    ],
+    "reviewer_note": "Claude original: venir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 64,
+    "sentence": "Pedimos un vino blanco de la casa.",
+    "reviewer_focus": [
+      "- venir"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 65,
+    "sentence": "Vimos una película estupenda.",
+    "reviewer_focus": [
+      "+ ver (preterite)"
+    ],
+    "reviewer_note": "Claude original: ver, preterite / PASS",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 66,
+    "sentence": "Siento un dolor en la espalda.",
+    "reviewer_focus": [
+      "+ sentir (present)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 67,
+    "sentence": "Siento mucho lo de tu perro.",
+    "reviewer_focus": [
+      "- sentar"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "sentar",
+        "expected": false
+      },
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 68,
+    "sentence": "Siempre se sienta junto a la ventana.",
+    "reviewer_focus": [
+      "+ sentar (present)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "sentar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 69,
+    "sentence": "La abuela sienta al niño en la silla.",
+    "reviewer_focus": [
+      "- sentir"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "sentir",
+        "expected": false
+      },
+      {
+        "verb": "sentar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 70,
+    "sentence": "El artista crea esculturas de metal.",
+    "reviewer_focus": [
+      "+ crear (present)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "crear",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 71,
+    "sentence": "Quiero que me creas.",
+    "reviewer_focus": [
+      "- crear"
+    ],
+    "reviewer_note": "Claude original: Wanting someone to do something; creer, present subjunctive; querer, present / PASS",
+    "checks": [
+      {
+        "verb": "crear",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 72,
+    "sentence": "Al final pudieron entrar.",
+    "reviewer_focus": [
+      "+ poder (preterite)"
+    ],
+    "reviewer_note": "Claude original: entrar, infinitive; poder, preterite / PASS",
+    "checks": [
+      {
+        "verb": "poder",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 73,
+    "sentence": "Ojalá puedas venir mañana.",
+    "reviewer_focus": [
+      "- podar"
+    ],
+    "reviewer_note": "Claude original: Expressing hopes; poder, present subjunctive; venir, infinitive / PASS",
+    "checks": [
+      {
+        "verb": "podar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 74,
+    "sentence": "Quiero que me dé una explicación.",
+    "reviewer_focus": [
+      "+ dar (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Wanting someone to do something; dar, present subjunctive; querer, present; unir, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "dar",
+        "expected": true,
+        "tense": "subjPresent"
+      },
+      {
+        "verb": "unir",
+        "expected": false,
+        "form": "una"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 75,
+    "sentence": "Una taza de té, por favor.",
+    "reviewer_focus": [
+      "- dar"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "dar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 76,
+    "sentence": "Sé amable con tu hermana.",
+    "reviewer_focus": [
+      "- saber"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": false
+      },
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 77,
+    "sentence": "Sé puntual esta vez.",
+    "reviewer_focus": [
+      "+ ser (imperative)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 78,
+    "sentence": "Fui yo.",
+    "reviewer_focus": [
+      "? ser (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / Reasonable exclusion",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": false
+      }
+    ],
+    "interpretation": "Conservative omission; original target may be linguistically ambiguous"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 79,
+    "sentence": "Hablamos cada noche por videollamada.",
+    "reviewer_focus": [
+      "+ hablar (present)"
+    ],
+    "reviewer_note": "Claude original: hablar, present / PASS",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 80,
+    "sentence": "Ayer hablamos con el casero.",
+    "reviewer_focus": [
+      "+ hablar (preterite)"
+    ],
+    "reviewer_note": "Claude original: hablar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 81,
+    "sentence": "Mi vecina habla tres idiomas.",
+    "reviewer_focus": [
+      "- hablar (imperative)"
+    ],
+    "reviewer_note": "Claude original: hablar, present / PASS",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": false,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 82,
+    "sentence": "Mi hijo come de todo.",
+    "reviewer_focus": [
+      "- comer (imperative)"
+    ],
+    "reviewer_note": "Claude original: comer, present / PASS",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": false,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 83,
+    "sentence": "El año pasado vivimos en Quito.",
+    "reviewer_focus": [
+      "+ vivir (preterite)"
+    ],
+    "reviewer_note": "Claude original: quitar, present; vivir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "vivir",
+        "expected": true,
+        "tense": "preterite"
+      },
+      {
+        "verb": "quitar",
+        "expected": false,
+        "form": "quito"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 84,
+    "sentence": "Yo como temprano.",
+    "reviewer_focus": [
+      "- comer (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": false,
+        "tense": "subjPresent"
+      },
+      {
+        "verb": "comer",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 85,
+    "sentence": "Usted habla muy bien.",
+    "reviewer_focus": [
+      "- hablar (imperative)"
+    ],
+    "reviewer_note": "Claude original: hablar, present / PASS",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": false,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 86,
+    "sentence": "Vino.",
+    "reviewer_focus": [
+      "? venir (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / Reasonable exclusion",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": false
+      }
+    ],
+    "interpretation": "Conservative omission; original target may be linguistically ambiguous"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 87,
+    "sentence": "Espero que vengas a mi fiesta.",
+    "reviewer_focus": [
+      "+ venir (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Expressing hopes; esperar, present; venir, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 88,
+    "sentence": "Dudo que haga frío mañana.",
+    "reviewer_focus": [
+      "+ hacer (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Expressing doubt; dudar, present; freír, present; hacer, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "hacer",
+        "expected": true,
+        "tense": "subjPresent"
+      },
+      {
+        "verb": "freír",
+        "expected": false,
+        "form": "frío"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 89,
+    "sentence": "Saldremos aunque llueva.",
+    "reviewer_focus": [
+      "+ llover (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Expressing contrast with aunque; llover, present subjunctive; salir, future / PASS",
+    "checks": [
+      {
+        "verb": "llover",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 90,
+    "sentence": "Si tuviera dinero, viajaría más.",
+    "reviewer_focus": [
+      "+ tener (imperfect subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Hypothetical situations; tener, imperfect subjunctive; viajar, conditional / PASS",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "subjPast"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 91,
+    "sentence": "Me trató como si fuera un niño.",
+    "reviewer_focus": [
+      "+ ser (imperfect subjunctive)"
+    ],
+    "reviewer_note": "Claude original: tratar, preterite / FN",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "subjPast"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 92,
+    "sentence": "Si yo fuera rico, no trabajaría.",
+    "reviewer_focus": [
+      "- ir"
+    ],
+    "reviewer_note": "Claude original: trabajar, conditional / PASS",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": false
+      },
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "subjPast"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 93,
+    "sentence": "Cuando llegues, avísame.",
+    "reviewer_focus": [
+      "+ llegar (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Future or recurring situations; llegar, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "llegar",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 94,
+    "sentence": "Mi padre quiere que estudie medicina.",
+    "reviewer_focus": [
+      "+ estudiar (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Wanting someone to do something; estudiar, present subjunctive; querer, present / PASS",
+    "checks": [
+      {
+        "verb": "estudiar",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 95,
+    "sentence": "Ojalá estudie más este año.",
+    "reviewer_focus": [
+      "- estudiar (imperative)"
+    ],
+    "reviewer_note": "Claude original: Expressing hopes; estudiar, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "estudiar",
+        "expected": false,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 96,
+    "sentence": "Me pidió que fuese con él.",
+    "reviewer_focus": [
+      "+ ir (imperfect subjunctive)"
+    ],
+    "reviewer_note": "Claude original: pedir, preterite / FN",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "subjPast"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 97,
+    "sentence": "No creo que sepan la noticia.",
+    "reviewer_focus": [
+      "+ saber (present subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Beliefs and opinions; Expressing doubt; saber, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 98,
+    "sentence": "Creo que está en casa.",
+    "reviewer_focus": [
+      "+ estar (present)"
+    ],
+    "reviewer_note": "Claude original: Beliefs and opinions; estar, present / PASS",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 99,
+    "sentence": "Ven aquí ahora mismo.",
+    "reviewer_focus": [
+      "+ venir (imperative)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 100,
+    "sentence": "Pon la mesa, por favor.",
+    "reviewer_focus": [
+      "+ poner (imperative)"
+    ],
+    "reviewer_note": "Claude original: poner, imperative / PASS",
+    "checks": [
+      {
+        "verb": "poner",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 101,
+    "sentence": "¡Sal de mi habitación!",
+    "reviewer_focus": [
+      "+ salir (imperative)"
+    ],
+    "reviewer_note": "Claude original: salir, imperative / PASS",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 102,
+    "sentence": "Échale un poco más de sal.",
+    "reviewer_focus": [
+      "- salir"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": false
+      },
+      {
+        "verb": "echar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 103,
+    "sentence": "¡Habla más alto!",
+    "reviewer_focus": [
+      "+ hablar (imperative)"
+    ],
+    "reviewer_note": "Claude original: hablar, imperative / PASS",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 104,
+    "sentence": "No comas tan deprisa.",
+    "reviewer_focus": [
+      "+ comer (imperative)"
+    ],
+    "reviewer_note": "Claude original: comer, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 105,
+    "sentence": "Abran los libros, por favor.",
+    "reviewer_focus": [
+      "+ abrir (imperative)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "abrir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 106,
+    "sentence": "Dime la verdad.",
+    "reviewer_focus": [
+      "+ decir (imperative)"
+    ],
+    "reviewer_note": "Claude original: decir, imperative / PASS",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 107,
+    "sentence": "Hazlo antes de las cinco.",
+    "reviewer_focus": [
+      "+ hacer (imperative)"
+    ],
+    "reviewer_note": "Claude original: hacer, imperative / PASS",
+    "checks": [
+      {
+        "verb": "hacer",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 108,
+    "sentence": "Ten cuidado con el escalón.",
+    "reviewer_focus": [
+      "+ tener (imperative)"
+    ],
+    "reviewer_note": "Claude original: tener, imperative / PASS",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 109,
+    "sentence": "Vení a tomar unos mates.",
+    "reviewer_focus": [
+      "+ venir (imperative)"
+    ],
+    "reviewer_note": "Claude original: matar, present subjunctive; tomar, infinitive; venir, imperative / PASS",
+    "checks": [
+      {
+        "verb": "venir",
+        "expected": true,
+        "tense": "imperative"
+      },
+      {
+        "verb": "matar",
+        "expected": false,
+        "form": "mates"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 110,
+    "sentence": "Me levanto a las seis.",
+    "reviewer_focus": [
+      "+ levantar (present)"
+    ],
+    "reviewer_note": "Claude original: levantar, present / PASS",
+    "checks": [
+      {
+        "verb": "levantar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 111,
+    "sentence": "Se duchó con agua fría.",
+    "reviewer_focus": [
+      "+ duchar (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "duchar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 112,
+    "sentence": "Voy a acostarme pronto.",
+    "reviewer_focus": [
+      "+ acostar (infinitive)"
+    ],
+    "reviewer_note": "Claude original: Plans and intentions; acostar, infinitive; ir, present / PASS",
+    "checks": [
+      {
+        "verb": "acostar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 113,
+    "sentence": "Está lavándose las manos.",
+    "reviewer_focus": [
+      "+ lavar (gerund)"
+    ],
+    "reviewer_note": "Claude original: lavar, gerund / PASS",
+    "checks": [
+      {
+        "verb": "lavar",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 114,
+    "sentence": "Siéntate a mi lado.",
+    "reviewer_focus": [
+      "+ sentar (imperative)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "sentar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 115,
+    "sentence": "Vámonos de aquí.",
+    "reviewer_focus": [
+      "+ ir (imperative)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 116,
+    "sentence": "Siguen dándonos largas.",
+    "reviewer_focus": [
+      "+ dar (gerund)"
+    ],
+    "reviewer_note": "Claude original: dar, gerund; seguir, present / PASS",
+    "checks": [
+      {
+        "verb": "dar",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 117,
+    "sentence": "¿Puedes explicármelo otra vez?",
+    "reviewer_focus": [
+      "+ explicar (infinitive)"
+    ],
+    "reviewer_note": "Claude original: explicar, infinitive; poder, present / PASS",
+    "checks": [
+      {
+        "verb": "explicar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 118,
+    "sentence": "Nos quedamos sin gasolina.",
+    "reviewer_focus": [
+      "+ quedar (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "quedar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Conservative omission; original target may be linguistically ambiguous"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 119,
+    "sentence": "Te arrepentirás de esto.",
+    "reviewer_focus": [
+      "+ arrepentir (future)"
+    ],
+    "reviewer_note": "Claude original: arrepentir, future / PASS",
+    "checks": [
+      {
+        "verb": "arrepentir",
+        "expected": true,
+        "tense": "future"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 120,
+    "sentence": "¡Cállate!",
+    "reviewer_focus": [
+      "+ callar (imperative)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "callar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 121,
+    "sentence": "Esta ciudad me encanta.",
+    "reviewer_focus": [
+      "- estar"
+    ],
+    "reviewer_note": "Claude original: encantar, present / PASS",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 122,
+    "sentence": "Ella está agotada.",
+    "reviewer_focus": [
+      "+ estar (present)"
+    ],
+    "reviewer_note": "Claude original: estar, present / PASS",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 123,
+    "sentence": "Yo practico yoga.",
+    "reviewer_focus": [
+      "+ practicar (present)"
+    ],
+    "reviewer_note": "Claude original: practicar, present / PASS",
+    "checks": [
+      {
+        "verb": "practicar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 124,
+    "sentence": "Él practicó yoga ayer.",
+    "reviewer_focus": [
+      "+ practicar (preterite)"
+    ],
+    "reviewer_note": "Claude original: practicar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "practicar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 125,
+    "sentence": "El público aplaudió de pie.",
+    "reviewer_focus": [
+      "- publicar"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "publicar",
+        "expected": false
+      },
+      {
+        "verb": "aplaudir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 126,
+    "sentence": "¿Continúa lloviendo?",
+    "reviewer_focus": [
+      "+ continuar (present)"
+    ],
+    "reviewer_note": "Claude original: llover, gerund / FN",
+    "checks": [
+      {
+        "verb": "continuar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 127,
+    "sentence": "«Cantará», dijo el director.",
+    "reviewer_focus": [
+      "+ cantar (future)"
+    ],
+    "reviewer_note": "Claude original: cantar, future; decir, preterite / PASS",
+    "checks": [
+      {
+        "verb": "cantar",
+        "expected": true,
+        "tense": "future"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 128,
+    "sentence": "Ojalá la cantara otra vez.",
+    "reviewer_focus": [
+      "- cantar (future)"
+    ],
+    "reviewer_note": "Claude original: Expressing hopes; cantar, imperfect subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "cantar",
+        "expected": false,
+        "tense": "future"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 129,
+    "sentence": "¡Cómo nos reímos!",
+    "reviewer_focus": [
+      "+ reír (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "reír",
+        "expected": false
+      }
+    ],
+    "interpretation": "Conservative omission; original target may be linguistically ambiguous"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 130,
+    "sentence": "Habló… y se marchó.",
+    "reviewer_focus": [
+      "+ hablar (preterite)"
+    ],
+    "reviewer_note": "Claude original: hablar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "hablar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 131,
+    "sentence": "Llegó corriendo a la estación.",
+    "reviewer_focus": [
+      "+ correr (gerund)"
+    ],
+    "reviewer_note": "Claude original: correr, gerund; llegar, preterite / PASS",
+    "checks": [
+      {
+        "verb": "correr",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 132,
+    "sentence": "Estoy leyendo una novela.",
+    "reviewer_focus": [
+      "+ leer (gerund)"
+    ],
+    "reviewer_note": "Claude original: estar, present; leer, gerund / PASS",
+    "checks": [
+      {
+        "verb": "leer",
+        "expected": true,
+        "tense": "gerund"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 133,
+    "sentence": "Prohibido fumar.",
+    "reviewer_focus": [
+      "+ fumar (infinitive)"
+    ],
+    "reviewer_note": "Claude original: nothing (exact-match fallback) / PASS",
+    "checks": [
+      {
+        "verb": "fumar",
+        "expected": true,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 134,
+    "sentence": "El deber de un juez es escuchar.",
+    "reviewer_focus": [
+      "- deber (infinitive)"
+    ],
+    "reviewer_note": "Claude original: escuchar, infinitive; ser, present / PASS",
+    "checks": [
+      {
+        "verb": "deber",
+        "expected": false,
+        "tense": "infinitive"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 135,
+    "sentence": "El vaso está roto.",
+    "reviewer_focus": [
+      "+ romper (participle)"
+    ],
+    "reviewer_note": "Claude original: estar, present / Reasonable exclusion",
+    "checks": [
+      {
+        "verb": "romper",
+        "expected": false,
+        "tense": "participle"
+      }
+    ],
+    "interpretation": "Adjectival participle omitted intentionally"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 136,
+    "sentence": "Las puertas permanecen cerradas.",
+    "reviewer_focus": [
+      "+ cerrar (participle)"
+    ],
+    "reviewer_note": "Claude original: permanecer, present / Reasonable exclusion",
+    "checks": [
+      {
+        "verb": "cerrar",
+        "expected": false,
+        "tense": "participle"
+      }
+    ],
+    "interpretation": "Adjectival participle omitted intentionally"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 137,
+    "sentence": "Me comí un helado enorme.",
+    "reviewer_focus": [
+      "- helar"
+    ],
+    "reviewer_note": "Claude original: comer, preterite / PASS",
+    "checks": [
+      {
+        "verb": "helar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 138,
+    "sentence": "El pasado no se puede cambiar.",
+    "reviewer_focus": [
+      "- pasar"
+    ],
+    "reviewer_note": "Claude original: cambiar, infinitive / PASS",
+    "checks": [
+      {
+        "verb": "pasar",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 139,
+    "sentence": "Ya he terminado el informe.",
+    "reviewer_focus": [
+      "+ terminar (present perfect)"
+    ],
+    "reviewer_note": "Claude original: haber, present; terminar, participle; terminar, present perfect / PASS",
+    "checks": [
+      {
+        "verb": "terminar",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 140,
+    "sentence": "¿Has visto mis llaves?",
+    "reviewer_focus": [
+      "+ ver (present perfect)"
+    ],
+    "reviewer_note": "Claude original: haber, present; ver, participle; ver, present perfect / PASS",
+    "checks": [
+      {
+        "verb": "ver",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 141,
+    "sentence": "Cuando llegué, ya habían salido.",
+    "reviewer_focus": [
+      "+ salir (pluperfect)"
+    ],
+    "reviewer_note": "Claude original: Future or recurring situations; haber, imperfect; llegar, preterite; salir, participle; salir, pluperfect / PASS",
+    "checks": [
+      {
+        "verb": "salir",
+        "expected": true,
+        "tense": "pluperfect"
+      },
+      {
+        "pattern": "time",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 142,
+    "sentence": "Para junio habremos vuelto.",
+    "reviewer_focus": [
+      "+ volver (future perfect)"
+    ],
+    "reviewer_note": "Claude original: haber, future; volver, future perfect / PASS",
+    "checks": [
+      {
+        "verb": "volver",
+        "expected": true,
+        "tense": "futurePerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 143,
+    "sentence": "Yo te lo habría dicho.",
+    "reviewer_focus": [
+      "+ decir (conditional perfect)"
+    ],
+    "reviewer_note": "Claude original: decir, conditional perfect; decir, participle; haber, conditional / PASS",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "conditionalPerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 144,
+    "sentence": "Hemos ido dos veces a Perú.",
+    "reviewer_focus": [
+      "+ ir (present perfect)"
+    ],
+    "reviewer_note": "Claude original: haber, present; ir, participle; ir, present perfect / PASS",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 145,
+    "sentence": "Me alegra que hayas estado allí.",
+    "reviewer_focus": [
+      "+ estar (perfect subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Expressing reactions; estar, participle; estar, perfect subjunctive; haber, present subjunctive / PASS",
+    "checks": [
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "subjPerfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 146,
+    "sentence": "Si lo hubiera sabido, no vengo.",
+    "reviewer_focus": [
+      "+ saber (pluperfect subjunctive)"
+    ],
+    "reviewer_note": "Claude original: Hypothetical situations; haber, imperfect subjunctive; saber, participle; saber, pluperfect subjunctive; venir, present / PASS",
+    "checks": [
+      {
+        "verb": "saber",
+        "expected": true,
+        "tense": "subjPluperfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 147,
+    "sentence": "Todavía no he comido nada.",
+    "reviewer_focus": [
+      "+ comer (present perfect)"
+    ],
+    "reviewer_note": "Claude original: comer, participle; comer, present perfect; haber, present / PASS",
+    "checks": [
+      {
+        "verb": "comer",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 148,
+    "sentence": "Ella nunca me ha escrito.",
+    "reviewer_focus": [
+      "+ escribir (present perfect)"
+    ],
+    "reviewer_note": "Claude original: escribir, participle; escribir, present perfect; haber, present / PASS",
+    "checks": [
+      {
+        "verb": "escribir",
+        "expected": true,
+        "tense": "perfect"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 149,
+    "sentence": "Vos tenés razón.",
+    "reviewer_focus": [
+      "+ tener (present)"
+    ],
+    "reviewer_note": "Claude original: tener, present / PASS",
+    "checks": [
+      {
+        "verb": "tener",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 150,
+    "sentence": "¿Querés un cafecito?",
+    "reviewer_focus": [
+      "+ querer (present)"
+    ],
+    "reviewer_note": "Claude original: querer, present / PASS",
+    "checks": [
+      {
+        "verb": "querer",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 151,
+    "sentence": "Ahorita platicamos, ¿sí? Ayer platicamos largo.",
+    "reviewer_focus": [
+      "+ platicar (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "platicar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 152,
+    "sentence": "Ustedes manejan muy rápido.",
+    "reviewer_focus": [
+      "+ manejar (present)"
+    ],
+    "reviewer_note": "Claude original: manejar, present / PASS",
+    "checks": [
+      {
+        "verb": "manejar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 153,
+    "sentence": "Vos sos de Rosario, ¿no?",
+    "reviewer_focus": [
+      "+ ser (present)"
+    ],
+    "reviewer_note": "Claude original: ser, present / PASS",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 154,
+    "sentence": "No manches, qué padre está tu carro.",
+    "reviewer_focus": [
+      "- coger (present)"
+    ],
+    "reviewer_note": "Claude original: nothing / PASS",
+    "checks": [
+      {
+        "verb": "coger",
+        "expected": false,
+        "tense": "present"
+      },
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 155,
+    "sentence": "Te extraño un montón.",
+    "reviewer_focus": [
+      "+ extrañar (present)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "extrañar",
+        "expected": true,
+        "tense": "present"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 156,
+    "sentence": "Se enojó conmigo por nada.",
+    "reviewer_focus": [
+      "+ enojar (preterite)"
+    ],
+    "reviewer_note": "Claude original: nothing / FN",
+    "checks": [
+      {
+        "verb": "enojar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 157,
+    "sentence": "Voy a estudiar esta tarde.",
+    "reviewer_focus": [
+      "+ Plans and intentions"
+    ],
+    "reviewer_note": "Claude original: Plans and intentions; estudiar, infinitive; ir, present / PASS",
+    "checks": [
+      {
+        "pattern": "futurePlan",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 158,
+    "sentence": "Voy a la farmacia.",
+    "reviewer_focus": [
+      "- Plans and intentions"
+    ],
+    "reviewer_note": "Claude original: ir, present / PASS",
+    "checks": [
+      {
+        "pattern": "futurePlan",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 159,
+    "sentence": "Vamos a Madrid en tren.",
+    "reviewer_focus": [
+      "- Plans and intentions"
+    ],
+    "reviewer_note": "Claude original: ir, present / PASS",
+    "checks": [
+      {
+        "pattern": "futurePlan",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 160,
+    "sentence": "Tengo que madrugar mañana.",
+    "reviewer_focus": [
+      "+ Obligation and necessity"
+    ],
+    "reviewer_note": "Claude original: tener, present / FN",
+    "checks": [
+      {
+        "pattern": "obligation",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 161,
+    "sentence": "Tengo un perro que ladra mucho.",
+    "reviewer_focus": [
+      "- Obligation and necessity"
+    ],
+    "reviewer_note": "Claude original: tener, present / PASS",
+    "checks": [
+      {
+        "pattern": "obligation",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 162,
+    "sentence": "Hay que reciclar el vidrio.",
+    "reviewer_focus": [
+      "+ Obligation and necessity"
+    ],
+    "reviewer_note": "Claude original: haber, present / FN",
+    "checks": [
+      {
+        "pattern": "obligation",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 163,
+    "sentence": "Acabo de ver a tu hermano.",
+    "reviewer_focus": [
+      "+ Something that just happened"
+    ],
+    "reviewer_note": "Claude original: Something that just happened; acabar, present; ver, infinitive / PASS",
+    "checks": [
+      {
+        "pattern": "recent",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 164,
+    "sentence": "El acabado de la mesa es bonito.",
+    "reviewer_focus": [
+      "- Something that just happened"
+    ],
+    "reviewer_note": "Claude original: ser, present / PASS",
+    "checks": [
+      {
+        "pattern": "recent",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 165,
+    "sentence": "Quiero que me ayudes.",
+    "reviewer_focus": [
+      "+ Wanting someone to do something"
+    ],
+    "reviewer_note": "Claude original: Wanting someone to do something; ayudar, present subjunctive; querer, present / PASS",
+    "checks": [
+      {
+        "pattern": "desires",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 166,
+    "sentence": "Quiero un bocadillo que no tenga queso.",
+    "reviewer_focus": [
+      "- Wanting someone to do something"
+    ],
+    "reviewer_note": "Claude original: querer, present; tener, present subjunctive / PASS",
+    "checks": [
+      {
+        "pattern": "desires",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 167,
+    "sentence": "Aunque estoy cansado, iré.",
+    "reviewer_focus": [
+      "+ Expressing contrast with aunque"
+    ],
+    "reviewer_note": "Claude original: Expressing contrast with aunque; estar, present; ir, future / PASS",
+    "checks": [
+      {
+        "pattern": "concession",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 168,
+    "sentence": "Espero que todo salga bien.",
+    "reviewer_focus": [
+      "+ Expressing hopes"
+    ],
+    "reviewer_note": "Claude original: Expressing hopes; esperar, present; salir, present subjunctive / PASS",
+    "checks": [
+      {
+        "pattern": "hopes",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 169,
+    "sentence": "Espero el autobús que va al centro.",
+    "reviewer_focus": [
+      "- Expressing hopes"
+    ],
+    "reviewer_note": "Claude original: esperar, present; ir, present / PASS",
+    "checks": [
+      {
+        "pattern": "hopes",
+        "expected": false
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Claude",
+    "id": 170,
+    "sentence": "Llevo tres años viviendo aquí.",
+    "reviewer_focus": [
+      "+ How long something lasts"
+    ],
+    "reviewer_note": "Claude original: How long something lasts; llevar, present; vivir, gerund / PASS",
+    "checks": [
+      {
+        "pattern": "duration",
+        "expected": true
+      }
+    ],
+    "interpretation": "Targeted recognition check"
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 1,
+    "sentence": "Yo frío las patatas.",
+    "checks": [
+      {
+        "verb": "freír",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 2,
+    "sentence": "Yo río mucho.",
+    "checks": [
+      {
+        "verb": "reír",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 3,
+    "sentence": "Quito el polvo de la mesa.",
+    "checks": [
+      {
+        "verb": "quitar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 4,
+    "sentence": "Baño al perro.",
+    "checks": [
+      {
+        "verb": "bañar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 5,
+    "sentence": "Bajo las escaleras.",
+    "checks": [
+      {
+        "verb": "bajar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 6,
+    "sentence": "Espero que una las piezas.",
+    "checks": [
+      {
+        "verb": "unir",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 7,
+    "sentence": "Yo cocino en casa.",
+    "checks": [
+      {
+        "verb": "cocinar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 8,
+    "sentence": "El bebé duerme.",
+    "checks": [
+      {
+        "verb": "beber",
+        "expected": false,
+        "form": "bebé"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 9,
+    "sentence": "Bajo la mesa hay polvo.",
+    "checks": [
+      {
+        "verb": "bajar",
+        "expected": false,
+        "form": "bajo"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 10,
+    "sentence": "Compró un tomate rojo.",
+    "checks": [
+      {
+        "verb": "tomar",
+        "expected": false,
+        "form": "tomá"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 11,
+    "sentence": "Quiero que la limpie.",
+    "checks": [
+      {
+        "verb": "limpiar",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 12,
+    "sentence": "Espero que no escuches ruido.",
+    "checks": [
+      {
+        "verb": "escuchar",
+        "expected": true,
+        "tense": "subjPresent"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 13,
+    "sentence": "No escuches ese ruido.",
+    "checks": [
+      {
+        "verb": "escuchar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 14,
+    "sentence": "Escúchame atentamente.",
+    "checks": [
+      {
+        "verb": "escuchar",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 15,
+    "sentence": "Decídmelo mañana.",
+    "checks": [
+      {
+        "verb": "decir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 16,
+    "sentence": "Siéntete mejor pronto.",
+    "checks": [
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "imperative"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 17,
+    "sentence": "Cuando llegué, ya habían salido.",
+    "checks": [
+      {
+        "pattern": "time",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 18,
+    "sentence": "Cuando llegues, avísame.",
+    "checks": [
+      {
+        "pattern": "time",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 19,
+    "sentence": "Todos los lunes platicamos por teléfono.",
+    "checks": [
+      {
+        "verb": "platicar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 20,
+    "sentence": "Ayer platicamos por teléfono.",
+    "checks": [
+      {
+        "verb": "platicar",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ]
+  },
+  {
+    "reviewer": "Contrast",
+    "id": 21,
+    "sentence": "El lunes platicamos por teléfono.",
+    "checks": [
+      {
+        "verb": "platicar",
+        "expected": false
+      }
+    ]
+  }
+]
