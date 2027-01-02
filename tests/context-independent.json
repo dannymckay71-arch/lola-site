@@ -5152,5 +5152,377 @@
         "expected": false
       }
     ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 1,
+    "sentence": "La tienda está cerrada.",
+    "checks": [
+      {
+        "verb": "tender",
+        "expected": false
+      },
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 2,
+    "sentence": "Abrieron la tienda.",
+    "checks": [
+      {
+        "verb": "tender",
+        "expected": false
+      },
+      {
+        "verb": "abrir",
+        "expected": true,
+        "tense": "preterite"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 3,
+    "sentence": "El clima es muy seco.",
+    "checks": [
+      {
+        "verb": "secar",
+        "expected": false
+      },
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 4,
+    "sentence": "El estadio está lleno.",
+    "checks": [
+      {
+        "verb": "llenar",
+        "expected": false
+      },
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 5,
+    "sentence": "El suelo está limpio.",
+    "checks": [
+      {
+        "verb": "limpiar",
+        "expected": false
+      },
+      {
+        "verb": "estar",
+        "expected": true,
+        "tense": "present"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 6,
+    "sentence": "Cuando era niño, vivía en Lugo.",
+    "checks": [
+      {
+        "pattern": "time",
+        "expected": false
+      },
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "imperfect"
+      },
+      {
+        "verb": "vivir",
+        "expected": true,
+        "tense": "imperfect"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 7,
+    "sentence": "Vamos al cine.",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "present",
+        "form": "vamos"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 8,
+    "sentence": "Vamos a Madrid en tren.",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "present",
+        "form": "vamos"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 9,
+    "sentence": "Vete a la cama.",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "imperative",
+        "form": "ve"
+      },
+      {
+        "verb": "ver",
+        "expected": false,
+        "tense": "imperative",
+        "form": "ve"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 10,
+    "sentence": "Lo sentimos de verdad.",
+    "checks": [
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "present",
+        "form": "sentimos"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 11,
+    "sentence": "Me siento en la primera fila.",
+    "checks": [
+      {
+        "verb": "sentar",
+        "expected": true,
+        "tense": "present",
+        "form": "siento"
+      },
+      {
+        "verb": "sentir",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 12,
+    "sentence": "El viaje fue inolvidable.",
+    "checks": [
+      {
+        "verb": "ser",
+        "expected": true,
+        "tense": "preterite",
+        "form": "fue"
+      },
+      {
+        "verb": "ir",
+        "expected": false,
+        "tense": "preterite",
+        "form": "fue"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 13,
+    "sentence": "Nos queda poco tiempo.",
+    "checks": [
+      {
+        "verb": "quedar",
+        "expected": true,
+        "tense": "present",
+        "form": "queda"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 14,
+    "sentence": "Espero que tienda la ropa.",
+    "checks": [
+      {
+        "verb": "tender",
+        "expected": true,
+        "tense": "subjPresent",
+        "form": "tienda"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 15,
+    "sentence": "Yo seco la ropa.",
+    "checks": [
+      {
+        "verb": "secar",
+        "expected": true,
+        "tense": "present",
+        "form": "seco"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 16,
+    "sentence": "Yo lleno el vaso.",
+    "checks": [
+      {
+        "verb": "llenar",
+        "expected": true,
+        "tense": "present",
+        "form": "lleno"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 17,
+    "sentence": "Limpio el suelo.",
+    "checks": [
+      {
+        "verb": "limpiar",
+        "expected": true,
+        "tense": "present",
+        "form": "limpio"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 18,
+    "sentence": "Ella seca la ropa.",
+    "checks": [
+      {
+        "verb": "secar",
+        "expected": true,
+        "tense": "present",
+        "form": "seca"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 19,
+    "sentence": "La cocina está completamente limpia.",
+    "checks": [
+      {
+        "verb": "limpiar",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 20,
+    "sentence": "Cuando era niño, jugaba al fútbol todos los días.",
+    "checks": [
+      {
+        "pattern": "time",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 21,
+    "sentence": "Cuando llegues, avísame.",
+    "checks": [
+      {
+        "pattern": "time",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 22,
+    "sentence": "Ayer lo sentimos mucho.",
+    "checks": [
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "preterite",
+        "form": "sentimos"
+      },
+      {
+        "verb": "sentir",
+        "expected": false,
+        "tense": "present",
+        "form": "sentimos"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 23,
+    "sentence": "Me siento feliz.",
+    "checks": [
+      {
+        "verb": "sentir",
+        "expected": true,
+        "tense": "present",
+        "form": "siento"
+      },
+      {
+        "verb": "sentar",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 24,
+    "sentence": "¡Vamos!",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "imperative",
+        "form": "vamos"
+      }
+    ]
+  },
+  {
+    "reviewer": "Claude follow-up",
+    "id": 25,
+    "sentence": "Vamos a estudiar.",
+    "checks": [
+      {
+        "verb": "ir",
+        "expected": true,
+        "tense": "present",
+        "form": "vamos"
+      },
+      {
+        "pattern": "futurePlan",
+        "expected": true
+      }
+    ]
   }
 ]
