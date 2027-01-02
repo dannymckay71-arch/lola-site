@@ -1315,19 +1315,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 #importWordsDialog input[type=file],#importWordsDialog select,#importWordsDialog textarea{width:100%;box-sizing:border-box}
 #importWordsDialog textarea{min-height:70px}#importWordsDialog .import-preview{max-height:240px;overflow:auto;margin:12px 0;border:1px solid var(--border);border-radius:8px}
 #importWordsDialog table{width:100%;border-collapse:collapse;font-size:.9rem}#importWordsDialog th,#importWordsDialog td{text-align:left;padding:8px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
-#diegoFlashMapping{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:12px 0;min-width:0}
-#diegoFlashMapping legend{font-weight:600;padding:0 6px}#diegoFlashSource{margin:0 0 8px;overflow-wrap:anywhere}
-.diego-flash-mapping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
-#diegoFlashMapping label{margin:0 0 6px}#diegoFlashMapping input,#diegoFlashMapping select{width:100%}
-#diegoFlashPreview{margin-top:4px}
-#diegoFlashSuggestions{display:grid;gap:6px;margin-top:12px}
-#diegoFlashSuggestions button{justify-self:start}
-#importWordsDialog .diego-flash-table textarea{min-height:44px;height:54px;min-width:110px;padding:7px;font:inherit;resize:vertical}
-#importWordsDialog .diego-flash-table th{position:sticky;top:0;background:var(--surface,#fff);z-index:1}
-#importWordsDialog .diego-flash-table td{vertical-align:middle}
-#importWordsDialog .diego-flash-table td:nth-child(2),#importWordsDialog .diego-flash-table td:nth-child(3){width:37%}
-#importWordsDialog .diego-flash-table td:last-child{min-width:76px;font-size:.8rem}
-#diegoFlashcards{white-space:nowrap}
 #importWordsDialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
 #categoryDialog{position:fixed;inset:0;margin:auto;width:min(540px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:#fff;color:var(--text);padding:24px;border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 70px #0003}
 #categoryDialog::backdrop{background:#2228}#categoryDialog h2{margin:0 0 16px}#categoryDialog label,.category-picker label{display:block;font-weight:600;margin:8px 0 4px}
@@ -1561,72 +1548,6 @@ button.danger{color:#A12624;background:#FFF2F0;border-color:#E9B8B5}
 @media(max-width:850px){.mobile-menu-toggle{background:#2563eb;color:#fff;border-color:#3975eb}.mobile-menu-toggle:hover{background:#555E94}}
 .natural-voice-offer{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:10px;border:1px solid #D9D8F0;background:#f1f6ff;margin-bottom:10px}.natural-voice-offer>div{flex:1;min-width:0;display:grid;gap:4px}.natural-voice-offer strong{font-size:.87rem}.natural-voice-offer small{font-size:.75rem;line-height:1.4;color:var(--muted)}.natural-voice-offer button{font-size:.8rem;white-space:nowrap}.natural-voice-status{font-size:.8rem;margin:0 0 8px}.natural-voice-status:empty{display:none}@media(max-width:550px){.natural-voice-offer{flex-wrap:wrap}.natural-voice-offer>div{flex-basis:100%}}
 
-/* Diego’s Classes – responsive, read-only document library. */
-#tab-diego{min-width:0;padding-top:0}
-.diego-heading{position:sticky;top:var(--topbar-height,110px);z-index:12;background:var(--bg);padding:20px 0 12px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.diego-heading h1{margin:0 0 4px}.diego-heading p{margin:0}
-.diego-status{padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);margin-bottom:14px}
-.diego-connect-actions,.diego-view-actions,.diego-library-heading,.diego-viewer-heading,.diego-toolbar,.diego-pages,.diego-import-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#diegoWorkspace{display:grid;grid-template-columns:minmax(205px,300px) minmax(0,1fr);gap:16px;align-items:start}
-#diegoWorkspace:has(#diegoViewer.hidden){grid-template-columns:minmax(0,1fr)}
-.diego-library,.diego-viewer{padding:16px;min-width:0;margin:0}
-#diegoCrumbs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex:1;min-width:0}
-#diegoCrumbs button{background:transparent;border:0;color:var(--accent);padding:4px;font-size:.83rem;min-height:30px;text-align:left}
-#diegoCrumbs button:disabled{color:var(--text);opacity:1}
-#diegoSearch{width:100%;margin:12px 0}
-.diego-files{display:grid;gap:6px;max-height:60vh;overflow:auto}
-.diego-file{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--surface);min-width:0;padding:11px;border-color:transparent}
-.diego-file.selected{border-color:var(--accent);background:#eaf2ff}
-.diego-file-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:8px;background:#e5edf6;color:#2563eb;font-size:1.25rem}
-.diego-file-label{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.diego-file-label small{font-size:.75rem}.diego-file-arrow{color:var(--muted)}
-.diego-viewer-heading h2{margin:0 0 5px;font-size:1.12rem;overflow-wrap:anywhere}.diego-viewer-heading a{color:var(--accent);font-size:.82rem;text-decoration:none}
-.diego-toolbar{margin:15px 0 0;gap:8px}.diego-zoom{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--muted);white-space:nowrap}.diego-zoom input{width:92px;min-height:0}
-#diegoSheetTabs{display:flex;gap:4px;overflow:auto;flex:1;min-width:0;padding:4px 0}
-.diego-sheet-tab{white-space:nowrap;min-height:34px;border-radius:7px 7px 0 0;background:#edf2f8;font-size:.82rem;padding:6px 12px}.diego-sheet-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.diego-preview{overflow:auto;max-height:60vh;min-height:220px;border:1px solid var(--border);border-radius:7px;background:#fff;overscroll-behavior:contain}
-.diego-grid{table-layout:fixed;border-collapse:separate;border-spacing:0;width:max-content;font-size:13px;color:#212121}
-.diego-grid th,.diego-grid td{border-bottom:1px solid #d8dce3;border-right:1px solid #d8dce3;padding:5px 7px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;vertical-align:top;min-width:0;box-sizing:border-box}
-.diego-grid th{background:#edf2f8;color:#526073;font-size:11px;text-align:center;font-weight:600}
-.diego-grid thead th{position:sticky;top:0;z-index:2}.diego-grid tbody th{position:sticky;left:0;z-index:1;min-width:40px}.diego-grid thead th:first-child{left:0;z-index:3}
-.diego-nav-divider{height:1px;background:rgba(191,219,254,.24);margin:10px 12px 7px;flex:none}
-.diego-view-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#diegoResetLayout{font-size:.78rem;min-height:32px;padding:5px 9px;white-space:nowrap}
-.diego-grid tbody th{padding:3px 7px;line-height:14px}
-.diego-cell-content{display:block;min-width:0;white-space:inherit;overflow-wrap:anywhere}
-.diego-resize-handle{display:block;position:absolute;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none;background:transparent;outline:none}
-.diego-resize-column{top:0;right:0;bottom:0;width:10px;cursor:col-resize}
-.diego-resize-row{left:0;right:0;bottom:0;height:9px;cursor:row-resize}
-.diego-resize-handle:hover,.diego-resize-handle:focus-visible{background:#2563eb99;outline:2px solid #2563eb;outline-offset:-2px}
-.diego-resizing-column,.diego-resizing-column *{cursor:col-resize!important;user-select:none!important;-webkit-user-select:none!important}
-.diego-resizing-row,.diego-resizing-row *{cursor:row-resize!important;user-select:none!important;-webkit-user-select:none!important}
-@media(pointer:coarse){.diego-resize-column{width:14px}.diego-resize-row{height:12px}}
-
-.diego-document{white-space:pre-wrap;line-height:1.65;padding:16px;margin:0;color:var(--text);font:inherit}
-.diego-preview img{display:block;max-width:100%;height:auto}
-.diego-preview:has(.diego-pdf-page){background:#e7ebf0;padding:12px}
-.diego-pdf-page{display:block;height:auto;max-width:none;margin:0 auto;background:white;box-shadow:0 1px 5px #20304a29}
-.diego-pages{font-size:.8rem;margin:10px 0;color:var(--muted)}.diego-pages button{min-height:34px;font-size:.8rem;padding:5px 9px}
-.diego-import-bar{margin-top:14px;align-items:flex-end}.diego-import-bar #diegoRowControls{display:grid;gap:8px;flex:1;min-width:0;font-size:.8rem}
-.diego-selection-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#diegoRowControls label{color:var(--muted);display:flex;gap:4px;align-items:center}#diegoRowControls input{width:72px;min-height:36px;padding:5px}
-#diegoRowControls #diegoColumns{width:160px;max-width:100%;padding:6px 8px;text-transform:uppercase}
-#diegoColumns::placeholder{text-transform:none}
-#diegoAllColumns{font-size:.78rem;padding:5px 9px;min-height:34px;white-space:nowrap}
-#diegoColumns[aria-invalid="true"]{border-color:#b42318}
-.diego-column-hint{font-size:.76rem;margin:0;line-height:1.35}
-.diego-column-hint.invalid{color:#b42318}
-.diego-grid thead th.diego-selectable-column{padding:0 10px 0 0}
-.diego-grid .diego-column-select{display:block;width:100%;min-width:0;min-height:25px;padding:3px 1px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;line-height:1.3;cursor:pointer}
-.diego-grid .diego-column-select:hover{background:#dbeafe;color:#1749a1}
-.diego-grid th.diego-column-selected{background:#2563eb;color:#fff}
-.diego-grid th.diego-column-selected .diego-column-select:hover{background:#1d4ed8;color:#fff}
-.diego-grid .diego-column-select:focus-visible{outline:2px solid #1649aa;outline-offset:-2px}
-@media(pointer:coarse){.diego-grid thead th.diego-selectable-column{padding-right:14px}}
-.diego-preview-note,.diego-private-note{font-size:.78rem;margin:12px 0 0}.diego-empty{padding:14px;margin:0}
-.diego-expanded{position:fixed;inset:12px;z-index:10000;display:flex;flex-direction:column;box-shadow:0 0 0 20px #202c40a6;max-height:calc(100dvh - 24px);overflow:auto}
-.diego-expanded .diego-preview{flex:1;min-height:120px;max-height:none}.diego-view-open{overflow:hidden}
-@media(max-width:1100px){#diegoWorkspace{grid-template-columns:1fr}.diego-files{max-height:32vh}}
-@media(max-width:650px){.diego-heading h1{font-size:1.55rem}.diego-library,.diego-viewer{padding:12px}.diego-viewer-heading{align-items:flex-start}.diego-preview{max-height:55vh}}
 /* Modern Slate / Ocean Blue — approved branding */
 .app-sidebar .brand-home .brand-copy>span:first-child{font:750 clamp(2.5rem,4vw,3.7rem)/1 system-ui,sans-serif;letter-spacing:-.055em;color:#fff}
 .app-sidebar .brand-home .brand-motto{display:inline-block;width:max-content;white-space:nowrap;font-size:.78rem;letter-spacing:0;line-height:1.4}
@@ -1692,7 +1613,7 @@ body.reader-focus-mode #wordPopover{left:50%}
 #libraryCreatePanel,#libraryLessonsPanel,#tab-reader>.card,.flash-workspace,#flashSetup,#flashSessionPanel,#flashResultsPanel{width:100%;max-width:none;margin-inline:0}
 @media(min-width:851px){html{scrollbar-gutter:stable}}
 #tab-library>.library-header,#tab-progress>.dash-heading,#practiceWorkspace>.practice-heading{padding-top:22px;padding-bottom:16px}
-#tab-library .library-header h1,#tab-progress .dash-heading h1,#practiceWorkspace .practice-heading h1,.diego-heading h1{font-size:clamp(1.55rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-.035em}
+#tab-library .library-header h1,#tab-progress .dash-heading h1,#practiceWorkspace .practice-heading h1{font-size:clamp(1.55rem,2.6vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-.035em}
 #tab-library>.library-header h1,#practiceWorkspace>.practice-heading h1{margin:0 0 12px}
 #tab-home .reading-hero,#tab-home .dash-stats,#tab-home .dashboard-today{gap:var(--lola-panel-gap);margin-bottom:var(--lola-panel-gap)}
 #tab-home .dash-panel,#tab-progress .dash-panel,#libraryCreatePanel,#libraryLessonsPanel,#flashSetup,#flashSessionPanel,#flashResultsPanel,#tab-vocab>.card{padding-inline:var(--lola-panel-padding)}
@@ -1967,7 +1888,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
 .context-tense-wrap{position:relative}.context-tense-wrap>label{padding-right:92px}.context-all-tenses{position:absolute;right:0;top:-4px;border:0;background:transparent;color:var(--accent);padding:3px 0;font-size:.76rem;min-height:24px;text-align:right}
 .context-all-tenses:hover{text-decoration:underline}
 @media(min-width:851px){
- #tab-library>.library-header h1,#practiceWorkspace>.practice-heading h1,#tab-progress>.dash-heading h1,.diego-heading h1{display:none}
+ #tab-library>.library-header h1,#practiceWorkspace>.practice-heading h1,#tab-progress>.dash-heading h1{display:none}
  #tab-library>.library-header,#practiceWorkspace>.practice-heading{padding-top:14px;padding-bottom:14px}
  .library-tabs,.practice-tabs{width:min(100%,460px)}
  #manageHeading{align-items:flex-start}
@@ -2064,8 +1985,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     <button type="button" data-tab="flashcards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="15" rx="2"/><path d="M2 7v13a2 2 0 0 0 2 2h12M9 10h7m-7 4h5"/></svg><span>Practice</span></button>
     <button type="button" data-tab="progress"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16V5"/></svg><span>My Progress</span></button>
     <button type="button" id="openLearningGuide" class="guide-help" aria-haspopup="dialog" aria-controls="learningJourney"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8.8c0 2-3 2.5-3 4M12 17h.01"/></svg><span>Help</span></button>
-    <div class="diego-nav-divider" aria-hidden="true"></div>
-    <button type="button" data-tab="diego"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10H3zM7 13h10m-10 3h7"/></svg><span>Diego’s Classes</span></button>
   </nav>
       </div>
     </aside>
@@ -2095,14 +2014,8 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     <label for="importWordsPaste">Or paste two or three columns</label><textarea id="importWordsPaste" placeholder="hola,hello&#10;gracias,thank you"></textarea>
     <button type="button" id="previewWordsBtn">Preview import</button>
     <label for="importReverseColumns"><input type="checkbox" id="importReverseColumns"> <span id="importReverseLabel">My file has English first</span></label></div>
-    <fieldset id="diegoFlashMapping" class="hidden"><legend>Spreadsheet selection</legend>
-      <p id="diegoFlashSource" class="muted"></p>
-      <div class="diego-flash-mapping"><label>From row <input type="number" id="diegoFlashFrom" min="1"></label><label>To row <input type="number" id="diegoFlashTo" min="1"></label>
-      <label><span id="diegoTargetLabel"></span><select id="diegoFlashTarget"></select></label><label><span id="diegoNativeLabel"></span><select id="diegoFlashNative"></select></label></div>
-      <button type="button" id="diegoFlashPreview">Preview selection</button>
-    </fieldset><label for="importWordsList">Add new words to</label><select id="importWordsList"><option value="learning">Don't Know</option><option value="known">Know</option></select>
+    <label for="importWordsList">Add new words to</label><select id="importWordsList"><option value="learning">Don't Know</option><option value="known">Know</option></select>
     <div class="category-picker"><label for="importCategory">Categories for all imported words (optional)</label><input id="importCategory" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="importCategorySelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div><label><input type="checkbox" id="importWordsUpdate"> Update translations and add categories for existing words instead of skipping them</label>
-    <div id="diegoFlashSuggestions" class="hidden"><button type="button" id="diegoSuggestBtn">Suggest missing translations</button><small class="muted">Only selected terms with missing translations are sent to the existing translation service if device translation is unavailable. Review suggestions before importing (up to 25 at a time).</small></div>
     </div>
     <p id="importWordsStatus" role="status"></p><div id="importWordsPreview" class="import-preview hidden"></div>
     <div id="importReviewPrompt" class="hidden"><p class="import-review-question" id="importReviewQuestion"></p><p id="importReviewSessionNote" class="muted hidden"></p></div>
@@ -2261,29 +2174,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         </div>
       </div>
     </section>
-
-    <section id="tab-diego" class="hidden">
-      <div class="diego-heading"><div><h1>Diego’s Classes</h1><p class="muted">Your class materials, ready to read and turn into Lola lessons.</p></div>
-        <div class="diego-connect-actions"><button id="diegoConnect" type="button" class="primary" disabled>Connect Google Drive</button><button id="diegoDisconnect" type="button" class="hidden">Disconnect</button></div>
-      </div>
-      <div class="diego-status" id="diegoStatus" role="status">Connect your Google Drive to access your private class files.</div>
-      <div id="diegoWorkspace" class="hidden">
-        <div class="card diego-library">
-          <div class="diego-library-heading"><nav id="diegoCrumbs" aria-label="Folder path"></nav><button id="diegoRefresh" type="button">Refresh</button></div>
-          <input id="diegoSearch" type="search" placeholder="Search this folder" aria-label="Search this folder">
-          <div id="diegoFiles" class="diego-files" aria-label="Files"></div>
-        </div>
-        <div class="card diego-viewer hidden" id="diegoViewer"><div class="diego-viewer-heading"><div><h2 id="diegoFileTitle"></h2><a id="diegoOriginal" target="_blank" rel="noopener noreferrer">Open original in Google Drive ↗</a></div><div class="diego-view-actions"><button id="diegoExpand" type="button">Expand</button><button id="diegoClosePreview" type="button" aria-label="Close preview">Close</button></div></div>
-          <div class="diego-toolbar"><div id="diegoSheetTabs" role="tablist" aria-label="Worksheets"></div><div class="diego-view-controls"><button id="diegoResetLayout" type="button" class="hidden" disabled title="Restore the original row heights and column widths">Reset layout</button><label class="diego-zoom">Zoom <input id="diegoZoom" type="range" min="60" max="160" value="100" step="10"><output id="diegoZoomValue">100%</output></label></div></div>
-          <div id="diegoPreview" class="diego-preview" tabindex="0" aria-label="Document preview"></div>
-          <div class="diego-pages hidden" id="diegoTools"><button id="diegoPrev" type="button">Previous rows</button><span id="diegoPageInfo" aria-live="polite"></span><button id="diegoNext" type="button">Next rows</button></div>
-          <div class="diego-import-bar"><div id="diegoRowControls" class="hidden"><div class="diego-selection-line"><strong>Select rows</strong><label>From <input id="diegoRowStart" type="number" min="1" value="1"></label><label>To <input id="diegoRowEnd" type="number" min="1" value="1"></label></div><div class="diego-selection-line"><label for="diegoColumns"><strong>Select columns</strong></label><input id="diegoColumns" type="text" placeholder="All columns" autocomplete="off" spellcheck="false" aria-describedby="diegoColumnHint"><button id="diegoAllColumns" type="button" disabled>All columns</button></div><p id="diegoColumnHint" class="muted diego-column-hint" aria-live="polite">Click column letters or enter A, C:E.</p></div><button class="primary" id="diegoImport" type="button" disabled>Create Lola lesson</button><button id="diegoFlashcards" class="hidden" type="button" disabled>Create flashcards</button></div>
-          <p class="muted diego-preview-note" id="diegoPreviewStatus" role="status"></p>
-        </div>
-      </div>
-      <p class="muted diego-private-note">Google asks for read-only Drive access. Lola browses only this class folder; only text you choose to save becomes a Lola lesson or flashcard.</p>
-    </section>
-    <dialog id="diegoDraftDialog" aria-labelledby="diegoDraftTitle"><form method="dialog"><h2 id="diegoDraftTitle">Replace unsaved lesson?</h2><p>You have an unsaved lesson draft. Replace it with text from this class file?</p><div class="row"><button value="cancel" autofocus>Keep draft</button><button value="replace" class="primary">Replace draft</button></div></form></dialog>
 
     <section id="tab-reader" class="hidden">
       <div class="card">
@@ -3638,7 +3528,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       home: document.getElementById("tab-home"),
       progress: document.getElementById("tab-progress"),
       library: document.getElementById("tab-library"),
-      diego: document.getElementById("tab-diego"),
       reader: document.getElementById("tab-reader"),
       vocab: document.getElementById("tab-vocab"),
       context: document.getElementById("tab-context"),
@@ -3694,7 +3583,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     // Standard browser history: each logical page has a hash URL and a state
     // entry. No custom navigation arrows. Lesson IDs stay in history.state,
     // not the URL; back/forward can still restore the exact Reader lesson.
-    const pageTabs=new Set(["home","library","reader","flashcards","vocab","context","progress","diego"]);
+    const pageTabs=new Set(["home","library","reader","flashcards","vocab","context","progress"]);
     function cleanPageRoute(route){
       if(!route||!pageTabs.has(route.tab))return null;
       return {tab:route.tab,libraryView:route.tab==="library"?(route.libraryView==="lessons"?"lessons":"create"):null,lessonId:route.tab==="reader"&&typeof route.lessonId==="string"?route.lessonId:null};
@@ -3704,10 +3593,10 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       return route&&typeof entry.lolaNavigation==="string"&&Number.isSafeInteger(entry.index)&&entry.index>=0?{lolaNavigation:entry.lolaNavigation,index:entry.index,route}:null;
     }
     function pageHash(route){
-      return {home:"#home",library:route.libraryView==="lessons"?"#lessons/my":"#lessons/create",reader:"#reader",flashcards:"#practice",vocab:"#vocabulary",context:"#context",progress:"#progress",diego:"#diego"}[route.tab];
+      return {home:"#home",library:route.libraryView==="lessons"?"#lessons/my":"#lessons/create",reader:"#reader",flashcards:"#practice",vocab:"#vocabulary",context:"#context",progress:"#progress"}[route.tab];
     }
     function routeFromHash(hash=window.location?.hash){
-      const tab={"#home":"home","#lessons/create":"library","#lessons/my":"library","#reader":"reader","#practice":"flashcards","#vocabulary":"vocab","#context":"context","#progress":"progress","#diego":"diego"}[hash];
+      const tab={"#home":"home","#lessons/create":"library","#lessons/my":"library","#reader":"reader","#practice":"flashcards","#vocabulary":"vocab","#context":"context","#progress":"progress"}[hash];
       return tab?cleanPageRoute({tab,libraryView:hash==="#lessons/my"?"lessons":"create"}):null;
     }
     // Adopt the active entry after refresh so earlier entries still work.
@@ -3740,36 +3629,9 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         else if(pageHistoryRoute){try{window.history.replaceState({lolaNavigation:pageHistoryToken,index:Math.max(0,pageHistoryIndex),route:pageHistoryRoute},"",pageHash(pageHistoryRoute));}catch(_){}}
       }
     });
-    let driveController=null,driveLoading=null,driveDraft=false;
-    function showDiego(){
-      if(driveController){driveController.show();return;}
-      if(driveLoading)return;
-      const section=document.getElementById("tab-diego");
-      driveLoading=import("./diego-drive.mjs?v=flashcards1").then(({mountDrive})=>{
-        driveController=mountDrive(section,{zip:openImportZip,parse:importXml,readLessonFile,createLesson:createDiegoLesson,createFlashcards:openDiegoFlashcards});
-        if(!section.classList.contains("hidden"))driveController.show();
-      }).catch(()=>{document.getElementById("diegoStatus").textContent="The class library could not load. Open another tab and try again.";}).finally(()=>driveLoading=null);
-    }
-    async function createDiegoLesson({title,text}){
-      if(lessonBusy)return;
-      const owner=currentUser?.uid||null,dialog=document.getElementById("diegoDraftDialog");
-      if(["lessonTitle","lessonBody","lessonUrl"].some(id=>document.getElementById(id).value.trim())){
-        if(dialog.open)return;
-        dialog.returnValue="cancel";
-        const confirmed=await new Promise(resolve=>{dialog.onclose=()=>{dialog.onclose=null;resolve(dialog.returnValue==="replace");};dialog.showModal();});
-        if(!confirmed||owner!==(currentUser?.uid||null))return;
-      }
-      if(!navigate("library","create"))return;
-      clearLessonForm();setLessonSource("text");driveDraft=true;
-      document.getElementById("lessonTitle").value=title;
-      document.getElementById("lessonBody").value=text;
-      refreshLessonEstimate();
-      document.getElementById("lessonSaveStatus").textContent="Imported from Diego’s Classes. Review the text, then select Save & Open.";
-      document.getElementById("lessonBody").focus();
-    }
     function navigate(tab, libraryView = "create", options={}) {
         const btn = tabButtons.find(b => b.dataset.tab === (["vocab","context"].includes(tab) ? "flashcards" : tab));
-        if (!btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
+        if (!pageTabs.has(tab) || !btn || vocabManagementPending || ((tab !== "reader" || (options.lessonId && options.lessonId!==currentLessonId)) && !mayLeaveEditor())) return false;
         setMobileMenu(false);
         if (readerVisible()) { captureReadingPosition(); stopReadingClock(); }
         if(tab!=="reader"||(options.lessonId&&options.lessonId!==currentLessonId)){setReaderFocus(false,false);readerPracticeReturn=null;}
@@ -3793,7 +3655,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         });
         document.getElementById("headerGreeting").classList.toggle("hidden", tab !== "home");
         document.getElementById("headerPageTitle").classList.toggle("hidden",tab==="home");
-        document.getElementById("headerPageTitleText").textContent=({library:"Lessons",reader:"Reader",flashcards:"Practice",context:"Practice",vocab:"Manage flashcards",progress:"My Progress",diego:"Diego’s Classes"})[tab]||"";
+        document.getElementById("headerPageTitleText").textContent=({library:"Lessons",reader:"Reader",flashcards:"Practice",context:"Practice",vocab:"Manage flashcards",progress:"My Progress"})[tab]||"";
         Object.entries(tabSections).forEach(([k, el]) => {
           if (el) el.classList.toggle("hidden", k !== tab);
         });
@@ -3805,7 +3667,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         if(tab!=="vocab")closeVocabRowMenu();
         if (tab === "home" || tab === "progress") renderDashboard();
         if (tab === "library") setLibraryView(libraryView);
-        if (tab === "diego") showDiego(); else driveController?.hide();
         if (tab === "reader" && typeof renderReader === "function") renderReader();
         if (tab === "vocab" && typeof renderVocab === "function") { renderVocab(); document.getElementById("vocabList").scrollTop = 0; }
         if (tab === "flashcards" && typeof renderFlashcard === "function") renderFlashcard();
@@ -5174,7 +5035,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     // Clear only the unsaved form; invalidate unfinished imports so they cannot refill it.
     let lessonImportVersion = 0;
     function clearLessonForm() {
-      driveDraft=false;
       ++lessonImportVersion;
       ["lessonUrl", "lessonTitle", "lessonBody"].forEach(id => { document.getElementById(id).value = ""; });
       const btn = document.getElementById("importUrlBtn");
@@ -5350,7 +5210,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       document.getElementById("vocabSort").disabled=busy;
       document.getElementById("vocabSearch").disabled=busy;
       const latest=latestImportKeys(),review=document.getElementById("reviewLatestImportBtn");
-      review.classList.toggle("hidden",!latest.length||!!diegoImportSource||!!importCompletion);
+      review.classList.toggle("hidden",!latest.length||!!importCompletion);
       review.disabled=busy||importSaving;
       review.textContent="Review latest import ("+latest.length+")";
       const notice = document.getElementById("vocabMoveNotice");
@@ -5629,7 +5489,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     catEl("flashCategory").onchange=()=>{persistFlashSettings();refreshFlashSetup();};
 
     const importEl=id=>document.getElementById(id);
-    let importRows=[],importVersion=0,importOwner=null,importSaving=false,diegoImportSource=null,diegoImportDraft=null,diegoSuggestionRun=null,importCompletion=null;
+    let importRows=[],importVersion=0,importOwner=null,importSaving=false,importCompletion=null;
     function parseDelimitedWords(text){
       text=String(text).replace(/^\uFEFF/,"");
       const first=text.split(/\r?\n/).find(l=>l.trim())||"";
@@ -5757,7 +5617,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       return {categories,dupe,actionable,label:!dupe?"New":actionable?"Update":"Skip duplicate"};
     }
     function showImportPreview(){
-      if(diegoImportDraft!==null)return refreshDiegoPreview();
       const box=importEl("importWordsPreview"),update=importEl("importWordsUpdate").checked;
       let count=0,duplicates=0;
       const rows=importRows.map(row=>{const {categories,dupe,actionable,label}=importRowInfo(row,update);if(dupe)duplicates++;if(actionable)count++;return '<tr><td>'+esc(row.term)+'</td><td>'+esc(row.meaning)+'</td><td>'+esc(categories.join('; '))+'</td><td>'+label+'</td></tr>';});
@@ -5809,7 +5668,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     }
     function openWordsImport(){
       if(vocabBusy()||importEl("importWordsDialog").open)return false;
-      resetImportCompletion();clearDiegoImport();importEl("importWordsTitle").textContent="Import words & phrases";
+      resetImportCompletion();importEl("importWordsTitle").textContent="Import words & phrases";
       importVersion++;importOwner=currentUser?.uid||null;importRows=[];importEl("importWordsFile").value="";importEl("importWordsPaste").value="";importEl("importWordsList").value="learning";importEl("importWordsUpdate").checked=false;importEl("importReverseColumns").checked=false;importEl("importReverseLabel").textContent="My file has "+languages.nativeLabel+" first";setCategoryInput("importCategory","importCategorySelect",[]);
       importEl("importWordsHelp").textContent="Use two or three columns: "+languages.targetLabel+" first, "+languages.nativeLabel+" second, optional categories third (separate with semicolons). CSV, TSV, Excel (.xlsx), Word (.docx) tables and text-based PDFs. Review the preview before saving.";
       importEl("importWordsStatus").textContent="";importEl("cancelImportWordsBtn").textContent="Cancel";showImportPreview();updateVocabControls();importEl("importWordsDialog").showModal();return true;
@@ -5839,139 +5698,12 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         status.textContent=importRows.length+" valid pairs · "+duplicates+" already saved · "+result.duplicate+" repeated in file · "+result.invalid+" invalid rows. "+(!importRows.length?"Check that your data has two or three columns.":"Review the translations before importing.");
       }catch(e){if(version===importVersion&&dialog.open)status.textContent=e?.message||"Could not read this file.";}
     }
-    function clearDiegoImport(){
-      diegoSuggestionRun=null;diegoImportSource=null;diegoImportDraft=null;
-      importEl("importFileFields").classList.remove("hidden");importEl("diegoFlashMapping").classList.add("hidden");
-      importEl("diegoFlashSuggestions").classList.add("hidden");
-    }
-    function openDiegoFlashcards(source){
-      if(!openWordsImport())return;
-      diegoImportSource=source;
-      importEl("reviewLatestImportBtn").classList.add("hidden");
-      importEl("importWordsTitle").textContent="Create flashcards";
-      importEl("importWordsHelp").textContent="Choose the language columns, review the words and translations, then import them directly into your vocabulary.";
-      importEl("importFileFields").classList.add("hidden");importEl("diegoFlashMapping").classList.remove("hidden");
-      importEl("diegoFlashSource").textContent=source.title;
-      for(const [id,value] of [["diegoFlashFrom",source.from],["diegoFlashTo",source.to]]){
-        const field=importEl(id);field.max=source.maxRow;field.value=value;
-      }
-      importEl("diegoTargetLabel").textContent=languages.targetLabel+" column";
-      importEl("diegoNativeLabel").textContent=languages.nativeLabel+" column";
-      function options(id,allowBlank){
-        const select=importEl(id);select.replaceChildren();
-        const option=(value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.append(o);};
-        if(allowBlank)option("0","No translation column");
-        for(let i=1;i<=source.maxCol;i++){let n=i,name="";while(n){n--;name=String.fromCharCode(65+n%26)+name;n=Math.floor(n/26);}option(String(i),"Column "+name);}
-      }
-      options("diegoFlashTarget",false);options("diegoFlashNative",true);
-      importEl("diegoFlashTarget").value=String(source.selected[0]||1);
-      importEl("diegoFlashNative").value=String(source.selected.length===1?0:(source.selected[1]||(source.maxCol>1?2:0)));
-      importEl("importWordsStatus").textContent="Confirm which column contains each language, then preview.";
-    }
-    function resetDiegoPreview(){
-      diegoSuggestionRun=null;diegoImportDraft=null;importRows=[];
-      importEl("diegoFlashSuggestions").classList.add("hidden");showImportPreview();
-    }
-    function previewDiegoFlashcards(){
-      if(!diegoImportSource||importSaving)return;
-      resetDiegoPreview();
-      try{
-        const read=id=>Number(importEl(id).value);
-        const rows=diegoImportSource.getRows(read("diegoFlashFrom"),read("diegoFlashTo"),read("diegoFlashTarget"),read("diegoFlashNative"));
-        if(!rows.length)throw Error("No text in the selected columns and rows.");
-        diegoImportDraft=rows.map(row=>({...row,included:true}));
-        // Recognisable language-column headers should not become cards by default.
-        const first=diegoImportDraft[0];
-        if(prepareImportRows([[first.term,first.meaning]]).rows.length===0&&prepareImportRows([[first.term,first.meaning]],false).rows.length===1)first.included=false;
-        renderDiegoPreview();
-      }catch(e){importEl("importWordsStatus").textContent=e.message;}
-    }
-    function renderDiegoPreview(){
-      const box=importEl("importWordsPreview");box.replaceChildren();
-      const table=document.createElement("table");table.className="diego-flash-table";
-      const head=table.createTHead().insertRow();
-      for(const label of ["Row",languages.targetLabel,languages.nativeLabel,"Status"]){const th=document.createElement("th");th.textContent=label;head.append(th);}
-      const all=document.createElement("input");all.id="diegoFlashSelectAll";all.type="checkbox";all.setAttribute("aria-label","Select all preview rows");head.cells[0].prepend(all,document.createTextNode(" "));
-      all.onchange=()=>{for(const row of diegoImportDraft){row.included=all.checked;row.check.checked=all.checked;}refreshDiegoPreview();};
-      const body=table.createTBody();
-      for(const draft of diegoImportDraft){
-        const tr=body.insertRow(),cell=tr.insertCell(),check=document.createElement("input");
-        check.type="checkbox";check.checked=draft.included;check.setAttribute("aria-label","Include row "+draft.row);
-        cell.append(check,document.createTextNode(" "+draft.row));
-        draft.check=check;check.onchange=()=>{draft.included=check.checked;refreshDiegoPreview();};
-        for(const [key,language,max] of [["term",languages.targetLabel,500],["meaning",languages.nativeLabel,1000]]){
-          const input=document.createElement("textarea");input.value=draft[key];input.maxLength=max;input.rows=2;input.placeholder=key==="meaning"?"Enter translation":"Enter word or phrase";input.setAttribute("aria-label",language+" row "+draft.row);
-          tr.insertCell().append(input);draft[key+"Input"]=input;
-          input.oninput=()=>{draft[key]=input.value;refreshDiegoPreview();};
-        }
-        draft.status=tr.insertCell();
-      }
-      box.append(table);box.classList.remove("hidden");importEl("diegoFlashSuggestions").classList.remove("hidden");refreshDiegoPreview();
-    }
-    function refreshDiegoPreview(){
-      if(!diegoImportDraft)return 0;
-      const update=importEl("importWordsUpdate").checked,seen=new Set();let count=0,duplicates=0,missing=0,invalid=0,repeated=0;
-      const raw=[];
-      for(const draft of diegoImportDraft){
-        const {term,meaning,included}=draft;
-        let label="Excluded";
-        if(included){
-          const result=prepareImportRows([[term,meaning]],false),row=result.rows[0];
-          if(!row){if(term.trim()&&!meaning.trim()){label="Missing translation";missing++;}else{label="Invalid";invalid++;}}
-          else{
-            const key=canonicalVocabTerm(cleanReaderTerm(row.term));
-            if(seen.has(key)){label="Repeated";repeated++;}
-            else{seen.add(key);const info=importRowInfo(row,update);label=info.label;if(info.dupe)duplicates++;if(info.actionable)count++;raw.push(row);}
-          }
-        }
-        draft.status.textContent=label;
-        for(const control of [draft.check,draft.termInput,draft.meaningInput])control.disabled=importSaving;
-      }
-      importRows=raw;
-      const all=importEl("diegoFlashSelectAll"),selected=diegoImportDraft.filter(row=>row.included).length;if(all){all.checked=selected===diegoImportDraft.length;all.indeterminate=selected>0&&!all.checked;all.disabled=importSaving;}
-      const translating=!!diegoSuggestionRun;
-      importEl("saveImportWordsBtn").disabled=importSaving||translating||!count;
-      importEl("saveImportWordsBtn").textContent="Import "+count+" "+(count===1?"word":"words");
-      importEl("diegoSuggestBtn").disabled=importSaving||translating||!missing;
-      if(!translating&&!importSaving)importEl("importWordsStatus").textContent=count+" ready · "+duplicates+" already saved · "+missing+" missing translation"+(repeated?" · "+repeated+" repeated":"")+(invalid?" · "+invalid+" invalid":"")+". Only valid selected pairs are imported.";
-      return duplicates;
-    }
-    async function suggestDiegoTranslations(){
-      if(!diegoImportDraft||diegoSuggestionRun||importSaving)return;
-      const run={},owner=importOwner;
-      const current=()=>diegoSuggestionRun===run&&importEl("importWordsDialog").open&&owner===(currentUser?.uid||null);
-      const pending=diegoImportDraft.filter(row=>row.included&&row.term.trim()&&!row.meaning.trim()).slice(0,25);
-      if(!pending.length)return;
-      diegoSuggestionRun=run;refreshDiegoPreview();
-      let suggested=0;
-      for(const [i,row] of pending.entries()){
-        if(!current())return;
-        if(!row.included||row.meaning.trim())continue;
-        const term=row.term;
-        importEl("importWordsStatus").textContent="Suggesting translations "+(i+1)+" of "+pending.length+"…";
-        try{
-          const result=await translationTimeout(translateTerm(term.trim()),45000);
-          if(!current())return;
-          if(row.included&&row.term===term&&!row.meaning.trim()&&validAutomaticTranslation(result.meaning,term)){
-            row.meaning=result.meaning;row.meaningInput.value=result.meaning;suggested++;
-          }
-        }catch(_){/* Leave unavailable suggestions blank for manual review. */}
-      }
-      if(current()){
-        diegoSuggestionRun=null;refreshDiegoPreview();
-        importEl("importWordsStatus").textContent=suggested+" suggestions added. Review them before importing. "+importEl("importWordsStatus").textContent;
-      }
-    }
-    importEl("diegoFlashPreview").onclick=previewDiegoFlashcards;
-    importEl("diegoSuggestBtn").onclick=suggestDiegoTranslations;
-    for(const id of ["diegoFlashFrom","diegoFlashTo","diegoFlashTarget","diegoFlashNative"])importEl(id).onchange=()=>{resetDiegoPreview();importEl("importWordsStatus").textContent="Preview the new selection before importing.";};
-    importEl("importWordsDialog").addEventListener("close",()=>{if(!importEl("importWordsDialog").open){resetImportCompletion();clearDiegoImport();importRows=[];importEl("importWordsPreview").replaceChildren();importEl("diegoFlashSource").textContent="";}});
+    importEl("importWordsDialog").addEventListener("close",()=>{if(!importEl("importWordsDialog").open){resetImportCompletion();importRows=[];importEl("importWordsPreview").replaceChildren();}});
     async function saveImportedWords(){
-      if(diegoImportDraft!==null){refreshDiegoPreview();if(diegoSuggestionRun||importEl("saveImportWordsBtn").disabled)return;}
       if(importCompletion||importSaving||vocabBusy()||!importRows.length||importOwner!==(currentUser?.uid||null))return;
       const owner=importOwner,rows=importRows.map(row=>({...row,categories:mergeCategories(row.categories,catEl("importCategory").value)})),target=importEl("importWordsList").value==="known"?"known":"learning",update=importEl("importWordsUpdate").checked,stamp=Date.now();
       importSaving=true;vocabManagementPending=true;let importError="",completion=null;const version=importVersion;
-      const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","importReverseColumns","importCategory","importCategorySelect","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn","diegoFlashMapping","diegoSuggestBtn"];ids.forEach(id=>importEl(id).disabled=true);if(diegoImportDraft!==null)refreshDiegoPreview();
+      const ids=["importWordsFile","importWordsPaste","importWordsList","importWordsUpdate","importReverseColumns","importCategory","importCategorySelect","previewWordsBtn","cancelImportWordsBtn","saveImportWordsBtn"];ids.forEach(id=>importEl(id).disabled=true);
       try{
         let result,batchStamp=stamp;
         const changed=()=>!!(result.added.length||result.updated.length);
@@ -5993,7 +5725,6 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         }
         const message=result.added.length+" added · "+result.updated.length+" updated · "+result.skipped.length+" skipped.";
         completion={owner,keys:[...new Set([...result.added,...result.updated])],sessionAtPrompt:null};
-        if(diegoImportSource){diegoImportSource=null;diegoImportDraft=null;importEl("diegoFlashMapping").classList.add("hidden");importEl("diegoFlashSuggestions").classList.add("hidden");}
         importRows=[];importEl("cancelImportWordsBtn").textContent="Close";importEl("importWordsStatus").textContent=message;vocabNotice=message;vocabNoticeError=false;flashSummary=message;
         if(result.added.length)await updateProgress(owner,h=>result.added.reduce((history,k)=>addActivity(history,localDay(),"words",k),h));
         renderReader();renderDashboard();
@@ -7055,7 +6786,7 @@ function vocabBuckets(filter="all") {
     };
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
-      if(accountChanged){if(authReady)pendingHistoryReader=null;pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
+      if(accountChanged){if(authReady)pendingHistoryReader=null;pendingCreatedLessons.clear();lastCloudLessonIds=new Set();}
       if(accountChanged){ resetContextReview();cloudGreetingName="";greetingNameSession++;captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabRowMenu","vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","greetingNameDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
       currentUser = user; authReady = true; cloudReady = !user;
       if(accountChanged){
