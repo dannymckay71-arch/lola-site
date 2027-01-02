@@ -1,0 +1,50 @@
+name: Stage 2 local language model probe
+# One bounded synthetic benchmark on standard public CI. No deployment or
+# remote inference calls. The downloaded weights run in the runner process.
+on:
+  push:
+    branches: [stage2-hybrid-context]
+    paths:
+      - '.github/workflows/stage2-local-model.yml'
+      - 'tests/hybrid/local-model-probe.py'
+permissions:
+  contents: read
+concurrency:
+  group: stage2-local-model-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare gold-free requests
+        run: node tests/hybrid/model-evaluation.mjs requests > /tmp/model-requests.json
+      - name: Install CPU runtime
+        run: |
+          python -m pip install --disable-pip-version-check 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check 'transformers==4.48.3' 'huggingface-hub==0.28.1'
+      - name: Run local model (synthetic data)
+        run: python tests/hybrid/local-model-probe.py /tmp/model-requests.json /tmp/model-results.json
+      - name: Validate exact evidence and score
+        run: |
+          set -euo pipefail
+          node tests/hybrid/model-evaluation.mjs score /tmp/model-results.json | tee /tmp/model-score.log
+          grep '^SUMMARY ' /tmp/model-score.log >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-model-results
+          path: |
+            /tmp/model-results.json
+            /tmp/model-score.log
+          if-no-files-found: ignore
