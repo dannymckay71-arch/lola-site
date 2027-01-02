@@ -1,0 +1,35 @@
+name: Stage 2 Spanish morphology dataset coverage
+on:
+  push:
+    branches: [stage2-hybrid-context]
+    paths:
+      - ".github/workflows/stage2-unimorph-probe.yml"
+      - "tests/hybrid/unimorph-probe.py"
+permissions:
+  contents: read
+concurrency:
+  group: stage2-unimorph-probe
+  cancel-in-progress: true
+jobs:
+  morphology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch public Spanish dataset from recorded source revision
+        run: |
+          set -euo pipefail
+          rev=$(git ls-remote https://github.com/unimorph/spa.git HEAD | cut -f1)
+          test -n "$rev"
+          echo "$rev" > /tmp/unimorph-revision
+          curl --fail --location --retry 2 --max-time 120 "https://raw.githubusercontent.com/unimorph/spa/$rev/spa" -o /tmp/unimorph-spa.tsv
+          curl --fail --location --retry 2 --max-time 120 "https://raw.githubusercontent.com/unimorph/spa/$rev/README.md" -o /tmp/unimorph-readme.md
+          grep -i -A 3 'license' /tmp/unimorph-readme.md || true
+      - name: Measure exact coverage on existing synthetic benchmark
+        run: |
+          set -euo pipefail
+          python tests/hybrid/unimorph-probe.py /tmp/unimorph-spa.tsv "$(cat /tmp/unimorph-revision)" | tee /tmp/unimorph-results.log
+          grep '^SUMMARY ' /tmp/unimorph-results.log >> "$GITHUB_STEP_SUMMARY"
