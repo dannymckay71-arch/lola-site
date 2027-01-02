@@ -1,0 +1,226 @@
+{
+  "source": "https://github.com/unimorph/spa",
+  "source_commit": "b9655efb0e5ce0f99809badaa7f4e93017ab8430",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "notice": "Derived test-only feature rows from UniMorph Spanish (English Wiktionary source per upstream README), exact filtered forms from the cited revision. Selection for synthetic benchmark is a modification; no distribution of the full dataset.",
+  "summary": {
+    "source": "https://github.com/unimorph/spa",
+    "source_commit": "b9655efb0e5ce0f99809badaa7f4e93017ab8430",
+    "declared_license": "CC BY-SA 3.0",
+    "rows": 1196245,
+    "malformed": 0,
+    "verb_lemmas": 6695,
+    "verb_form_rows": 1048576,
+    "gold_occurrences": 127,
+    "gold_exact_covered": 109,
+    "consensus_candidates": 16,
+    "consensus_exact_covered": 15,
+    "tag_counts": {
+      "1": 320654,
+      "2": 566307,
+      "3": 400713,
+      "V": 1048576,
+      "NFIN": 6812,
+      "PRS": 207572,
+      "V.CVB": 99721,
+      "SG": 598026,
+      "MASC": 13515,
+      "PST": 215290,
+      "V.PTCP": 27025,
+      "FEM": 13510,
+      "PL": 566455,
+      "IND": 195118,
+      "INFM": 231700,
+      "FORM": 212136,
+      "IPFV": 47064,
+      "PFV": 47067,
+      "FUT": 94159,
+      "COND": 47092,
+      "SBJV": 195157,
+      "LGSPEC1": 47067,
+      "LGSPEC2": 47067,
+      "POS": 40402,
+      "IMP": 384646,
+      "NEG": 33560,
+      "PRO": 496677,
+      "DAT": 212092,
+      "ACC": 284585
+    },
+    "example_feature_sets": {
+      "V;IMP;FORM;2;SG;ACC;PRO;3;SG": 15575,
+      "V;IMP;FORM;2;PL;ACC;PRO;3;PL": 15569,
+      "V;ACC;PRO;3;SG": 15501,
+      "V;ACC;PRO;3;PL": 15500,
+      "V;V.CVB;PRS;ACC;PRO;3;SG": 15498,
+      "V;V.CVB;PRS;ACC;PRO;3;PL": 15498,
+      "V;SBJV;PRS;2;SG;INFM": 13471,
+      "V;POS;IMP;2;SG;INFM": 13455,
+      "V;IND;PRS;2;SG;INFM": 13450,
+      "V;IMP;FORM;2;SG;DAT;PRO;3;SG": 10386,
+      "V;IMP;FORM;2;SG;ACC;PRO;3;PL": 10386,
+      "V;IMP;FORM;2;PL;DAT;PRO;3;PL": 10382,
+      "V;IMP;FORM;2;PL;ACC;PRO;3;SG": 10382,
+      "V;IMP;INFM;2;SG;ACC;PRO;3;SG": 10374,
+      "V;IMP;INFM;2;SG;ACC;PRO;3;PL": 10374,
+      "V;IMP;1;PL;ACC;PRO;3;SG": 10336,
+      "V;IMP;1;PL;ACC;PRO;3;PL": 10336,
+      "V;DAT;PRO;3;SG": 10334,
+      "V;DAT;PRO;3;PL": 10334,
+      "V;V.CVB;PRS;DAT;PRO;3;SG": 10332,
+      "V;V.CVB;PRS;DAT;PRO;3;PL": 10332,
+      "V;IMP;INFM;2;PL;ACC;PRO;3;SG": 10325,
+      "V;IMP;INFM;2;PL;ACC;PRO;3;PL": 10325,
+      "V;NFIN": 6812
+    }
+  },
+  "candidates": [
+    {
+      "sentence": "Me molesta que dejen los platos sucios encima de la mesa.",
+      "surface": "molesta",
+      "lemma": "molestar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "Pedro dejó las llaves donde suele poner el teléfono.",
+      "surface": "suele",
+      "lemma": "soler",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "Apenas llegamos al hotel, empezó a nevar.",
+      "surface": "llegamos",
+      "lemma": "llegar",
+      "features": [
+        "V;IND;PRS;1;PL",
+        "V;IND;PST;PFV;1;PL"
+      ]
+    },
+    {
+      "sentence": "Voy a levantarme temprano para alcanzar el primer vuelo.",
+      "surface": "alcanzar",
+      "lemma": "alcanzar",
+      "features": [
+        "V;NFIN"
+      ]
+    },
+    {
+      "sentence": "Vos sabés dónde queda la farmacia, ¿no?",
+      "surface": "queda",
+      "lemma": "quedar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "Si querés, tomamos un café en la plaza.",
+      "surface": "tomamos",
+      "lemma": "tomar",
+      "features": [
+        "V;IND;PRS;1;PL",
+        "V;IND;PST;PFV;1;PL"
+      ]
+    },
+    {
+      "sentence": "La guagua llegó tarde y caminamos hasta la casa.",
+      "surface": "caminamos",
+      "lemma": "caminar",
+      "features": [
+        "V;IND;PRS;1;PL",
+        "V;IND;PST;PFV;1;PL"
+      ]
+    },
+    {
+      "sentence": "La camarera trae la carta y apunta el pedido en una libreta.",
+      "surface": "apunta",
+      "lemma": "apuntar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "La carga del camión pesa más de lo permitido.",
+      "surface": "pesa",
+      "lemma": "pesar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "La llama del fuego iluminó la habitación.",
+      "surface": "iluminó",
+      "lemma": "iluminar",
+      "features": [
+        "V;IND;PST;PFV;2;SG;FORM",
+        "V;IND;PST;PFV;3;SG"
+      ]
+    },
+    {
+      "sentence": "La vendedora nos ofreció ayuda y aceptamos enseguida.",
+      "surface": "aceptamos",
+      "lemma": "aceptar",
+      "features": []
+    },
+    {
+      "sentence": "El camino pasa junto al lago.",
+      "surface": "pasa",
+      "lemma": "pasar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "La entrada al parque cuesta cinco euros.",
+      "surface": "cuesta",
+      "lemma": "costar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "¡No te preocupes por lo que puedan pensar los demás!",
+      "surface": "preocupes",
+      "lemma": "preocupar",
+      "features": [
+        "V;SBJV;PRS;2;SG;INFM"
+      ]
+    },
+    {
+      "sentence": "No encontramos el restaurante porque habíamos anotado mal la dirección.",
+      "surface": "encontramos",
+      "lemma": "encontrar",
+      "features": [
+        "V;IND;PRS;1;PL",
+        "V;IND;PST;PFV;1;PL"
+      ]
+    },
+    {
+      "sentence": "Me alegra que hayan llegado todos a tiempo.",
+      "surface": "alegra",
+      "lemma": "alegrar",
+      "features": [
+        "V;IND;PRS;2;SG;FORM",
+        "V;IND;PRS;3;SG",
+        "V;POS;IMP;2;SG;INFM"
+      ]
+    }
+  ]
+}
