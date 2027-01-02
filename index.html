@@ -2008,6 +2008,25 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
 @media(max-width:850px){.header-page-title{display:none}}
 @media(max-width:600px){.reader-meta-row .reader-lesson-cycle{justify-content:flex-start}.reader-meta-row{gap:8px}}
 
+
+    #syncStatus.sync-info,#downloadBackup.sync-info{border:0;background:transparent;color:#64748b;padding:6px 8px;font:inherit;cursor:pointer}
+    .context-sticky-controls{position:sticky;top:var(--lola-context-sticky-top,88px);z-index:8;background:#fff;padding:10px 0 4px;border-bottom:1px solid var(--border)}
+    #contextVerbPicker{max-width:10rem;width:3rem;min-width:3rem;color:transparent;cursor:pointer}
+    #contextVerbPicker option{color:#1e293b}
+    .context-passage-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .context-card-actions{display:flex;gap:5px;margin-left:auto}
+    .context-card-actions button{padding:8px;border:0;background:transparent;color:#64748b}
+    .context-card-actions button:hover{background:#e9f1ff;color:#235ad4}
+    .context-card-actions button[data-context-delete]:hover{color:#a82121;background:#fef2f2}
+    .lesson-columns{display:grid!important;grid-template-columns:minmax(0,1fr) 130px 210px;gap:12px}
+    .lesson-item.lola-lesson{display:grid!important;grid-template-columns:minmax(0,1fr) 130px 210px;align-items:center;gap:12px}
+    .lesson-added-date{font-size:.85rem;color:#64748b}.lesson-mobile-date{display:none}
+    @media(max-width:780px){.lesson-columns{grid-template-columns:1fr 1fr}.lesson-item.lola-lesson{grid-template-columns:minmax(0,1fr) auto}.lesson-added-date{grid-column:1/-1;grid-row:2}.lesson-mobile-date{display:inline}.context-sticky-controls{position:static}}
+
+    .phrase-word.known{background:var(--success-soft)}.phrase-word.learning{background:#ffd393}.phrase-word.new{background:#fff}
+    .goal-activity-icon{border-radius:6px!important;border:none!important;background:#e6eef8;color:#4b6384;font-weight:700}
+    .goal-activity-icon.done{background:#ddf2e7;color:#166c50}
+    #manageBackBtn.hidden,.dash-link[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2036,7 +2055,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     </div>
     <div id="headerPageTitle" class="header-page-title hidden"><h1 id="headerPageTitleText"></h1></div>
     <div class="auth-bar">
-      <span id="syncStatus"><span class="status-dot" id="syncDot"></span> <span id="syncText">Local Mode</span></span>
+      <button type="button" id="syncStatus" class="sync-info" aria-live="polite"><span class="status-dot" id="syncDot"></span> <span id="syncText">Connecting…</span> <span aria-hidden="true">ⓘ</span></button><button type="button" id="downloadBackup" class="sync-info" title="Download a backup of your learning data" aria-label="Download a backup of your learning data">Backup</button>
       <div class="account-actions">
         <button id="signInBtn" class="primary">Sign in</button>
         <button id="signOutBtn" class="hidden">Sign out</button>
@@ -2172,7 +2191,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       <p class="dash-message" id="dashStatus" role="status"></p>
     </section>
     <section id="tab-progress" class="hidden">
-      <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your learning activity and consistency</p></div><button type="button" data-go="home" class="dash-link">← Dashboard</button></div>
+      <div class="dash-heading"><div><h1>My progress</h1><p class="muted">Your learning activity and consistency</p></div><button type="button" data-go="home" class="dash-link" disabled hidden>← Dashboard</button></div>
       <div class="dash-panel progress-overview"><div class="dash-panel-heading"><h2>Reading activity</h2><select id="progressPeriod" aria-label="Progress period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div><div class="progress-metrics"><div><small>Reading</small><strong id="progressReadTotal">0 min</strong></div><div><small>Flashcards</small><strong id="progressCardTotal">0</strong></div><div><small>New vocabulary</small><strong id="progressWordTotal">0</strong></div></div><div id="progressReadChart" class="reading-chart" role="region" aria-label="Daily reading minutes"></div></div><div class="dash-panel"><div class="dash-panel-heading"><h2>Activity history</h2><span id="progressDayCount" class="muted"></span></div><div id="progressDays" class="dash-history"></div><div class="dash-legend"><span><i class="dash-dot complete"></i>Goals met</span><span><i class="dash-dot partial"></i>Some activity</span><span><i class="dash-dot"></i>No activity</span></div></div>
       <div class="dash-panel"><h2 id="progressTotalsHeading">Last 7 days</h2><div id="progressTotals" class="dash-goals"></div><p class="muted dash-message">Reading time is estimated from active Reader use. Earlier lesson completions remain in your activity history.</p></div>
     </section>
@@ -2181,7 +2200,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         <h1>Lessons</h1>
         <div class="library-tabs" role="tablist" aria-label="Lesson views">
           <button type="button" id="libraryCreateTab" role="tab" aria-selected="true" aria-controls="libraryCreatePanel" data-library-view="create" class="active">Create Lesson</button>
-          <button type="button" id="libraryLessonsTab" role="tab" aria-selected="false" aria-controls="libraryLessonsPanel" data-library-view="lessons" tabindex="-1">My Lessons</button>
+          <button type="button" id="libraryLessonsTab" role="tab" aria-selected="false" aria-controls="libraryLessonsPanel" data-library-view="lessons" tabindex="-1">My Reading</button>
         </div>
       </div>
       <div id="libraryLessonsPanel" class="card hidden" role="tabpanel" aria-labelledby="libraryLessonsTab">
@@ -2195,7 +2214,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         <h2>Create Lesson</h2>
         <div class="lesson-source-tabs" role="tablist" aria-label="Lesson creation method">
           <button type="button" id="lessonSourceUrl" class="active" role="tab" aria-selected="true" aria-controls="lessonUrlPanel" tabindex="0"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2"/></svg><span>Import from a website</span></button>
-          <button type="button" id="lessonSourceText" role="tab" aria-selected="false" aria-controls="lessonTextPanel" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Paste text or import file</span></button>
+          <button type="button" id="lessonSourceText" role="tab" aria-selected="false" aria-controls="lessonBody" tabindex="-1"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Paste text</span></button><button type="button" id="lessonSourceFile" role="tab" aria-selected="false" aria-controls="lessonTextPanel" tabindex="-1">Import file</button>
         </div>
         <div id="lessonUrlPanel" role="tabpanel" aria-labelledby="lessonSourceUrl">
           <label for="lessonUrl"><strong>Website URL</strong></label>
@@ -2204,7 +2223,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
             <button type="button" id="importUrlBtn">Import URL</button>
           </div>
         </div>
-        <div id="lessonTextPanel" role="tabpanel" aria-labelledby="lessonSourceText" class="lesson-upload hidden"><label for="lessonFile"><strong>Import a file (optional)</strong></label><input id="lessonFile" type="file" accept=".txt,.md,.docx,.pdf" aria-describedby="lessonFileTypes"><p id="lessonFileTypes" class="muted">TXT, Markdown, Word or PDF</p><p class="muted" id="lessonFileStatus" role="status"></p></div>
+        <div id="lessonTextPanel" role="tabpanel" aria-labelledby="lessonSourceFile" class="lesson-upload hidden"><label for="lessonFile"><strong>Choose a text or document file</strong></label><input id="lessonFile" type="file" accept=".txt,.md,.docx,.pdf" aria-describedby="lessonFileTypes"><p id="lessonFileTypes" class="muted">TXT, Markdown, Word or PDF</p><p class="muted" id="lessonFileStatus" role="status"></p></div>
         <label for="lessonTitle"><strong>Lesson title (optional)</strong></label>
         <input id="lessonTitle" type="text" placeholder="e.g., Noticias de hoy">
         <label for="lessonBody"><strong>Lesson content</strong></label>
@@ -2253,7 +2272,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           <div class="reader-toolbar-actions">
             <span id="readingTimer" class="reading-timer" title="Counts time in the active Reader and pauses after two minutes without interaction.">Reading today: 0 / 10 min</span>
             <button type="button" id="editLessonBtn" disabled>Edit</button>
-            <button type="button" id="readAloudBtn">Read Aloud</button><button type="button" id="readerSettingsBtn" aria-haspopup="dialog">Settings</button>
+            <button type="button" id="readAloudBtn">Read Aloud</button><button type="button" id="readerSettingsBtn" aria-haspopup="dialog" title="Reader settings" aria-label="Reader settings">⚙</button>
             <button type="button" id="readerFocusBtn" aria-pressed="false" title="Hide navigation for distraction-free reading"><span id="readerFocusLabel">Focus mode</span></button>
           </div>
         </div>
@@ -2281,26 +2300,27 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           <button type="button" id="practiceContextTab" role="tab" aria-selected="false" aria-controls="tab-context" data-practice-view="context" tabindex="-1">Context Review</button>
         </div>
       </div>
-      <div id="manageHeading" class="practice-heading hidden"><button type="button" id="manageBackBtn" class="manage-back"><span aria-hidden="true">←</span> Back to Practice</button><h1 id="manageTitle">Manage flashcards</h1></div>
+      <div id="manageHeading" class="practice-heading hidden"><button type="button" id="manageBackBtn" class="manage-back hidden"><span aria-hidden="true">←</span> Back to Practice</button><h1 id="manageTitle">Manage flashcards</h1></div>
       <section id="tab-context" class="hidden" role="tabpanel" aria-labelledby="practiceContextTab">
         <div class="card context-workspace">
           <div class="context-heading"><h2>Context Review</h2><div class="context-source-settings context-choose"><label class="context-source-label" for="contextSourceFilter">Source</label><select id="contextSourceFilter"><option value="all" selected>All sources</option><option value="lessons">My lessons</option><option value="flashcards">My flashcards</option></select><span id="contextLibraryCount" class="context-count"></span></div></div>
           <div class="context-kinds" role="group" aria-label="Choose what to recognise">
-            <button type="button" id="contextVerbs" aria-pressed="true" class="active">Verb forms</button>
-            <button type="button" id="contextPatterns" aria-pressed="false">Language patterns</button>
-            <button type="button" id="contextExpressions" aria-pressed="false">Common expressions</button>
+            <button type="button" id="contextVerbs" aria-pressed="true" class="active">Verbs</button>
+            <button type="button" id="contextPatterns" aria-pressed="false">Sentence patterns</button>
+            <button type="button" id="contextExpressions" aria-pressed="false">Expressions</button>
           </div>
-          <div id="contextFilter" class="context-filter context-verb-filter">
+          <div class="context-sticky-controls"><div id="contextFilter" class="context-filter context-verb-filter">
             <div id="contextCategoryWrap" class="context-choose hidden"><label for="contextCategory">Category</label><select id="contextCategory"><option value="">Choose a category</option></select></div>
             <div id="contextTopicWrap" class="context-choose context-topic hidden"><label for="contextTopic" id="contextTopicLabel">Expression</label><select id="contextTopic"><option value="">Choose an expression</option></select></div>
-            <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
+            <form id="contextSearchForm" class="context-search"><label for="contextSearch" id="contextSearchLabel">Verb</label><div><input type="search" id="contextSearch" list="contextSuggestions" placeholder="e.g. hablar" autocomplete="off" maxlength="180"><datalist id="contextSuggestions"></datalist><select id="contextVerbPicker" aria-label="Choose another verb" title="Choose another verb"><option value="">Choose a verb</option></select><button type="submit" class="primary" id="contextFind">Find examples</button></div></form>
             <div id="contextTenseWrap" class="context-choose context-tense-wrap hidden"><label for="contextTense">Tense or form</label><button type="button" id="contextAllTenses" class="context-all-tenses hidden" aria-pressed="false" aria-label="Show all tenses">Show all</button><select id="contextTense"></select></div>
             <button type="button" id="contextClear" class="context-clear" title="Clear examples" aria-label="Clear examples" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <p id="contextMessage" class="muted" role="status"></p>
-          <div id="contextVerbControls" class="context-verb-controls hidden"><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div>
+          <div id="contextVerbControls" class="context-verb-controls hidden"><div id="contextForms" class="context-forms" role="group" aria-label="Select a particular verb form"></div></div></div>
           <p id="contextIdle" class="context-idle">Choose a verb to find examples.</p>
           <div id="contextReviewHeader" class="context-review-header hidden"><h3 id="contextSummary" aria-live="polite"></h3><div class="context-view" role="group" aria-label="Review activity"><button type="button" id="contextCompare" class="active" aria-pressed="true">Examples</button><button type="button" id="contextPredict" aria-pressed="false">Fill the gap</button><button type="button" id="contextContrast" aria-pressed="false">Side by side</button></div></div>
+          <div id="contextCompareWithWrap" class="context-choose hidden"><label for="contextCompareWith">Compare with</label><select id="contextCompareWith"></select></div>
           <div id="contextPredictScopeWrap" class="context-choose hidden"><label for="contextPredictScope">Fill the gap using</label><select id="contextPredictScope"><option value="tense">Mixed forms in this tense</option><option value="all">All encountered tenses</option></select></div>
           <div id="contextResults" class="context-results"></div>
           <div id="contextExamplePagination" class="context-example-pagination hidden"><p id="contextExampleCount" class="context-more" role="status"></p><button type="button" id="contextLoadMore" aria-controls="contextResults">Load more examples</button></div>
@@ -2341,20 +2361,20 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           <div class="flash-setup-heading"><h2>Your next session</h2><button type="button" class="import-words-action" id="manageFlashcardsBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg> Manage flashcards</button></div>
           <p id="flashSessionSummary" class="flash-summary hidden" role="status"></p>
           <div id="flashResumePanel" class="flash-resume hidden"><div><strong>Resume your practice</strong><p id="flashResumeText" class="muted"></p></div><div><button type="button" id="resumePracticeBtn" class="primary">Resume</button><button type="button" id="discardPracticeBtn">End session</button></div></div>
-          <div id="flashNewSession">
+          <div id="parkedFlashWrap" class="flash-resume hidden"><label for="parkedFlashSelect">Other saved practice sessions</label><select id="parkedFlashSelect"></select><button type="button" id="parkedFlashResume">Resume</button></div><div id="flashNewSession">
             <div class="practice-ready">
               <div class="practice-ready-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="28" height="31" rx="5" transform="rotate(7 24 24)"/><rect x="5" y="11" width="28" height="31" rx="5" fill="#fff"/><path d="M13 22h12M13 28h8"/><path d="m32 15 2-5m2 7 5-2" stroke="#B52D40"/></svg></div>
               <div class="practice-ready-main"><h3 id="practiceModeTitle">Smart practice</h3><p id="practiceModeDescription">Prioritise unfamiliar words and reviews that are due.</p><p id="practiceSettingsSummary" class="practice-settings-summary"></p></div>
               <div class="practice-ready-action"><p id="flashAvailability" class="muted" aria-live="polite"></p><div class="practice-start-actions"><button type="button" id="setupLastImportBtn" class="hidden" disabled>Practise last import</button><button id="startPracticeBtn" class="primary flash-start" type="button">Start practice <span aria-hidden="true">→</span></button></div></div>
             </div>
-            <details class="practice-customise" id="practiceCustomise"><summary><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg><strong>Customise practice</strong><svg class="practice-chevron ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <details class="practice-customise" id="practiceCustomise" open><summary><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg><strong>Choose your flashcards</strong><svg class="practice-chevron ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="practice-customise-body"><fieldset class="flash-mode-field">
             <legend>What would you like to practise?</legend>
-            <label class="flash-choice smart-choice"><input name="flashMode" type="radio" value="smart" checked><span><strong>Smart practice</strong><small>Prioritise unfamiliar words and reviews that are due.</small></span><span id="flashSmartCount" class="flash-count"></span></label>
+            <label class="flash-choice smart-choice"><input name="flashMode" type="radio" value="smart" checked><span><strong>Reviews due</strong><small>Words whose next scheduled review is today or earlier.</small></span><span id="flashSmartCount" class="flash-count"></span></label>
             <div class="flash-options flash-mode-options">
               <label class="flash-choice"><input name="flashMode" type="radio" value="learning"><span><strong>Don't Know</strong></span><span id="flashLearningCount" class="flash-count"></span></label>
               <label class="flash-choice"><input name="flashMode" type="radio" value="known"><span><strong>Know</strong></span><span id="flashKnownCount" class="flash-count"></span></label>
-              <label class="flash-choice"><input name="flashMode" type="radio" value="mixed"><span><strong>Mixed</strong></span></label>
+              <label class="flash-choice"><input name="flashMode" type="radio" value="mixed"><span><strong>All cards</strong></span></label>
             </div>
             <div id="flashMixPanel" class="flash-mix hidden"><label for="flashMix">Practice mix</label><div class="flash-mix-labels"><span id="flashMixLearning"></span><span id="flashMixKnown"></span></div><input type="range" min="10" max="90" step="10" value="70" id="flashMix"></div>
           </fieldset>
@@ -2390,8 +2410,8 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           <p id="flashFeedback" class="muted" aria-live="polite"></p><div id="flashExample" class="flash-example hidden"></div><div id="flashContextActions" class="flash-context-actions hidden"><button type="button" id="flashOpenSource">Open source passage ↗</button></div>
           <div class="flash-response-controls">
           <div class="flash-rating" id="flashRating">
-            <button type="button" id="retryFlashBtn" class="flash-recall-missed" aria-pressed="false"><strong>Don't Know</strong><span>Review again</span></button>
-            <button type="button" id="correctFlashBtn" class="flash-recall-known" aria-pressed="false"><strong>Know</strong><span>Continue</span></button>
+            <button type="button" id="retryFlashBtn" class="flash-recall-missed" aria-pressed="false"><strong>I don't know it</strong><span>Review again</span></button>
+            <button type="button" id="correctFlashBtn" class="flash-recall-known" aria-pressed="false"><strong>I know it</strong><span>Continue</span></button>
           </div>
           <div class="flash-navigation"><button type="button" id="prevCardBtn">← Previous</button><button type="button" id="nextCardBtn">Skip →</button></div>
           </div>
@@ -2425,7 +2445,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       <div><div class="pop-translation-heading"><label for="popMeaning">Translation</label><button type="button" id="popEditBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5L8 21H3v-5L16 3Zm-3 3 5 5"/></svg>Edit</button></div><input id="popMeaning" type="text" placeholder="Enter translation" autocomplete="off" readonly><p id="popTranslationSource" class="hidden" role="status"></p><p id="popAlternatives" class="hidden" aria-live="polite"></p></div>
       <div id="popContextPanel" class="word-context hidden"><small>In this lesson</small><p id="popContextText"></p><button id="popTranslateContext" type="button">Translate sentence</button><p id="popContextTranslation" role="status"></p></div><fieldset id="popQuickStatus">
         <legend>Vocabulary status</legend>
-        <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Don't Know">Don't Know</button><button type="button" id="popQuickKnown" title="Save to Know">Know</button></div>
+        <div class="pop-quick-actions"><button type="button" id="popQuickLearning" title="Save to Don't Know">I don't know it</button><button type="button" id="popQuickKnown" title="Save to Know">I know it</button></div>
       </fieldset>
       <button id="popInContext" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v15M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1Z"/></svg>Words in Context</button>
       <div id="popCategoryFields" class="hidden"><div class="category-picker"><label for="popCategories">Categories (optional)</label><input id="popCategories" type="text" placeholder="e.g. Bars &amp; Restaurants; Travel" autocomplete="off"><select id="popCategorySelect" aria-label="Add an existing category"><option value="">Choose an existing category</option></select><small class="muted">Separate multiple categories with semicolons.</small></div></div><fieldset id="popEditStatus" class="hidden">
@@ -2478,16 +2498,20 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let state = JSON.parse(localStorage.getItem("lola_state") || "null") || {
-      lessons: [
-        {
-          id: "welcome",
-          title: "Bienvenida a Lola",
-          text: "Hola, bienvenido a Lola. Haz clic en cualquier palabra para guardarla, escuchar su pronunciación y practicar con tarjetas."
-        }
-      ],
-      vocab: {}
-    };
+    function blankLearningState(welcome=false){
+      return {lessons:welcome?[{id:"welcome",title:"Bienvenida a Lola",text:"Hola, bienvenido a Lola. Haz clic en cualquier palabra para guardarla, escuchar su pronunciación y practicar con tarjetas."}]:[],vocab:{}};
+    }
+    function accountStateKey(owner){return "lola_state:v2:"+ (owner?"uid:"+encodeURIComponent(owner):"guest");}
+    function guestLearningState(){
+      try{const saved=JSON.parse(localStorage.getItem(accountStateKey(null))||"null");if(saved&&Array.isArray(saved.lessons)&&saved.vocab)return saved;}catch(_){}
+      // Older builds shared one cache between all users. Keep it untouched for
+      // recovery; never infer who owns it, or upload it to a different account.
+      return blankLearningState(true);
+    }
+    function cacheLearningState(value){
+      localStorage.setItem(accountStateKey(currentUser?.uid||null),JSON.stringify(value));
+    }
+    let state=blankLearningState();
 
     // Language defaults are centralized; existing account data and vocabulary keys remain unchanged.
     const languages = Object.freeze({ interface: "en-GB", native: "en", target: "es", speech: "es-ES", targetLabel: "Spanish", nativeLabel: "English", flag: "🇪🇸" });
@@ -2518,10 +2542,10 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     let unsubCloud = null;
     let flashSession = null;
     let flashSummary = "";
-    let flashPaused=false,flashResults=null,flashLoadedProfile=null;
+    let flashPaused=false,flashResults=null,flashLoadedProfile=null,parkedFlashSessions=[];
     let flashRatingPending = false;
     let flashRatingError = "";
-    const FLASH_DEFAULTS = {mode:"smart", ratio:70, amount:"20", direction:"target-native"};
+    const FLASH_DEFAULTS = {mode:"learning", ratio:70, amount:"20", direction:"target-native"};
     function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
     // Daily activity and preferences are scoped to the account and language pair.
     const defaultGoals=Object.freeze({read:10,cards:20,words:10}), maxGoals={read:120,cards:100,words:50};
@@ -2577,7 +2601,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       if(!authReady||(owner&&!cloudReady)||(currentUser?.uid||null)!==owner)return false;
       try{
         if(owner){
-          await runTransaction(db,async tx=>{
+          await trackedTransaction(db,async tx=>{
             const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Learning account not available");
             const all=snap.data().learningProgress||{},old=all[progressProfile]||{},next=transform(old);
             if(next!==old)tx.update(ref,{learningProgress:{...all,[progressProfile]:next}});
@@ -2682,7 +2706,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       return [["read","Daily reading"],["cards","Practise flashcards"],["words","Save new vocabulary"]].map(([k,label])=>{
         const target=goals[k],value=counts[k],done=value>=target, shown=k==="read"?formatMinutes(value):value;
         const suffix=k==="read"?" min":"";
-        return '<div class="dash-goal"><span class="dash-check'+(done?' done':'')+'" aria-label="'+(done?'Complete':'Not complete')+'">'+(done?'✓':'')+'</span><span class="dash-goal-label">'+label+'</span><span class="dash-goal-value">'+shown+' / '+target+suffix+'</span>'+(bars?'<span class="goal-bar" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+Math.min(value,target)+'"><i style="width:'+Math.min(100,value/target*100)+'%"></i></span>':'')+'</div>';
+        return '<div class="dash-goal"><span class="dash-check goal-activity-icon'+(done?' done':'')+'" aria-label="'+(done?'Complete':'Not complete')+'">'+(done?'✓':k==='read'?'▤':k==='cards'?'▣':'＋')+'</span><span class="dash-goal-label">'+label+'</span><span class="dash-goal-value">'+shown+' / '+target+suffix+'</span>'+(bars?'<span class="goal-bar" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+Math.min(value,target)+'"><i style="width:'+Math.min(100,value/target*100)+'%"></i></span>':'')+'</div>';
       }).join("");
     }
     function dashboardDayClass(day,future=false,goals,legacy=true){return future?"future":completedGoals(day,goals,legacy)===3?"complete":hasActivity(day)?"partial":"";}
@@ -2750,7 +2774,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       setGreetingNameSaving(true);document.getElementById("greetingNameStatus").textContent="";
       try{
         if(owner){
-          await setDoc(doc(db,"users",owner),{preferredName:name},{merge:true});
+          await trackedSetDoc(doc(db,"users",owner),{preferredName:name},{merge:true});
           if((currentUser?.uid||null)!==owner||session!==greetingNameSession)return;
           cloudGreetingName=name;
         }else localStorage.setItem("lola_local_greeting_name",name);
@@ -2816,7 +2840,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     function lessonWordCount(text){return (String(text||"").match(/[\p{L}\p{M}\p{N}]+(?:['’\u2010\u2011-][\p{L}\p{M}\p{N}]+)*/gu)||[]).length;}
     function lessonDetails(l){const n=lessonWordCount(l.text);return n+" words · ~"+Math.max(1,Math.ceil(n/130))+" min read";}
     function getLessonPosition(id){try{return JSON.parse(localStorage.getItem(positionKey(id))||"null");}catch(_){return null;}}
-    function lessonPositionLabel(l){if(l.readAt)return "Read";const pos=getLessonPosition(l.id);return pos?(pos.height>0?Math.min(99,Math.floor(100*pos.offset/pos.height))+"% position":"Started"):"Not started";}
+    function lessonPositionLabel(l){if(l.readAt)return "Read "+(l.readCount||1)+((l.readCount||1)===1?" time":" times");const pos=getLessonPosition(l.id);return pos?(pos.height>0?Math.min(99,Math.floor(100*pos.offset/pos.height))+"% position":"Started"):"Not started";}
     function lessonDate(stamp){return stamp?new Date(stamp).toLocaleDateString(languages.interface,{day:"numeric",month:"short",year:"numeric"}):"Date not recorded";}
     function renderLessons(){
       const list=document.getElementById("lessonsList");if(!list)return;
@@ -2827,9 +2851,9 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       const sortLabel=key=>lessonSort.key===key?(lessonSort.dir===1?" ▲":" ▼"):" ↕";
       const coverageFor=lessonCoverageForList(all,state.vocab||{});
       list.innerHTML='<div class="lesson-columns"><button type="button" data-sort="title">Title'+sortLabel("title")+'</button><button type="button" data-sort="date">Date Added'+sortLabel("date")+'</button></div>'+sorted.map(l=>{
-        const pos=getLessonPosition(l.id),meta="~"+Math.max(1,Math.ceil(lessonWordCount(l.text)/130))+" min read · "+lessonPositionLabel(l),dates="Added "+lessonDate(lessonStamp(l))+(pos?.openedAt?" · Last read "+lessonDate(pos.openedAt):"");
+        const pos=getLessonPosition(l.id),meta="~"+Math.max(1,Math.ceil(lessonWordCount(l.text)/130))+" min read · "+lessonPositionLabel(l),dates=lessonDate(lessonStamp(l)),lastRead=pos?.openedAt?"Last opened "+lessonDate(pos.openedAt):"";
         const title=esc(l.title||"Untitled Lesson"),id=esc(l.id),favourite=l.favourite?"Remove favourite":"Add favourite";
-        return '<div class="lesson-item lola-lesson" data-id="'+id+'"><div class="lesson-info"><button type="button" class="lesson-title" data-open="'+id+'" title="Open lesson">'+title+'</button><span class="lesson-meta">'+esc(meta)+'</span><span class="lesson-dates">'+esc(dates)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-actions">'+
+        return '<div class="lesson-item lola-lesson" data-id="'+id+'"><div class="lesson-info"><button type="button" class="lesson-title" data-open="'+id+'" title="Open lesson">'+title+'</button><span class="lesson-meta">'+esc(meta)+'</span><span class="lesson-dates">'+esc(lastRead)+'</span>'+coverageMarkup(coverageFor(l))+'</div><div class="lesson-added-date"><span class="lesson-mobile-date">Added </span>'+esc(dates)+'</div><div class="lesson-actions">'+
           '<button type="button" data-favourite="'+id+'" class="lesson-icon-action lesson-favourite" aria-label="'+favourite+': '+title+'" title="'+favourite+'" aria-pressed="'+!!l.favourite+'"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.26L12 17.35 6.38 20.3l1.07-6.26L2.9 9.6l6.3-.9z"/></svg></button>'+
           '<button type="button" data-edit="'+id+'" class="lesson-icon-action" aria-label="Rename lesson: '+title+'" title="Rename lesson" aria-haspopup="dialog" aria-controls="lessonActionDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M3 21l1-5L16 4a2.12 2.12 0 0 1 3 0l1 1a2.12 2.12 0 0 1 0 3L8 20z"/></svg></button>'+
           '<button type="button" data-del="'+id+'" class="lesson-icon-action lesson-delete-icon" aria-label="Delete lesson: '+title+'" title="Delete lesson" aria-haspopup="dialog" aria-controls="lessonActionDialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>'+
@@ -2845,7 +2869,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     async function commitLessonChange(transform,owner=currentUser?.uid||null){
       if(!authReady||(owner&&!cloudReady)||(currentUser?.uid||null)!==owner)throw Error("Your account is not ready. Try again.");
       if(owner){
-        let source,committed;await runTransaction(db,async tx=>{const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud data is unavailable.");source=snap.data().lessons||[];committed=transform(source);tx.update(ref,{lessons:committed});});
+        let source,committed;await trackedTransaction(db,async tx=>{const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud data is unavailable.");source=snap.data().lessons||[];committed=transform(source);tx.update(ref,{lessons:committed});});
         if((currentUser?.uid||null)!==owner)throw Error("Your account changed during saving.");
         // Keep a confirmed new lesson's overlay consistent if it is edited or deleted
         // before the listener delivers it. Do not restore a lesson deleted in a transaction.
@@ -2856,15 +2880,21 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         // Never replace the whole local list if a newer listener snapshot has already arrived.
         if(JSON.stringify(state.lessons||[])===JSON.stringify(source))state={...state,lessons:committed};
       }else{
-        const next={...state,lessons:transform(state.lessons||[])};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        const next={...state,lessons:transform(state.lessons||[])};cacheLearningState(next);state=next;
       }
     }
     function modifyLesson(lessons,id,fn){if(!lessons.some(l=>l.id===id))throw Error("This lesson is no longer available.");return lessons.map(l=>l.id===id?fn(l):l);}
     async function changeLessonFlag(id,key){
       if(lessonBusy)return;const original=state.lessons.find(l=>l.id===id);if(!original)return;
-      const value=original[key]?false:key==="readAt"?Date.now():true,owner=currentUser?.uid||null;
+      const value=key==="readAt"?Date.now():!original[key],owner=currentUser?.uid||null;
       lessonBusy=true;
-      try{await commitLessonChange(lessons=>modifyLesson(lessons,id,l=>({...l,[key]:value})),owner);renderLessons();renderReader();}
+      try{await commitLessonChange(lessons=>modifyLesson(lessons,id,l=>{
+        if(key!=="readAt")return {...l,[key]:value};
+        const coverage=readingTextAndCoverage(String(l.text||""),state.vocab||{}).coverage;
+        const completion={at:value,known:coverage.known,total:coverage.total};
+        return {...l,readAt:value,readCount:(l.readCount||(l.readAt?1:0))+1,readHistory:[...(l.readHistory||[]),completion].slice(-60)};
+      }),owner);renderLessons();renderReader();
+      if(key==="readAt")readerNotice("Reading recorded. Try reading the text aloud once without stopping for translations.");}
       catch(e){lessonStatus(e.message||"Could not save lesson.");readerNotice(e.message||"Could not save lesson.");}
       finally{lessonBusy=false;document.getElementById("markReadBtn").disabled=!state.lessons.some(l=>l.id===currentLessonId);}
     }
@@ -2924,11 +2954,13 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       document.getElementById("readerCoverage").innerHTML=coverageMarkup(reading.coverage);
       refreshReaderLessonCycle();
       document.getElementById("readerLessonInfo").textContent=lessonDetails(lesson);
-      document.getElementById("markReadBtn").textContent=lesson.readAt?"Mark unread":"Mark as read";
+      document.getElementById("markReadBtn").textContent=lesson.readAt?"Record another read":"Mark as read";
       refreshReadingPosition();
       c.querySelectorAll(".word").forEach(function(el) {
-        el.onclick = function() {
+        el.onclick = function(event) {
           if (selectedReaderText()) return;
+          const part=event?.target?.closest?.(".phrase-word");
+          if(part&&(event.altKey||!part.classList.contains("inherited"))){openWord(part.dataset.word,readerWordContext(c,part));return;}
           openWord(el.dataset.t,readerWordContext(c,el));
         };
       });
@@ -2998,7 +3030,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         const stamp = Date.now();
         if (draft.owner) {
           // Read the latest cloud document and update only its lessons field. Vocabulary and other fields are untouched.
-          await runTransaction(db, async tx => {
+          await trackedTransaction(db, async tx => {
             const ref = doc(db, "users", draft.owner), snap = await tx.get(ref);
             if (!snap.exists()) throw Error("Cloud data is not available. Please try again.");
             const lessons = editedLessons(snap.data().lessons || [], draft, title, text, stamp);
@@ -3008,10 +3040,10 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           // The snapshot listener remains authoritative; only replace this local record if still unchanged.
           const latest = state.lessons.find(l => l.id === draft.id);
           if (latest && (latest.title || "Untitled Lesson") === draft.title && String(latest.text || "") === draft.text) state = {...state, lessons: editedLessons(state.lessons, draft, title, text, stamp)};
-          try { localStorage.setItem("lola_state", JSON.stringify(state)); } catch (error) { console.warn("Cloud save completed; local cache unavailable", error); }
+          try { cacheLearningState(state); } catch (error) { console.warn("Cloud save completed; local cache unavailable", error); }
         } else {
           const nextState = {...state, lessons: editedLessons(state.lessons || [], draft, title, text, stamp)};
-          localStorage.setItem("lola_state", JSON.stringify(nextState)); state = nextState;
+          cacheLearningState(nextState); state = nextState;
         }
         closeEditor(); renderLessons(); readerNotice("Lesson saved."); document.getElementById("editLessonBtn").focus();
       } catch (error) { readerError(error?.message || "Could not save. Your edits are still here."); }
@@ -3229,6 +3261,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       setReaderWordEditing(false);
       pop.classList.remove("hidden");
       const request=++translationRequest;
+      meaning.onclick=()=>{if(!readerWordEditing&&!readerWordSaving){setReaderWordEditing(true);meaning.focus();}};
       meaning.oninput=()=>{if(readerWordEditing){draft.editTouched=true;readerPopupError();}};
       if(!meaning.value.trim()){
         draft.previewPlaceholder="Translating…";meaning.placeholder=draft.previewPlaceholder;
@@ -3414,7 +3447,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       try {
         let result;
         if(owner){
-          await runTransaction(db,async tx=>{
+          await trackedTransaction(db,async tx=>{
             const ref=doc(db,"users",owner),snap=await tx.get(ref);
             if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
             result=apply(snap.data().vocab||{});
@@ -3427,11 +3460,11 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           if(!cachedEntry||!draft.entry||cachedEntry.term===draft.entry.term&&cachedEntry.meaning===draft.entry.meaning&&cachedEntry.status===draft.entry.status){
             state={...state,vocab:{...current,[key]:result.entry},vocabCategories:categoryNames({...current,[key]:result.entry})};
           }
-          try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+          try{cacheLearningState(state);}catch(_){}
         }else{
           result=apply(state.vocab||{});
           const next={...state,vocab:result.vocab,vocabCategories:categoryNames(result.vocab)};
-          localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+          cacheLearningState(next);state=next;
         }
         if(readerWordDraft===draft)dismissWordPopover(true,true);
         if(result.isNew)recordActivity("words",key,owner,localDay(new Date(stamp)));
@@ -3444,11 +3477,21 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     }
     document.getElementById("readerWordForm").onsubmit=event=>{event.preventDefault();return saveSelectedWord();};
 
+    let cloudWriteCount=0, cloudWriteFailed=false;
+    async function trackCloudWrite(operation){
+      const owner=currentUser?.uid;if(!owner)throw Error("Sign in first.");
+      cloudWriteCount++;setSyncStatus("saving");
+      try{return await operation();}
+      catch(error){if(currentUser?.uid===owner){cloudWriteFailed=true;setSyncStatus("error");}throw error;}
+      finally{if(currentUser?.uid===owner){cloudWriteCount=Math.max(0,cloudWriteCount-1);if(!cloudWriteCount&&!cloudWriteFailed)setSyncStatus("saved");}}
+    }
+    function trackedTransaction(...args){return trackCloudWrite(()=>runTransaction(...args));}
+    function trackedSetDoc(...args){return trackCloudWrite(()=>setDoc(...args));}
     function saveState() {
-      localStorage.setItem("lola_state", JSON.stringify(state));
+      cacheLearningState(state);
       if (currentUser) {
         const {learningProgress, ...content} = state; // Never overwrite independent activity transactions.
-        return setDoc(doc(db, "users", currentUser.uid), content, { merge: true }).then(()=>true).catch(error=>{console.error(error);return false;});
+        return trackedSetDoc(doc(db, "users", currentUser.uid), content, { merge: true }).then(()=>true).catch(error=>{console.error(error);return false;});
       }
       return Promise.resolve(true);
     }
@@ -3767,7 +3810,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       ["pluperfect","Pluperfect"],["preAnterior","Preterite anterior"],["futurePerfect","Future perfect"],
       ["conditionalPerfect","Conditional perfect"],["subjPerfect","Perfect subjunctive"],
       ["subjPluperfect","Pluperfect subjunctive"],["subjFuturePerfect","Future perfect subjunctive"],
-      ["nonfinite","Infinitive, gerund & participle"]
+      ["infinitive","Infinitive"],["gerund","Gerund"],["participle","Participle"]
     ];
     const contextNorm=s=>String(s??"").normalize("NFC").toLocaleLowerCase("es");
     const contextUnique=arr=>[...new Set(arr.filter(Boolean))];
@@ -3887,7 +3930,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         futurePerfect:makeAux("habré habrás habrá habremos habréis habrán",part),conditionalPerfect:makeAux("habría habrías habríamos habríais habrían",part),
         subjPerfect:makeAux("haya hayas hayamos hayáis hayan",part),subjPluperfect:compoundPast,
         subjFuturePerfect:makeAux("hubiere hubieres hubiéremos hubiereis hubieren",part),
-        nonfinite:contextUnique([verb,ger,part,"haber "+part,"habiendo "+part])
+        nonfinite:contextUnique([verb,ger,part,"haber "+part,"habiendo "+part]),infinitive:[verb,"haber "+part],gerund:[ger,"habiendo "+part],participle:[part]
       };
       contextParadigms.set(verb,result);return result;
     }
@@ -3906,7 +3949,8 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     }
     const contextPatternCatalog=[
       {id:"hopes",label:"Expressing hopes",phrases:["espero que","esperamos que","espera que","esperan que","esperaba que","esperábamos que","ojalá que","ojalá"],focus:"subj"},
-      {id:"desires",label:"Expressing wishes",phrases:["quiero que","queremos que","quiere que","quieren que","me gustaría que","nos gustaría que","quería que","queríamos que","deseo que","deseamos que"],focus:"subj"},
+      {id:"desires",label:"Wanting someone to do something",phrases:["quiero que","queremos que","quiere que","quieren que","quería que","queríamos que","deseo que","deseamos que"],focus:"subj"},
+      {id:"wouldLike",label:"Would like someone to do something",phrases:["me gustaría que","nos gustaría que","le gustaría que","les gustaría que","te gustaría que"],focus:"subj"},
       {id:"doubt",label:"Expressing doubt",phrases:["no creo que","no creemos que","no cree que","no creen que","no creía que","no creíamos que","dudo que","dudamos que","dudaba que","es posible que","puede que","es probable que"],focus:"subj"},
       {id:"opinion",label:"Beliefs and opinions",phrases:["creo que","creemos que","cree que","pienso que","pensamos que","no creo que","no creemos que","no cree que","no pienso que","no pensamos que"],contrast:[["Affirmative opinion",["creo que","creemos que","cree que","pienso que","pensamos que"]],["Negated opinion",["no creo que","no creemos que","no cree que","no pienso que","no pensamos que"]]],focus:"verb"},
       {id:"importance",label:"Expressing importance or necessity",phrases:["es importante que","es necesario que","es fundamental que","es mejor que","hace falta que","necesito que","necesitamos que","necesitaba que"],focus:"subj"},
@@ -3924,21 +3968,21 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       {id:"duration",label:"How long something lasts",phrases:["desde hace","llevo","llevas","lleva","llevamos","llevan","hace tiempo que","desde que"]},
       {id:"unintentional",label:"Unintentional events",phrases:["se me olvidó","se te olvidó","se le olvidó","se me cayó","se te cayó","se nos olvidó","se me perdió","se le perdió"]},
       {id:"contrast",label:"Contrasting ideas",phrases:["sin embargo","no obstante","en cambio","por el contrario","a pesar de"]},
-      {id:"cause",label:"Cause and consequence",phrases:["debido a","a causa de","puesto que","ya que","por eso","por lo tanto","así que"]}
+      {id:"cause",label:"Reasons and results",phrases:["debido a","a causa de","puesto que","ya que","por eso","por lo tanto","así que"]}
     ];
     // Functional groupings, not grammatical classifications. Only encountered source expressions are listed.
     const contextExpressionCategories=[
       {id:"opinions",label:"Opinions and agreement",phrases:["en mi opinión","desde luego","de acuerdo","por supuesto","claro que sí","qué va","en el fondo"]},
       {id:"uncertainty",label:"Doubt and uncertainty",phrases:["tal vez","a lo mejor","quizá","quizás","por si acaso","a ver si","más o menos"]},
-      {id:"time",label:"Time and frequency",phrases:["de vez en cuando","hace poco","a menudo","de repente","a la vez","al final","cuanto antes","dentro de poco","a tiempo","en seguida"]},
-      {id:"contrast",label:"Contrast",phrases:["sin embargo","en cambio","a pesar de","no obstante","en lugar de","por el contrario"]},
-      {id:"cause",label:"Cause and consequence",phrases:["por eso","por lo tanto","ya que","debido a","a causa de","puesto que","así que"]},
+      {id:"time",label:"When and how often",phrases:["de vez en cuando","hace poco","a menudo","de repente","a la vez","al final","cuanto antes","dentro de poco","a tiempo","en seguida"]},
+      {id:"contrast",label:"Different or contrasting ideas",phrases:["sin embargo","en cambio","a pesar de","no obstante","en lugar de","por el contrario"]},
+      {id:"cause",label:"Reasons and results",phrases:["por eso","por lo tanto","ya que","debido a","a causa de","puesto que","así que"]},
       {id:"feelings",label:"Preferences and feelings",phrases:["me gustaría","me da igual","tengo ganas de","merece la pena","vale la pena","me cae bien","me apetece","echar de menos","hacer falta","menos mal","qué pena"]},
       {id:"conversation",label:"Everyday conversation",phrases:["por cierto","o sea","por favor","buenos días","buenas tardes","buenas noches","hasta luego","en serio"]},
-      {id:"clarification",label:"Emphasis and clarification",phrases:["en realidad","es decir","por ejemplo","en resumen","por lo menos","al menos","en cuanto a","darse cuenta de","me di cuenta de","tener en cuenta"]},
-      {id:"collocations",label:"Natural word combinations",phrases:[]},
+      {id:"clarification",label:"Explaining or making a point",phrases:["en realidad","es decir","por ejemplo","en resumen","por lo menos","al menos","en cuanto a","darse cuenta de","me di cuenta de","tener en cuenta"]},
+      {id:"collocations",label:"Words often used together",phrases:[]},
       {id:"recurring",label:"Recurring combinations (suggestions)",phrases:[]},
-      {id:"other",label:"Other saved expressions",phrases:[]}
+      {id:"other",label:"Other saved phrases",phrases:[]}
     ];
     const contextCommonExpressions=contextExpressionCategories.flatMap(c=>c.phrases);
     const contextExpressionGroup=new Map(contextExpressionCategories.flatMap(c=>c.phrases.map(phrase=>[phrase,c.id])));
@@ -3985,6 +4029,21 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       }
       corpus.phraseCache.set(key,results);return results;
     }
+    // Conservative filtering of known noun/preposition homographs. It is NOT a
+    // general POS tagger: uncertain forms remain lexical matches, not grammar claims.
+    const contextNounHomographs=new Set(["ayuda","trabajo","canto","vino","paso","pasa","cuenta","cambio","compra","venta","llamada","salida","entrada","comida","bebida","viaje","duda","bajo","sobre","corte","planta","parte","falta","sueño","cuidado","estado"]);
+    function contextVerbMatches(corpus,form){
+      const matches=contextFind(corpus,form);
+      if(!contextNounHomographs.has(form))return matches;
+      return matches.filter(m=>{
+        const prev=m.p.tokens[m.first-1]?.word||"",prev2=m.p.tokens[m.first-2]?.word||"",next=m.p.tokens[m.last+1]?.word||"";
+        if(m.p.tokens.length===1)return false;
+        if(/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|nuestro|nuestra|mucha|mucho|poca|poco|alguna|algún|sin|con)$/.test(prev))return false;
+        if(/^(necesita|necesito|necesitan|necesitamos|busca|busco|pidió|pide|pedir|ofrece|ofrecer|dar|da|doy|tiene|tengo|hay|recibió|recibir|recibe|quiere|quiero)$/.test(prev)&&/^(ayuda|trabajo|comida|bebida|viaje|cuidado|cuenta|cambio)$/.test(form))return false;
+        if(/^(bajo|sobre)$/.test(form)&&/^(el|la|los|las|un|una)$/.test(next))return false;
+        return true;
+      });
+    }
     function contextDistinct(matches){
       const seen=new Set(),out=[];
       for(const m of matches){const k=contextPassageKey(m.p.text);if(!seen.has(k)){seen.add(k);out.push(m);}}
@@ -4019,7 +4078,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
 
     // Optional Context Review interface. Corpus and reviews are isolated from vocabulary status and goals.
     const ctx=id=>document.getElementById(id);
-    let contextShowAllTenses=false;
+    let contextShowAllTenses=false,contextCompareChoice="";
     let contextKind="verbs",contextTopic="",contextTense="present",contextForm="",contextView="compare",contextAmbiguous=null;
     let contextExpressionCategory="",contextExpressionSearch=false,contextSourceFilter="all",contextCleared=true;
     let contextCorpus=null,contextCorpusSources=null,contextAccount=null,contextCatalog=[],contextSelection=null;
@@ -4366,7 +4425,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         ctx("contextSearch").placeholder="e.g. hablar, hablo, hablaron";
       }else ctx("contextSuggestions").innerHTML="";
     }
-    function contextFormCount(corpus,form){return contextDistinct(contextFind(corpus,form)).length;}
+    function contextFormCount(corpus,form){return contextDistinct(contextVerbMatches(corpus,form)).length;}
     function contextTenseChoice(corpus,verb,hint=""){
       const paradigm=contextConjugate(verb);if(!paradigm)return "present";
       if(hint){
@@ -4376,7 +4435,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     }
     function contextPickTopic(id,hint=""){
       if(id)contextCleared=false;
-      contextTopic=id;contextForm="";contextShowAllTenses=false;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
+      contextTopic=id;contextForm="";contextCompareChoice="";contextShowAllTenses=false;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;
       if(contextKind==="verbs"&&contextVerbSet.has(id)){
         const corpus=getContextCorpus(),paradigm=contextConjugate(id);
         contextTense=contextTenseChoice(corpus,id,hint);
@@ -4421,7 +4480,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         const paradigm=contextConjugate(contextTopic);
         if(!paradigm){ctx("contextTense").innerHTML="";ctx("contextForms").innerHTML="";return {label:"Verb forms",matches:[],contrast:[]};}
         if(!paradigm[contextTense]?.length)contextTense=contextTenseChoice(corpus,contextTopic);
-        const tenses=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>({k,label,count:contextDistinct(paradigm[k].flatMap(f=>contextFind(corpus,f))).length}));
+        const tenses=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>({k,label,count:contextDistinct(paradigm[k].flatMap(f=>contextVerbMatches(corpus,f))).length}));
         const hasExamples=tenses.some(t=>t.count>0),hasEmpty=tenses.some(t=>!t.count);
         const toggle=ctx("contextAllTenses");
         toggle.classList.toggle("hidden",!hasExamples||!hasEmpty);
@@ -4433,20 +4492,24 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         ctx("contextTense").value=contextTense;
         const forms=paradigm[contextTense]||[];
         if(!forms.includes(contextForm))contextForm="";
-        const groups=contextUnique(forms).map(form=>({label:form,matches:contextDistinct(contextFind(corpus,form))}));
+        const groups=contextUnique(forms).map(form=>({label:form,matches:contextDistinct(contextVerbMatches(corpus,form))}));
         // Interleave authentic passages across forms rather than filling the list with one form.
         const interleaved=[];
         for(let i=0;i<Math.max(0,...groups.map(g=>g.matches.length));i++)for(const g of groups)if(g.matches[i])interleaved.push(g.matches[i]);
         const allMatches=contextDistinct(interleaved);
         const formChip=(form,key,count,selected)=>'<button type="button" class="context-form'+(selected?' active':'')+(count?'':' no-examples')+'" aria-label="'+esc(form)+' · '+count+' '+(count===1?'example':'examples')+'" aria-pressed="'+selected+'" data-context-form="'+key+'"><strong>'+esc(form)+'</strong><small aria-hidden="true">'+count+'</small></button>';
         ctx("contextForms").innerHTML=formChip("All forms","all",allMatches.length,!contextForm)+forms.map((form,i)=>formChip(form,i,contextFormCount(corpus,form),form===contextForm)).join("");
-        const matches=contextForm?contextDistinct(contextFind(corpus,contextForm)):allMatches;
+        const matches=contextForm?contextDistinct(contextVerbMatches(corpus,contextForm)):allMatches;
         const first=contextForm?{label:contextForm,matches}:groups.find(g=>g.matches.length);
         const contrasts=first&&first.matches.length?[first]:[];
-        const alternatives=[...forms,...Object.entries(paradigm).filter(([k])=>k!==contextTense).flatMap(([,fs])=>fs)];
+        const alternatives=contextCompareChoice?[contextCompareChoice]:forms;
+      const comparisonOptions=contextUnique(Object.entries(paradigm).filter(([k])=>k!=="nonfinite").flatMap(([,fs])=>fs)).filter(f=>f!==first?.label&&contextVerbMatches(corpus,f).length);
+      ctx("contextCompareWith").innerHTML=contextOption("","Choose another form")+comparisonOptions.map(f=>contextOption(f,f)).join("");
+      if(!comparisonOptions.includes(contextCompareChoice))contextCompareChoice="";
+      ctx("contextCompareWith").value=contextCompareChoice;
         if(contrasts.length)for(const f of contextUnique(alternatives)){
           if(f===first.label)continue;
-          const other=contextDistinct(contextFind(corpus,f));
+          const other=contextDistinct(contextVerbMatches(corpus,f));
           if(other.length){contrasts.push({label:f,matches:other});break;}
         }
         return {label:contextForm||contextTopic+" · "+(contextTenses.find(([k])=>k===contextTense)?.[1]||"All forms")+" · All forms",matches,contrast:contrasts};
@@ -4467,7 +4530,10 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         }
         return {label:pattern.label,matches,contrast};
       }
-      return {label:contextTopic||"Common expressions",matches:contextDistinct(contextFind(corpus,contextTopic)),contrast:[]};
+      const matches=contextDistinct(contextFind(corpus,contextTopic));
+      const other=contextCatalog.filter(x=>x.category===contextExpressionCategory&&x.id!==contextTopic).find(x=>contextFind(corpus,x.id).length);
+      const contrast=matches.length&&other?[{label:contextTopic,matches},{label:other.id,matches:contextDistinct(contextFind(corpus,other.id))}]:[];
+      return {label:contextTopic||"Common expressions",matches,contrast};
     }
     function contextClip(match){
       // Keep a verbatim fifteen-word window around the match. A longer expression or
@@ -4558,7 +4624,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       return '<article class="context-passage">'+(heading?'<h4>'+esc(heading)+'</h4>':'')+
         '<p lang="'+esc(languages.target)+'" class="context-passage-text">'+contextMarkup(match,hide)+'</p>'+
         (!hide&&translation?'<p lang="'+esc(languages.native)+'" class="context-translation" data-context-translation-out="'+idx+'" role="status">'+esc(contextTranslationText(match,true))+'</p>':'')+
-        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(sourceLabel)+'</button>':'<span class="muted">'+esc(sourceLabel)+'</span>')+'</div></article>';
+        '<div class="context-passage-footer">'+(!hide?'<button type="button" class="context-source" data-context-source="'+idx+'"><span aria-hidden="true">↗</span> '+esc(sourceLabel)+'</button>':'<span class="muted">'+esc(sourceLabel)+'</span>') +(isCard&&!hide?'<div class="context-card-actions"><button type="button" data-context-edit="'+idx+'" title="Edit flashcard" aria-label="Edit flashcard"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M3 21l1-5L16 4l5 5L9 21z"/></svg></button><button type="button" data-context-delete="'+idx+'" title="Delete flashcard" aria-label="Delete flashcard"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>':'')+'</div></article>';
     }
     const contextPredictableCache=new WeakMap();
     function contextWithPredictableContent(matches){
@@ -4599,7 +4665,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       if(!corpus.reviewCache)corpus.reviewCache=new Map();
       if(!corpus.reviewCache.has(key)){
         const forms=contextUnique(contextPredictScope==="all"?Object.values(paradigm).flat():paradigm[contextTense]||[]).sort((a,b)=>b.length-a.length);
-        corpus.reviewCache.set(key,contextWithPredictableContent(contextDistinct(forms.flatMap(f=>contextFind(corpus,f)))));
+        corpus.reviewCache.set(key,contextWithPredictableContent(contextDistinct(forms.flatMap(f=>contextVerbMatches(corpus,f)))));
       }
       return corpus.reviewCache.get(key);
     }
@@ -4625,6 +4691,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         contextRenderVersion++;contextDisplayed=[];contextTranslationQueue.clear();
         ctx("contextSummary").textContent="Examples cleared";
         ctx("contextReviewHeader").classList.add("hidden");
+        ctx("contextCompareWithWrap").classList.add("hidden");
         ctx("contextIdle").classList.remove("hidden");
         ctx("contextIdle").textContent=contextKind==="verbs"?"Choose a verb to find examples.":contextKind==="patterns"?"Choose a pattern to find examples.":"Choose an expression or search for a phrase.";
         ctx("contextClear").disabled=!ctx("contextSearch").value.trim();
@@ -4648,8 +4715,8 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       const mixedExpressions=contextKind==="expressions"?contextMixedExpressionMatches():[];
       const mixedActive=contextView==="predict"&&contextExpressionPredictScope==="category"&&mixedExpressions.length>0;
       const label=mixedActive?(contextExpressionCategories.find(c=>c.id===contextExpressionCategory)?.label||"Mixed expressions"):contextKind==="verbs"&&contextView==="predict"?contextTopic+" · "+(contextPredictScope==="all"?"All tenses":contextTenses.find(([k])=>k===contextTense)?.[1]||"Mixed forms"):selection?.label||"";
-      const visibleCount=contextView==="contrast"&&selection?.contrast?.length>=2?contextDistinct(selection.contrast.slice(0,2).flatMap(g=>g.matches.slice(0,3))).length:count;
-      ctx("contextSummary").textContent=label+" · "+visibleCount+" "+(visibleCount===1?"example":"examples");
+      const visibleCount=contextView==="contrast"&&selection?.contrast?.length>=2?selection.contrast.slice(0,2).reduce((n,g)=>n+Math.min(3,g.matches.length),0):count;
+      ctx("contextSummary").textContent=(contextView==="contrast"&&selection?.contrast?.length>=2?selection.contrast.map(g=>g.label).join(" vs "):label)+" · "+visibleCount+" "+(visibleCount===1?"example":"examples");
       ctx("contextForms").classList.toggle("hidden",contextView==="predict");
       const scope=ctx("contextPredictScope");
       if(contextKind==="expressions"&&mixedExpressions.length){
@@ -4663,6 +4730,11 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       const compare=ctx("contextCompare"),predict=ctx("contextPredict"),contrast=ctx("contextContrast");
       contrast.textContent=contextKind==="verbs"?"Compare forms":contextKind==="patterns"?"Compare patterns":"Compare expressions";
       const canContrast=selection?.contrast?.length>=2;
+      const comparisonAvailable=contextKind==="verbs"&&ctx("contextCompareWith").innerHTML.includes("</option><option");
+      ctx("contextCompareWithWrap").classList.toggle("hidden",contextKind!=="verbs"||(!comparisonAvailable&&contextView!=="contrast"));
+      predict.title=predictItems.length?"Practise recalling the original words.":"Needs at least one example with other words to give you a clue.";
+      contrast.title=canContrast?"Compare two forms or expressions from your own material.":comparisonAvailable?"Choose a second form above.":"Needs examples of two different forms or expressions.";
+
       compare.disabled=false;predict.disabled=!predictItems.length;contrast.disabled=!canContrast;
       if((!canContrast&&contextView==="contrast")||(!count&&contextView==="predict"))contextView="compare";
       for(const [view,button] of [["compare",compare],["predict",predict],["contrast",contrast]]){
@@ -4723,6 +4795,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         const button=ctx(id);button.disabled=!contextEs()&&kind!=="expressions";button.classList.toggle("active",contextKind===kind);button.setAttribute("aria-pressed",String(contextKind===kind));
       }
       ctx("contextSearchForm").classList.toggle("hidden",contextKind==="patterns");
+      ctx("contextVerbPicker").classList.toggle("hidden",contextKind!=="verbs");
       ctx("contextTopicWrap").classList.toggle("hidden",contextKind==="verbs");
       ctx("contextCategoryWrap").classList.toggle("hidden",contextKind!=="expressions");
       ctx("contextFilter").classList.toggle("context-expression-filter",contextKind==="expressions");
@@ -4734,6 +4807,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       // Preserve the active review when a cloud snapshot changes only unrelated progress or vocabulary.
       const previous=contextSelection;
       updateContextCatalog(corpus);
+      if(contextKind==="verbs"){ctx("contextVerbPicker").innerHTML=contextOption("","Choose a verb")+contextVerbNames.map(v=>contextOption(v,v)).join("");ctx("contextVerbPicker").value=contextTopic;}
       if(contextCleared){contextSelection=null;contextRenderResults();return;}
       const proposed=contextSelectExamples(corpus);
       const stable=previous&&previous.label===proposed.label&&previous.matches.length===proposed.matches.length&&previous.matches.every((m,i)=>m.p===proposed.matches[i].p&&m.start===proposed.matches[i].start&&m.end===proposed.matches[i].end);
@@ -4751,6 +4825,8 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     ctx("contextVerbs").onclick=()=>contextSetKind("verbs");
     ctx("contextPatterns").onclick=()=>contextSetKind("patterns");
     ctx("contextExpressions").onclick=()=>contextSetKind("expressions");
+    ctx("contextVerbPicker").onchange=()=>{const verb=ctx("contextVerbPicker").value;if(verb)contextSearchTerm(verb);};
+    ctx("contextSearch").onfocus=()=>{if(contextKind==="verbs")ctx("contextSearch").select?.();};
     ctx("contextSearch").oninput=()=>{ctx("contextClear").disabled=!contextTopic&&!ctx("contextSearch").value.trim();};
     ctx("contextSearchForm").addEventListener("submit",event=>{event.preventDefault();ctx("contextMessage").textContent="";contextSearchTerm(ctx("contextSearch").value);});
     ctx("contextCategory").onchange=()=>{
@@ -4766,15 +4842,16 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       ctx("contextMessage").textContent="";contextPickTopic(ctx("contextTopic").value);renderContextReview();
     };
     ctx("contextAllTenses").onclick=()=>{contextShowAllTenses=!contextShowAllTenses;renderContextReview();};
-    ctx("contextTense").onchange=()=>{contextTense=ctx("contextTense").value;contextForm="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();};
+    ctx("contextTense").onchange=()=>{contextTense=ctx("contextTense").value;contextForm="";contextCompareChoice="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();};
     ctx("contextForms").addEventListener("click",event=>{
       const button=event.target.closest("[data-context-form]");if(!button)return;
       const form=button.dataset.contextForm==="all"?"":contextConjugate(contextTopic)?.[contextTense]?.[Number(button.dataset.contextForm)];if(form===undefined)return;
-      contextForm=form;contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();
+      contextForm=form;contextCompareChoice="";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;renderContextReview();
     });
     for(const [view,id] of [["compare","contextCompare"],["predict","contextPredict"],["contrast","contextContrast"]])ctx(id).onclick=()=>{
       contextView=view;contextRenderResults();
     };
+    ctx("contextCompareWith").onchange=()=>{contextCompareChoice=ctx("contextCompareWith").value;contextView="contrast";renderContextReview();};
     ctx("contextPredictScope").onchange=()=>{if(contextKind==="expressions")contextExpressionPredictScope=ctx("contextPredictScope").value==="expression"?"expression":"category";else contextPredictScope=ctx("contextPredictScope").value==="all"?"all":"tense";contextReviewOrder=[];contextReviewPosition=0;contextRevealed=false;contextRenderResults();};
     ctx("contextReveal").onclick=()=>{contextRevealed=!contextRevealed;contextRenderResults();};
     ctx("contextPrevious").onclick=()=>{contextReviewPosition=Math.max(0,contextReviewPosition-1);contextRevealed=false;contextRenderResults();};
@@ -4787,6 +4864,13 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       const button=event.target.closest("button");if(!button||!contextReady())return;
       if(button.hasAttribute("data-context-go-lessons")){navigate("library","create");return;}
       if(button.hasAttribute("data-context-go-vocab")){openManageFlashcards();return;}
+      if(button.hasAttribute("data-context-edit")||button.hasAttribute("data-context-delete")){
+        const m=contextDisplayed[Number(button.dataset.contextEdit??button.dataset.contextDelete)],key=m?.p.cardKey,entry=state.vocab?.[key];
+        if(m?.p.source!=="flashcard"||!entry||vocabBusy())return;
+        if(button.hasAttribute("data-context-delete")){await deleteVocabEntries([key]);renderContextReview();}
+        else showVocabEditor(key,entry,currentUser?.uid||null);
+        return;
+      }
       if(button.hasAttribute("data-context-source")){
         const m=contextDisplayed[Number(button.dataset.contextSource)];if(!m)return;
         if(m.p.source==="flashcard"){
@@ -4840,7 +4924,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     }
     function scanReadingText(text,trie,onSpan=null){
       const tokenRx=/[\p{L}\p{M}\p{N}]+(?:['’‐‑-][\p{L}\p{M}\p{N}]+)*/gu,tokens=[...text.matchAll(tokenRx)];
-      const coverage={known:0,learning:0,new:0,total:tokens.length};
+      const coverage={known:0,learning:0,new:0,total:tokens.filter(t=>/\p{L}/u.test(t[0])).length};
       for(let i=0;i<tokens.length;i++){
         const first=tokens[i];let level=trie,best=null,last=i;
         for(let j=i;j<tokens.length;j++){
@@ -4849,17 +4933,31 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           if(node.entry){best=node.entry;last=j;}level=node.children;
         }
         const end=tokens[last].index+tokens[last][0].length,term=text.slice(first.index,end),status=best?.status||"new";
-        coverage[status]+=last-i+1;
-        if(onSpan)onSpan(first.index,end,term,status,best?.key||normalize(term));
+        for(let j=i;j<=last;j++){
+          const tok=tokens[j],individual=trie.get(tok[0].normalize("NFC").toLocaleLowerCase(languages.target))?.entry;
+          const tokenStatus=individual?.status||status;
+          if(/\p{L}/u.test(tok[0]))coverage[tokenStatus]++;
+        }
+        if(onSpan)onSpan(first.index,end,term,status,best?.key||normalize(term),last>i?tokens.slice(i,last+1):null);
         i=last;
       }
       return coverage;
     }
     function readingTextAndCoverage(text,vocab){
       let html="",offset=0;
-      const coverage=scanReadingText(text,readingVocabularyTrie(vocab),(start,end,term,status,key)=>{
+      const trie=readingVocabularyTrie(vocab);
+      const coverage=scanReadingText(text,trie,(start,end,term,status,key,parts)=>{
         html+=esc(text.slice(offset,start));
-        html+='<span class="word '+status+'" data-k="'+esc(key)+'" data-t="'+esc(term)+'" data-start="'+start+'">'+esc(term)+'</span>';
+        let contents=esc(term);
+        if(parts){
+          // Preserve the original phrase and its click target. Independently
+          // classified words override the phrase, and Alt-click accesses any word.
+          let at=start;contents="";
+          for(const tok of parts){const own=trie.get(tok[0].normalize("NFC").toLocaleLowerCase(languages.target))?.entry;
+            contents+=esc(text.slice(at,tok.index))+'<span class="phrase-word '+(own?.status||"inherited")+'" data-word="'+esc(tok[0])+'">'+esc(tok[0])+'</span>';at=tok.index+tok[0].length;}
+          contents+=esc(text.slice(at,end));
+        }
+        html+='<span class="word '+status+'" data-k="'+esc(key)+'" data-t="'+esc(term)+'" data-start="'+start+'">'+contents+'</span>';
         offset=end;
       });
       return {html:html+esc(text.slice(offset)),coverage};
@@ -4901,11 +4999,12 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       container.classList.toggle("hidden",!id||!!readerDraft);
       back.classList.toggle("hidden",!returning);
       button.classList.toggle("hidden",returning||(!count&&!sameLesson));
-      button.textContent=sameLesson?"Resume lesson practice":"Practise lesson vocabulary ("+count+")";
-      button.title=sameLesson?"Continue the saved session for this lesson.":otherSession?"Finish or end your other session in Practice first.":count?"Practise only the saved vocabulary associated with this lesson.":"Save words or phrases in this lesson to practise them.";
-      button.disabled=vocabBusy()||otherSession||(!count&&!sameLesson);
+      const parked=parkedFlashSessions.some(x=>x.lessonId===id);
+      button.textContent=sameLesson||parked?"Resume practice for this text":"Practise flashcards from this text ("+count+")";
+      button.title=sameLesson||parked?"Continue the saved session for this text.":otherSession?"Your other practice will be saved for later.":count?"Practise the saved vocabulary from this text.":"Save words or phrases as you read.";
+      button.disabled=vocabBusy()||(!count&&!sameLesson&&!parked);
       const hint=document.getElementById("readerPracticeHint");
-      hint.textContent=!count&&!sameLesson?"Save words or phrases as you read to practise this lesson’s vocabulary.":"Finish or end your other session in Practice first.";
+      hint.textContent=!count&&!sameLesson?"Save words or phrases as you read to practise this text’s vocabulary.":"Your other practice will be paused automatically.";
       hint.classList.toggle("hidden",returning||(!otherSession&&(count>0||sameLesson)));
       if(otherSession&&!returning&&count)button.setAttribute("aria-describedby","readerPracticeHint");else button.removeAttribute("aria-describedby");
     }
@@ -4990,16 +5089,17 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     };
     document.getElementById("readerLessonPractice").onclick=()=>{
       if(vocabBusy()||readerDraft||!renderedLessonId)return;
-      if(flashSession){
-        if(flashSession.lessonId!==renderedLessonId)return;
+      if(flashSession&&flashSession.lessonId===renderedLessonId){
         if(navigate("flashcards")){
           flashPaused=false;renderFlashcard();speakFlashFace();document.getElementById("activeCard").focus();
         }
         return;
       }
-      const id=renderedLessonId,buckets=lessonVocabularyBuckets(id),p={...readFlashSettings(),mode:"mixed",amount:"all",category:"all"};
+      const id=renderedLessonId,parked=parkedFlashSessions.find(x=>x.lessonId===id);
+      if(parked){if(navigate("flashcards"))resumeParkedFlashSession(parked.parkedId);return;}
+      const buckets=lessonVocabularyBuckets(id),p={...readFlashSettings(),mode:"mixed",amount:"all",category:"all"};
       const next=makeFlashSession(p,buckets);if(!next.cards.length)return;
-      if(!navigate("flashcards"))return;
+      if(!navigate("flashcards")||!parkCurrentFlashSession())return;
       flashSession={...next,lessonId:id};flashResults=null;flashSummary="";flashRatingError="";flashPaused=false;
       renderFlashcard();speakFlashFace();document.getElementById("activeCard").focus();
     };
@@ -5039,14 +5139,14 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     let activeLessonSource = "url";
     function setLessonSource(source) {
       const isUrl = source === "url";
-      activeLessonSource = isUrl ? "url" : "text";
+      activeLessonSource = source;
       document.getElementById("lessonUrlPanel").classList.toggle("hidden", !isUrl);
-      document.getElementById("lessonTextPanel").classList.toggle("hidden", isUrl);
+      document.getElementById("lessonTextPanel").classList.toggle("hidden", source!=="file");
       document.getElementById("lessonBody").placeholder=isUrl?"Edit the imported text to remove anything you don’t want in your lesson.":"Paste or type your article, story or dialogue here...";
       document.getElementById("lessonContentHelp").classList.toggle("hidden",!isUrl);
       if(isUrl)document.getElementById("lessonBody").setAttribute("aria-describedby","lessonContentHelp");
       else document.getElementById("lessonBody").removeAttribute("aria-describedby");
-      [["lessonSourceUrl",isUrl],["lessonSourceText",!isUrl]].forEach(([id,active]) => {
+      [["lessonSourceUrl",isUrl],["lessonSourceText",source==="text"],["lessonSourceFile",source==="file"]].forEach(([id,active]) => {
         const button = document.getElementById(id);
         button.classList.toggle("active",active);
         button.setAttribute("aria-selected",String(active));
@@ -5064,17 +5164,17 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       document.getElementById("lessonFileStatus").textContent = "";
       setLessonSource(source);
     }
-    const lessonSourceButtons = ["lessonSourceUrl","lessonSourceText"].map(id=>document.getElementById(id));
+    const lessonSourceButtons = ["lessonSourceUrl","lessonSourceText","lessonSourceFile"].map(id=>document.getElementById(id));
     lessonSourceButtons.forEach((button,index) => {
-      button.onclick = () => changeLessonSource(index===0?"url":"text");
+      button.onclick = () => changeLessonSource(["url","text","file"][index]);
       button.addEventListener("keydown",event=>{
         let next;
-        if(event.key==="ArrowLeft"||event.key==="ArrowRight")next=1-index;
+        if(event.key==="ArrowLeft"||event.key==="ArrowRight")next=(index+(event.key==="ArrowLeft"?2:1))%3;
         else if(event.key==="Home")next=0;
-        else if(event.key==="End")next=1;
+        else if(event.key==="End")next=2;
         else return;
         event.preventDefault();
-        changeLessonSource(next===0?"url":"text");
+        changeLessonSource(["url","text","file"][next]);
         lessonSourceButtons[next].focus();
       });
     });
@@ -5274,7 +5374,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     async function commitVocabBatch(owner,transform) {
       let outcome;
       if(owner){
-        await runTransaction(db,async tx=>{
+        await trackedTransaction(db,async tx=>{
           const ref=doc(db,"users",owner),snap=await tx.get(ref);
           if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
           outcome=transform(snap.data().vocab||{});
@@ -5285,11 +5385,11 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         const next={...state.vocab};
         for(const change of outcome.changes) if(next[change.key]) next[change.key]=applyVocabFields(next[change.key],change.after);
         state={...state,vocab:next};
-        try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        try{cacheLearningState(state);}catch(_){}
       }else{
         outcome=transform(state.vocab||{});
         const next={...state,vocab:outcome.vocab};
-        localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        cacheLearningState(next);state=next;
       }
       return outcome;
     }
@@ -5383,7 +5483,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
     async function commitCategoryChange(owner,transform){
       let outcome;
       if(owner){
-        await runTransaction(db,async tx=>{
+        await trackedTransaction(db,async tx=>{
           const ref=doc(db,"users",owner),snap=await tx.get(ref);
           if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
           const data=snap.data();outcome=transform(data.vocab||{},categoryNames(data.vocab,data.vocabCategories||[]));
@@ -5391,10 +5491,10 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         });
         if((currentUser?.uid||null)!==owner)return null;
         const next={...state.vocab};for(const key of outcome.changed||[])if(Object.hasOwn(next,key))next[key]={...next[key],categories:outcome.vocab[key].categories};
-        state={...state,vocab:next,vocabCategories:outcome.registry};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        state={...state,vocab:next,vocabCategories:outcome.registry};try{cacheLearningState(state);}catch(_){}
       }else{
         outcome=transform(state.vocab||{},categoryNames());const next={...state,vocab:outcome.vocab,vocabCategories:outcome.registry};
-        localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        cacheLearningState(next);state=next;
       }
       return outcome;
     }
@@ -5831,7 +5931,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         let result,batchStamp=stamp;
         const changed=()=>!!(result.added.length||result.updated.length);
         if(owner){
-          await runTransaction(db,async tx=>{
+          await trackedTransaction(db,async tx=>{
             const ref=doc(db,"users",owner),snap=await tx.get(ref);if(!snap.exists())throw Error("Cloud vocabulary unavailable.");
             const data=snap.data(),previous=Number(data.lastImportAt)||0;
             batchStamp=Math.max(stamp,Number.isSafeInteger(previous)?previous+1:stamp);
@@ -5840,11 +5940,11 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           });
           if((currentUser?.uid||null)!==owner)return;
           const next={...state.vocab};for(const k of [...result.added,...result.updated])Object.defineProperty(next,k,{value:result.vocab[k],writable:true,enumerable:true,configurable:true});
-          state={...state,vocab:next,vocabCategories:categoryNames(next),...(changed()?{lastImportAt:batchStamp}:{})};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+          state={...state,vocab:next,vocabCategories:categoryNames(next),...(changed()?{lastImportAt:batchStamp}:{})};try{cacheLearningState(state);}catch(_){}
         }else{
           const previous=Number(state.lastImportAt)||0;batchStamp=Math.max(stamp,Number.isSafeInteger(previous)?previous+1:stamp);
           result=applyImportedVocab(state.vocab||{},rows,target,update,batchStamp);
-          const next={...state,vocab:result.vocab,vocabCategories:categoryNames(result.vocab),...(changed()?{lastImportAt:batchStamp}:{})};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+          const next={...state,vocab:result.vocab,vocabCategories:categoryNames(result.vocab),...(changed()?{lastImportAt:batchStamp}:{})};cacheLearningState(next);state=next;
         }
         const message=result.added.length+" added · "+result.updated.length+" updated · "+result.skipped.length+" skipped.";
         completion={owner,keys:[...new Set([...result.added,...result.updated])],sessionAtPrompt:null};
@@ -6022,7 +6122,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       try{
         let result;
         if(owner){
-          await runTransaction(db,async tx=>{
+          await trackedTransaction(db,async tx=>{
             const ref=doc(db,"users",owner),snap=await tx.get(ref);
             if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
             result=applyLanguageSwap(snap.data().vocab||{},expected);tx.update(ref,{vocab:result.vocab});
@@ -6031,9 +6131,9 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           const next={...state.vocab};
           for(const row of result.plan)delete next[row.oldKey];
           for(const row of result.plan)Object.defineProperty(next,row.newKey,{value:result.vocab[row.newKey],enumerable:true,writable:true,configurable:true});
-          state={...state,vocab:next};try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+          state={...state,vocab:next};try{cacheLearningState(state);}catch(_){}
         }else{
-          result=applyLanguageSwap(state.vocab||{},expected);const next={...state,vocab:result.vocab};localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+          result=applyLanguageSwap(state.vocab||{},expected);const next={...state,vocab:result.vocab};cacheLearningState(next);state=next;
         }
         const affected=new Set(result.plan.flatMap(r=>r.mergeKey?[r.oldKey,r.mergeKey]:[r.oldKey]));
         if(sessionBefore){
@@ -6138,19 +6238,19 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
         error();setSaving(true);vocabManagementPending=true;renderVocab();renderFlashcard();
         try{
           if(owner){
-            await runTransaction(db,async tx=>{
+            await trackedTransaction(db,async tx=>{
               const ref=doc(db,"users",owner),snap=await tx.get(ref);
               if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
               const vocab=apply(snap.data().vocab);tx.update(ref,{vocab,vocabCategories:categoryNames(vocab,snap.data().vocabCategories||[])});
             });
             if((currentUser?.uid||null)!==owner)return;
             if(creating){const vocab={...state.vocab,[newKey]:newEntry};state={...state,vocab,vocabCategories:categoryNames(vocab)};}else if(state.vocab?.[key]){const vocab={...state.vocab,[key]:{...state.vocab[key],term,meaning,categories}};state={...state,vocab,vocabCategories:categoryNames(vocab)};}
-            try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+            try{cacheLearningState(state);}catch(_){}
           }else{
             const vocab=apply(state.vocab),next={...state,vocab,vocabCategories:categoryNames(vocab)};
-            localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+            cacheLearningState(next);state=next;
           }
-          if(dialog.open)dialog.close("save");
+          if(dialog.open)dialog.close("save");renderContextReview();
           if(creating){recordActivity("words",newKey,owner,localDay(new Date(stamp)));activeVocabTab="all";document.getElementById("vocabCategoryFilter").value="all";document.getElementById("vocabSearch").value="";document.getElementById("vocabSort").value="recent";vocabSelected.clear();vocabNotice="Flashcard added.";vocabNoticeError=false;document.getElementById("vocabList").scrollTop=0;}
           renderReader();renderDashboard();
         }catch(err){
@@ -6186,7 +6286,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       vocabManagementPending=true;renderVocab();renderFlashcard();
       try{
         if(owner){
-          await runTransaction(db,async tx=>{
+          await trackedTransaction(db,async tx=>{
             const ref=doc(db,"users",owner),snap=await tx.get(ref);
             if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
             tx.update(ref,{vocab:apply(snap.data().vocab)});
@@ -6194,10 +6294,10 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           if((currentUser?.uid||null)!==owner)return;
           const next={...state.vocab};for(const key of unique)delete next[key];
           state={...state,vocab:next};
-          try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+          try{cacheLearningState(state);}catch(_){}
         }else{
           const next={...state,vocab:apply(state.vocab)};
-          localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+          cacheLearningState(next);state=next;
         }
         for(const key of unique)vocabSelected.delete(key);
         if(vocabUndo?.changes.some(change=>unique.includes(change.key)))vocabUndo=null;
@@ -6258,7 +6358,7 @@ function vocabBuckets(filter="all") {
       document.getElementById("flashMix").value = p.ratio;fillCategoryFilter("flashCategory");catEl("flashCategory").value=p.category;
     }
     function practiceSetupDescription(p) {
-      const descriptions={smart:["Smart practice","Prioritise unfamiliar words and reviews that are due."],learning:["Don't Know","Focus on unfamiliar words and phrases."],known:["Know","Refresh vocabulary you've already learned."],mixed:["Mixed practice","Review a combination of both vocabulary lists."]};
+      const descriptions={smart:["Reviews due","Words scheduled for review today or earlier."],learning:["Don't Know","Focus on unfamiliar words and phrases."],known:["Know","Refresh vocabulary you've already learned."],mixed:["All cards","Practise words from both lists, regardless of whether you know them."]};
       const category=p.category==="all"?"All categories":p.category==="none"?"Uncategorised":categoryNames().find(n=>"cat:"+categoryKey(n)===p.category)||"All categories";
       const direction=p.direction==="both"?"Both directions":p.direction==="target-native"?languages.targetLabel+" → "+languages.nativeLabel:languages.nativeLabel+" → "+languages.targetLabel;
       return {title:descriptions[p.mode][0],description:descriptions[p.mode][1],summary:[p.amount==="all"?"All cards":"Up to "+p.amount+" cards",category,direction].join(" · ")};
@@ -6322,7 +6422,7 @@ function vocabBuckets(filter="all") {
     function makeFlashSession(p,buckets){
       const now=Date.now(),learning=orderedFlashEntries(buckets.learning,p,now),known=orderedFlashEntries(buckets.known,p,now);
       const plan=flashPlan(p,{learning:learning.length,known:known.length});
-      const pairs=p.mode==="smart"?orderedFlashEntries([...learning,...known],p,now).slice(0,plan.total):shuffleCards([...learning.slice(0,plan.learning),...known.slice(0,plan.known)]);
+      const pairs=p.mode==="smart"?orderedFlashEntries([...learning,...known],p,now).slice(0,plan.total):p.mode==="mixed"?shuffleCards([...learning,...known]).slice(0,plan.total):shuffleCards([...learning.slice(0,plan.learning),...known.slice(0,plan.known)]);
       const firstDirection=Math.random()<.5?"native-target":"target-native",opposite=firstDirection==="native-target"?"native-target":"target-native";
       const cards=pairs.map(([key,entry],index)=>{
         const dirs=eligibleReviewDirections(entry,p,now);
@@ -6355,22 +6455,23 @@ function vocabBuckets(filter="all") {
       document.getElementById("flashSmartCount").textContent=due.learning+due.known;
       document.getElementById("flashLearningCount").textContent=counts.learning;
       document.getElementById("flashKnownCount").textContent=counts.known;
-      document.getElementById("flashMixPanel").classList.toggle("hidden",p.mode!=="mixed"||p.amount==="all");
+      document.getElementById("flashMixPanel").classList.add("hidden");
       document.getElementById("flashMixLearning").textContent=p.ratio+"% Don't Know";
       document.getElementById("flashMixKnown").textContent=(100-p.ratio)+"% Know";
       document.getElementById("flashNativeTarget").textContent=languages.nativeLabel+" → "+languages.targetLabel;
       document.getElementById("flashTargetNative").textContent=languages.targetLabel+" → "+languages.nativeLabel;
       const ready=authReady&&(!currentUser||cloudReady);
-      const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+(p.mode==="smart"?" ready to review":p.mode==="mixed"?" · "+plan.learning+" Don't Know · "+plan.known+" Know":""):p.mode==="smart"&&counts.learning+counts.known?"You're up to date. Select another practice mode to review more.":"No words in this selection. Choose another list or save vocabulary in the Reader.";
+      const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+(p.mode==="smart"?" ready to review":p.mode==="mixed"?" · both vocabulary lists":""):p.mode==="smart"&&counts.learning+counts.known?"You're up to date. Select another practice mode to review more.":"No words in this selection. Choose another list or save vocabulary in the Reader.";
       document.getElementById("flashAvailability").textContent=ready?preview:"Loading your vocabulary…";
       const setupDescription=practiceSetupDescription(p);
       document.getElementById("practiceModeTitle").textContent=setupDescription.title;
       document.getElementById("practiceModeDescription").textContent=setupDescription.description;
       document.getElementById("practiceSettingsSummary").textContent=setupDescription.summary;
-      document.getElementById("flashNewSession").classList.toggle("hidden",!!flashSession&&flashPaused);
+      document.getElementById("flashNewSession").classList.remove("hidden");
 
-      document.getElementById("startPracticeBtn").disabled=!ready||!plan.total||flashRatingPending||vocabManagementPending||!!flashSession;
+      document.getElementById("startPracticeBtn").disabled=!ready||!plan.total||flashRatingPending||vocabManagementPending||!!flashSession&&!flashPaused;
       updateLastImportPracticeButton();
+      renderParkedFlashSessions();
       const summary=document.getElementById("flashSessionSummary");summary.textContent=flashSummary;summary.classList.toggle("hidden",!flashSummary);
       document.getElementById("flashResumePanel").classList.toggle("hidden",!flashSession||!flashPaused);
       document.getElementById("flashResumeText").textContent=flashSession?"Card "+Math.min(flashSession.index+1,flashSession.cards.length)+" of "+flashSession.cards.length:"";
@@ -6570,13 +6671,39 @@ function vocabBuckets(filter="all") {
     }
     // Active sessions are kept per account/language on this device, not in a shared global slot.
     function flashSessionKey(){return "lola_active_practice_v2:"+flashPreferenceKey();}
+    function parkedFlashKey(){return "lola_paused_practices_v1:"+flashPreferenceKey();}
+    function loadParkedFlashSessions(){
+      try{const saved=JSON.parse(localStorage.getItem(parkedFlashKey())||"[]");return Array.isArray(saved)?saved.filter(x=>Array.isArray(x.cards)&&x.cards.length):[];}catch(_){return [];}
+    }
+    function saveParkedFlashSessions(next){try{localStorage.setItem(parkedFlashKey(),JSON.stringify(next));parkedFlashSessions=next;return true;}catch(_){return false;}}
+    function parkCurrentFlashSession(){
+      if(!flashSession)return true;
+      const copy={...flashSession,parkedId:flashSession.parkedId||Date.now()+"-"+Math.random().toString(36).slice(2)};
+      const next=[copy,...parkedFlashSessions.filter(x=>x.parkedId!==copy.parkedId)];
+      if(!saveParkedFlashSessions(next)){alert("Could not save the other practice session. Try again before switching.");return false;}
+      flashSession=null;flashPaused=false;cancelFlashSpeech();return true;
+    }
+    function resumeParkedFlashSession(id){
+      const session=parkedFlashSessions.find(x=>x.parkedId===id);
+      if(!session||vocabBusy()||flashRatingPending||!parkCurrentFlashSession())return false;
+      if(!saveParkedFlashSessions(parkedFlashSessions.filter(x=>x.parkedId!==id)))return false;
+      const cards=session.cards.filter(c=>Object.hasOwn(state.vocab||{},c.key)&&FLASH_DIRECTIONS.includes(c.direction));
+      if(!cards.length){alert("Those flashcards are no longer available.");return false;}
+      const current=session.cards[session.index],index=cards.indexOf(current);
+      flashSession={...session,cards,index:index>=0?index:Math.min(session.index||0,cards.length-1)};flashPaused=false;flashResults=null;flashRatingError="";renderFlashcard();speakFlashFace();return true;
+    }
+    function renderParkedFlashSessions(){
+      const select=document.getElementById("parkedFlashSelect"),wrap=document.getElementById("parkedFlashWrap");
+      wrap.classList.toggle("hidden",!parkedFlashSessions.length);
+      select.innerHTML='<option value="">Choose a saved session</option>'+parkedFlashSessions.map(x=>'<option value="'+esc(x.parkedId)+'">'+esc((state.lessons.find(l=>l.id===x.lessonId)?.title||"Flashcard practice")+" · card "+(x.index+1)+" of "+x.cards.length)+'</option>').join("");
+    }
     function saveFlashSession(){
       if(!authReady||(currentUser&&!cloudReady))return;
       try{localStorage.setItem(flashSessionKey(),JSON.stringify(flashSession?{...flashSession,paused:flashPaused}:null));}catch(_){}
     }
     function restoreFlashSession(){
       if(!authReady||(currentUser&&!cloudReady))return;
-      const profile=flashSessionKey();if(flashLoadedProfile===profile)return;flashLoadedProfile=profile;
+      const profile=flashSessionKey();if(flashLoadedProfile===profile)return;flashLoadedProfile=profile;parkedFlashSessions=loadParkedFlashSessions();
       try{
         const saved=JSON.parse(localStorage.getItem(profile)||"null");
         if(!saved||!Array.isArray(saved.cards)||!saved.cards.length)return;
@@ -6681,7 +6808,7 @@ function vocabBuckets(filter="all") {
       const key=item.key,now=Date.now();let committed,updates=[];
       const grade=entry=>{const plan=planRecallRating(entry,session,item,result,now);committed=plan.next;updates=plan.updates;return plan.next;};
       if(owner){
-        await runTransaction(db,async tx=>{
+        await trackedTransaction(db,async tx=>{
           const ref=doc(db,"users",owner),snap=await tx.get(ref),vocab=snap.exists()?snap.data().vocab:null;
           if(!vocab?.[key])throw Error("This word is no longer in your vocabulary.");
           const next=grade(vocab[key]);
@@ -6690,11 +6817,11 @@ function vocabBuckets(filter="all") {
         if((currentUser?.uid||null)!==owner)return [];
         const local=state.vocab?.[key];
         if(local&&committed){state={...state,vocab:{...state.vocab,[key]:applyRecallSnapshot(local,recallSnapshot(committed))}};}
-        try{localStorage.setItem("lola_state",JSON.stringify(state));}catch(_){}
+        try{cacheLearningState(state);}catch(_){}
       }else{
         const latest=state.vocab?.[key];if(!latest)throw Error("This word is no longer in your vocabulary.");
         const next={...state,vocab:{...state.vocab,[key]:grade(latest)}};
-        localStorage.setItem("lola_state",JSON.stringify(next));state=next;
+        cacheLearningState(next);state=next;
       }
       return updates;
     }
@@ -6792,10 +6919,11 @@ function vocabBuckets(filter="all") {
     document.getElementById("practiceResetBtn").onclick=()=>{applyFlashPreferences(validFlashPreferences({}));persistFlashSettings();refreshFlashSetup();};
     document.getElementById("practiceDoneBtn").onclick=()=>{document.getElementById("practiceCustomise").open=false;document.getElementById("startPracticeBtn").focus();};
     document.getElementById("startPracticeBtn").onclick=()=>{
-      if(!authReady||(currentUser&&!cloudReady)||flashRatingPending||vocabManagementPending||flashSession)return;
+      if(!authReady||(currentUser&&!cloudReady)||flashRatingPending||vocabManagementPending||flashSession&&!flashPaused)return;
       const p=readFlashSettings(),next=makeFlashSession(p,vocabBuckets(p.category));if(!next.cards.length){refreshFlashSetup();return;}
-      persistFlashSettings();document.getElementById("practiceCustomise").open=false;flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;renderFlashcard();speakFlashFace();
+      if(!parkCurrentFlashSession())return;persistFlashSettings();document.getElementById("practiceCustomise").open=false;flashSummary="";flashRatingError="";flashResults=null;flashPaused=false;flashSession=next;renderFlashcard();speakFlashFace();
     };
+    document.getElementById("parkedFlashResume").onclick=()=>{const id=document.getElementById("parkedFlashSelect").value;if(id)resumeParkedFlashSession(id);};
     document.getElementById("resumePracticeBtn").onclick=()=>{if(!flashSession||flashRatingPending||vocabManagementPending||!authReady||(currentUser&&!cloudReady))return;flashPaused=false;renderFlashcard();speakFlashFace();};
     document.getElementById("discardPracticeBtn").onclick=finishFlashSession;
     document.getElementById("pausePracticeBtn").onclick=pauseFlashSession;
@@ -6869,53 +6997,90 @@ function vocabBuckets(filter="all") {
     const signOutBtn = document.getElementById("signOutBtn");
     const syncDot = document.getElementById("syncDot");
     const syncText = document.getElementById("syncText");
+    function setSyncStatus(kind){
+      const labels={loading:["Connecting…","Waiting for your account data."],saving:["Saving…","Changes are waiting for online confirmation."],saved:["Saved online","Your account data has been confirmed by the server. Sign in with the same account on another device."],offline:["Offline","Showing cached account data. Changes may not yet be saved online."],error:["Not saved online","Connection or permissions prevented confirmation. Check your connection and try again."],guest:["This device only","You are not signed in. Your guest reading and vocabulary are stored only in this browser."]};
+      const [label,help]=labels[kind];syncText.textContent=label;syncDot.classList.toggle("online",kind==="saved");
+      const status=document.getElementById("syncStatus");status.title=help;status.setAttribute("aria-label",label+". "+help);
+      status.onclick=()=>alert(help);
+    }
     if (signInBtn) signInBtn.onclick = () => { if (!vocabManagementPending && mayLeaveEditor()) signInWithPopup(auth, provider).catch(e => alert(e.message)); };
     if (signOutBtn) signOutBtn.onclick = () => { if (!vocabManagementPending && mayLeaveEditor()) signOut(auth); };
 
+    document.getElementById("downloadBackup").onclick=()=>{
+      if(!authReady||(currentUser&&!cloudReady)){alert("Wait until your learning data has loaded.");return;}
+      const payload={format:"lola-learning-backup",version:1,exportedAt:new Date().toISOString(),language:progressProfile,data:state,...(!currentUser?{learningProgress:getProgress()}: {})};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+      const link=document.createElement("a");link.href=url;link.download="lola-backup-"+localDay()+".json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
     onAuthStateChanged(auth, (user) => {
       const accountChanged = !authReady || (currentUser?.uid || null) !== (user?.uid || null);
       if(accountChanged){if(authReady)pendingHistoryReader=null;pendingCreatedLessons.clear();lastCloudLessonIds=new Set();driveController?.reset();const dialog=document.getElementById("diegoDraftDialog");if(dialog.open)dialog.close("cancel");if(driveDraft){clearLessonForm();document.getElementById("lessonSaveStatus").textContent="";}}
       if(accountChanged){ resetContextReview();cloudGreetingName="";greetingNameSession++;captureReadingPosition(); stopReadingClock();restoreLessonPending=true; dismissWordPopover(true,true); for(const id of ["vocabRowMenu","vocabConfirmDialog","vocabEditDialog","goalSettingsDialog","greetingNameDialog","importWordsDialog","categoryDialog","swapLanguagesDialog","lessonActionDialog","readerPrefsDialog"]){const dialog=document.getElementById(id);if(dialog.open)dialog.close("cancel");} }
-      currentUser = user; authReady = true; cloudReady = !user; if(accountChanged){resetImportCompletion();loadReaderPrefs();}
+      currentUser = user; authReady = true; cloudReady = !user;
+      if(accountChanged){
+        cloudWriteCount=0;cloudWriteFailed=false;
+        state=user?blankLearningState():guestLearningState();
+        currentLessonId=state.lessons[0]?.id||null;
+        readerDraft=null;renderedLessonId=null;setReaderEditing(false);clearLessonForm();
+        resetImportCompletion();loadReaderPrefs();
+      }
       if(!user)restoreLastLesson();
-      if (accountChanged) { setReaderFocus(false,false);readerPracticeReturn=null;lessonCoverageCache.clear();lessonCoverageSignature="";lessonAction=null;swapDraft=null;catEl("vocabCategoryFilter").value="all";activeVocabTab="all";vocabCategorySelection="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
-      renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();startReadingClock();
+      if (accountChanged) { setReaderFocus(false,false);readerPracticeReturn=null;lessonCoverageCache.clear();lessonCoverageSignature="";lessonAction=null;swapDraft=null;catEl("vocabCategoryFilter").value="all";activeVocabTab="all";vocabCategorySelection="all";resetVocabSelection(); progressError = ""; flashSession = null; flashPaused=false;flashResults=null;flashLoadedProfile=null;parkedFlashSessions=[];flashSummary = ""; flashRatingError = ""; loadFlashSettings(); if(!user)restoreFlashSession(); }
+      renderLessons();renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();startReadingClock();
       if (unsubCloud) { unsubCloud(); unsubCloud = null; }
       if (user) {
         signInBtn.classList.add("hidden");
         signOutBtn.classList.remove("hidden");
-        syncDot.classList.add("online");
-        syncText.textContent = "Synced";
+        setSyncStatus("loading");
         const ref = doc(db, "users", user.uid);
-        unsubCloud = onSnapshot(ref, (snap) => {
+        unsubCloud = onSnapshot(ref, {includeMetadataChanges:true}, (snap) => {
           if (currentUser?.uid !== user.uid) return;
+          if(!snap.exists()&&snap.metadata?.fromCache){setSyncStatus("offline");return;}
           cloudReady = true;
+          if(!snap.metadata?.fromCache&&!snap.metadata?.hasPendingWrites)cloudWriteFailed=false;
+          setSyncStatus(snap.metadata?.fromCache?"offline":snap.metadata?.hasPendingWrites||cloudWriteCount?"saving":cloudWriteFailed?"error":"saved");
           if (snap.exists()) {
             const {preferredName,...cloudData}=snap.data();
             cloudGreetingName=cleanGreetingName(preferredName);
             state={...cloudData,lessons:reconcileCreatedLessons(cloudData.lessons)};
             restoreLastLesson();
-            localStorage.setItem("lola_state", JSON.stringify(state));
+            cacheLearningState(state);
             renderLessons();
             renderReader();
             renderVocab(); renderDashboard(); refreshReadingTimer(); flushReadingQueue();
             restoreFlashSession();if (typeof renderFlashcard === "function") renderFlashcard();renderContextReview();
           } else {
+            state=blankLearningState(true);
+            currentLessonId=state.lessons[0]?.id||null;
             restoreLastLesson();
-            saveState().then(()=>flushReadingQueue()); restoreFlashSession();renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();
+            // A transaction prevents overwriting a document created by another device.
+            setSyncStatus("saving");
+            trackedTransaction(db,async tx=>{const fresh=await tx.get(ref);if(!fresh.exists())tx.set(ref,blankLearningState(true));})
+              .then(()=>flushReadingQueue()).catch(()=>setSyncStatus("error"));
+            restoreFlashSession();renderLessons();renderReader(); renderVocab(); renderFlashcard(); renderDashboard();renderContextReview();
           }
-        });
+        },()=>{if(currentUser?.uid===user.uid){cloudReady=false;setSyncStatus("error");renderReader();renderVocab();renderFlashcard();renderContextReview();}});
       } else {
         signInBtn.classList.remove("hidden");
         signOutBtn.classList.add("hidden");
-        syncDot.classList.remove("online");
-        syncText.textContent = "Local Mode";
+        setSyncStatus("guest");
       }
     });
 
     renderLessons();
     renderDashboard();
   
+    function cleanWebsiteText(text){
+      const main=String(text||"").replace(/^.*?Markdown Content:\s*\n/s,"");
+      return main.split(/\r?\n/).map(line=>line
+        .replace(/!\[[^\]]*\]\([^)]*\)/g,"")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g,"$1")
+        .replace(/<img\b[^>]*>/gi,"")
+        .replace(/^#{1,6}\s+/,"")
+        .trim())
+        .filter(line=>line&&!/^(Title|URL Source|Published Time|Markdown Content):/i.test(line)&&!/^(?:[-*_]{3,}|advertisement|publicidad|menu|menú|skip to content|share|compartir|subscribe|suscríbete|related articles|artículos relacionados|cookie settings)$/i.test(line)&&!/^https?:\/\/\S+$/.test(line))
+        .join("\n\n").trim();
+    }
     document.getElementById("importUrlBtn")?.addEventListener("click", async () => {
       const urlInput = document.getElementById("lessonUrl");
       const titleInput = document.getElementById("lessonTitle");
@@ -6942,8 +7107,9 @@ function vocabBuckets(filter="all") {
           titleInput.value = titleMatch[1].trim();
         }
         // Strip Jina metadata header lines if present
-        const cleaned = text.replace(/^(Title|URL Source|Markdown Content):.*\n?/gm, "").trim();
-        if (bodyInput) bodyInput.value = cleaned || text;refreshLessonEstimate();
+        const cleaned=cleanWebsiteText(text);
+        if(!cleaned)throw Error("No readable article text found");
+        if (bodyInput) bodyInput.value = cleaned;refreshLessonEstimate();
       } catch (err) {
         if (importVersion !== lessonImportVersion) return;
         alert("Could not import that URL automatically (the site may block automated readers). Choose the Paste text or import file tab to add the article manually.\n\nDetails: " + err.message);
