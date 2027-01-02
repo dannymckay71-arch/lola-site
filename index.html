@@ -1978,7 +1978,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
 
     #syncStatus.sync-info,#downloadBackup.sync-info{border:0;background:transparent;color:#64748b;padding:6px 8px;font:inherit;cursor:pointer}
     .context-sticky-controls{position:sticky;top:var(--lola-context-sticky-top,88px);z-index:8;background:#fff;padding:10px 0 4px;border-bottom:1px solid var(--border)}
-    #contextVerbPicker{max-width:10rem;width:3rem;min-width:3rem;color:transparent;cursor:pointer}
+    #contextVerbPicker{appearance:none;max-width:3rem;width:3rem;min-width:3rem;color:transparent;cursor:pointer;border:1px solid var(--border);border-radius:9px;background:linear-gradient(45deg,transparent 50%,#475569 50%) calc(50% - 3px) 50%/6px 6px no-repeat,linear-gradient(135deg,#475569 50%,transparent 50%) calc(50% + 3px) 50%/6px 6px no-repeat,var(--surface)}
     #contextVerbPicker option{color:#1e293b}
     .context-passage-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .context-card-actions{display:flex;gap:5px;margin-left:auto}
@@ -6453,7 +6453,7 @@ function vocabBuckets(filter="all") {
       document.getElementById("flashNativeTarget").textContent=languages.nativeLabel+" → "+languages.targetLabel;
       document.getElementById("flashTargetNative").textContent=languages.targetLabel+" → "+languages.nativeLabel;
       const ready=authReady&&(!currentUser||cloudReady);
-      const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+" ready to practise":p.mode==="smart"&&total?"You're up to date. Choose another list to practise.":p.mode==="import"?"No cards from your last import in this category.":total?"No cards match this selection.":"No cards in this category yet.";
+      const preview=plan.total?plan.total+(plan.total===1?" flashcard":" flashcards")+" ready to practise":p.mode==="smart"&&total?"You're up to date. Choose another list to practise.":p.mode==="import"?"No cards from your last import in this category.":total?"No cards match this selection.":p.category==="all"?"No flashcards yet. Save vocabulary in the Reader or import words.":"No cards in this category yet.";
       document.getElementById("flashAvailability").textContent=ready?preview:"Loading your vocabulary…";
       document.getElementById("practiceModeHint").textContent=practiceModeHint(p.mode);
       document.getElementById("flashNewSession").classList.remove("hidden");
