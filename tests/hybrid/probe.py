@@ -1,9 +1,9 @@
 """Development benchmark: exhaustive lexical verb spans on synthetic sentences.
 
-Run: python tests/hybrid/probe.py stage1|spacy|stanza
+Run: python tests/hybrid/probe.py stage1|spacy|stanza [--set fresh]
 Exact original character offsets are used. AUX and VERB both count.
 This is builder-authored development data, not a blind holdout or a tense audit.
-Model morphology is emitted for inspection, not scored against Stage 1's UI labels.
+The fresh set additionally labels selected unambiguous morphological forms.
 """
 import argparse
 import json
@@ -14,6 +14,7 @@ import time
 import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+from fresh_cases import ROWS as FRESH_ROWS
 # Every verbal occurrence in these sentences is included, even auxiliaries.
 # The lexical target may be ambiguous in tense, but not in its lemma.
 ROWS = [
@@ -70,7 +71,8 @@ ROWS = [
 ]
 
 PRONOMINAL = {"irse":"ir", "sentarse":"sentar", "sentirse":"sentir",
-              "ducharse":"duchar", "quedarse":"quedar", "reírse":"reír", "romperse":"romper"}
+              "ducharse":"duchar", "quedarse":"quedar", "reírse":"reír", "romperse":"romper",
+              "cuidarse":"cuidar", "levantarse":"levantar", "detenerse":"detener", "preocuparse":"preocupar", "olvidarse":"olvidar"}
 
 def norm(lemma):
     lemma = unicodedata.normalize("NFC", lemma.lower().strip())
@@ -79,10 +81,11 @@ def norm(lemma):
 def expected(text, verbs):
     out = []
     cursor = 0
-    for surface, lemma in verbs:
+    for annotation in verbs:
+        surface,lemma,*morph=annotation
         start = text.index(surface, cursor)
         end = start + len(surface)
-        out.append({"start":start, "end":end, "lemma":lemma, "surface":surface})
+        out.append({"start":start, "end":end, "lemma":lemma, "surface":surface, **({"morph":morph[0]} if morph else {})})
         cursor = end
     return out
 
@@ -145,6 +148,23 @@ def stanza_engine(texts):
     return rows, {"engine":"stanza", "version":stanza.__version__, "model":"es/default",
                   "packages":{k:getattr(v.config,"get",lambda *_:None)("model_path") for k,v in engine.processors.items()}}
 
+def morph_label(features):
+    if isinstance(features,str):
+        features=dict(item.split("=",1) for item in features.split("|") if "=" in item)
+    if not isinstance(features,dict):
+        return None
+    if features.get("tense"):
+        return features["tense"]
+    form=features.get("VerbForm")
+    if form in {"Inf","Ger","Part"}:
+        return {"Inf":"infinitive","Ger":"gerund","Part":"participle"}[form]
+    mood,tense=features.get("Mood"),features.get("Tense")
+    if mood=="Imp": return "imperative"
+    if mood=="Cnd": return "conditional"
+    if mood=="Sub": return {"Pres":"subjPresent","Past":"subjPast","Imp":"subjPast","Fut":"subjFuture"}.get(tense)
+    if mood=="Ind": return {"Pres":"present","Past":"preterite","Imp":"imperfect","Fut":"future"}.get(tense)
+    return None
+
 def score_row(text, gold, predictions):
     available = list(range(len(gold)))
     matched = []
@@ -165,6 +185,8 @@ def score_row(text, gold, predictions):
             false_positive.append(p)
         else:
             available.remove(found)
+            p["expected_morph"]=gold[found].get("morph")
+            p["actual_morph"]=morph_label(p.get("features"))
             matched.append(p)
     return {"sentence":text,"gold":gold,"matched":matched,
             "false_positive":false_positive,"false_negative":[gold[i] for i in available]}
@@ -172,15 +194,20 @@ def score_row(text, gold, predictions):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("engine", choices=["stage1","spacy","stanza"])
+    parser.add_argument("--set",choices=["development","fresh"],default="fresh")
     args = parser.parse_args()
-    texts = [s for s,_ in ROWS]
+    rows = FRESH_ROWS if args.set=="fresh" else ROWS
+    texts = [s for s,_ in rows]
     start = time.monotonic()
     preds, metadata = {"stage1":stage1,"spacy":spacy_engine,"stanza":stanza_engine}[args.engine](texts)
     elapsed = time.monotonic()-start
-    assert len(preds)==len(ROWS)
-    reports = [score_row(s,expected(s,verbs),actual) for (s,verbs),actual in zip(ROWS,preds)]
+    assert len(preds)==len(rows)
+    reports = [score_row(s,expected(s,verbs),actual) for (s,verbs),actual in zip(rows,preds)]
     tp,fp,fn = (sum(len(r[k]) for r in reports) for k in ["matched","false_positive","false_negative"])
-    summary = dict(metadata=metadata,sentences=len(ROWS),gold_verbs=tp+fn,
+    morph_total=sum("morph" in g for r in reports for g in r["gold"])
+    morph_correct=sum(p.get("expected_morph") is not None and p["actual_morph"]==p["expected_morph"] for r in reports for p in r["matched"])
+    summary = dict(metadata=metadata,dataset=args.set,sentences=len(rows),gold_verbs=tp+fn,
+                   morph_expected=morph_total,morph_correct=morph_correct,
                    true_positives=tp,false_positives=fp,false_negatives=fn,
                    precision=round(tp/(tp+fp),4) if tp+fp else None,
                    recall=round(tp/(tp+fn),4) if tp+fn else None,
