@@ -3941,7 +3941,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     // A form is included only for the resolved lemma AND tense. Unresolved
     // homographs remain available in exact phrase search but not verb counts,
     // comparisons or fill-the-gap exercises.
-    const contextLexicalAmbiguities=new Set("como para nada traje entre vino haya vaya bebé río frío baño quito cocina tomate una unas uno unos mates ayuda trabajo canto cuento paso pasa cuenta cambio compra venta llamada salida entrada comida bebida viaje duda bajo sobre corte planta parte falta sueño cuidado estado hecho derecho puesto visto abierto cerrado roto dicho cubierto vuelto escrito presente tarde llama cobra sal toma mira toca bote cura casa cena marcha marca firma cola banco lista pinta nota prueba pesa queda guía meta pesca suelo regalo respeto motivo habla camino turno uso orden poder deber ser cita frase busca lucha carga guarda gana visita medida suma resta mezcla plancha raya tira muestra junta cuesta peso copia corta baja media partida partido tipo salto alto apoyo contacto punto trama piso costa costo mano asiento saco pago rosa dura justa rueda voto vota porte porta".split(" "));
+    const contextLexicalAmbiguities=new Set("como para nada traje entre vino haya vaya bebé río frío baño quito cocina tomate una unas uno unos mates ayuda trabajo canto cuento paso pasa cuenta cambio compra venta llamada salida entrada comida bebida viaje duda bajo sobre corte planta parte falta sueño cuidado estado hecho derecho puesto visto abierto cerrado roto dicho cubierto vuelto escrito presente tarde llama cobra sal toma mira toca bote cura casa cena marcha marca firma cola banco lista pinta nota prueba pesa queda guía meta pesca suelo regalo respeto motivo habla camino turno uso orden poder deber ser cita frase busca lucha carga guarda gana visita medida suma resta mezcla plancha raya tira muestra junta cuesta peso copia corta baja media partida partido tipo salto alto apoyo contacto punto trama piso costa costo mano asiento saco pago rosa dura justa rueda voto vota porte porta tienda seco seca lleno llena limpio limpia".split(" "));
     // These words are fundamentally not Spanish verb forms in the listed contexts.
     const contextDeterminers=/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|nuestro|nuestra|nuestros|nuestras|este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|mucho|mucha|muchos|muchas|poco|poca|pocos|pocas|algún|alguna|ningún|ninguna|otro|otra|dos|tres)$/u;
     const contextSubject=/^(yo|tú|vos|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)$/u;
@@ -3950,7 +3950,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     const contextFood=/^(pan|arroz|pollo|fruta|frutas|verduras|carne|pescado|pasta|queso|huevos|sopa|ensalada|manzanas|chocolate|galletas|tortilla|arepas|empanadas|comida|mucho|poco|bien|mal|algo|lentejas|frijoles|patatas|papas|pescados|desayuno|cena)$/u;
     const contextDestination=/^(casa|cocina|mercado|cine|parque|colegio|escuela|universidad|trabajo|oficina|playa|montaña|hospital|tienda|supermercado|restaurante|biblioteca|estación|aeropuerto|gimnasio|centro|pueblo|ciudad|país|museo|teatro|hotel|banco|iglesia|campo|fiesta|concierto|clase|cafetería|bar|piscina|farmacia|fábrica|jardín|costa|puerto|isla|andén|boda|reunión|partido|excursión|viaje|consulta|dentista|médico|abuela|amiga|amigo)$/u;
     const contextProfession=/^(médic[oa]s?|profesor(?:a|es|as)?|maestr[oa]s?|abogad[oa]s?|enfermer[oa]s?|dentistas?|ingenier[oa]s?|estudiantes?|escritor(?:a|es|as)?|direct(?:or|ora|ores|oras)|camarer[oa]s?|artistas?|presidentes?|alcaldes?|soldados?|periodistas?|act(?:or|riz|ores|rices)|músic[oa]s?|cociner[oa]s?|testigos?|campe(?:ón|ona|ones|onas))$/u;
-    const contextSerPredicate=/^(feliz|felices|precios[oa]s?|pacífic[oa]s?|impulsiv[oa]s?|ric[oa]s?|pobres?|valientes?|puntuales?|ganador(?:a|es|as)?|niñ[oa]s?|hombres?|mujer(?:es)?|breves?|larg[oa]s?|cort[oa]s?|difícil|difíciles|fácil|fáciles|importante|importantes|increíble|increíbles|bonit[oa]s?|buen[oa]s?|mal[oa]s?|mejor|peor|necesari[oa]s?|posible|imposible|responsable|responsables|culpables?|inocentes?|famos[oa]s?|amables?|terribles?|perfect[oa]s?|excelente|excelentes|suficiente|dur[oa]s?|extrañ[oa]s?|últim[oa]s?|primer[oa]s?|distint[oa]s?|diferente|diferentes|especial|especiales|lind[oa]s?|divertid[oa]s?|car[oa]s?|barat[oa]s?|sorpresa|error|éxito|fracaso|accidente|problema|alegría|pena|honor|placer|desastre|mentira|verdad|experiencia|decisión|solución|oportunidad|idea|noticia|reunión|fiesta|momento|día|noche|semana|año|mes|vacaciones|viaje)$/u;
+    const contextSerPredicate=/^(feliz|felices|precios[oa]s?|pacífic[oa]s?|impulsiv[oa]s?|ric[oa]s?|pobres?|valientes?|puntuales?|ganador(?:a|es|as)?|niñ[oa]s?|hombres?|mujer(?:es)?|breves?|larg[oa]s?|cort[oa]s?|difícil|difíciles|fácil|fáciles|importante|importantes|increíble|increíbles|bonit[oa]s?|buen[oa]s?|mal[oa]s?|mejor|peor|necesari[oa]s?|posible|imposible|responsable|responsables|culpables?|inocentes?|famos[oa]s?|amables?|terribles?|perfect[oa]s?|excelente|excelentes|suficiente|dur[oa]s?|extrañ[oa]s?|últim[oa]s?|primer[oa]s?|distint[oa]s?|diferente|diferentes|especial|especiales|inolvidables?|memorables?|lind[oa]s?|divertid[oa]s?|car[oa]s?|barat[oa]s?|sorpresa|error|éxito|fracaso|accidente|problema|alegría|pena|honor|placer|desastre|mentira|verdad|experiencia|decisión|solución|oportunidad|idea|noticia|reunión|fiesta|momento|día|noche|semana|año|mes|vacaciones|viaje)$/u;
     const contextSubjectNouns=/^(hermano|hermana|amigo|amiga|madre|padre|mamá|papá|hijo|hija|niño|niña|chico|chica|profesor|profesora|maestro|maestra|mujer|hombre|gente|persona|equipo|jefe|jefa|vecino|vecina|cliente|camarero|camarera|conductor|conductora|tren|autobús|coche|perro|gato|alumno|alumna|familia|primo|prima|abuelo|abuela|hermanos|amigos|niños|niñas|personas|estudiantes|trabajadores)$/u;
     const contextVerbAnalysisCache=new WeakMap();
     function contextLocalWords(p,i,j=i){
@@ -3993,6 +3993,12 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       // A directly preceding article/possessive strongly signals a noun, not a verb.
       if(contextNonCliticDeterminer.test(previous))return true;
       if(/^(la|las|los)$/u.test(previous)&&(contextPreposition.test(before.at(-2)||"")||(contextVerbIndex().get(before.at(-2)||"")||[]).some(c=>c.tense==="infinitive"||c.tense==="gerund")))return true;
+      // Predicate adjectives are not finite verbs after a linking verb.
+      if(/^(?:sec|llen|limpi)[oa]s?$/u.test(form)){
+        let k=before.length-1;
+        while(k>=0&&/^(?:muy|bastante|demasiado|tan|más|menos|completamente|totalmente|casi|realmente)$/u.test(before[k]))k--;
+        if((contextVerbIndex().get(before[k]||"")||[]).some(c=>["ser","estar","parecer","quedar","resultar"].includes(c.verb)&&!["imperative","infinitive","gerund","participle","nonfinite"].includes(c.tense)))return true;
+      }
       // A capitalised location after a geographical preposition is not a verb.
       if(i>0&&/^(?:a|al|de|del|desde|en|hasta|hacia)$/u.test(previous)&&/^\p{Lu}/u.test(p.text.slice(p.tokens[i].offset,p.tokens[j].end)))return true;
       // Articles and quantifiers also collide with forms of unir/matar. Require
@@ -4116,6 +4122,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         if(form==="río")return previous==="me"||before.includes("yo")||/^(?:mucho|poco|de|con)(?: |$)/u.test(following);
         return /^(?:el|la|las|los|un|una|mi|mis|su|sus|al|a|de|del|por|en)(?: |$)/u.test(following);
       }
+      if(/^(?:seco|lleno|limpio)$/u.test(form))return (before.includes("yo")||!before.length||/^(?:no|ya|ahora|hoy)$/u.test(previous))&&contextDeterminers.test(next);
       if(form==="tarde")return mood==="subj"&&(previous==="no"||previous==="que"||subject)&&/^(?:mucho|poco|más|menos|en)(?: |$)/u.test(following);
       if(/^(una|unas|uno|unos)$/u.test(form))return (mood==="subj"||subject||command||!before.length)&&/^(?:el|la|las|los|a|con) /u.test(following);
       if(form==="bebé"||form==="mates")return command||mood==="subj"&&previous==="que";
@@ -4138,7 +4145,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       if(form==="haya"||form==="sea"||form==="vaya")return mood==="subj"||command;
       if(candidates.some(x=>x.tense==="participle"))return /^(?:he|has|ha|hemos|habéis|han|había|habías|habíamos|habían|hube|hubo|habré|habrá|habría|habrían|haya|hayas|hayan|hubiera|hubieras|hubieran|hubiese|hubiesen|habiendo|haber)$/u.test(previous);
       if(candidates.some(x=>x.tense==="infinitive")&&/^(?:a|de|para|sin|por|al|puedo|puede|pueden|quiero|quiere|quieres|necesito|debo|debe|deben|que)$/u.test(previous)&&next)return true;
-      if(form==="queda"&&contextClitic.test(previous)&&/^(?:genial|bien|mal|grande|pequeñ[oa]|bonit[oa])(?: |$)/u.test(following))return true;
+      if(form==="queda"&&contextClitic.test(previous)&&/^(?:genial|bien|mal|grande|pequeñ[oa]|bonit[oa]|(?:poc[oa]s?|much[oa]s?|bastante|suficiente) (?:tiempo|dinero|espacio|comida|agua|días|horas|minutos|trabajo|cosas)|algo de (?:tiempo|dinero|comida|agua))(?: |$)/u.test(following))return true;
       if(form==="suelo"&&candidates.some(x=>x.tense==="present")&&(contextVerbSet.has(next)||contextCliticIndex.has(next)))return true;
       if(command||subject||mood==="subj"&&candidates.some(x=>x.tense.startsWith("subj"))&&previous!=="la"&&previous!=="las"&&previous!=="los")return true;
       // A first-person present with an unmistakable temporal or locative
@@ -4167,6 +4174,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         if(possible.every(x=>x.attached)){
           // Informal reflexive te identifies the tú/vos command in these
           // otherwise homographic formal commands (sentar vs sentir).
+          if(form==="vete")possible=possible.filter(x=>x.verb==="ir");
           if(form==="siéntate")possible=possible.filter(x=>x.verb==="sentar");
           if(form==="siéntete")possible=possible.filter(x=>x.verb==="sentir");
           if(form==="tomate"&&!command&&!/^(?:un|una|el|la|unos|unas|esto|eso)(?: |$)/u.test(local.after.join(" ")))return [];
@@ -4180,8 +4188,10 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         }
         if(possible.some(x=>x.verb==="sentir")&&possible.some(x=>x.verb==="sentar")){
           if(form==="siento"&&(/^(?:un dolor|mucho|muchísimo|pena|tristeza|miedo|frío|calor)(?: |$)/u.test(after)||local.previous==="lo"))possible=possible.filter(x=>x.verb==="sentir");
-          else if(form==="sienta"&&/^(?:junto a|al lado de|en la silla|en el sofá|al niño|a la niña)(?: |$)/u.test(after))possible=possible.filter(x=>x.verb==="sentar");
+          else if(/^(?:siento|sienta)$/u.test(form)&&/^(?:junto a|al lado de|en la silla|en el sofá|en la primera fila|en la segunda fila|en el banco|en el asiento|al niño|a la niña)(?: |$)/u.test(after))possible=possible.filter(x=>x.verb==="sentar");
+          else if(/^(?:siento|sienta)$/u.test(form)&&/^(?:me|te|se)$/u.test(local.previous)&&/^(?:bien|mal|cansad[oa]|triste|feliz|enferm[oa]|mejor|peor)(?: |$)/u.test(after))possible=possible.filter(x=>x.verb==="sentir");
         }
+        if(form==="vamos"&&!command&&/^(?:a|al|hacia|hasta)(?: |$)/u.test(after))possible=possible.filter(x=>x.verb==="ir"&&x.tense==="present");
         if(form==="ve"&&command&&possible.some(x=>x.verb==="ver")&&possible.some(x=>x.verb==="ir"))possible=possible.filter(x=>x.verb===(/^(?:a|al|hacia) /u.test(after)?"ir":"ver"));
         if(form==="está"&&!command&&after&&possible.some(x=>x.tense==="present"))possible=possible.filter(x=>x.tense==="present");
         if(form==="continúa"&&!command&&/^¿/u.test(p.text)&&local.after[0]&&((contextVerbIndex().get(local.after[0])||[]).some(x=>x.tense==="gerund")))possible=possible.filter(x=>x.tense==="present");
@@ -4211,7 +4221,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
           if(mood==="subj"&&possible.some(x=>x.tense.startsWith("subj")))possible=possible.filter(x=>x.tense.startsWith("subj"));
           else if(mood==="indicative"&&possible.some(x=>!x.tense.startsWith("subj")))possible=possible.filter(x=>!x.tense.startsWith("subj"));
           if(possible.some(x=>x.tense==="present")&&possible.some(x=>x.tense==="preterite")){
-            const tense=contextTemporalCue(local);if(!tense)return [];possible=possible.filter(x=>x.tense===tense||!["present","preterite"].includes(x.tense));
+            const tense=contextTemporalCue(local)||(form==="sentimos"&&local.previous==="lo"&&/^(?:de verdad|muchísimo|mucho|sinceramente)(?: |$)/u.test(after)?"present":"");if(!tense)return [];possible=possible.filter(x=>x.tense===tense||!["present","preterite"].includes(x.tense));
           }
         }
         return possible.length===1?possible:[];
@@ -4258,6 +4268,11 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         const focus=contextNearbyVerb(m,pattern.focus);
         if(pattern.focus&&!focus)continue;
         if(pattern.id==="time"&&focus&&["preterite","pluperfect","preAnterior"].includes(focus.tense))continue;
+        if(pattern.id==="time"&&focus&&["imperfect","subjPast"].includes(focus.tense)){
+          // A past narrative introduced by cuando is not inherently recurring.
+          const text=m.p.tokens.map(t=>t.word).join(" ");
+          if(!/(?:^| )(?:cada (?:día|mañana|tarde|noche|semana|mes|verano|invierno|vez)|todos los (?:días|lunes|martes|miércoles|jueves|viernes|sábados|domingos|meses|años)|todas las (?:mañanas|tardes|noches|semanas)|siempre|a menudo|normalmente|habitualmente|solía|de vez en cuando|muchas veces)(?: |$)/u.test(text))continue;
+        }
         if(pattern.id==="futurePlan"&&focus?.possible.some(c=>["llover","nevar","granizar","amanecer","anochecer"].includes(c.verb)))continue;
         if(pattern.id==="opinion"&&phrase.startsWith("no ")&&!focus.tense.startsWith("subj"))continue;
         if(pattern.id==="opinion"&&!phrase.startsWith("no ")&&focus.tense.startsWith("subj"))continue;
