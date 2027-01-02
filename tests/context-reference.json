@@ -1,0 +1,3018 @@
+[
+  {
+    "category": "ser/ir",
+    "text": "Ayer fui al mercado.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Ayer fui al mercado.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui a Valencia.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui a Valencia.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui al cine con Ana.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui al cine con Ana.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui a comprar pan.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui a comprar pan.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui hasta la estación.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui hasta la estación.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui allí con Pablo.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui allí con Pablo.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui a casa después de clase.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui a casa después de clase.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui al médico esta mañana.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui al médico esta mañana.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui médico durante veinte años.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui médico durante veinte años.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui muy feliz allí.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui muy feliz allí.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui el responsable.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui el responsable.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui un estudiante aplicado.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui un estudiante aplicado.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui.",
+    "form": "fui",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fui.",
+    "form": "fui",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Mi hermano fue médico.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Mi hermano fue médico.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue una sorpresa agradable.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue una sorpresa agradable.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue realmente difícil.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue realmente difícil.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue escritora durante años.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue escritora durante años.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "El libro fue escrito por Ana.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "El libro fue escrito por Ana.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue una excelente idea.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue una excelente idea.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue un error.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue un error.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "El consejo fue importante.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "El consejo fue importante.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a la playa.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a la playa.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue al hospital.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue al hospital.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a Madrid.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a Madrid.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a estudiar con Ana.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a estudiar con Ana.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue hacia el puerto.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue hacia el puerto.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a las ocho.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fue a las ocho.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos al restaurante.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos al restaurante.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos a Colombia.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos a Colombia.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos a ver la película.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos a ver la película.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos a la biblioteca.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos a la biblioteca.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos lejos de aquí.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos lejos de aquí.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos responsables.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos responsables.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos estudiantes de historia.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos estudiantes de historia.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos por allí.",
+    "form": "fuimos",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fuimos por allí.",
+    "form": "fuimos",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron médicos durante años.",
+    "form": "fueron",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron médicos durante años.",
+    "form": "fueron",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron muy amables.",
+    "form": "fueron",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron muy amables.",
+    "form": "fueron",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron elegidos por sus compañeros.",
+    "form": "fueron",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron elegidos por sus compañeros.",
+    "form": "fueron",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron al teatro.",
+    "form": "fueron",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron al teatro.",
+    "form": "fueron",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron a Cartagena.",
+    "form": "fueron",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron a Cartagena.",
+    "form": "fueron",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron de madera.",
+    "form": "fueron",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "ser/ir",
+    "text": "Fueron de madera.",
+    "form": "fueron",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Yo como arroz con verduras.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Como pan cada mañana.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "No como carne.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo como mucho.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo como la ensalada.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Es como mi padre.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Se viste como una reina.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Como no había nadie, cerré la puerta.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Como si fuera fácil.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Hazlo como quieras.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Parece como un sueño.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Como siempre, llegó tarde.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Como consecuencia, cambiaron el plan.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Ella para el coche.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El conductor para el autobús.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Juan para en la estación.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Mi hermano para la máquina.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Él para de correr.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El regalo es para ti.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Salió para Madrid.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Trabaja para su familia.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Para mañana necesito el libro.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Es para nosotros.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Lo guardó para después.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Para mí es importante.",
+    "form": "para",
+    "verb": "parar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Ella nada en la piscina.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Mi hermano nada todos los días.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Juan nada por la mañana.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Él nada muy rápido.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "La niña nada con su padre.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "No hay nada.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "No quiero nada.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Nada de eso es verdad.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "No queda nada.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "No sirve de nada.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Nada más llegar, llamó.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "No pasa nada.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Ayer traje un libro.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo traje los documentos.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Traje una botella de agua.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "No traje el paraguas.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Anoche traje la cena.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El traje es nuevo.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Compré un traje azul.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Tu traje está aquí.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Necesito mi traje.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Llevaba un traje oscuro.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Traje de baño.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Espero que entre en casa.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Quiero que entre ahora.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Ojalá que entre mañana.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Es mejor que entre despacio.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Necesito que entre por aquí.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Trabajo entre semana.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Está entre dos casas.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Entre tú y yo, es difícil.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Caminamos entre los árboles.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Entre otras cosas, compré pan.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "El acuerdo fue entre amigos.",
+    "form": "entre",
+    "verb": "entrar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Mi hermana vino a casa.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Ella vino desde Bogotá.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Pedro vino ayer.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El vecino vino con Ana.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Vino a visitarnos.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Compró vino tinto.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "El vino es caro.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Una copa de vino.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "No bebo vino.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Necesitamos vino para la cena.",
+    "form": "vino",
+    "verb": "venir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Ella ayuda a su padre.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Mi hermana ayuda en la tienda.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Juan ayuda a los niños.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Él ayuda mucho.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Necesita ayuda.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "La ayuda fue útil.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Pidió ayuda ayer.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Ayuda económica.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Busco ayuda.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Yo trabajo en casa.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Trabajo todos los días.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo trabajo por la mañana.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Trabajo en la oficina.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El trabajo es difícil.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Busco trabajo.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Tengo mucho trabajo.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Mi trabajo termina pronto.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Necesito trabajo.",
+    "form": "trabajo",
+    "verb": "trabajar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Yo canto en el coro.",
+    "form": "canto",
+    "verb": "cantar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Canto todos los días.",
+    "form": "canto",
+    "verb": "cantar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo canto por la mañana.",
+    "form": "canto",
+    "verb": "cantar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El canto del pájaro.",
+    "form": "canto",
+    "verb": "cantar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Escuchamos un canto.",
+    "form": "canto",
+    "verb": "cantar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Me gusta el canto.",
+    "form": "canto",
+    "verb": "cantar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Yo cuento historias.",
+    "form": "cuento",
+    "verb": "contar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo cuento los días.",
+    "form": "cuento",
+    "verb": "contar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El cuento es corto.",
+    "form": "cuento",
+    "verb": "contar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Leí un cuento.",
+    "form": "cuento",
+    "verb": "contar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Un cuento de hadas.",
+    "form": "cuento",
+    "verb": "contar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Ella compra pan.",
+    "form": "compra",
+    "verb": "comprar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Mi padre compra fruta.",
+    "form": "compra",
+    "verb": "comprar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "La compra fue cara.",
+    "form": "compra",
+    "verb": "comprar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Hizo una compra grande.",
+    "form": "compra",
+    "verb": "comprar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Yo paso por aquí.",
+    "form": "paso",
+    "verb": "pasar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Paso cada día por el parque.",
+    "form": "paso",
+    "verb": "pasar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El paso está cerrado.",
+    "form": "paso",
+    "verb": "pasar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Un paso más.",
+    "form": "paso",
+    "verb": "pasar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Yo sueño con viajar.",
+    "form": "sueño",
+    "verb": "soñar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "Yo sueño mucho.",
+    "form": "sueño",
+    "verb": "soñar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "homograph",
+    "text": "El sueño fue extraño.",
+    "form": "sueño",
+    "verb": "soñar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "homograph",
+    "text": "Tengo sueño.",
+    "form": "sueño",
+    "verb": "soñar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Ella habla muy rápido.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Mi hermano habla español.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Pablo habla con su amiga.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "El profesor habla despacio.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "La niña habla con su madre.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "¡Habla más despacio!",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Por favor, habla más alto.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "El habla popular cambia.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Su habla es clara.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "¡Habla más despacio!",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Por favor, habla más alto.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "¡Habla con ella!",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Ella habla muy rápido.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Juan habla español.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "El profesor habla despacio.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Su habla es clara.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Habla popular.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Espero que venga mañana.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "No creo que venga hoy.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Quiero que venga pronto.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Es importante que venga solo.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Ojalá que venga.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "¡Venga aquí!",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Por favor, venga mañana.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "¡Venga aquí!",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Por favor, venga mañana.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Espero que venga mañana.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "No creo que venga hoy.",
+    "form": "venga",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Espero que no hablen tan rápido.",
+    "form": "hablen",
+    "verb": "hablar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Quiero que hablen conmigo.",
+    "form": "hablen",
+    "verb": "hablar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "Es importante que hablen claro.",
+    "form": "hablen",
+    "verb": "hablar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "mood",
+    "text": "¡Hablen más alto!",
+    "form": "hablen",
+    "verb": "hablar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "mood",
+    "text": "Por favor, hablen despacio.",
+    "form": "hablen",
+    "verb": "hablar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Hablamos todos los días.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Normalmente hablamos español.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Cada mañana hablamos por teléfono.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Ayer hablamos de la reunión.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Anoche hablamos por teléfono.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Hablamos de política.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Ayer hablamos de la reunión.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Anoche hablamos por teléfono.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Hablamos la semana pasada.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Hablamos todos los días.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Normalmente hablamos español.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Hablamos de política.",
+    "form": "hablamos",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Actualmente vivimos en Irlanda.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Hoy en día vivimos en una ciudad.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Vivimos en Bogotá el año pasado.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Ayer vivimos una experiencia increíble.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Vivimos en España.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Vivimos en Bogotá el año pasado.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Ayer vivimos una experiencia increíble.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "tense",
+    "text": "Actualmente vivimos en Irlanda.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "tense",
+    "text": "Vivimos en España.",
+    "form": "vivimos",
+    "verb": "vivir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Hablo español.",
+    "form": "hablo",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Yo hablo con mi madre.",
+    "form": "hablo",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Ayer habló conmigo.",
+    "form": "hablo",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "No hablé con él.",
+    "form": "hablo",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Ella habló rápido.",
+    "form": "hablo",
+    "verb": "hablar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Ayer habló conmigo.",
+    "form": "habló",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Ella habló rápido.",
+    "form": "habló",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Hablo español.",
+    "form": "habló",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Yo hablo con mi madre.",
+    "form": "habló",
+    "verb": "hablar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Ella está en casa.",
+    "form": "está",
+    "verb": "estar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Mi madre está bien.",
+    "form": "está",
+    "verb": "estar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Esta casa es grande.",
+    "form": "está",
+    "verb": "estar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Esta mañana fui al mercado.",
+    "form": "está",
+    "verb": "estar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Yo sé la respuesta.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Sé que es verdad.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Se fue a casa.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "¡Sé amable!",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "Espero que me dé una respuesta.",
+    "form": "dé",
+    "verb": "dar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Es importante que dé tiempo.",
+    "form": "dé",
+    "verb": "dar",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "accents",
+    "text": "Un vaso de agua.",
+    "form": "dé",
+    "verb": "dar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "accents",
+    "text": "¡Dé un paso!",
+    "form": "dé",
+    "verb": "dar",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Dímelo ahora.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Dime la verdad.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Díselo mañana.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Ayer di una charla.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "El día fue largo.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Hazlo ahora.",
+    "form": "haz",
+    "verb": "hacer",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Házmelo saber.",
+    "form": "haz",
+    "verb": "hacer",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Él hizo el trabajo.",
+    "form": "haz",
+    "verb": "hacer",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Ponme un café.",
+    "form": "pon",
+    "verb": "poner",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Pónselo en la mesa.",
+    "form": "pon",
+    "verb": "poner",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Ella pone la mesa.",
+    "form": "pon",
+    "verb": "poner",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Quiero hablarte.",
+    "form": "hablar",
+    "verb": "hablar",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Necesito hablarle.",
+    "form": "hablar",
+    "verb": "hablar",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Voy a hablar contigo.",
+    "form": "hablar",
+    "verb": "hablar",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Hablo contigo.",
+    "form": "hablar",
+    "verb": "hablar",
+    "tense": "infinitive",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Habló con ella.",
+    "form": "hablar",
+    "verb": "hablar",
+    "tense": "infinitive",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Voy a comprarlo.",
+    "form": "comprar",
+    "verb": "comprar",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Quiero comprármelo.",
+    "form": "comprar",
+    "verb": "comprar",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Compró un coche.",
+    "form": "comprar",
+    "verb": "comprar",
+    "tense": "infinitive",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Tienes que hacerlo.",
+    "form": "hacer",
+    "verb": "hacer",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Quiero hacérselo.",
+    "form": "hacer",
+    "verb": "hacer",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Ella hace pan.",
+    "form": "hacer",
+    "verb": "hacer",
+    "tense": "infinitive",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Voy a decírtelo.",
+    "form": "decir",
+    "verb": "decir",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Necesito decirle algo.",
+    "form": "decir",
+    "verb": "decir",
+    "tense": "infinitive",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Dime la verdad.",
+    "form": "decir",
+    "verb": "decir",
+    "tense": "infinitive",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Está hablándome.",
+    "form": "hablando",
+    "verb": "hablar",
+    "tense": "gerund",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Sigue hablándonos.",
+    "form": "hablando",
+    "verb": "hablar",
+    "tense": "gerund",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Nos habló ayer.",
+    "form": "hablando",
+    "verb": "hablar",
+    "tense": "gerund",
+    "expected": false
+  },
+  {
+    "category": "clitic",
+    "text": "Está comiéndolo despacio.",
+    "form": "comiendo",
+    "verb": "comer",
+    "tense": "gerund",
+    "expected": true
+  },
+  {
+    "category": "clitic",
+    "text": "Ella come arroz.",
+    "form": "comiendo",
+    "verb": "comer",
+    "tense": "gerund",
+    "expected": false
+  },
+  {
+    "category": "compound",
+    "text": "He estado en Argentina.",
+    "form": "he estado",
+    "verb": "estar",
+    "tense": "perfect",
+    "expected": true
+  },
+  {
+    "category": "compound",
+    "text": "He estado allí tres veces.",
+    "form": "he estado",
+    "verb": "estar",
+    "tense": "perfect",
+    "expected": true
+  },
+  {
+    "category": "compound",
+    "text": "El estado es importante.",
+    "form": "he estado",
+    "verb": "estar",
+    "tense": "perfect",
+    "expected": false
+  },
+  {
+    "category": "compound",
+    "text": "Estaba en Argentina.",
+    "form": "he estado",
+    "verb": "estar",
+    "tense": "perfect",
+    "expected": false
+  },
+  {
+    "category": "compound",
+    "text": "Ya había hablado con ella.",
+    "form": "había hablado",
+    "verb": "hablar",
+    "tense": "pluperfect",
+    "expected": true
+  },
+  {
+    "category": "compound",
+    "text": "Había hablado antes.",
+    "form": "había hablado",
+    "verb": "hablar",
+    "tense": "pluperfect",
+    "expected": true
+  },
+  {
+    "category": "compound",
+    "text": "Hablaré mañana.",
+    "form": "había hablado",
+    "verb": "hablar",
+    "tense": "pluperfect",
+    "expected": false
+  },
+  {
+    "category": "compound",
+    "text": "Hablaba con ella.",
+    "form": "había hablado",
+    "verb": "hablar",
+    "tense": "pluperfect",
+    "expected": false
+  },
+  {
+    "category": "compound",
+    "text": "Hemos escrito tres cartas.",
+    "form": "hemos escrito",
+    "verb": "escribir",
+    "tense": "perfect",
+    "expected": true
+  },
+  {
+    "category": "compound",
+    "text": "El escrito es breve.",
+    "form": "hemos escrito",
+    "verb": "escribir",
+    "tense": "perfect",
+    "expected": false
+  },
+  {
+    "category": "participle",
+    "text": "He estado enfermo.",
+    "form": "estado",
+    "verb": "estar",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "participle",
+    "text": "Había estado en Madrid.",
+    "form": "estado",
+    "verb": "estar",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "participle",
+    "text": "El estado de la casa es bueno.",
+    "form": "estado",
+    "verb": "estar",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "participle",
+    "text": "Un estado de ánimo.",
+    "form": "estado",
+    "verb": "estar",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "participle",
+    "text": "Hemos hecho la tarea.",
+    "form": "hecho",
+    "verb": "hacer",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "participle",
+    "text": "Ella ha hecho pan.",
+    "form": "hecho",
+    "verb": "hacer",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "participle",
+    "text": "Es un hecho conocido.",
+    "form": "hecho",
+    "verb": "hacer",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "participle",
+    "text": "El hecho importa.",
+    "form": "hecho",
+    "verb": "hacer",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "participle",
+    "text": "He visto la película.",
+    "form": "visto",
+    "verb": "ver",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "participle",
+    "text": "Nunca había visto eso.",
+    "form": "visto",
+    "verb": "ver",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "participle",
+    "text": "El visto bueno llegó ayer.",
+    "form": "visto",
+    "verb": "ver",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "boundary",
+    "text": "Es una idea estupenda.",
+    "form": "es",
+    "verb": "ser",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "boundary",
+    "text": "Él es alto.",
+    "form": "es",
+    "verb": "ser",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "boundary",
+    "text": "ES importante.",
+    "form": "es",
+    "verb": "ser",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "boundary",
+    "text": "Escribo cada día.",
+    "form": "es",
+    "verb": "ser",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "boundary",
+    "text": "Este libro esconde un secreto.",
+    "form": "es",
+    "verb": "ser",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "boundary",
+    "text": "Escuela pública.",
+    "form": "es",
+    "verb": "ser",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Voy a estudiar español.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Vamos a comprarlo mañana.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Ella va a trabajar.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Iba a comer con Ana.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Voy a hablarte.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Voy a una cafetería.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Vamos a la tienda.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Va a Madrid.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Voy a casa para estudiar.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Voy a.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Tengo que terminar el informe.",
+    "pattern": "obligation",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Hay que estudiar.",
+    "pattern": "obligation",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Tienes que hacerlo.",
+    "pattern": "obligation",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Tenía que salir.",
+    "pattern": "obligation",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Tengo que la respuesta ya está lista.",
+    "pattern": "obligation",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Hay que la casa se cayó.",
+    "pattern": "obligation",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Tengo que.",
+    "pattern": "obligation",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Acabo de llegar.",
+    "pattern": "recent",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Acaba de comprar pan.",
+    "pattern": "recent",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Acabamos de verlo.",
+    "pattern": "recent",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Acabo de madera.",
+    "pattern": "recent",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Acaba de la mesa.",
+    "pattern": "recent",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Acabo de.",
+    "pattern": "recent",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Suelo caminar por la mañana.",
+    "pattern": "habit",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Solía vivir cerca.",
+    "pattern": "habit",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Suelen salir temprano.",
+    "pattern": "habit",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Suelo de madera.",
+    "pattern": "habit",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Suelo del salón.",
+    "pattern": "habit",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "El suelo es frío.",
+    "pattern": "habit",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Me gustaría que vinieras mañana.",
+    "pattern": "wouldLike",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Nos gustaría que hablen contigo.",
+    "pattern": "wouldLike",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Me gustaría que tú conocieras a Ana.",
+    "pattern": "wouldLike",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Me gustaría que viene mañana.",
+    "pattern": "wouldLike",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Me gustaría que.",
+    "pattern": "wouldLike",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Me gustaría viajar.",
+    "pattern": "wouldLike",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Quiero que venga pronto.",
+    "pattern": "desires",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Queremos que sean felices.",
+    "pattern": "desires",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Quiero que no hablen.",
+    "pattern": "desires",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Quiero que viene mañana.",
+    "pattern": "desires",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Quiero que.",
+    "pattern": "desires",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Quiero viajar.",
+    "pattern": "desires",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Llevo tres años aquí.",
+    "pattern": "duration",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Lleva una semana trabajando.",
+    "pattern": "duration",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Desde hace dos días llueve.",
+    "pattern": "duration",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Desde hace mucho tiempo trabajo aquí.",
+    "pattern": "duration",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Llevo una mochila.",
+    "pattern": "duration",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Lleva el libro.",
+    "pattern": "duration",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Llevamos una maleta.",
+    "pattern": "duration",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Llevo pan para mañana.",
+    "pattern": "duration",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Espero que no hablen tan rápido.",
+    "pattern": "hopes",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Espero que vengas mañana.",
+    "pattern": "hopes",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Ojalá llueva mañana.",
+    "pattern": "hopes",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Espero que viene mañana.",
+    "pattern": "hopes",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Espero que el tren.",
+    "pattern": "hopes",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Espero que.",
+    "pattern": "hopes",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Si tuviera dinero, viajaría.",
+    "pattern": "hypothetical",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Si pudiera, iría contigo.",
+    "pattern": "hypothetical",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Si quieres, vamos.",
+    "pattern": "hypothetical",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Si llueve, me quedo en casa.",
+    "pattern": "hypothetical",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Si es fácil, lo hago.",
+    "pattern": "hypothetical",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Creo que viene mañana.",
+    "pattern": "opinion",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "No creo que venga hoy.",
+    "pattern": "opinion",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "No creo que viene mañana.",
+    "pattern": "opinion",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Creo que.",
+    "pattern": "opinion",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Lo hago para que puedas descansar.",
+    "pattern": "purpose",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Ven para que hablemos.",
+    "pattern": "purpose",
+    "expected": true
+  },
+  {
+    "category": "pattern",
+    "text": "Lo guardó para que la puerta.",
+    "pattern": "purpose",
+    "expected": false
+  },
+  {
+    "category": "pattern",
+    "text": "Para que.",
+    "pattern": "purpose",
+    "expected": false
+  }
+]
