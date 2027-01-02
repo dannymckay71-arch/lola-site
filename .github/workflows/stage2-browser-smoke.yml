@@ -1,0 +1,25 @@
+name: Stage 2 demo browser smoke
+on:
+  push:
+    branches: [stage2-hybrid-context]
+    paths:
+      - 'review-demo.html'
+      - 'tests/hybrid/demo-browser.test.py'
+      - '.github/workflows/stage2-browser-smoke.yml'
+permissions:
+  contents: read
+concurrency:
+  group: stage2-browser-smoke
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check 'playwright==1.51.0'
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/hybrid/demo-browser.test.py
