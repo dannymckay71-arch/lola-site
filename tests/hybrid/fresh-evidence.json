@@ -1,0 +1,5138 @@
+{
+  "run": "53335034743",
+  "source": "5e0af33bd8897ab91a7e2698f5db69c4fb9964df",
+  "rows": [
+    {
+      "sentence": "Cada mañana preparo café mientras mi pareja abre las ventanas.",
+      "gold": [
+        {
+          "start": 12,
+          "end": 19,
+          "lemma": "preparar",
+          "surface": "preparo",
+          "morph": "present"
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "lemma": "abrir",
+          "surface": "abre",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 12,
+          "end": 19,
+          "surface": "preparo",
+          "lemma": "preparar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "surface": "abre",
+          "lemma": "abrir",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 44,
+          "end": 48,
+          "surface": "abre",
+          "lemma": "abrir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 12,
+          "end": 19,
+          "surface": "preparo",
+          "lemma": "preparar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 44,
+          "end": 48,
+          "surface": "abre",
+          "lemma": "abrir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Ayer perdimos el último autobús y tuvimos que caminar hasta casa.",
+      "gold": [
+        {
+          "start": 5,
+          "end": 13,
+          "lemma": "perder",
+          "surface": "perdimos",
+          "morph": "preterite"
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "lemma": "tener",
+          "surface": "tuvimos",
+          "morph": "preterite"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "lemma": "caminar",
+          "surface": "caminar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5,
+          "end": 13,
+          "surface": "perdimos",
+          "lemma": "perder",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "surface": "tuvimos",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "surface": "caminar",
+          "lemma": "caminar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 5,
+          "end": 13,
+          "surface": "perdimos",
+          "lemma": "perder",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "surface": "tuvimos",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "surface": "caminar",
+          "lemma": "caminar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 5,
+          "end": 13,
+          "surface": "perdimos",
+          "lemma": "perder",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 34,
+          "end": 41,
+          "surface": "tuvimos",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "surface": "caminar",
+          "lemma": "caminar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "Cuando vivíamos cerca del mar, salíamos a pasear después de cenar.",
+      "gold": [
+        {
+          "start": 7,
+          "end": 15,
+          "lemma": "vivir",
+          "surface": "vivíamos",
+          "morph": "imperfect"
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "lemma": "salir",
+          "surface": "salíamos",
+          "morph": "imperfect"
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "lemma": "pasear",
+          "surface": "pasear",
+          "morph": "infinitive"
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "lemma": "cenar",
+          "surface": "cenar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "vivíamos",
+          "lemma": "vivir",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "salíamos",
+          "lemma": "salir",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "surface": "pasear",
+          "lemma": "pasear",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "surface": "cenar",
+          "lemma": "cenar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "vivíamos",
+          "lemma": "vivir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "surface": "pasear",
+          "lemma": "pasear",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "surface": "cenar",
+          "lemma": "cenar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "salíamos",
+          "lemma": "salíamos",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Fut",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "vivíamos",
+          "lemma": "vivir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "salíamos",
+          "lemma": "salir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "surface": "pasear",
+          "lemma": "pasear",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        },
+        {
+          "start": 60,
+          "end": 65,
+          "surface": "cenar",
+          "lemma": "cenar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "Mañana recogeré a los niños antes de que cierre la escuela.",
+      "gold": [
+        {
+          "start": 7,
+          "end": 15,
+          "lemma": "recoger",
+          "surface": "recogeré",
+          "morph": "future"
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "lemma": "cerrar",
+          "surface": "cierre",
+          "morph": "subjPresent"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "recogeré",
+          "lemma": "recoger",
+          "pos": "VERB",
+          "features": {
+            "tense": "future"
+          }
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "surface": "cierre",
+          "lemma": "cerrar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "recogeré",
+          "lemma": "recoger",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Fut",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "surface": "cierre",
+          "lemma": "cerrar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "recogeré",
+          "lemma": "recoger",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin"
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "surface": "cierre",
+          "lemma": "cerrar",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Si tuviera más tiempo, aprendería a tocar la guitarra.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 10,
+          "lemma": "tener",
+          "surface": "tuviera",
+          "morph": "subjPast"
+        },
+        {
+          "start": 23,
+          "end": 33,
+          "lemma": "aprender",
+          "surface": "aprendería",
+          "morph": "conditional"
+        },
+        {
+          "start": 36,
+          "end": 41,
+          "lemma": "tocar",
+          "surface": "tocar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "tuviera",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPast"
+          }
+        },
+        {
+          "start": 23,
+          "end": 33,
+          "surface": "aprendería",
+          "lemma": "aprender",
+          "pos": "VERB",
+          "features": {
+            "tense": "conditional"
+          }
+        },
+        {
+          "start": 36,
+          "end": 41,
+          "surface": "tocar",
+          "lemma": "tocar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "tuviera",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 23,
+          "end": 33,
+          "surface": "aprendería",
+          "lemma": "aprender",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Cnd",
+            "Number": "Sing",
+            "Person": "3",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 36,
+          "end": 41,
+          "surface": "tocar",
+          "lemma": "tocar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "tuviera",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 23,
+          "end": 33,
+          "surface": "aprendería",
+          "lemma": "aprender",
+          "pos": "VERB",
+          "features": "Mood=Cnd|Number=Sing|Person=3|VerbForm=Fin"
+        },
+        {
+          "start": 36,
+          "end": 41,
+          "surface": "tocar",
+          "lemma": "tocar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "Ojalá encuentres un piso que tenga mucha luz.",
+      "gold": [
+        {
+          "start": 6,
+          "end": 16,
+          "lemma": "encontrar",
+          "surface": "encuentres",
+          "morph": "subjPresent"
+        },
+        {
+          "start": 29,
+          "end": 34,
+          "lemma": "tener",
+          "surface": "tenga",
+          "morph": "subjPresent"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 6,
+          "end": 16,
+          "surface": "encuentres",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        },
+        {
+          "start": 29,
+          "end": 34,
+          "surface": "tenga",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 29,
+          "end": 34,
+          "surface": "tenga",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 6,
+          "end": 16,
+          "surface": "encuentres",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 29,
+          "end": 34,
+          "surface": "tenga",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Me molesta que dejen los platos sucios encima de la mesa.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 10,
+          "lemma": "molestar",
+          "surface": "molesta",
+          "morph": "present"
+        },
+        {
+          "start": 15,
+          "end": 20,
+          "lemma": "dejar",
+          "surface": "dejen",
+          "morph": "subjPresent"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 15,
+          "end": 20,
+          "surface": "dejen",
+          "lemma": "dejar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "molesta",
+          "lemma": "molestar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 15,
+          "end": 20,
+          "surface": "dejen",
+          "lemma": "dejar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "molesta",
+          "lemma": "molestar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 15,
+          "end": 20,
+          "surface": "dejen",
+          "lemma": "dejar",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Aunque llovía, decidieron seguir por el sendero.",
+      "gold": [
+        {
+          "start": 7,
+          "end": 13,
+          "lemma": "llover",
+          "surface": "llovía",
+          "morph": "imperfect"
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "lemma": "decidir",
+          "surface": "decidieron",
+          "morph": "preterite"
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "lemma": "seguir",
+          "surface": "seguir",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 7,
+          "end": 13,
+          "surface": "llovía",
+          "lemma": "llover",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "surface": "decidieron",
+          "lemma": "decidir",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "surface": "seguir",
+          "lemma": "seguir",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 7,
+          "end": 13,
+          "surface": "llovía",
+          "lemma": "llover",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "surface": "decidieron",
+          "lemma": "decidir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "surface": "seguir",
+          "lemma": "seguir",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 7,
+          "end": 13,
+          "surface": "llovía",
+          "lemma": "llover",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 15,
+          "end": 25,
+          "surface": "decidieron",
+          "lemma": "decidir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "surface": "seguir",
+          "lemma": "seguir",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "¿Has probado alguna vez la sopa que prepara mi abuela?",
+      "gold": [
+        {
+          "start": 1,
+          "end": 4,
+          "lemma": "haber",
+          "surface": "Has",
+          "morph": "present"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "lemma": "probar",
+          "surface": "probado",
+          "morph": "participle"
+        },
+        {
+          "start": 36,
+          "end": 43,
+          "lemma": "preparar",
+          "surface": "prepara",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1,
+          "end": 4,
+          "surface": "Has",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "surface": "probado",
+          "lemma": "probar",
+          "pos": "VERB",
+          "features": {
+            "tense": "participle"
+          }
+        },
+        {
+          "start": 36,
+          "end": 43,
+          "surface": "prepara",
+          "lemma": "preparar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 5,
+          "end": 12,
+          "surface": "probado",
+          "lemma": "probar",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        },
+        {
+          "start": 36,
+          "end": 43,
+          "surface": "prepara",
+          "lemma": "preparar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 1,
+          "end": 4,
+          "surface": "Has",
+          "lemma": "has",
+          "pos": "AUX",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 1,
+          "end": 4,
+          "surface": "Has",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "surface": "probado",
+          "lemma": "probar",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        },
+        {
+          "start": 36,
+          "end": 43,
+          "surface": "prepara",
+          "lemma": "preparar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Ya habíamos reservado una habitación cuando nos llamaron.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 11,
+          "lemma": "haber",
+          "surface": "habíamos",
+          "morph": "imperfect"
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "lemma": "reservar",
+          "surface": "reservado",
+          "morph": "participle"
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "lemma": "llamar",
+          "surface": "llamaron",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3,
+          "end": 11,
+          "surface": "habíamos",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "surface": "llamaron",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 3,
+          "end": 11,
+          "surface": "habíamos",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "surface": "reservado",
+          "lemma": "reservar",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "surface": "llamaron",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 3,
+          "end": 11,
+          "surface": "habíamos",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 48,
+          "end": 56,
+          "surface": "llamaron",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "surface": "reservado",
+          "lemma": "reservado",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        }
+      ]
+    },
+    {
+      "sentence": "El médico me recomendó beber más agua.",
+      "gold": [
+        {
+          "start": 13,
+          "end": 22,
+          "lemma": "recomendar",
+          "surface": "recomendó",
+          "morph": "preterite"
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "lemma": "beber",
+          "surface": "beber",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 13,
+          "end": 22,
+          "surface": "recomendó",
+          "lemma": "recomendar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "surface": "beber",
+          "lemma": "beber",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 13,
+          "end": 22,
+          "surface": "recomendó",
+          "lemma": "recomendar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "surface": "beber",
+          "lemma": "beber",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 13,
+          "end": 22,
+          "surface": "recomendó",
+          "lemma": "recomendar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 23,
+          "end": 28,
+          "surface": "beber",
+          "lemma": "beber",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "El tren llevaba veinte minutos de retraso y nadie sabía por qué.",
+      "gold": [
+        {
+          "start": 8,
+          "end": 15,
+          "lemma": "llevar",
+          "surface": "llevaba",
+          "morph": "imperfect"
+        },
+        {
+          "start": 50,
+          "end": 55,
+          "lemma": "saber",
+          "surface": "sabía",
+          "morph": "imperfect"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 8,
+          "end": 15,
+          "surface": "llevaba",
+          "lemma": "llevar",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 50,
+          "end": 55,
+          "surface": "sabía",
+          "lemma": "saber",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 8,
+          "end": 15,
+          "surface": "llevaba",
+          "lemma": "llevar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 50,
+          "end": 55,
+          "surface": "sabía",
+          "lemma": "saber",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 8,
+          "end": 15,
+          "surface": "llevaba",
+          "lemma": "llevar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 50,
+          "end": 55,
+          "surface": "sabía",
+          "lemma": "saber",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Pedro dejó las llaves donde suele poner el teléfono.",
+      "gold": [
+        {
+          "start": 6,
+          "end": 10,
+          "lemma": "dejar",
+          "surface": "dejó",
+          "morph": "preterite"
+        },
+        {
+          "start": 28,
+          "end": 33,
+          "lemma": "soler",
+          "surface": "suele",
+          "morph": "present"
+        },
+        {
+          "start": 34,
+          "end": 39,
+          "lemma": "poner",
+          "surface": "poner",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 6,
+          "end": 10,
+          "surface": "dejó",
+          "lemma": "dejar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 34,
+          "end": 39,
+          "surface": "poner",
+          "lemma": "poner",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 6,
+          "end": 10,
+          "surface": "dejó",
+          "lemma": "dejar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 28,
+          "end": 33,
+          "surface": "suele",
+          "lemma": "soler",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 34,
+          "end": 39,
+          "surface": "poner",
+          "lemma": "poner",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 6,
+          "end": 10,
+          "surface": "dejó",
+          "lemma": "dejar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 28,
+          "end": 33,
+          "surface": "suele",
+          "lemma": "soler",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 34,
+          "end": 39,
+          "surface": "poner",
+          "lemma": "poner",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "No creo que necesites comprar otro abrigo.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 7,
+          "lemma": "creer",
+          "surface": "creo",
+          "morph": "present"
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "lemma": "necesitar",
+          "surface": "necesites",
+          "morph": "subjPresent"
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "lemma": "comprar",
+          "surface": "comprar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3,
+          "end": 7,
+          "surface": "creo",
+          "lemma": "creer",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "surface": "necesites",
+          "lemma": "necesitar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "surface": "comprar",
+          "lemma": "comprar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 3,
+          "end": 7,
+          "surface": "creo",
+          "lemma": "creer",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "surface": "comprar",
+          "lemma": "comprar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 3,
+          "end": 7,
+          "surface": "creo",
+          "lemma": "creer",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 12,
+          "end": 21,
+          "surface": "necesites",
+          "lemma": "necesitar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 22,
+          "end": 29,
+          "surface": "comprar",
+          "lemma": "comprar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "¿Vendrías conmigo si no tuvieras trabajo?",
+      "gold": [
+        {
+          "start": 1,
+          "end": 9,
+          "lemma": "venir",
+          "surface": "Vendrías",
+          "morph": "conditional"
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "lemma": "tener",
+          "surface": "tuvieras",
+          "morph": "subjPast"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1,
+          "end": 9,
+          "surface": "Vendrías",
+          "lemma": "venir",
+          "pos": "VERB",
+          "features": {
+            "tense": "conditional"
+          }
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "surface": "tuvieras",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPast"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 1,
+          "end": 9,
+          "surface": "Vendrías",
+          "lemma": "vendriar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 24,
+          "end": 32,
+          "surface": "tuvieras",
+          "lemma": "tuvierar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 24,
+          "end": 32,
+          "surface": "tuvieras",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 1,
+          "end": 9,
+          "surface": "Vendrías",
+          "lemma": "vener",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Las niñas jugaban en el jardín mientras su padre cocinaba.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 17,
+          "lemma": "jugar",
+          "surface": "jugaban",
+          "morph": "imperfect"
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "lemma": "cocinar",
+          "surface": "cocinaba",
+          "morph": "imperfect"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 10,
+          "end": 17,
+          "surface": "jugaban",
+          "lemma": "jugar",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "surface": "cocinaba",
+          "lemma": "cocinar",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 10,
+          "end": 17,
+          "surface": "jugaban",
+          "lemma": "jugar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "surface": "cocinaba",
+          "lemma": "cocinar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 17,
+          "surface": "jugaban",
+          "lemma": "jugar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 49,
+          "end": 57,
+          "surface": "cocinaba",
+          "lemma": "cocinar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Esta tarde me quedo en casa porque estoy esperando a un amigo.",
+      "gold": [
+        {
+          "start": 14,
+          "end": 19,
+          "lemma": "quedar",
+          "surface": "quedo",
+          "morph": "present"
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "lemma": "estar",
+          "surface": "estoy",
+          "morph": "present"
+        },
+        {
+          "start": 41,
+          "end": 50,
+          "lemma": "esperar",
+          "surface": "esperando",
+          "morph": "gerund"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 14,
+          "end": 19,
+          "surface": "quedo",
+          "lemma": "quedar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "surface": "estoy",
+          "lemma": "estar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 41,
+          "end": 50,
+          "surface": "esperando",
+          "lemma": "esperar",
+          "pos": "VERB",
+          "features": {
+            "tense": "gerund"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 14,
+          "end": 19,
+          "surface": "quedo",
+          "lemma": "quedar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "surface": "estoy",
+          "lemma": "estar",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 41,
+          "end": 50,
+          "surface": "esperando",
+          "lemma": "esperar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Ger"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 35,
+          "end": 40,
+          "surface": "estoy",
+          "lemma": "estar",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 41,
+          "end": 50,
+          "surface": "esperando",
+          "lemma": "esperar",
+          "pos": "VERB",
+          "features": "VerbForm=Ger"
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "surface": "quedo",
+          "lemma": "quedo",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El jefe pidió que enviáramos el informe antes del viernes.",
+      "gold": [
+        {
+          "start": 8,
+          "end": 13,
+          "lemma": "pedir",
+          "surface": "pidió",
+          "morph": "preterite"
+        },
+        {
+          "start": 18,
+          "end": 28,
+          "lemma": "enviar",
+          "surface": "enviáramos",
+          "morph": "subjPast"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 8,
+          "end": 13,
+          "surface": "pidió",
+          "lemma": "pedir",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 18,
+          "end": 28,
+          "surface": "enviáramos",
+          "lemma": "enviar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPast"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 8,
+          "end": 13,
+          "surface": "pidió",
+          "lemma": "pedir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 18,
+          "end": 28,
+          "surface": "enviáramos",
+          "lemma": "enviáramos",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Cnd",
+            "Number": "Plur",
+            "Person": "1",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 8,
+          "end": 13,
+          "surface": "pidió",
+          "lemma": "pedir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 18,
+          "end": 28,
+          "surface": "enviáramos",
+          "lemma": "enviár",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Apenas llegamos al hotel, empezó a nevar.",
+      "gold": [
+        {
+          "start": 7,
+          "end": 15,
+          "lemma": "llegar",
+          "surface": "llegamos",
+          "morph": "preterite"
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "lemma": "empezar",
+          "surface": "empezó",
+          "morph": "preterite"
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "lemma": "nevar",
+          "surface": "nevar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 26,
+          "end": 32,
+          "surface": "empezó",
+          "lemma": "empezar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "surface": "nevar",
+          "lemma": "nevar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "llegamos",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "surface": "empezó",
+          "lemma": "empezar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "surface": "nevar",
+          "lemma": "nevar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 7,
+          "end": 15,
+          "surface": "llegamos",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "surface": "empezó",
+          "lemma": "empezar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 35,
+          "end": 40,
+          "surface": "nevar",
+          "lemma": "nevar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "He perdido las gafas que me regalaste.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 2,
+          "lemma": "haber",
+          "surface": "He",
+          "morph": "present"
+        },
+        {
+          "start": 3,
+          "end": 10,
+          "lemma": "perder",
+          "surface": "perdido",
+          "morph": "participle"
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "lemma": "regalar",
+          "surface": "regalaste",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "He",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "perdido",
+          "lemma": "perder",
+          "pos": "VERB",
+          "features": {
+            "tense": "participle"
+          }
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "surface": "regalaste",
+          "lemma": "regalar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "He",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "perdido",
+          "lemma": "perder",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "surface": "regalaste",
+          "lemma": "regalastir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 0,
+          "end": 2,
+          "surface": "He",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 3,
+          "end": 10,
+          "surface": "perdido",
+          "lemma": "perder",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "surface": "regalaste",
+          "lemma": "regalar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Para llegar al museo, gira a la izquierda en la segunda calle.",
+      "gold": [
+        {
+          "start": 5,
+          "end": 11,
+          "lemma": "llegar",
+          "surface": "llegar",
+          "morph": "infinitive"
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "lemma": "girar",
+          "surface": "gira",
+          "morph": "imperative"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5,
+          "end": 11,
+          "surface": "llegar",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        },
+        {
+          "start": 56,
+          "end": 61,
+          "surface": "calle",
+          "lemma": "callar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 5,
+          "end": 11,
+          "surface": "llegar",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 5,
+          "end": 11,
+          "surface": "llegar",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "surface": "gira",
+          "lemma": "gira",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "No me digas que todavía no has terminado.",
+      "gold": [
+        {
+          "start": 6,
+          "end": 11,
+          "lemma": "decir",
+          "surface": "digas"
+        },
+        {
+          "start": 27,
+          "end": 30,
+          "lemma": "haber",
+          "surface": "has",
+          "morph": "present"
+        },
+        {
+          "start": 31,
+          "end": 40,
+          "lemma": "terminar",
+          "surface": "terminado",
+          "morph": "participle"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 6,
+          "end": 11,
+          "surface": "digas",
+          "lemma": "decir",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperative"
+          }
+        },
+        {
+          "start": 27,
+          "end": 30,
+          "surface": "has",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 31,
+          "end": 40,
+          "surface": "terminado",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": {
+            "tense": "participle"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 27,
+          "end": 30,
+          "surface": "has",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 31,
+          "end": 40,
+          "surface": "terminado",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        },
+        {
+          "start": 6,
+          "end": 11,
+          "surface": "digas",
+          "lemma": "digar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 6,
+          "end": 11,
+          "surface": "digas",
+          "lemma": "decir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 27,
+          "end": 30,
+          "surface": "has",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 31,
+          "end": 40,
+          "surface": "terminado",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        }
+      ]
+    },
+    {
+      "sentence": "¡Cuídate mucho y escríbeme cuando puedas!",
+      "gold": [
+        {
+          "start": 1,
+          "end": 8,
+          "lemma": "cuidar",
+          "surface": "Cuídate",
+          "morph": "imperative"
+        },
+        {
+          "start": 17,
+          "end": 26,
+          "lemma": "escribir",
+          "surface": "escríbeme",
+          "morph": "imperative"
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "lemma": "poder",
+          "surface": "puedas",
+          "morph": "subjPresent"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 1,
+          "end": 8,
+          "surface": "Cuídate",
+          "lemma": "cuidar",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperative"
+          }
+        },
+        {
+          "start": 17,
+          "end": 26,
+          "surface": "escríbeme",
+          "lemma": "escribir",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperative"
+          }
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "surface": "puedas",
+          "lemma": "poder",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 34,
+          "end": 40,
+          "surface": "puedas",
+          "lemma": "poder",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 1,
+          "end": 8,
+          "surface": "Cuídate",
+          "lemma": "cuidar tú",
+          "pos": "VERB",
+          "features": {
+            "Case": "Acc",
+            "Mood": "Imp",
+            "Number": "Sing",
+            "Person": "2",
+            "PrepCase": "Npr",
+            "PronType": "Prs",
+            "Reflex": "Yes",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 17,
+          "end": 26,
+          "surface": "escríbeme",
+          "lemma": "escríbeme",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 34,
+          "end": 40,
+          "surface": "puedas",
+          "lemma": "poder",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 1,
+          "end": 8,
+          "surface": "Cuídate",
+          "lemma": "cuídate",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 17,
+          "end": 26,
+          "surface": "escríbeme",
+          "lemma": "escríbemar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Dile a Marta que ya vienen los invitados.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 4,
+          "lemma": "decir",
+          "surface": "Dile",
+          "morph": "imperative"
+        },
+        {
+          "start": 20,
+          "end": 26,
+          "lemma": "venir",
+          "surface": "vienen",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0,
+          "end": 4,
+          "surface": "Dile",
+          "lemma": "decir",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperative"
+          }
+        },
+        {
+          "start": 20,
+          "end": 26,
+          "surface": "vienen",
+          "lemma": "venir",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 20,
+          "end": 26,
+          "surface": "vienen",
+          "lemma": "venir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 0,
+          "end": 4,
+          "surface": "Dile",
+          "lemma": "decir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 20,
+          "end": 26,
+          "surface": "vienen",
+          "lemma": "venir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El vendedor estaba ofreciéndoles una alternativa más barata.",
+      "gold": [
+        {
+          "start": 12,
+          "end": 18,
+          "lemma": "estar",
+          "surface": "estaba",
+          "morph": "imperfect"
+        },
+        {
+          "start": 19,
+          "end": 32,
+          "lemma": "ofrecer",
+          "surface": "ofreciéndoles",
+          "morph": "gerund"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 12,
+          "end": 18,
+          "surface": "estaba",
+          "lemma": "estar",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        },
+        {
+          "start": 19,
+          "end": 32,
+          "surface": "ofreciéndoles",
+          "lemma": "ofrecer",
+          "pos": "VERB",
+          "features": {
+            "tense": "gerund"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 12,
+          "end": 18,
+          "surface": "estaba",
+          "lemma": "estar",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 12,
+          "end": 18,
+          "surface": "estaba",
+          "lemma": "estar",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 19,
+          "end": 32,
+          "surface": "ofreciéndoles",
+          "lemma": "ofrecer",
+          "pos": "VERB",
+          "features": "VerbForm=Ger"
+        }
+      ]
+    },
+    {
+      "sentence": "Voy a levantarme temprano para alcanzar el primer vuelo.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 3,
+          "lemma": "ir",
+          "surface": "Voy",
+          "morph": "present"
+        },
+        {
+          "start": 6,
+          "end": 16,
+          "lemma": "levantar",
+          "surface": "levantarme",
+          "morph": "infinitive"
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "lemma": "alcanzar",
+          "surface": "alcanzar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0,
+          "end": 3,
+          "surface": "Voy",
+          "lemma": "ir",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 6,
+          "end": 16,
+          "surface": "levantarme",
+          "lemma": "levantar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        },
+        {
+          "start": 50,
+          "end": 55,
+          "surface": "vuelo",
+          "lemma": "volar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 0,
+          "end": 3,
+          "surface": "Voy",
+          "lemma": "ir",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "alcanzar",
+          "lemma": "alcanzar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        },
+        {
+          "start": 6,
+          "end": 16,
+          "surface": "levantarme",
+          "lemma": "levantar yo",
+          "pos": "VERB",
+          "features": {
+            "Case": "Acc",
+            "Number": "Sing",
+            "Person": "1",
+            "PrepCase": "Npr",
+            "PronType": "Prs",
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 0,
+          "end": 3,
+          "surface": "Voy",
+          "lemma": "ir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 6,
+          "end": 16,
+          "surface": "levantarme",
+          "lemma": "levantar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "alcanzar",
+          "lemma": "alcanzar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "Prefiero que nos sentemos cerca de la ventana.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 8,
+          "lemma": "preferir",
+          "surface": "Prefiero",
+          "morph": "present"
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "lemma": "sentar",
+          "surface": "sentemos",
+          "morph": "subjPresent"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0,
+          "end": 8,
+          "surface": "Prefiero",
+          "lemma": "preferir",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "surface": "sentemos",
+          "lemma": "sentar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 17,
+          "end": 25,
+          "surface": "sentemos",
+          "lemma": "senter",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 0,
+          "end": 8,
+          "surface": "Prefiero",
+          "lemma": "prefiero",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "surface": "sentemos",
+          "lemma": "sentir",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Dentro de dos años habré terminado mis estudios.",
+      "gold": [
+        {
+          "start": 19,
+          "end": 24,
+          "lemma": "haber",
+          "surface": "habré",
+          "morph": "future"
+        },
+        {
+          "start": 25,
+          "end": 34,
+          "lemma": "terminar",
+          "surface": "terminado",
+          "morph": "participle"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 19,
+          "end": 24,
+          "surface": "habré",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "future"
+          }
+        },
+        {
+          "start": 25,
+          "end": 34,
+          "surface": "terminado",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": {
+            "tense": "participle"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 19,
+          "end": 24,
+          "surface": "habré",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Fut",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 25,
+          "end": 34,
+          "surface": "terminado",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 19,
+          "end": 24,
+          "surface": "habré",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin"
+        },
+        {
+          "start": 25,
+          "end": 34,
+          "surface": "terminado",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        }
+      ]
+    },
+    {
+      "sentence": "Vos sabés dónde queda la farmacia, ¿no?",
+      "gold": [
+        {
+          "start": 4,
+          "end": 9,
+          "lemma": "saber",
+          "surface": "sabés",
+          "morph": "present"
+        },
+        {
+          "start": 16,
+          "end": 21,
+          "lemma": "quedar",
+          "surface": "queda",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4,
+          "end": 9,
+          "surface": "sabés",
+          "lemma": "saber",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 16,
+          "end": 21,
+          "surface": "queda",
+          "lemma": "quedar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 4,
+          "end": 9,
+          "surface": "sabés",
+          "lemma": "saber",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 16,
+          "end": 21,
+          "surface": "queda",
+          "lemma": "quedar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Si querés, tomamos un café en la plaza.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 9,
+          "lemma": "querer",
+          "surface": "querés",
+          "morph": "present"
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "lemma": "tomar",
+          "surface": "tomamos",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 3,
+          "end": 9,
+          "surface": "querés",
+          "lemma": "querer",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 11,
+          "end": 18,
+          "surface": "tomamos",
+          "lemma": "tomar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 11,
+          "end": 18,
+          "surface": "tomamos",
+          "lemma": "tomar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 3,
+          "end": 9,
+          "surface": "querés",
+          "lemma": "querés",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La guagua llegó tarde y caminamos hasta la casa.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 15,
+          "lemma": "llegar",
+          "surface": "llegó",
+          "morph": "preterite"
+        },
+        {
+          "start": 24,
+          "end": 33,
+          "lemma": "caminar",
+          "surface": "caminamos"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "llegó",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "llegó",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 24,
+          "end": 33,
+          "surface": "caminamos",
+          "lemma": "caminar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "llegó",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 24,
+          "end": 33,
+          "surface": "caminamos",
+          "lemma": "caminar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "¿Me prestás tu cargador un momentico?",
+      "gold": [
+        {
+          "start": 4,
+          "end": 11,
+          "lemma": "prestar",
+          "surface": "prestás",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 4,
+          "end": 11,
+          "surface": "prestás",
+          "lemma": "prestar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 4,
+          "end": 11,
+          "surface": "prestás",
+          "lemma": "prestar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 4,
+          "end": 11,
+          "surface": "prestás",
+          "lemma": "prestár",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "A mi hermana le encantan las novelas que tienen finales inesperados.",
+      "gold": [
+        {
+          "start": 16,
+          "end": 24,
+          "lemma": "encantar",
+          "surface": "encantan",
+          "morph": "present"
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "lemma": "tener",
+          "surface": "tienen",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 16,
+          "end": 24,
+          "surface": "encantan",
+          "lemma": "encantar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "surface": "tienen",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 16,
+          "end": 24,
+          "surface": "encantan",
+          "lemma": "encantar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "surface": "tienen",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 16,
+          "end": 24,
+          "surface": "encantan",
+          "lemma": "encantar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 41,
+          "end": 47,
+          "surface": "tienen",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La camarera trae la carta y apunta el pedido en una libreta.",
+      "gold": [
+        {
+          "start": 12,
+          "end": 16,
+          "lemma": "traer",
+          "surface": "trae",
+          "morph": "present"
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "lemma": "apuntar",
+          "surface": "apunta",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 12,
+          "end": 16,
+          "surface": "trae",
+          "lemma": "traer",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 12,
+          "end": 16,
+          "surface": "trae",
+          "lemma": "traer",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "surface": "apunta",
+          "lemma": "apuntar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 12,
+          "end": 16,
+          "surface": "trae",
+          "lemma": "traer",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "surface": "apunta",
+          "lemma": "apuntar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Cada vez que suena el timbre, el perro corre hacia la puerta.",
+      "gold": [
+        {
+          "start": 13,
+          "end": 18,
+          "lemma": "sonar",
+          "surface": "suena",
+          "morph": "present"
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "lemma": "correr",
+          "surface": "corre",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 13,
+          "end": 18,
+          "surface": "suena",
+          "lemma": "sonar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "surface": "corre",
+          "lemma": "correr",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 13,
+          "end": 18,
+          "surface": "suena",
+          "lemma": "sonar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "surface": "corre",
+          "lemma": "correr",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 13,
+          "end": 18,
+          "surface": "suena",
+          "lemma": "sonar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 39,
+          "end": 44,
+          "surface": "corre",
+          "lemma": "correr",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El teléfono no carga aunque lo conecto a la corriente.",
+      "gold": [
+        {
+          "start": 15,
+          "end": 20,
+          "lemma": "cargar",
+          "surface": "carga",
+          "morph": "present"
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "lemma": "conectar",
+          "surface": "conecto",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 31,
+          "end": 38,
+          "surface": "conecto",
+          "lemma": "conectar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 31,
+          "end": 38,
+          "surface": "conecto",
+          "lemma": "conectar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 15,
+          "end": 20,
+          "surface": "carga",
+          "lemma": "cargar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 31,
+          "end": 38,
+          "surface": "conecto",
+          "lemma": "conecto",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La carga del camión pesa más de lo permitido.",
+      "gold": [
+        {
+          "start": 20,
+          "end": 24,
+          "lemma": "pesar",
+          "surface": "pesa",
+          "morph": "present"
+        }
+      ],
+      "baseline": [],
+      "spacy": [
+        {
+          "start": 20,
+          "end": 24,
+          "surface": "pesa",
+          "lemma": "pesar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 20,
+          "end": 24,
+          "surface": "pesa",
+          "lemma": "pesar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La llama del fuego iluminó la habitación.",
+      "gold": [
+        {
+          "start": 19,
+          "end": 26,
+          "lemma": "iluminar",
+          "surface": "iluminó",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [],
+      "spacy": [
+        {
+          "start": 19,
+          "end": 26,
+          "surface": "iluminó",
+          "lemma": "iluminar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 3,
+          "end": 8,
+          "surface": "llama",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 19,
+          "end": 26,
+          "surface": "iluminó",
+          "lemma": "iluminar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Mi madre me llama todos los domingos.",
+      "gold": [
+        {
+          "start": 12,
+          "end": 17,
+          "lemma": "llamar",
+          "surface": "llama",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 12,
+          "end": 17,
+          "surface": "llama",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 12,
+          "end": 17,
+          "surface": "llama",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 12,
+          "end": 17,
+          "surface": "llama",
+          "lemma": "llamar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El banco cobra una comisión por la transferencia.",
+      "gold": [
+        {
+          "start": 9,
+          "end": 14,
+          "lemma": "cobrar",
+          "surface": "cobra",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 9,
+          "end": 14,
+          "surface": "cobra",
+          "lemma": "cobrar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 9,
+          "end": 14,
+          "surface": "cobra",
+          "lemma": "cobrar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 9,
+          "end": 14,
+          "surface": "cobra",
+          "lemma": "cobrar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Una cobra dormía bajo una piedra.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 16,
+          "lemma": "dormir",
+          "surface": "dormía",
+          "morph": "imperfect"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 10,
+          "end": 16,
+          "surface": "dormía",
+          "lemma": "dormir",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 10,
+          "end": 16,
+          "surface": "dormía",
+          "lemma": "dormir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 16,
+          "surface": "dormía",
+          "lemma": "dormir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El niño cuenta las monedas que encontró en el suelo.",
+      "gold": [
+        {
+          "start": 8,
+          "end": 14,
+          "lemma": "contar",
+          "surface": "cuenta",
+          "morph": "present"
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "lemma": "encontrar",
+          "surface": "encontró",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 8,
+          "end": 14,
+          "surface": "cuenta",
+          "lemma": "contar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "encontró",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 8,
+          "end": 14,
+          "surface": "cuenta",
+          "lemma": "contar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "encontró",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 8,
+          "end": 14,
+          "surface": "cuenta",
+          "lemma": "contar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 31,
+          "end": 39,
+          "surface": "encontró",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El cuento tiene un final muy triste.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 15,
+          "lemma": "tener",
+          "surface": "tiene",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "tiene",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "tiene",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "tiene",
+          "lemma": "tener",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El suelo del patio está húmedo y resbaladizo.",
+      "gold": [
+        {
+          "start": 19,
+          "end": 23,
+          "lemma": "estar",
+          "surface": "está",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 19,
+          "end": 23,
+          "surface": "está",
+          "lemma": "estar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 19,
+          "end": 23,
+          "surface": "está",
+          "lemma": "estar",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 33,
+          "end": 44,
+          "surface": "resbaladizo",
+          "lemma": "resbaladicer",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 19,
+          "end": 23,
+          "surface": "está",
+          "lemma": "estar",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Suelo desayunar a las siete antes de salir.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 5,
+          "lemma": "soler",
+          "surface": "Suelo",
+          "morph": "present"
+        },
+        {
+          "start": 6,
+          "end": 15,
+          "lemma": "desayunar",
+          "surface": "desayunar",
+          "morph": "infinitive"
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "lemma": "salir",
+          "surface": "salir",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0,
+          "end": 5,
+          "surface": "Suelo",
+          "lemma": "soler",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 6,
+          "end": 15,
+          "surface": "desayunar",
+          "lemma": "desayunar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "surface": "salir",
+          "lemma": "salir",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 0,
+          "end": 5,
+          "surface": "Suelo",
+          "lemma": "soler",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 6,
+          "end": 15,
+          "surface": "desayunar",
+          "lemma": "desayunar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "surface": "salir",
+          "lemma": "salir",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 6,
+          "end": 15,
+          "surface": "desayunar",
+          "lemma": "desayunar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "surface": "salir",
+          "lemma": "salir",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "El corte de luz duró apenas diez minutos.",
+      "gold": [
+        {
+          "start": 16,
+          "end": 20,
+          "lemma": "durar",
+          "surface": "duró",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 16,
+          "end": 20,
+          "surface": "duró",
+          "lemma": "durar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 16,
+          "end": 20,
+          "surface": "duró",
+          "lemma": "durar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 16,
+          "end": 20,
+          "surface": "duró",
+          "lemma": "durar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Espero que cortes el pan antes de servir la sopa.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 6,
+          "lemma": "esperar",
+          "surface": "Espero",
+          "morph": "present"
+        },
+        {
+          "start": 11,
+          "end": 17,
+          "lemma": "cortar",
+          "surface": "cortes",
+          "morph": "subjPresent"
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "lemma": "servir",
+          "surface": "servir",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 0,
+          "end": 6,
+          "surface": "Espero",
+          "lemma": "esperar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        },
+        {
+          "start": 11,
+          "end": 17,
+          "surface": "cortes",
+          "lemma": "cortar",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "surface": "servir",
+          "lemma": "servir",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 0,
+          "end": 6,
+          "surface": "Espero",
+          "lemma": "esperar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "surface": "servir",
+          "lemma": "servir",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 0,
+          "end": 6,
+          "surface": "Espero",
+          "lemma": "esperar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 34,
+          "end": 40,
+          "surface": "servir",
+          "lemma": "servir",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        },
+        {
+          "start": 11,
+          "end": 17,
+          "surface": "cortes",
+          "lemma": "corte",
+          "pos": "VERB",
+          "features": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La oferta vence el domingo próximo.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 15,
+          "lemma": "vencer",
+          "surface": "vence",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "vence",
+          "lemma": "vencer",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 15,
+          "surface": "vence",
+          "lemma": "vencer",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La vendedora nos ofreció ayuda y aceptamos enseguida.",
+      "gold": [
+        {
+          "start": 17,
+          "end": 24,
+          "lemma": "ofrecer",
+          "surface": "ofreció",
+          "morph": "preterite"
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "lemma": "aceptar",
+          "surface": "aceptamos",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 17,
+          "end": 24,
+          "surface": "ofreció",
+          "lemma": "ofrecer",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 17,
+          "end": 24,
+          "surface": "ofreció",
+          "lemma": "ofrecer",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "surface": "aceptamos",
+          "lemma": "aceptar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 17,
+          "end": 24,
+          "surface": "ofreció",
+          "lemma": "ofrecer",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "surface": "aceptamos",
+          "lemma": "aceptar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "El camino pasa junto al lago.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 14,
+          "lemma": "pasar",
+          "surface": "pasa",
+          "morph": "present"
+        }
+      ],
+      "baseline": [],
+      "spacy": [
+        {
+          "start": 10,
+          "end": 14,
+          "surface": "pasa",
+          "lemma": "pasar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 14,
+          "surface": "pasa",
+          "lemma": "pasar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Camino al trabajo siempre que hace buen tiempo.",
+      "gold": [
+        {
+          "start": 0,
+          "end": 6,
+          "lemma": "caminar",
+          "surface": "Camino",
+          "morph": "present"
+        },
+        {
+          "start": 30,
+          "end": 34,
+          "lemma": "hacer",
+          "surface": "hace",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 30,
+          "end": 34,
+          "surface": "hace",
+          "lemma": "hacer",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 30,
+          "end": 34,
+          "surface": "hace",
+          "lemma": "hacer",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 30,
+          "end": 34,
+          "surface": "hace",
+          "lemma": "hacer",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Mi vecino compró una planta que necesita muy poca agua.",
+      "gold": [
+        {
+          "start": 10,
+          "end": 16,
+          "lemma": "comprar",
+          "surface": "compró",
+          "morph": "preterite"
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "lemma": "necesitar",
+          "surface": "necesita",
+          "morph": "present"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 10,
+          "end": 16,
+          "surface": "compró",
+          "lemma": "comprar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "surface": "necesita",
+          "lemma": "necesitar",
+          "pos": "VERB",
+          "features": {
+            "tense": "present"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 10,
+          "end": 16,
+          "surface": "compró",
+          "lemma": "comprar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "surface": "necesita",
+          "lemma": "necesitar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 10,
+          "end": 16,
+          "surface": "compró",
+          "lemma": "comprar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 32,
+          "end": 40,
+          "surface": "necesita",
+          "lemma": "necesitar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La jardinera planta rosas todas las primaveras.",
+      "gold": [
+        {
+          "start": 13,
+          "end": 19,
+          "lemma": "plantar",
+          "surface": "planta",
+          "morph": "present"
+        }
+      ],
+      "baseline": [],
+      "spacy": [],
+      "stanza": [
+        {
+          "start": 13,
+          "end": 19,
+          "surface": "planta",
+          "lemma": "plantar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "La entrada al parque cuesta cinco euros.",
+      "gold": [
+        {
+          "start": 21,
+          "end": 27,
+          "lemma": "costar",
+          "surface": "cuesta",
+          "morph": "present"
+        }
+      ],
+      "baseline": [],
+      "spacy": [
+        {
+          "start": 21,
+          "end": 27,
+          "surface": "cuesta",
+          "lemma": "costar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 21,
+          "end": 27,
+          "surface": "cuesta",
+          "lemma": "costar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Ayer subimos la cuesta sin detenernos.",
+      "gold": [
+        {
+          "start": 5,
+          "end": 12,
+          "lemma": "subir",
+          "surface": "subimos",
+          "morph": "preterite"
+        },
+        {
+          "start": 27,
+          "end": 37,
+          "lemma": "detener",
+          "surface": "detenernos",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 5,
+          "end": 12,
+          "surface": "subimos",
+          "lemma": "subir",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 27,
+          "end": 37,
+          "surface": "detenernos",
+          "lemma": "detener",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 5,
+          "end": 12,
+          "surface": "subimos",
+          "lemma": "subir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 5,
+          "end": 12,
+          "surface": "subimos",
+          "lemma": "subir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 27,
+          "end": 37,
+          "surface": "detenernos",
+          "lemma": "detener",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "Se me olvidó que la tienda cerraba a las seis.",
+      "gold": [
+        {
+          "start": 6,
+          "end": 12,
+          "lemma": "olvidar",
+          "surface": "olvidó",
+          "morph": "preterite"
+        },
+        {
+          "start": 27,
+          "end": 34,
+          "lemma": "cerrar",
+          "surface": "cerraba",
+          "morph": "imperfect"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 6,
+          "end": 12,
+          "surface": "olvidó",
+          "lemma": "olvidar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 27,
+          "end": 34,
+          "surface": "cerraba",
+          "lemma": "cerrar",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 6,
+          "end": 12,
+          "surface": "olvidó",
+          "lemma": "olvidar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 27,
+          "end": 34,
+          "surface": "cerraba",
+          "lemma": "cerrar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 6,
+          "end": 12,
+          "surface": "olvidó",
+          "lemma": "olvidar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 27,
+          "end": 34,
+          "surface": "cerraba",
+          "lemma": "cerrar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "¡No te preocupes por lo que puedan pensar los demás!",
+      "gold": [
+        {
+          "start": 7,
+          "end": 16,
+          "lemma": "preocupar",
+          "surface": "preocupes"
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "lemma": "poder",
+          "surface": "puedan",
+          "morph": "subjPresent"
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "lemma": "pensar",
+          "surface": "pensar",
+          "morph": "infinitive"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 28,
+          "end": 34,
+          "surface": "puedan",
+          "lemma": "poder",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "surface": "pensar",
+          "lemma": "pensar",
+          "pos": "VERB",
+          "features": {
+            "tense": "infinitive"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 7,
+          "end": 16,
+          "surface": "preocupes",
+          "lemma": "preocupar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Sing",
+            "Person": "2",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "surface": "puedan",
+          "lemma": "poder",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "surface": "pensar",
+          "lemma": "pensar",
+          "pos": "VERB",
+          "features": {
+            "VerbForm": "Inf"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 7,
+          "end": 16,
+          "surface": "preocupes",
+          "lemma": "preocupar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 28,
+          "end": 34,
+          "surface": "puedan",
+          "lemma": "poder",
+          "pos": "AUX",
+          "features": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 35,
+          "end": 41,
+          "surface": "pensar",
+          "lemma": "pensar",
+          "pos": "VERB",
+          "features": "VerbForm=Inf"
+        }
+      ]
+    },
+    {
+      "sentence": "No encontramos el restaurante porque habíamos anotado mal la dirección.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 14,
+          "lemma": "encontrar",
+          "surface": "encontramos",
+          "morph": "preterite"
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "lemma": "haber",
+          "surface": "habíamos",
+          "morph": "imperfect"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "lemma": "anotar",
+          "surface": "anotado",
+          "morph": "participle"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 37,
+          "end": 45,
+          "surface": "habíamos",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "imperfect"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 3,
+          "end": 14,
+          "surface": "encontramos",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "surface": "habíamos",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Plur",
+            "Person": "1",
+            "Tense": "Imp",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "surface": "anotado",
+          "lemma": "anotar",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 3,
+          "end": 14,
+          "surface": "encontramos",
+          "lemma": "encontrar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 37,
+          "end": 45,
+          "surface": "habíamos",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Ind|Number=Plur|Person=1|Tense=Imp|VerbForm=Fin"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "surface": "anotado",
+          "lemma": "anotado",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        }
+      ]
+    },
+    {
+      "sentence": "La multitud aplaudió cuando terminó la función.",
+      "gold": [
+        {
+          "start": 12,
+          "end": 20,
+          "lemma": "aplaudir",
+          "surface": "aplaudió",
+          "morph": "preterite"
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "lemma": "terminar",
+          "surface": "terminó",
+          "morph": "preterite"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 12,
+          "end": 20,
+          "surface": "aplaudió",
+          "lemma": "aplaudir",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "surface": "terminó",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": {
+            "tense": "preterite"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 12,
+          "end": 20,
+          "surface": "aplaudió",
+          "lemma": "aplaudir",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "surface": "terminó",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Past",
+            "VerbForm": "Fin"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 12,
+          "end": 20,
+          "surface": "aplaudió",
+          "lemma": "aplaudir",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        },
+        {
+          "start": 28,
+          "end": 35,
+          "surface": "terminó",
+          "lemma": "terminar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin"
+        }
+      ]
+    },
+    {
+      "sentence": "Me alegra que hayan llegado todos a tiempo.",
+      "gold": [
+        {
+          "start": 3,
+          "end": 9,
+          "lemma": "alegrar",
+          "surface": "alegra",
+          "morph": "present"
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "lemma": "haber",
+          "surface": "hayan",
+          "morph": "subjPresent"
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "lemma": "llegar",
+          "surface": "llegado",
+          "morph": "participle"
+        }
+      ],
+      "baseline": [
+        {
+          "start": 14,
+          "end": 19,
+          "surface": "hayan",
+          "lemma": "haber",
+          "pos": "VERB",
+          "features": {
+            "tense": "subjPresent"
+          }
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "surface": "llegado",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "tense": "participle"
+          }
+        }
+      ],
+      "spacy": [
+        {
+          "start": 3,
+          "end": 9,
+          "surface": "alegra",
+          "lemma": "alegrar",
+          "pos": "VERB",
+          "features": {
+            "Mood": "Ind",
+            "Number": "Sing",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "surface": "hayan",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": {
+            "Mood": "Sub",
+            "Number": "Plur",
+            "Person": "3",
+            "Tense": "Pres",
+            "VerbForm": "Fin"
+          }
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "surface": "llegado",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": {
+            "Gender": "Masc",
+            "Number": "Sing",
+            "Tense": "Past",
+            "VerbForm": "Part"
+          }
+        }
+      ],
+      "stanza": [
+        {
+          "start": 3,
+          "end": 9,
+          "surface": "alegra",
+          "lemma": "alegrar",
+          "pos": "VERB",
+          "features": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 14,
+          "end": 19,
+          "surface": "hayan",
+          "lemma": "haber",
+          "pos": "AUX",
+          "features": "Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin"
+        },
+        {
+          "start": 20,
+          "end": 27,
+          "surface": "llegado",
+          "lemma": "llegar",
+          "pos": "VERB",
+          "features": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part"
+        }
+      ]
+    }
+  ]
+}
