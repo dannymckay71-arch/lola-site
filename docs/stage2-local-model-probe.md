@@ -14,3 +14,8 @@ A separate Playwright smoke workflow tests the actual isolated Stage 1 review de
 
 ## Next
 Inspect the workflow logs and actual evaluation numbers; fix only genuine test/setup defects (without changing frozen expected labels). Implement the display-side projection of *shadow* results with no live catalogue mutation when useful, but keep actual model results unpublished until independent validation. Progress to UAT only if accuracy and fallback behavior meet the acceptance conditions. Production remains untouched.
+
+## Browser and projection checkpoint
+The first browser workflow failed during Playwright installation because ubuntu-latest resolved to unsupported Ubuntu 26.04. Pinning Ubuntu 24.04 resolved the setup failure. Actual browser smoke run https://github.com/dannymckay71-arch/lola-site/actions/runs/53339234603 completed successfully at both viewport widths. No assumption of real phone, translation, TTS, sign-in, sync or hybrid UI verification.
+
+The UAT-only shadow display projection now maps structurally adjudicated candidates to exact original spans, requiring matching account, source, type, version and text. It refuses outdated, deleted, duplicate, conflicting, unadjudicated or failed results. Locally tested; it is deliberately not exposed to the existing review UI yet. Model inference remained in progress when this note was added.
