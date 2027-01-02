@@ -1,0 +1,704 @@
+[
+  {
+    "category": "fresh challenge",
+    "text": "Su padre fue un buen médico.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "La reunión fue breve.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "La caja fue abierta por el encargado.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "La película fue un éxito.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El tren fue hacia el norte.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fueron al mercado.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue a clase.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue al parque.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue a buscar a los niños.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El niño fue hasta el jardín.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Se fue a Perú.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue al trabajo en bicicleta.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue el mejor día de mi vida.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue un placer conocerte.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Su padre fue un buen médico.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue una vez importante.",
+    "form": "fue",
+    "verb": "ir",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Yo como pescado los viernes.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Como poco cuando estoy enfermo.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "No como pollo.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "No sé cómo hacerlo.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Como profesor, tengo mucha experiencia.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estoy cansado, como sabes.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Como en otros países, hay fiestas.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Esta mañana traje la merienda.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Yo traje el café.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El traje de Ana me gusta.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Se probó mi traje.",
+    "form": "traje",
+    "verb": "traer",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El voluntario ayuda a las familias.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ella siempre ayuda a los demás.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ofrecemos ayuda a quienes la necesitan.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Sin ayuda, es complicado.",
+    "form": "ayuda",
+    "verb": "ayudar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Mi primo nada cada mañana.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "La atleta nada en el mar.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Me dijo que no quedaba nada.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Nada cambia de repente.",
+    "form": "nada",
+    "verb": "nadar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Sé cómo hacerlo.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "No sé qué pasó.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Sé valiente, por favor.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Se cayó la taza.",
+    "form": "sé",
+    "verb": "saber",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "¡Ven aquí!",
+    "form": "ven",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ven, por favor.",
+    "form": "ven",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ellos ven las montañas.",
+    "form": "ven",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Los niños ven la tele.",
+    "form": "ven",
+    "verb": "venir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Puede que haya problemas.",
+    "form": "haya",
+    "verb": "haber",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Espero que haya plazas.",
+    "form": "haya",
+    "verb": "haber",
+    "tense": "subjPresent",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El haya crece en el bosque.",
+    "form": "haya",
+    "verb": "haber",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Plantamos un haya.",
+    "form": "haya",
+    "verb": "haber",
+    "tense": "subjPresent",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estudiamos cada tarde.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "A diario estudiamos juntos.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "present",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estudiamos ayer.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estudiamos con Daniel.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estudiamos la semana pasada.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ayer estudiamos juntos.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estudiamos todos los días.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Estudiamos con Daniel.",
+    "form": "estudiamos",
+    "verb": "estudiar",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Habla, por favor.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "¡Habla más alto!",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "¡Ella habla español!",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Habla sobre política todos los lunes.",
+    "form": "habla",
+    "verb": "hablar",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Me han dicho la verdad.",
+    "form": "dicho",
+    "verb": "decir",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ya había dicho eso.",
+    "form": "dicho",
+    "verb": "decir",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El dicho es muy conocido.",
+    "form": "dicho",
+    "verb": "decir",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Un dicho popular.",
+    "form": "dicho",
+    "verb": "decir",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "He abierto la ventana.",
+    "form": "abierto",
+    "verb": "abrir",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Habían abierto la tienda.",
+    "form": "abierto",
+    "verb": "abrir",
+    "tense": "participle",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El restaurante abierto está lejos.",
+    "form": "abierto",
+    "verb": "abrir",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Un libro abierto.",
+    "form": "abierto",
+    "verb": "abrir",
+    "tense": "participle",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Díselo en persona.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Dímelo con calma.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Di las gracias ayer.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Di una vuelta.",
+    "form": "di",
+    "verb": "decir",
+    "tense": "imperative",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El nuevo director fue elegido por todos.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Fue a hablar con el director.",
+    "form": "fue",
+    "verb": "ser",
+    "tense": "preterite",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Va a llamar a su madre.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Vamos a vernos pronto.",
+    "pattern": "futurePlan",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Va a una reunión para hablar.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Vamos a la playa a nadar.",
+    "pattern": "futurePlan",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Suelo leer antes de dormir.",
+    "pattern": "habit",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "El suelo de la cocina es negro.",
+    "pattern": "habit",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Llevamos dos meses en España.",
+    "pattern": "duration",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Lleva cuatro horas aquí.",
+    "pattern": "duration",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Lleva dos libros.",
+    "pattern": "duration",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Llevan una caja con fruta.",
+    "pattern": "duration",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Espero que estés mejor.",
+    "pattern": "hopes",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Ojalá que puedas venir.",
+    "pattern": "hopes",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Espero que él viene mañana.",
+    "pattern": "hopes",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Espero que, después de cenar,",
+    "pattern": "hopes",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Si supiera la respuesta, te diría.",
+    "pattern": "hypothetical",
+    "expected": true
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Si saber ayuda, estudia.",
+    "pattern": "hypothetical",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Sí, quiero.»",
+    "pattern": "hypothetical",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Como mucho, tardará diez minutos.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": false
+  },
+  {
+    "category": "fresh challenge",
+    "text": "Yo como mucho, pero camino a diario.",
+    "form": "como",
+    "verb": "comer",
+    "tense": "present",
+    "expected": true
+  }
+]
