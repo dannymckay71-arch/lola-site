@@ -32,3 +32,4 @@ jobs:
           node tests/hybrid/unimorph-tags.test.mjs
           node tests/hybrid/offline-adjudication.mjs
           node tests/hybrid/analysis-cache.test.mjs
+          node tests/hybrid/sentence-analysis.test.mjs
