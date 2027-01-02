@@ -2607,6 +2607,12 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
       }catch(error){console.warn("Learning activity not saved",error);if((currentUser?.uid||null)===owner){progressError="Learning activity could not sync. Please check your connection.";renderDashboard();}return false;}
     }
     function recordActivity(kind,key,owner=currentUser?.uid||null,day=localDay()){return updateProgress(owner,history=>addActivity(history,day,kind,key));}
+    // Add activity to the same account-document transaction as its vocabulary change.
+    // Use the transaction's fresh snapshot so concurrent devices cannot lose progress.
+    function activityPatch(cloudData,kind,key,day){
+      const all=cloudData.learningProgress||{},old=all[progressProfile]||{},next=addActivity(old,day,kind,key);
+      return next===old?{}:{learningProgress:{...all,[progressProfile]:next}};
+    }
     function readingQueueKey(owner){return "lola_read_queue:"+(owner||"local")+":"+progressProfile;}
     function getReadingQueue(owner){try{return JSON.parse(localStorage.getItem(readingQueueKey(owner))||"[]")||[];}catch(_){return [];}}
     function writeReadingQueue(owner,queue){localStorage.setItem(readingQueueKey(owner),JSON.stringify(queue));}
@@ -3444,8 +3450,9 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           await trackedTransaction(db,async tx=>{
             const ref=doc(db,"users",owner),snap=await tx.get(ref);
             if(!snap.exists())throw Error("Cloud vocabulary is unavailable.");
-            result=apply(snap.data().vocab||{});
-            tx.update(ref,{vocab:result.vocab,vocabCategories:categoryNames(result.vocab,snap.data().vocabCategories||[])});
+            const cloudData=snap.data();
+            result=apply(cloudData.vocab||{});
+            tx.update(ref,{vocab:result.vocab,vocabCategories:categoryNames(result.vocab,cloudData.vocabCategories||[]),...(result.isNew?activityPatch(cloudData,"words",key,localDay(new Date(stamp))):{})});
           });
           if((currentUser?.uid||null)!==owner)return;
           const current=state.vocab||{};
@@ -3461,7 +3468,7 @@ body.reader-focus-mode .reader-meta-row{display:none!important}
           cacheLearningState(next);state=next;
         }
         if(readerWordDraft===draft)dismissWordPopover(true,true);
-        if(result.isNew)recordActivity("words",key,owner,localDay(new Date(stamp)));
+        if(result.isNew&&!owner)recordActivity("words",key,owner,localDay(new Date(stamp)));
         renderReader();renderVocab();renderDashboard();renderFlashcard();
       }catch(error){
         if(readerWordDraft===draft&&(currentUser?.uid||null)===owner)readerPopupError(error?.message||"Could not save. Your changes are still here.");
@@ -6793,15 +6800,16 @@ function vocabBuckets(filter="all") {
       const replacement=record(item,base,result,at,order);
       return {next:replacement.next,updates:[replacement.update]};
     }
-    async function saveRecallReview(session,item,result,owner){
+    async function saveRecallReview(session,item,result,owner,firstAnswer){
       const key=item.key,now=Date.now();let committed,updates=[];
       const grade=entry=>{const plan=planRecallRating(entry,session,item,result,now);committed=plan.next;updates=plan.updates;return plan.next;};
       if(owner){
         await trackedTransaction(db,async tx=>{
-          const ref=doc(db,"users",owner),snap=await tx.get(ref),vocab=snap.exists()?snap.data().vocab:null;
+          const ref=doc(db,"users",owner),snap=await tx.get(ref),cloudData=snap.exists()?snap.data():null,vocab=cloudData?.vocab;
           if(!vocab?.[key])throw Error("This word is no longer in your vocabulary.");
           const next=grade(vocab[key]);
-          if(next!==vocab[key])tx.update(ref,{vocab:{...vocab,[key]:next}});
+          const patch={...(next!==vocab[key]?{vocab:{...vocab,[key]:next}}:{}),...(firstAnswer?activityPatch(cloudData,"cards",next.activityKey||key,localDay(new Date(now))):{})};
+          if(Object.keys(patch).length)tx.update(ref,patch);
         });
         if((currentUser?.uid||null)!==owner)return [];
         const local=state.vocab?.[key];
@@ -6823,11 +6831,11 @@ function vocabBuckets(filter="all") {
       const wasRated=item.result==="retry"||item.result==="correct";
       flashRatingPending=true;flashRatingError="";renderFlashcard();let saved=false;
       try{
-        const updates=await saveRecallReview(session,item,result,owner);
+        const updates=await saveRecallReview(session,item,result,owner,!wasRated);
         if(flashSession!==session||(currentUser?.uid||null)!==owner)return;
         item.result=result;
         for(const update of updates)update.card.rating=update.rating;
-        if(!wasRated)recordActivity("cards",state.vocab[item.key]?.activityKey||item.key,owner);
+        if(!wasRated&&!owner)recordActivity("cards",state.vocab[item.key]?.activityKey||item.key,owner);
         // Only one extra attempt. Cancel an unattempted repeat after correcting a miss.
         const sameRepeat=c=>c.repeat&&c.key===item.key&&c.direction===item.direction;
         if(!item.repeat){
@@ -6887,7 +6895,10 @@ function vocabBuckets(filter="all") {
       document.getElementById("flashFrontFace").setAttribute("aria-hidden",String(!!item.flipped));document.getElementById("flashBackFace").setAttribute("aria-hidden",String(!item.flipped));
       card.setAttribute("aria-label",(item.flipped?backLang+": "+back:frontLang+": "+front)+". Flip flashcard");card.setAttribute("aria-pressed",String(!!item.flipped));
       const rated=item.result==="retry"||item.result==="correct",busy=flashRatingPending||vocabManagementPending;
-      document.getElementById("flashFeedback").textContent=flashRatingError||(busy?"Saving…":rated?(item.result==="correct"?"Previous answer: Know":"Previous answer: Don't Know"):"");
+      // Preserve the feedback's layout during a save: no transient inline label.
+      // Errors and a revisited card's previous answer remain visible.
+      document.getElementById("flashFeedback").textContent=flashRatingError||(rated?(item.result==="correct"?"Previous answer: Know":"Previous answer: Don't Know"):"");
+      document.getElementById("flashRating").setAttribute("aria-busy",String(busy));
       // Both actions stay active on revisited cards; the selected answer is indicated.
       card.disabled=busy;
       refreshFlashAudio();
