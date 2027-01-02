@@ -2084,7 +2084,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     <details class="context-help"><summary>Using Context Review</summary>
       <p>Choose a source and explore verb forms, language patterns or common expressions from your own learning material. Lola never invents examples.</p>
       <ul><li><strong>Examples:</strong> Read up to five distinct passages and their translations.</li><li><strong>Fill the gap:</strong> Try the missing word or phrase, then reveal the original and translation.</li><li><strong>Side by side:</strong> Compare different forms or patterns when both appear in your material.</li></ul>
-      <p>Verb forms are matched by spelling; a form can have more than one meaning or tense. Language patterns and recurring expressions are recognition suggestions, not verified grammatical analysis.</p>
+      <p>Lola checks sentence context before grouping verb forms and language patterns. Ambiguous or unsupported examples may be omitted. These local rule-based suggestions are not professionally verified. Exact phrase searches still match spelling.</p>
       <p>Counts represent distinct passages. Choose a form with zero examples or search another term to see what you could look out for when reading. The clear icon resets the current examples without deleting your learning material.</p>
     </details>
     <div class="philosophy-footer"><p>Small steps, repeated daily, add up.</p><button type="button" data-journey-go="progress">View My Progress <span aria-hidden="true">↗</span></button></div>
@@ -3917,35 +3917,207 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       }
       return {passages,index,lessonCount:sourceLessons.length,cardCount:sourceCards.size,phraseCache:new Map()};
     }
-    function contextFind(corpus,phrase){
+    function contextFind(corpus,phrase,all=false){
       const words=contextWords(phrase).map(t=>t.word),key=words.join(" ");
       if(!key)return [];
-      if(corpus.phraseCache.has(key))return corpus.phraseCache.get(key);
+      const cacheKey=all?"all:"+key:key;
+      if(corpus.phraseCache.has(cacheKey))return corpus.phraseCache.get(cacheKey);
       const results=[];
       for(const n of corpus.index.get(words[0])||[]){
         const p=corpus.passages[n],tokens=p.tokens;
         for(let i=0;i<=tokens.length-words.length;i++){
           if(!words.every((w,j)=>tokens[i+j].word===w&&(j===0||/^\s+$/u.test(p.text.slice(tokens[i+j-1].end,tokens[i+j].offset)))))continue;
           results.push({p,start:tokens[i].offset,end:tokens[i+words.length-1].end,first:i,last:i+words.length-1,phrase:key});
-          break; // One distinct passage per spelling, even if repeated in that passage.
+          if(!all)break; // Exact phrase review shows one result per passage.
         }
       }
-      corpus.phraseCache.set(key,results);return results;
+      corpus.phraseCache.set(cacheKey,results);return results;
     }
-    // Conservative filtering of known noun/preposition homographs. It is NOT a
-    // general POS tagger: uncertain forms remain lexical matches, not grammar claims.
-    const contextNounHomographs=new Set(["ayuda","trabajo","canto","vino","paso","pasa","cuenta","cambio","compra","venta","llamada","salida","entrada","comida","bebida","viaje","duda","bajo","sobre","corte","planta","parte","falta","sueño","cuidado","estado"]);
-    function contextVerbMatches(corpus,form){
-      const matches=contextFind(corpus,form);
-      if(!contextNounHomographs.has(form))return matches;
-      return matches.filter(m=>{
-        const prev=m.p.tokens[m.first-1]?.word||"",prev2=m.p.tokens[m.first-2]?.word||"",next=m.p.tokens[m.last+1]?.word||"";
-        if(m.p.tokens.length===1)return false;
-        if(/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|nuestro|nuestra|mucha|mucho|poca|poco|alguna|algún|sin|con)$/.test(prev))return false;
-        if(/^(necesita|necesito|necesitan|necesitamos|busca|busco|pidió|pide|pedir|ofrece|ofrecer|dar|da|doy|tiene|tengo|hay|recibió|recibir|recibe|quiere|quiero)$/.test(prev)&&/^(ayuda|trabajo|comida|bebida|viaje|cuidado|cuenta|cambio)$/.test(form))return false;
-        if(/^(bajo|sobre)$/.test(form)&&/^(el|la|los|las|un|una)$/.test(next))return false;
-        return true;
-      });
+    // Recognition is deliberately conservative. This is local, rule-based sentence
+    // analysis, not a general Spanish parser or a claim of guaranteed correctness.
+    // A form is included only for the resolved lemma AND tense. Unresolved
+    // homographs remain available in exact phrase search but not verb counts,
+    // comparisons or fill-the-gap exercises.
+    const contextLexicalAmbiguities=new Set("como para nada traje entre vino haya vaya ayuda trabajo canto cuento paso pasa cuenta cambio compra venta llamada salida entrada comida bebida viaje duda bajo sobre corte planta parte falta sueño cuidado estado hecho derecho puesto visto abierto cerrado roto dicho cubierto vuelto escrito presente tarde llama cobra sal toma mira toca bote cura casa cena marcha marca firma cola banco lista pinta nota prueba pesa queda guía meta pesca suelo regalo respeto motivo habla camino turno uso orden poder deber ser cita frase busca lucha carga guarda gana visita medida suma resta mezcla plancha raya tira muestra junta cuesta peso copia corta baja media partida partido tipo salto alto apoyo contacto punto trama piso costa costo mano asiento saco pago rosa dura justa rueda voto vota porte porta".split(" "));
+    // These words are fundamentally not Spanish verb forms in the listed contexts.
+    const contextDeterminers=/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|nuestro|nuestra|nuestros|nuestras|este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|mucho|mucha|muchos|muchas|poco|poca|pocos|pocas|algún|alguna|ningún|ninguna|otro|otra|dos|tres)$/u;
+    const contextSubject=/^(yo|tú|vos|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)$/u;
+    const contextAdverb=/^(no|nunca|siempre|normalmente|generalmente|habitualmente|también|tampoco|ya|todavía|apenas|casi|realmente|solo|sólo|hoy|ayer|anoche|entonces|ahora|aún|pronto|aquí|allí|bien|mal|mucho|poco|muy|más)$/u;
+    const contextClitic=/^(me|te|se|nos|os|lo|la|los|las|le|les)$/u;
+    const contextFood=/^(pan|arroz|pollo|fruta|frutas|verduras|carne|pescado|pasta|queso|huevos|sopa|ensalada|manzanas|chocolate|galletas|tortilla|arepas|empanadas|comida|mucho|poco|bien|mal|algo|lentejas|frijoles|patatas|papas|pescados|desayuno|cena)$/u;
+    const contextDestination=/^(casa|mercado|cine|parque|colegio|escuela|universidad|trabajo|oficina|playa|montaña|hospital|tienda|supermercado|restaurante|biblioteca|estación|aeropuerto|gimnasio|centro|pueblo|ciudad|país|museo|teatro|hotel|banco|iglesia|campo|fiesta|concierto|clase|cafetería|bar|piscina|farmacia|fábrica|jardín|costa|puerto|isla|andén|boda|reunión|partido|excursión|viaje|consulta|dentista|médico|abuela|amiga|amigo)$/u;
+    const contextProfession=/^(médic[oa]s?|profesor(?:a|es|as)?|maestr[oa]s?|abogad[oa]s?|enfermer[oa]s?|dentistas?|ingenier[oa]s?|estudiantes?|escritor(?:a|es|as)?|direct(?:or|ora|ores|oras)|camarer[oa]s?|artistas?|presidentes?|alcaldes?|soldados?|periodistas?|act(?:or|riz|ores|rices)|músic[oa]s?|cociner[oa]s?|testigos?|campe(?:ón|ona|ones|onas))$/u;
+    const contextSerPredicate=/^(feliz|felices|breves?|larg[oa]s?|cort[oa]s?|difícil|difíciles|fácil|fáciles|importante|importantes|increíble|increíbles|bonit[oa]s?|buen[oa]s?|mal[oa]s?|mejor|peor|necesari[oa]s?|posible|imposible|responsable|responsables|culpables?|inocentes?|famos[oa]s?|amables?|terribles?|perfect[oa]s?|excelente|excelentes|suficiente|dur[oa]s?|extrañ[oa]s?|últim[oa]s?|primer[oa]s?|distint[oa]s?|diferente|diferentes|especial|especiales|lind[oa]s?|divertid[oa]s?|car[oa]s?|barat[oa]s?|sorpresa|error|éxito|fracaso|accidente|problema|alegría|pena|honor|placer|desastre|mentira|verdad|experiencia|decisión|solución|oportunidad|idea|noticia|reunión|fiesta|momento|día|noche|semana|año|mes|vacaciones|viaje)$/u;
+    const contextSubjectNouns=/^(hermano|hermana|amigo|amiga|madre|padre|mamá|papá|hijo|hija|niño|niña|chico|chica|profesor|profesora|maestro|maestra|mujer|hombre|gente|persona|equipo|jefe|jefa|vecino|vecina|cliente|camarero|camarera|conductor|conductora|tren|autobús|coche|perro|gato|alumno|alumna|familia|primo|prima|abuelo|abuela|hermanos|amigos|niños|niñas|personas|estudiantes|trabajadores)$/u;
+    const contextVerbAnalysisCache=new WeakMap();
+    function contextLocalWords(p,i,j=i){
+      let a=i,b=j;
+      const boundary=(left,right)=>/[,;:.!?¿¡]/u.test(p.text.slice(p.tokens[left].end,p.tokens[right].offset));
+      while(a>0&&!boundary(a-1,a))a--;
+      while(b+1<p.tokens.length&&!boundary(b,b+1))b++;
+      const before=p.tokens.slice(a,i).map(t=>t.word),after=p.tokens.slice(j+1,b+1).map(t=>t.word);
+      return {a,b,before,after,previous:before.at(-1)||"",next:after[0]||"",clause:p.tokens.slice(a,b+1).map(t=>t.word).join(" ")};
+    }
+    function contextHasSubject(p,i,local){
+      const {before,a}=local;
+      let k=before.length-1;
+      while(k>=0&&(contextAdverb.test(before[k])||contextClitic.test(before[k])))k--;
+      if(k<0)return false;
+      const word=before[k],prior=before[k-1]||"",token=p.tokens[a+k];
+      if(contextSubject.test(word))return true;
+      if(contextSubjectNouns.test(word)&&contextDeterminers.test(prior))return true;
+      if(contextSubjectNouns.test(word)&&k===0)return true;
+      if(contextDeterminers.test(prior)&&!contextVerbIndex().has(word)&&!contextAdverb.test(word)&&!contextClitic.test(word))return true;
+      const original=p.text.slice(token.offset,token.end);
+      return /^\p{Lu}/u.test(original)&&!contextVerbIndex().has(word)&&!contextDeterminers.test(word)&&!contextAdverb.test(word)&&!["y","o","pero","porque","si","que","como","cuando","aunque","mientras","entonces","después","antes","también","por","en","a","de","al","del","sin","con","para","entre"].includes(word);
+    }
+    function contextSentenceMood(p,i,local){
+      const before=local.before.join(" ");
+      if(/(?:^| )(?:espero|esperamos|espera|esperan|esperaba|esperábamos|ojalá|quiero|queremos|quiere|quieren|quería|queríamos|deseo|deseamos|gustaría|gustara|no creo|no creemos|no cree|no creen|no creía|dudo|dudamos|es posible|puede|es probable|es importante|es necesario|es fundamental|es mejor|hace falta|necesito|necesitamos|necesitaba|me alegro de|nos alegramos de|me alegra|me sorprende|me preocupa|es una pena|siento|me molesta|recomiendo|recomendamos|pido|pide|sugiero|propone|para|a fin de|a menos|con tal de|antes de|después de|hasta|en caso de|a condición de) que(?: |$)/u.test(before)||/(?:^| )ojalá(?: |$)/u.test(before))return "subj";
+      if(/(?:^| )(?:creo|creemos|cree|pienso|pensamos|sé|sabemos|sabe|dijo|dice|digo|sabía|pensaba|aseguro|afirma) que(?: |$)/u.test(before))return "indicative";
+      return "";
+    }
+    function contextTemporalCue(local){
+      const text=local.clause;
+      const past=/(?:^| )(?:ayer|anteayer|anoche|el otro día|la semana pasada|el mes pasado|el año pasado|el lunes pasado|el martes pasado|el viernes pasado|hace dos días|hace tres días|hace una semana|en 19\d\d|en 20\d\d)(?: |$)/u.test(text);
+      const present=/(?:^| )(?:cada día|cada mañana|cada tarde|cada noche|todos los días|todas las mañanas|normalmente|habitualmente|generalmente|ahora mismo|en este momento|en general|hoy en día|a diario|siempre|a menudo|los lunes|los domingos|actualmente)(?: |$)/u.test(text);
+      return past!==present?(past?"preterite":"present"):"";
+    }
+    function contextCommandCue(p,i,j,local){
+      const prior=p.text.slice(0,p.tokens[i].offset),following=p.text.slice(p.tokens[j].end);
+      // Explicit request or exclamation at the head of a clause; no indicative subject.
+      if(/^[\s,]*(?:por favor)(?:[\s,.!]|$)/iu.test(following)&&!local.before.length)return true;
+      if(/(?:^|[.!?;])\s*por favor,?\s*$/iu.test(prior))return true;
+      return /(?:^|[.?!])\s*¡\s*(?:por favor,?\s*)?$/u.test(prior)&&!local.before.length;
+    }
+    function contextSerIr(p,i,j,local){
+      const {after}=local;
+      let k=0;while(k<after.length&&/^(muy|bastante|realmente|también|probablemente|simplemente|exactamente|tan|más|menos)$/u.test(after[k]))k++;
+      const next=after[k]||"",second=after[k+1]||"";
+      if(/^(aquí|allí|allá|adentro|fuera|lejos|cerca)$/u.test(next))return "ir";
+      if(/^(a|al|hacia|hasta)$/u.test(next)){
+        let n=k+1;while(contextDeterminers.test(after[n]||""))n++;
+        const token=p.tokens[j+n+1],word=after[n]||"";
+        if(contextDestination.test(word))return "ir";
+        if(next==="a"&&contextVerbSet.has(word))return "ir";
+        // An actual capitalized destination, not "a las ocho" or "a propósito".
+        if(token&&/^\p{Lu}/u.test(p.text.slice(token.offset,token.end))&&!contextSubject.test(word)&&!contextDeterminers.test(word))return "ir";
+        return "";
+      }
+      if(contextProfession.test(next)||contextSerPredicate.test(next)&&!["día","noche","semana","mes","año","vacaciones","viaje"].includes(next))return "ser";
+      if(contextDeterminers.test(next)&&(contextProfession.test(second)||contextSerPredicate.test(second)&&!["día","noche","semana","mes","año","vacaciones","viaje"].includes(second)||/^(?:buen|mal|gran|excelente|antigu[oa]|joven|reconocid[oa])$/u.test(second)&&contextProfession.test(after[k+2]||"")))return "ser";
+      if((contextVerbIndex().get(next)||contextVerbIndex().get(next.replace(/(?:a|o)s?$/u,"o"))||[]).some(x=>x.tense==="participle")&&!contextLexicalAmbiguities.has(next))return "ser";
+      if(["escrito","hecho","publicado","construido","elegido","comprado","vendido","invitado","creado","nombrado","abierto","cerrado"].includes(next))return "ser";
+      return "";
+    }
+    // Exact enclitic spellings. We derive regular nonfinite spellings, and limit
+    // affirmative imperative coverage to explicitly supported commands.
+    let contextCliticIndex=null,contextCliticsByBase=null;
+    function contextBuildClitics(){
+      if(contextCliticIndex)return;
+      contextCliticIndex=new Map();contextCliticsByBase=new Map();
+      const singles=["me","te","se","nos","os","lo","la","los","las","le","les"],doubles=["me","te","se","nos","os"].flatMap(a=>["lo","la","los","las"].map(b=>a+b));
+      const add=(word,base,verb,tense)=>{
+        if(!contextCliticIndex.has(word))contextCliticIndex.set(word,[]);
+        contextCliticIndex.get(word).push({verb,tense,base,attached:true});
+        if(!contextCliticsByBase.has(base))contextCliticsByBase.set(base,new Set());
+        contextCliticsByBase.get(base).add(word);
+      };
+      for(const verb of contextVerbNames){
+        const forms=contextConjugate(verb);
+        for(const suffix of singles)add(verb+suffix,verb,verb,"infinitive");
+        const stressed=/[áéíóú]/u.test(verb)?verb:contextAccentLastVowel(verb);
+        for(const suffix of doubles)add(stressed+suffix,verb,verb,"infinitive");
+        for(const base of forms.gerund.filter(f=>!f.includes(" "))){
+          const accented=base.replace(/ando$/u,"ándo").replace(/iendo$/u,"iéndo").replace(/yendo$/u,"yéndo");
+          if(accented===base)continue;
+          for(const suffix of [...singles,...doubles])add(accented+suffix,base,verb,"gerund");
+        }
+      }
+      for(const [base,verb,one,two] of [["di","decir","di","dí"],["da","dar","da","dá"],["haz","hacer","haz","ház"],["pon","poner","pon","pón"],["ten","tener","ten","tén"],["sal","salir","sal","sál"],["ven","venir","ven","vén"],["habla","hablar","hábla","hábla"],["come","comer","cóme","cóme"],["vive","vivir","víve","víve"],["mira","mirar","míra","míra"],["abre","abrir","ábre","ábre"],["toma","tomar","tóma","tóma"],["escucha","escuchar","escúcha","escúcha"],["espera","esperar","espéra","espéra"],["compra","comprar","cómpra","cómpra"],["cuenta","contar","cuénta","cuénta"],["llama","llamar","lláma","lláma"],["para","parar","pára","pára"]]){
+        if(!contextVerbSet.has(verb))continue;
+        for(const suffix of singles)add(one+suffix,base,verb,"imperative");
+        for(const suffix of doubles)add(two+suffix,base,verb,"imperative");
+      }
+      add("vete","ve","ir","imperative");add("vámonos","vamos","ir","imperative");
+    }
+    function contextLexicalEvidence(p,i,j,form,local,subject,command,mood,candidates){
+      const {previous,next,after,before}=local;
+      const following=after.join(" "),preceding=before.join(" ");
+      if(contextDeterminers.test(previous)&&!contextClitic.test(previous))return false;
+      if(contextDeterminers.test(previous)&&contextClitic.test(previous)&&!subject&&!mood)return false;
+      if(form==="como"){
+        if(!before.length&&/^(mucho|poco)$/u.test(next)&&after.length===1&&/^[ ]*,/u.test(p.text.slice(p.tokens[j+1].end)))return false;
+        if(/(?:^| )(?:es|soy|eres|era|eran|son|sea|sean|fue|fueron|parece|parecen|igual|tal|así|tan|tanto)(?: |$)/u.test(preceding)||/^(si|no|cuando|porque|que)$/u.test(next))return false;
+        return (before.at(-1)==="yo"||!before.length||previous==="no"||subject)&&(contextFood.test(next)||contextFood.test(after.find(w=>!contextDeterminers.test(w))||""));
+      }
+      if(form==="para"){
+        if(command)return true;
+        return subject&&(/^(?:en|de) /u.test(following)||/^(?:el|la|un|una|su|mi|los|las) (?:coche|tren|autobús|auto|carro|máquina|motor|camión|bicicleta|moto|trabajo|reloj|grabación|música|vehículo|tráfico|conversación)(?: |$)/u.test(following));
+      }
+      if(form==="nada")return (subject||command)&&/^(?:en|por|con|hasta|todos|cada|mucho|muy|bien|rápido|despacio|\d)/u.test(following)||command&&!next;
+      if(form==="traje")return (before.at(-1)==="yo"||!before.length||previous==="no"||before.includes("yo")||/^(ayer|anteayer|anoche)$/.test(previous)||/(?:^| )esta (?:mañana|tarde|noche)$/u.test(preceding))&&contextDeterminers.test(next);
+      if(form==="entre")return (mood==="subj"||command)&&(!next||/^(?:en|a|al|por|hasta|ahora|mañana|pronto|despacio|con cuidado|por favor)(?: |$)/u.test(following))&&!/^entre semana$/u.test(local.clause);
+      if(form==="vino")return (subject||!before.length)&&(/^(?:a|al|de|desde|ayer|anoche|hoy|con|solo|sola|temprano|tarde|aquí|allí|para|en)(?: |$)/u.test(following)||subject&&!next);
+      if(["sal","sé","ve","ven","siento","suelo","habla","está"].includes(form)&&subject)return true;
+      if(form==="sé")return subject||command||/^(?:que|cómo|qué|quién|dónde|por qué|cuándo|mucho|poco|nada|la respuesta|la verdad)(?: |$)/u.test(following);
+      if(form==="ve"||form==="ven")return subject||command||/^a (?:casa|ver|comer|hablar)(?: |$)/u.test(following)&&command;
+      if(form==="haya"||form==="sea"||form==="vaya")return mood==="subj"||command;
+      if(candidates.some(x=>x.tense==="participle"))return /^(?:he|has|ha|hemos|habéis|han|había|habías|habíamos|habían|hube|hubo|habré|habrá|habría|habrían|haya|hayas|hayan|hubiera|hubieras|hubieran|hubiese|hubiesen|habiendo|haber)$/u.test(previous);
+      if(candidates.some(x=>x.tense==="infinitive")&&/^(?:a|de|para|sin|por|al|puedo|puede|pueden|quiero|quiere|quieres|necesito|debo|debe|deben|que)$/u.test(previous)&&next)return true;
+      if(form==="suelo"&&candidates.some(x=>x.tense==="present")&&(contextVerbSet.has(next)||contextCliticIndex.has(next)))return true;
+      if(command||subject||mood==="subj")return true;
+      // A first-person present with an unmistakable temporal or locative
+      // complement at clause start (e.g. "Trabajo todos los días").
+      return before.length===0&&/^(?:todos los días|cada día|cada mañana|en casa|en la oficina|por la mañana|a diario)(?: |$)/u.test(following);
+    }
+    function contextResolveVerb(p,i,j=i,form=p.tokens[i]?.word){
+      if(!form)return [];
+      let cached=contextVerbAnalysisCache.get(p);
+      if(!cached){cached=new Map();contextVerbAnalysisCache.set(p,cached);}
+      const key=i+":"+j+":"+form;if(cached.has(key))return cached.get(key);
+      const out=(()=> {
+        contextBuildClitics();
+        const candidates=[...(contextVerbIndex().get(form)||[]).filter(x=>x.tense!=="nonfinite"),...(contextCliticIndex.get(form)||[])];
+        if(!candidates.length)return [];
+        let possible=candidates.filter((x,n)=>candidates.findIndex(y=>x.verb===y.verb&&x.tense===y.tense)===n);
+        const local=contextLocalWords(p,i,j),subject=contextHasSubject(p,i,local),mood=contextSentenceMood(p,i,local),command=contextCommandCue(p,i,j,local);
+        if(possible.every(x=>x.attached))return possible.length===1?possible:[];
+        if(form.includes(" "))return possible.length===1?possible:[];
+        if(contextLexicalAmbiguities.has(form)&&!contextLexicalEvidence(p,i,j,form,local,subject,command,mood,possible))return [];
+        // Participle in an actual compound verb, rather than a noun or adjective.
+        if(possible.some(x=>x.tense==="participle")){
+          const aux=/^(?:he|has|ha|hemos|habéis|han|había|habías|habíamos|habían|hube|hubiste|hubo|hubimos|hubisteis|hubieron|habré|habrás|habrá|habremos|habrán|habría|habrías|habríamos|habrían|haya|hayas|hayamos|hayan|hubiera|hubieras|hubiéramos|hubieran|hubiese|hubieses|hubiésemos|hubiesen|haber|habiendo)$/u.test(local.previous);
+          if(aux)possible=possible.filter(x=>x.tense==="participle");
+          else possible=possible.filter(x=>x.tense!=="participle");
+        }
+        if(possible.some(x=>x.verb==="ser")&&possible.some(x=>x.verb==="ir")){
+          const lemma=contextSerIr(p,i,j,local);if(!lemma)return [];possible=possible.filter(x=>x.verb===lemma);
+        }
+        if(form==="sé"&&!command&&/^(?:que|cómo|qué|quién|dónde|por qué|cuándo)(?: |$)/u.test(local.after.join(" ")))possible=possible.filter(x=>x.verb==="saber"&&x.tense==="present");
+        if(command&&!subject&&!mood&&possible.some(x=>x.tense==="imperative"))possible=possible.filter(x=>x.tense==="imperative");
+        else {
+          if(possible.some(x=>x.tense==="imperative")){
+            // Unambiguous affirmative imperatives (e.g. hablad) may stand alone;
+            // ambiguous imperative/indicative/subjunctive need contextual evidence.
+            if(possible.length>1&&(subject||mood||local.previous==="no"||local.before.some(w=>["que","aunque","cuando","si","mientras"].includes(w))))possible=possible.filter(x=>x.tense!=="imperative");
+            else if(possible.length>1)return [];
+          }
+          if(mood==="subj"&&possible.some(x=>x.tense.startsWith("subj")))possible=possible.filter(x=>x.tense.startsWith("subj"));
+          else if(mood==="indicative"&&possible.some(x=>!x.tense.startsWith("subj")))possible=possible.filter(x=>!x.tense.startsWith("subj"));
+          if(possible.some(x=>x.tense==="present")&&possible.some(x=>x.tense==="preterite")){
+            const tense=contextTemporalCue(local);if(!tense)return [];possible=possible.filter(x=>x.tense===tense||!["present","preterite"].includes(x.tense));
+          }
+        }
+        return possible.length===1?possible:[];
+      })();
+      cached.set(key,out);return out;
+    }
+    function contextVerbMatches(corpus,form,verb,tense){
+      contextBuildClitics();
+      const matches=[...contextFind(corpus,form,true)];
+      for(const attached of contextCliticsByBase.get(form)||[])if(corpus.index.has(attached))matches.push(...contextFind(corpus,attached,true));
+      return matches.filter(m=>contextResolveVerb(m.p,m.first,m.last,m.phrase).some(c=>(!verb||c.verb===verb)&&(!tense||tense==="nonfinite"&&["infinitive","gerund","participle"].includes(c.tense)||c.tense===tense)&&(c.base===undefined||c.base===form)));
     }
     function contextDistinct(matches){
       const seen=new Set(),out=[];
@@ -3954,26 +4126,34 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
     }
     function contextNearbyVerb(match,focus){
       if(!focus)return null;
-      const reverse=contextVerbIndex(),{p,last}=match;
-      const ambiguous=new Set(["como","sobre","bajo","para","entre","vino","canto","trabajo","estado","pasa","parte","que","si","no","de","a","la","el","y","o","se","me","te","le"]);
+      const {p,last}=match;
       for(let i=last+1;i<Math.min(last+9,p.tokens.length);i++){
-        const t=p.tokens[i];
-        if(/[;:.!?¿¡]/u.test(p.text.slice(p.tokens[i-1].end,t.offset)))break;
-        if(ambiguous.has(t.word))continue;
-        const possible=reverse.get(t.word)||[];
-        const matches=possible.filter(x=>focus==="subjPast"?x.tense==="subjPast":focus==="subj"?["subjPresent","subjPast","subjFuture"].includes(x.tense):focus==="infinitive"?x.verb===t.word&&x.tense==="nonfinite":!["nonfinite","imperative"].includes(x.tense));
-        if(matches.length)return {start:t.offset,end:t.end,tense:matches[0].tense,possible};
+        const t=p.tokens[i],prev=p.tokens[i-1];
+        if(/[,;:.!?¿¡]/u.test(p.text.slice(prev.end,t.offset)))break;
+        if(focus==="infinitive"&&i>last+1&&!["no"].includes(prev.word))break;
+        const possible=contextResolveVerb(p,i);
+        const accepted=possible.filter(x=>focus==="subjPast"?x.tense==="subjPast":focus==="subj"?["subjPresent","subjPast","subjFuture"].includes(x.tense):focus==="infinitive"?x.tense==="infinitive":!["infinitive","gerund","participle","imperative"].includes(x.tense));
+        if(accepted.length)return {start:t.offset,end:t.end,tense:accepted[0].tense,possible:accepted};
+        if(possible.length||focus==="infinitive"&&t.word!=="no")break;
       }
       return null;
     }
+    function contextDurationMatch(m){
+      const local=contextLocalWords(m.p,m.first,m.last),after=local.after.join(" ");
+      if(m.phrase==="desde que"||m.phrase==="hace tiempo que")return !!after;
+      const duration=/^(?:(?:más|menos) de )?(?:(?:un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|varios|varias|mucho|mucha|muchos|muchas|poco|poca|pocos|pocas|\d+) (?:días?|semanas?|mes(?:es)?|años?|horas?|minutos?|tiempo)|desde (?:hace|el|la|ayer|anoche|entonces))(?: |$)/u;
+      return duration.test(after);
+    }
     function contextPatternMatches(corpus,pattern,phrases=pattern.phrases){
       const out=[];
-      for(const phrase of [...phrases].sort((a,b)=>b.length-a.length))for(const m of contextFind(corpus,phrase)){
-        // Avoid the affirmative subphrase of a negated construction.
+      for(const phrase of [...phrases].sort((a,b)=>b.length-a.length))for(const m of contextFind(corpus,phrase,true)){
         const previous=m.p.tokens[m.first-1]?.word;
         if(!phrase.startsWith("no ")&&previous==="no"&&/^(creo|creemos|cree|pienso|pensamos) que$/.test(phrase))continue;
+        if(pattern.id==="duration"&&!contextDurationMatch(m))continue;
         const focus=contextNearbyVerb(m,pattern.focus);
-        if((pattern.requireFocus||(m.p.source==="flashcard"&&pattern.focus))&&!focus)continue;
+        if(pattern.focus&&!focus)continue;
+        if(pattern.id==="opinion"&&phrase.startsWith("no ")&&!focus.tense.startsWith("subj"))continue;
+        if(pattern.id==="opinion"&&!phrase.startsWith("no ")&&focus.tense.startsWith("subj"))continue;
         out.push({...m,focus});
       }
       return contextDistinct(out);
@@ -4062,11 +4242,12 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       return contextCorpus;
     }
     function contextVerbChoices(corpus){
-      const reverse=contextVerbIndex(),counts=new Map();
-      for(const [word,passages] of corpus.index){
-        for(const verb of new Set((reverse.get(word)||[]).map(x=>x.verb)))counts.set(verb,(counts.get(verb)||0)+passages.length);
+      if(corpus.verbChoices)return corpus.verbChoices;
+      const found=new Set();
+      for(const passage of corpus.passages)for(let i=0;i<passage.tokens.length;i++){
+        for(const candidate of contextResolveVerb(passage,i))found.add(candidate.verb);
       }
-      return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"es")).map(([id])=>({id,label:id}));
+      return corpus.verbChoices=[...found].sort((a,b)=>a.localeCompare(b,"es")).map(id=>({id,label:id}));
     }
     // Recognise reusable Spanish phrase structures, not just individual surface spellings.
     // Slots can contain alternatives or inflected forms from Lola's existing verb engine.
@@ -4321,20 +4502,20 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         ctx("contextTopic").value=contextTopic;ctx("contextTopic").disabled=false;
       }else ctx("contextTopic").innerHTML="";
       if(contextKind==="verbs"){
-        // One searchable control, with all supported infinitives in Spanish alphabetical order.
-        const suggestions=contextVerbNames;
+        // Suggest verbs with context-supported examples; typed lookup supports all known infinitives.
+        const suggestions=contextUnique([...contextCatalog.map(x=>x.id),...(contextAmbiguous?.candidates||[])]).sort((a,b)=>a.localeCompare(b,"es"));
         ctx("contextSearch").setAttribute("list","contextSuggestions");
         ctx("contextSuggestions").innerHTML=suggestions.map(v=>contextOption(v,v)).join("");
         ctx("contextSearch").placeholder="e.g. hablar, hablo, hablaron";
       }else ctx("contextSuggestions").innerHTML="";
     }
-    function contextFormCount(corpus,form){return contextDistinct(contextVerbMatches(corpus,form)).length;}
+    function contextFormCount(corpus,form,verb=contextTopic,tense=contextTense){return contextDistinct(contextVerbMatches(corpus,form,verb,tense)).length;}
     function contextTenseChoice(corpus,verb,hint=""){
       const paradigm=contextConjugate(verb);if(!paradigm)return "present";
       if(hint){
-        const preferred=contextTenses.find(([k])=>paradigm[k]?.includes(hint));if(preferred)return preferred[0];
+        const preferred=contextTenses.find(([k])=>paradigm[k]?.includes(hint)&&contextFormCount(corpus,hint,verb,k)>0)||contextTenses.find(([k])=>paradigm[k]?.includes(hint));if(preferred)return preferred[0];
       }
-      return contextTenses.find(([k])=>paradigm[k]?.some(f=>contextFormCount(corpus,f)>0))?.[0]||"present";
+      return contextTenses.find(([k])=>paradigm[k]?.some(f=>contextFormCount(corpus,f,verb,k)>0))?.[0]||"present";
     }
     function contextPickTopic(id,hint=""){
       if(id)contextCleared=false;
@@ -4360,14 +4541,14 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       if(fromReader&&contextEs()&&contextPatternCatalog.some(p=>p.phrases.includes(normalized))){
         contextKind="patterns";contextPickTopic(contextPatternCatalog.find(p=>p.phrases.includes(normalized)).id);
       }else if((contextKind==="verbs"||fromReader)&&contextEs()){
-        const reverse=contextVerbIndex(),candidates=contextVerbSet.has(normalized)?[normalized]:contextUnique((reverse.get(normalized)||[]).map(v=>v.verb));
+        contextBuildClitics();const reverse=contextVerbIndex(),attached=contextCliticIndex.get(normalized)||[],candidates=contextVerbSet.has(normalized)?[normalized]:contextUnique([...(reverse.get(normalized)||[]),...attached].map(v=>v.verb));
         if(candidates.length){
           contextKind="verbs";const matched=candidates[0];
           const hint=!fromReader&&previousAmbiguous?.candidates.includes(matched)&&normalized===matched?previousAmbiguous.form:normalized===matched&&!fromReader?"":normalized;
-          contextPickTopic(matched,hint);searchValue=matched;
+          contextPickTopic(matched,attached.find(x=>x.verb===matched)?.base||hint);searchValue=matched;
           if(candidates.length>1){
             contextAmbiguous={form:normalized,candidates};
-            ctx("contextMessage").textContent="“"+normalized+"” can belong to "+candidates.join(" or ")+". Choose the intended verb in the same field.";
+            ctx("contextMessage").textContent="“"+normalized+"” can belong to "+candidates.join(" or ")+". Choose the intended verb in the same field. Unresolved usages are omitted.";
           }else ctx("contextMessage").textContent="";
         }else{
           contextKind="expressions";contextPickTopic(normalized);
@@ -4383,7 +4564,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         const paradigm=contextConjugate(contextTopic);
         if(!paradigm){ctx("contextTense").innerHTML="";ctx("contextForms").innerHTML="";return {label:"Verb forms",matches:[],contrast:[]};}
         if(!paradigm[contextTense]?.length)contextTense=contextTenseChoice(corpus,contextTopic);
-        const tenses=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>({k,label,count:contextDistinct(paradigm[k].flatMap(f=>contextVerbMatches(corpus,f))).length}));
+        const tenses=contextTenses.filter(([k])=>paradigm[k]?.length).map(([k,label])=>({k,label,count:contextDistinct(paradigm[k].flatMap(f=>contextVerbMatches(corpus,f,contextTopic,k))).length}));
         const hasExamples=tenses.some(t=>t.count>0),hasEmpty=tenses.some(t=>!t.count);
         const toggle=ctx("contextAllTenses");
         toggle.classList.toggle("hidden",!hasExamples||!hasEmpty);
@@ -4395,24 +4576,24 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
         ctx("contextTense").value=contextTense;
         const forms=paradigm[contextTense]||[];
         if(!forms.includes(contextForm))contextForm="";
-        const groups=contextUnique(forms).map(form=>({label:form,matches:contextDistinct(contextVerbMatches(corpus,form))}));
+        const groups=contextUnique(forms).map(form=>({label:form,matches:contextDistinct(contextVerbMatches(corpus,form,contextTopic,contextTense))}));
         // Interleave authentic passages across forms rather than filling the list with one form.
         const interleaved=[];
         for(let i=0;i<Math.max(0,...groups.map(g=>g.matches.length));i++)for(const g of groups)if(g.matches[i])interleaved.push(g.matches[i]);
         const allMatches=contextDistinct(interleaved);
         const formChip=(form,key,count,selected)=>'<button type="button" class="context-form'+(selected?' active':'')+(count?'':' no-examples')+'" aria-label="'+esc(form)+' · '+count+' '+(count===1?'example':'examples')+'" aria-pressed="'+selected+'" data-context-form="'+key+'"><strong>'+esc(form)+'</strong><small aria-hidden="true">'+count+'</small></button>';
         ctx("contextForms").innerHTML=formChip("All forms","all",allMatches.length,!contextForm)+forms.map((form,i)=>formChip(form,i,contextFormCount(corpus,form),form===contextForm)).join("");
-        const matches=contextForm?contextDistinct(contextVerbMatches(corpus,contextForm)):allMatches;
+        const matches=contextForm?contextDistinct(contextVerbMatches(corpus,contextForm,contextTopic,contextTense)):allMatches;
         const first=contextForm?{label:contextForm,matches}:groups.find(g=>g.matches.length);
         const contrasts=first&&first.matches.length?[first]:[];
         const alternatives=contextCompareChoice?[contextCompareChoice]:forms;
-      const comparisonOptions=contextUnique(Object.entries(paradigm).filter(([k])=>k!=="nonfinite").flatMap(([,fs])=>fs)).filter(f=>f!==first?.label&&contextVerbMatches(corpus,f).length);
+      const comparisonOptions=contextUnique(Object.entries(paradigm).filter(([k])=>k!=="nonfinite").flatMap(([,fs])=>fs)).filter(f=>f!==first?.label&&contextVerbMatches(corpus,f,contextTopic).length);
       ctx("contextCompareWith").innerHTML=contextOption("","Choose another form")+comparisonOptions.map(f=>contextOption(f,f)).join("");
       if(!comparisonOptions.includes(contextCompareChoice))contextCompareChoice="";
       ctx("contextCompareWith").value=contextCompareChoice;
         if(contrasts.length)for(const f of contextUnique(alternatives)){
           if(f===first.label)continue;
-          const other=contextDistinct(contextVerbMatches(corpus,f));
+          const other=contextDistinct(contextVerbMatches(corpus,f,contextTopic,contextCompareChoice?undefined:contextTense));
           if(other.length){contrasts.push({label:f,matches:other});break;}
         }
         return {label:contextForm||contextTopic+" · "+(contextTenses.find(([k])=>k===contextTense)?.[1]||"All forms")+" · All forms",matches,contrast:contrasts};
@@ -4568,7 +4749,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       if(!corpus.reviewCache)corpus.reviewCache=new Map();
       if(!corpus.reviewCache.has(key)){
         const forms=contextUnique(contextPredictScope==="all"?Object.values(paradigm).flat():paradigm[contextTense]||[]).sort((a,b)=>b.length-a.length);
-        corpus.reviewCache.set(key,contextWithPredictableContent(contextDistinct(forms.flatMap(f=>contextVerbMatches(corpus,f)))));
+        corpus.reviewCache.set(key,contextWithPredictableContent(contextDistinct(forms.flatMap(f=>contextVerbMatches(corpus,f,contextTopic,contextPredictScope==="all"?undefined:contextTense)))));
       }
       return corpus.reviewCache.get(key);
     }
@@ -4646,7 +4827,7 @@ body.reader-focus-mode #readerFirstUse{display:none!important}
       ctx("contextReviewControls").classList.add("hidden");
       if(!count){
         const cardsOnly=contextSourceFilter==="flashcards";
-        ctx("contextResults").innerHTML='<div class="context-empty"><strong>No matching passages yet.</strong><p>'+(cardsOnly?"Examples appear as you save or import matching flashcards.":"Keep reading! New examples appear when you add or edit lessons"+(contextSourceFilter==="all"?" or save matching flashcards.":"."))+'</p><button type="button" '+(cardsOnly?'data-context-go-vocab>Manage flashcards':'data-context-go-lessons>Go to Lessons')+'</button></div>';
+        ctx("contextResults").innerHTML='<div class="context-empty"><strong>No matching passages yet.</strong><p>'+(cardsOnly?"Examples appear as you save or import matching flashcards.":"Keep reading! New examples appear when you add or edit lessons"+(contextSourceFilter==="all"?" or save matching flashcards.":"."))+(contextKind==="verbs"||contextKind==="patterns"?" Ambiguous usages are omitted.":"")+'</p><button type="button" '+(cardsOnly?'data-context-go-vocab>Manage flashcards':'data-context-go-lessons>Go to Lessons')+'</button></div>';
         return;
       }
       if(contextView==="compare"){
