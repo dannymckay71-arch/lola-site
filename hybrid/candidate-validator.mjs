@@ -115,3 +115,71 @@ export function validateAdjudication(text,item,decision){
   }
   return {id:item.id,status:"adjudicated-candidate",morph:decision.morph,reason:decision.reason,evidence:decision.evidence};
 }
+
+/** Prefer exact quotes returned by a model over trusting model-computed offsets.
+ * The quote must occur exactly once in the original sentence. Do not repair,
+ * trim, normalize, or guess provenance for ambiguous/fabricated quotes.
+ */
+export function materializeQuotedDecision(text,item,response){
+  const fallback=()=>({id:item?.id??null,status:"abstained",reason:"invalid-quoted-response"});
+  if(!response||typeof response!=="object"||Array.isArray(response)||Object.keys(response).sort().join("|")!=="decision|id|morph|quote|reason")return fallback();
+  let evidence=null;
+  if(response.quote!==null){
+    if(typeof response.quote!=="string"||!response.quote.length)return fallback();
+    const start=text.indexOf(response.quote);
+    if(start<0||text.indexOf(response.quote,start+1)>=0)return fallback();
+    evidence={start,end:start+response.quote.length,surface:response.quote};
+  }
+  const {quote,...decision}=response;
+  return validateAdjudication(text,item,{...decision,evidence});
+}
+
+/** Quoted-evidence schema for providers where numeric source offsets are brittle.
+ * The server locates the exact quote and then runs the existing strict validator.
+ */
+export function buildQuotedAdjudicationRequest(text,item){
+  const request=buildAdjudicationRequest(text,item);
+  const {evidence,...properties}=request.outputSchema.properties;
+  return {...request,
+    instruction:request.instruction+" If accepting or rejecting, return an exact unique quotation from the original sentence as evidence; do not rewrite it. Return null quote when abstaining.",
+    outputSchema:{...request.outputSchema,required:["id","decision","morph","reason","quote"],properties:{...properties,quote:{type:["string","null"]}}}
+  };
+}
+
+/** Quarantine disagreement with the existing engine and one-source suggestions
+ * as additional candidate tasks. This does not alter the Stage 1 fallback.
+ */
+export function buildDisputedTasks(review,{legalForms,lexicallyAmbiguous=()=>false}){
+  if(!review||typeof review.text!=="string"||typeof legalForms!=="function")throw Error("Missing review or language adapter");
+  const tasks=[];
+  const add=(proposal,scope,signals)=>{
+    if(!spanOK(review.text,proposal))throw Error("Invalid disputed span");
+    const id=`${proposal.start}:${proposal.end}:${proposal.lemma}`;
+    if(tasks.some(x=>x.id===id)){
+      const prior=tasks.find(x=>x.id===id);
+      prior.evidence.push(...signals.filter(s=>!prior.evidence.some(x=>x.provider===s.provider&&x.lemma===s.lemma&&x.morph===s.morph&&x.start===s.start)));
+      return;
+    }
+    const allowed=distinct(legalForms(proposal.surface,proposal.lemma)).filter(m=>LABELS.has(m));
+    const reasons=[scope];
+    if(!allowed.length)reasons.push("unknown-form");
+    if(allowed.length>1)reasons.push("shared-form");
+    if(lexicallyAmbiguous(proposal.surface,proposal.lemma))reasons.push("lexical-ambiguity");
+    tasks.push({id,start:proposal.start,end:proposal.end,surface:proposal.surface,lemma:proposal.lemma,allowedMorphs:allowed,proposedMorph:proposal.morph,evidence:signals,reasons,scope,status:"needs-adjudication"});
+  };
+  for(const conflict of review.baselineConflicts){
+    const signals=[conflict.baseline,...conflict.conflicting];
+    for(const p of signals)add(p,"baseline-conflict",signals);
+  }
+  for(const p of review.singleSource)add(p,"one-source", [p]);
+  return tasks;
+}
+
+/** A structural conflict gate across adjudicated candidates. Competing accepted
+ * labels/lemmas on overlapping spans are all withheld; no silent override.
+ */
+export function separateAdjudicationConflicts(items,decisions){
+  const candidates=items.flatMap(item=>{const d=decisions.find(x=>x.id===item.id&&x.status==="adjudicated-candidate");return d?[{...item,adjudicatedMorph:d.morph}]:[];});
+  const conflicted=candidates.filter(a=>candidates.some(b=>a!==b&&overlaps(a,b)&&(a.lemma!==b.lemma||a.adjudicatedMorph!==b.adjudicatedMorph)));
+  return {adjudicated:candidates.filter(x=>!conflicted.includes(x)),conflicts:conflicted};
+}
