@@ -18,3 +18,7 @@ The prior 60-sentence probe compared Stage 1 with spaCy and Stanza. UniMorph loo
 ## Next work
 
 Connect the provider-neutral orchestration to a synthetic isolated demo, evaluate unseen sentences with independent review and test the actual UI under mobile, timeout, invalid response and offline conditions. Decide on external service credentials, cost limits and data handling only before a real remote integration. No production merge until UAT and evidence justify it.
+
+## Integrated shadow replay
+
+The provider-neutral pipeline now connects the lexical/NLP candidate review, bounded batch adjudication, cache, conflict quarantine and fallback. The 60 previously seen synthetic sentences processed end to end in a local run: 33 eligible batches, 33 repeated requests satisfied from cache, 12 accepted candidates and 30 deferred/ineligible candidate tasks. The fixture intentionally abstains on additional disputed candidates. Neither the agreed candidates nor the adjudication results modify the app or demo catalogue. The Stage 2 GitHub validation workflow is enabled on the isolated branch; initial and pipeline unit-test runs passed. The complete replay run was triggered separately. A real provider, unseen benchmark and browser integration remain pending.
