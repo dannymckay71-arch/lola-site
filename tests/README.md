@@ -54,3 +54,19 @@ omitted. The new clitic recognition derives spellings from the supported
 paradigm rather than assuming a suffix proves a verb. The broader lexicon,
 contextual guards and negative-command handling remain heuristic and need a
 fresh, independent review of actual outputs before production release.
+
+## Claude's second browser review
+
+Claude's own unseen 84-sentence challenge improved from 49/84 to 71/84
+at dcc4cff, but identified further noun/adjective collisions, missed verbs
+and an overly broad temporal pattern. This follow-up covers the 13 reported
+sentences with concrete defects (including the four ordinary omissions)
+and 12 contrast sentences, with 38 checks: dcc4cff passed 23/38 and the updated
+engine passes 38/38. All 350 existing checks still pass. Each check is run
+in lesson, flashcard and combined source modes in both app and demo.
+
+The full new 84-sentence challenge was not provided to the builder, so this
+is a targeted regression result, not an independent rerun of that challenge.
+The previous six ambiguous tense/mood cases remain conservatively omitted
+where context does not resolve them. Browser acceptance, translation and
+audio checks are separate from this rule-engine test.
