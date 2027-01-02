@@ -5,6 +5,9 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
+import {webcrypto} from "node:crypto";
+if(!globalThis.crypto)Object.defineProperty(globalThis,"crypto",{value:webcrypto});
+import {createSentenceAnalysis} from "../../hybrid/sentence-analysis.mjs";
 import {spanishUniMorphLabel} from "../../hybrid/unimorph-tags.mjs";
 import {buildCandidateReview,fromCodePointOffsets,buildQuotedAdjudicationRequest,materializeQuotedDecision,buildDisputedTasks,separateAdjudicationConflicts} from "../../hybrid/candidate-validator.mjs";
 const html=fs.readFileSync(new URL("../../index.html",import.meta.url),"utf8");
@@ -41,6 +44,12 @@ const judgments=new Map([
  ["encontramos",decision("preterite","clause-relationship","porque habíamos anotado mal la dirección")],
  ["alegra",decision("present","syntactic-role","Me alegra que hayan llegado")],
 ]);
+const versions={schema:"1",nlp:"probe-fixture",rules:"stage1",prompt:"1",model:"builder-authored-replay",lexicon:"unimorph-fixture"};
+let batches=0,shadowAccepted=0,shadowDeferred=0,cached=0;
+const pipeline=createSentenceAnalysis({adjudicateBatch:async({requests})=>{
+  batches++;
+  return requests.map(r=>({id:r.input.focus.id,...(r.input.reasons.some(x=>x==="baseline-conflict"||x==="one-source")?abstain:judgments.get(r.input.focus.surface)??abstain)}));
+}});
 const stats={queue:0,accepted:0,abstained:0,rejected:0,scored:0,correct:0,incorrect:0,provisional:0,disputeTasks:0,baselineConflictTasks:0,oneSourceTasks:0};
 for(const row of evidence.rows){
   const text=row.sentence;
@@ -71,10 +80,24 @@ for(const row of evidence.rows){
     if(!process.argv.includes("--requests"))console.log(JSON.stringify({text,focus:item.surface,allowed:item.allowedMorphs,decision:result,expected:gold?.morph??null}));
   }
   assert.equal(separateAdjudicationConflicts(review.queue,verified).conflicts.length,0);
+  const input={text,accountId:"synthetic-offline-replay",sourceId:"fixture-"+evidence.rows.indexOf(row),versions,baseline:row.baseline,first:row.spacy.map(p=>fromCodePointOffsets(text,p)),second:row.stanza.map(p=>fromCodePointOffsets(text,p)),...adapter};
+  const shadow=await pipeline.analyze(input);
+  assert.equal(shadow.baseline.length,review.baseline.length);
+  assert.equal(shadow.mode,"shadow");
+  assert.ok(["analysed","no-eligible-tasks"].includes(shadow.status),JSON.stringify({text,status:shadow.status}));
+  shadowAccepted+=shadow.adjudicated.length;
+  shadowDeferred+=shadow.deferred;
+  const repeat=await pipeline.analyze(input);
+  if(shadow.status==="analysed"){assert.equal(repeat.status,"cached");cached++;}
+  else assert.equal(repeat.status,shadow.status);
+
 }
 assert.equal(stats.queue,14);
 assert.equal(stats.accepted,12);
 assert.equal(stats.abstained,2);
 assert.equal(stats.correct,12);
 assert.equal(stats.incorrect,0);
+assert.equal(shadowAccepted,12);
+assert.equal(batches,cached);
+console.log("SHADOW REPLAY",JSON.stringify({rows:evidence.rows.length,batches,cached,shadowAccepted,shadowDeferred}));
 console.log("SUMMARY",JSON.stringify(stats));
